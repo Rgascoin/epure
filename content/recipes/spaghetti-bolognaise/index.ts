@@ -49,8 +49,14 @@ export default defineRecipe({
         { qty: 1, name: "carotte", plural: "carottes", step: 0.5 },
         { qty: 1, unit: "branche", name: "céleri", step: 0.5 },
         { qty: 1, unit: "gousse", name: "ail", step: 1, optional: true },
-        { qty: 2, unit: "cas", name: "huile d’olive", step: 0.5 },
-        { qty: 500, unit: "g", name: "bœuf haché", note: "15 % de matières grasses", step: 50 },
+        { qty: 3, unit: "cas", name: "huile d’olive", step: 0.5 },
+        {
+          qty: 500,
+          unit: "g",
+          name: "bœuf haché",
+          note: "15 % de matières grasses, pas 5 % : le gras fait le moelleux",
+          step: 50,
+        },
         { qty: 10, unit: "cl", name: "vin rouge", note: "un rouge simple, pas trop boisé", step: 1 },
         { qty: 2, unit: "cas", name: "concentré de tomate", step: 0.5 },
         { qty: 400, unit: "g", name: "tomates pelées en conserve", note: "entières, écrasées à la main", step: 50 },
@@ -77,8 +83,9 @@ export default defineRecipe({
         },
         {
           title: "Faire revenir les légumes",
-          text: "Chauffez l’huile dans la sauteuse sur feu moyen. Ajoutez l’oignon, la carotte, le céleri et une pincée de sel, et laissez cuire 8 à 10 minutes en remuant de temps en temps : ils ramollissent et dorent légèrement sur les bords. Ajoutez l’ail pour la dernière minute.",
-          timer: { minutes: 9, label: "Légumes" },
+          text: "Chauffez l’huile dans la sauteuse sur feu moyen-doux. Ajoutez l’oignon, la carotte, le céleri et une pincée de sel, et laissez cuire 12 à 15 minutes en remuant de temps en temps, jusqu’à ce qu’ils soient tendres et s’écrasent sous la spatule, à peine dorés. Ajoutez l’ail pour la dernière minute.",
+          timer: { minutes: 13, label: "Légumes" },
+          tip: "Ne passez pas à la suite tant qu’un dé de carotte résiste. Une fois le vin et la tomate versés, les légumes ne ramollissent presque plus.",
         },
         {
           title: "Saisir la viande",
@@ -93,9 +100,9 @@ export default defineRecipe({
         },
         {
           title: "Mijoter à feu doux",
-          text: "Ajoutez les tomates écrasées, rincez la boîte avec 10 cl d’eau et versez-la aussi. Ajoutez le laurier, salez légèrement, poivrez. Laissez mijoter 45 à 60 minutes à feu très doux, à demi couvert, en remuant de temps en temps. C’est prêt quand l’huile perle en surface et que la cuillère laisse un sillon net.",
+          text: "Ajoutez les tomates écrasées, rincez la boîte avec 10 cl d’eau et versez-la aussi. Ajoutez le laurier, salez légèrement, poivrez. Laissez mijoter 45 à 60 minutes à feu très doux, à demi couvert. Chaque fois que la sauce épaissit et commence à attacher, versez une petite louche d’eau chaude et remuez, 3 ou 4 fois en tout. C’est prêt quand l’huile perle en surface et que la cuillère laisse un sillon net.",
           timer: { minutes: 50, label: "Mijotage" },
-          tip: "Si la sauce attache ou épaissit trop avant la fin, ajoutez quelques cuillerées d’eau. Si elle reste liquide, découvrez complètement.",
+          tip: "L’eau ajoutée petit à petit, comme pour un risotto, garde la sauce moelleuse : le gras et le jus se lient à chaque fois au lieu de se séparer. En fin de cuisson, laissez-la réduire jusqu’au sillon.",
         },
       ],
     },
@@ -129,6 +136,10 @@ export default defineRecipe({
       text: "Le concentré de tomate est riche en sucres et en acides aminés. Une minute dans le gras chaud suffit à le faire foncer : il perd son goût de conserve et apporte une note grillée à toute la sauce.",
     },
     {
+      title: "Les légumes avant la tomate",
+      text: "Ce qui tient les parois des légumes, la pectine, se défait à la chaleur, mais beaucoup plus lentement en milieu acide. Une fois le vin et la tomate versés, une carotte encore ferme le reste. D’où la cuisson des légumes jusqu’à ce qu’ils soient tendres, avant tout liquide acide : ils fondent ensuite dans la sauce et lui donnent du corps.",
+    },
+    {
       title: "L’eau de cuisson qui lie",
       text: "L’eau de cuisson des pâtes contient de l’amidon. En mélangeant pâtes, sauce et un peu de cette eau sur le feu, l’amidon aide le gras et l’eau de la sauce à rester liés. La sauce accroche aux spaghetti au lieu de couler au fond de l’assiette.",
     },
@@ -145,6 +156,7 @@ export default defineRecipe({
     "Remuer la viande sans arrêt dans une poêle trop petite. Elle rend son eau, bout et reste grise.",
     "Ne laisser mijoter qu’un quart d’heure. La sauce garde un goût acide de tomate crue.",
     "Rincer les pâtes après cuisson. Vous enlevez l’amidon qui aide la sauce à accrocher.",
+    "Une sauce sèche, sans liant : légumes pas assez fondus, viande trop maigre ou mijotage trop vif. Au moment de lier, ajoutez une louche d’eau de cuisson et un filet d’huile d’olive, et mélangez vivement sur le feu.",
   ],
   variations: [
     {
@@ -154,6 +166,10 @@ export default defineRecipe({
     {
       title: "Version longue",
       text: "Laissez mijoter 2 heures au lieu de 50 minutes, avec 20 cl de lait ajouté pour la dernière demi-heure. C’est le ragù de nos lasagnes à la bolognaise : plus fondant et plus rond.",
+    },
+    {
+      title: "Bœuf et porc, au vin blanc",
+      text: "Remplacez 200 g de bœuf par 200 g d’échine de porc hachée et le vin rouge par 10 cl de vin blanc sec. Faites fondre 100 g de lardons avec les légumes. Le ragù est plus doux et plus gras ; salez-le moins.",
     },
     {
       title: "Bœuf et saucisse",
@@ -181,6 +197,10 @@ export default defineRecipe({
       a: "Du bœuf haché à 15 % de matières grasses. Le 5 % sèche et donne une sauce granuleuse. Vous pouvez remplacer une partie du bœuf par du porc ou de la chair à saucisse.",
     },
     {
+      q: "Pourquoi ma sauce bolognaise manque-t-elle de liant ?",
+      a: "Le plus souvent, les légumes n’étaient pas assez fondus avant la tomate, la viande était trop maigre, ou la sauce a réduit trop vite. Faites fondre les légumes 12 à 15 minutes, prenez du bœuf à 15 %, et mouillez d’une petite louche d’eau chaude chaque fois que la sauce épaissit. Pour rattraper, liez les pâtes avec de l’eau de cuisson et un filet d’huile.",
+    },
+    {
       q: "Faut-il mettre du vin dans la bolognaise ?",
       a: "Non, mais il apporte de l’acidité et de la profondeur. Remplacez-le par 10 cl de bouillon si vous préférez. Après une heure de cuisson, il reste un peu d’alcool : pour des enfants ou une femme enceinte, faites sans.",
     },
@@ -190,9 +210,9 @@ export default defineRecipe({
     },
   ],
   nutrition: {
-    calories: 790,
+    calories: 820,
     protein: 42,
-    fat: 31,
+    fat: 34,
     saturatedFat: 12,
     carbs: 81,
     sugar: 10,
@@ -219,7 +239,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-06",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-28",
   hero,
   detail,
   theme: {
