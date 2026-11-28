@@ -222,7 +222,7 @@ Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm 
 - [ ] `potee-auvergnate` · photos de potée savoyarde (mêmes ingrédients)
 - [ ] `omelette` · omelette pliée aux tomates, pas roulée
 - [ ] `salade-d-endives` · photo de restaurant un peu douce, endives rouges
-- [ ] `creme-au-chocolat` · principale et détail tirés de la même photo
+- [x] `creme-au-chocolat` · principale et détail tirés de la même photo → principale remplacée le 28/11 par des petits pots (Pixabay, tomwieden, 1280 px) ; l’ancienne principale devient le détail
 - [ ] `chouquettes` · photo au flash, tons chauds
 - [ ] `pintade-aux-marrons` · pintade rôtie aux légumes, sans marrons ; détail tiré de la même photo
 - [ ] `mendiants` · principale au chocolat blanc et au lait (la recette est au noir)
