@@ -287,14 +287,18 @@ export function CookingMode({
                         {g.items.map((ing, i) => {
                           const q = scaleQty(ing, factor);
                           return (
-                            <li key={i} className="flex items-baseline py-2 text-[1rem]">
-                              <span className="first-letter:uppercase">{ingredientName(ing, q)}</span>
-                              <span className="leader" />
-                              <span className="shrink-0 font-display font-[500] whitespace-nowrap tabular">
-                                {q !== undefined
-                                  ? `${displayQty(ing, q).num}${ing.unit ? ` ${displayQty(ing, q).unit}` : ""}`
-                                  : "au goût"}
-                              </span>
+                            <li key={i} className="py-2 text-[1rem]">
+                              <div className="flex items-baseline">
+                                <span className="first-letter:uppercase">{ingredientName(ing, q)}</span>
+                                <span className="leader" />
+                                <span className="shrink-0 font-display font-[500] whitespace-nowrap tabular">
+                                  {q !== undefined
+                                    ? `${displayQty(ing, q).num}${ing.unit ? ` ${displayQty(ing, q).unit}` : ""}`
+                                    : "au goût"}
+                                </span>
+                              </div>
+                              {/* The note carries what matters at the shop: fat rate, variety, cut. */}
+                              {ing.note && <p className="mt-0.5 text-[0.875rem] text-[#6b6155]">{fr(ing.note)}</p>}
                             </li>
                           );
                         })}

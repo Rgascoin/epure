@@ -121,6 +121,12 @@ function checkIngredients(groups: Recipe["ingredients"], prefix: string, err: Re
         !!it.plural || it.qty <= 1 || /s$|x$/.test(it.name),
         `${prefix}ingrédient compté « ${it.name} » : ajoutez plural`,
       );
+    // Minced meat is sold at 5, 15 or 20 % fat, and the choice changes the dish.
+    if (/\b(bœuf|veau|porc|agneau|viande) haché/.test(it.name))
+      warn(
+        /%/.test(it.note ?? ""),
+        `${prefix}ingrédient « ${it.name} » : précisez le taux de matières grasses dans note (ex. « 15 % de matières grasses »)`,
+      );
   });
 }
 
