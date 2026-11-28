@@ -195,8 +195,8 @@ Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm 
 
 - [ ] `carottes-glacees` · bac de buffet, couleur trop rouge
 - [ ] `crumble-aux-pommes` · le plat est petit dans le cadre
-- [ ] `brochettes-de-poulet` · brochettes encore pâles
-- [ ] `foie-gras-mi-cuit` · terrine entamée sous la graisse, peu flatteuse
+- [x] `brochettes-de-poulet` · brochettes encore pâles → principale remplacée le 28/11 : brochettes bien dorées au-dessus des braises (Pixabay, PublicDomainPictures, 1280 px)
+- [x] `foie-gras-mi-cuit` · terrine entamée sous la graisse, peu flatteuse → principale remplacée le 28/11 : terrine tranchée et poivrée (Pixabay, jackmac34, 1280 px)
 - [ ] `pot-au-feu` · photo douce, en résolution limitée
 - [ ] `poulet-basquaise` · poulet pâle, source en 2048 px
 - [ ] `sables-de-noel` · la photo principale montre des biscuits au pain d’épices glacés
@@ -222,7 +222,7 @@ Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm 
 - [ ] `potee-auvergnate` · photos de potée savoyarde (mêmes ingrédients)
 - [ ] `omelette` · omelette pliée aux tomates, pas roulée
 - [ ] `salade-d-endives` · photo de restaurant un peu douce, endives rouges
-- [ ] `creme-au-chocolat` · principale et détail tirés de la même photo
+- [x] `creme-au-chocolat` · principale et détail tirés de la même photo → principale remplacée le 28/11 par des petits pots (Pixabay, tomwieden, 1280 px) ; l’ancienne principale devient le détail
 - [ ] `chouquettes` · photo au flash, tons chauds
 - [ ] `pintade-aux-marrons` · pintade rôtie aux légumes, sans marrons ; détail tiré de la même photo
 - [ ] `mendiants` · principale au chocolat blanc et au lait (la recette est au noir)

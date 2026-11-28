@@ -175,16 +175,16 @@ export default defineRecipe({
     fiber: 2,
     sodium: 70,
   },
-  annotations: { hero: "elle se tient, elle ne coule pas", detail: "brillante, sans un grain" },
+  annotations: { hero: "en petits pots, bien froide", detail: "elle se tient, elle ne coule pas" },
   images: {
-    heroAlt:
-      "Crème dessert au chocolat lisse et brillante dans un bol carré blanc, une cuillère noire en train d’en prendre",
-    detailAlt: "Gros plan sur la crème au chocolat qui se tient en vagues brillantes autour de la cuillère",
+    heroAlt: "Crème dessert au chocolat en petits pots de verre, décorée de groseilles et de flocons, sur un plan gris",
+    detailAlt:
+      "Crème au chocolat lisse et brillante dans un bol carré blanc, soulevée en vagues par une cuillère noire",
     credits: {
       hero: {
-        photographer: "Bethany Hicks",
-        url: "https://www.pexels.com/photo/close-up-of-getting-chocolate-14459543/",
-        source: "Pexels",
+        photographer: "tomwieden",
+        url: "https://pixabay.com/photos/chocolate-pudding-dessert-food-dish-6218756/",
+        source: "Pixabay",
       },
       detail: {
         photographer: "Bethany Hicks",
@@ -194,7 +194,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-28",
   hero,
   detail,
   theme: {
@@ -203,6 +203,6 @@ export default defineRecipe({
     ink: "#6B3A22",
     tint: "#F7EEE8",
     deep: "#1A0E08",
-    focus: "50% 62%",
+    focus: "40% 58%",
   },
 });

@@ -195,17 +195,16 @@ export default defineRecipe({
     },
   ],
   nutrition: { calories: 265, protein: 4, fat: 27, saturatedFat: 11, carbs: 1, sugar: 0.5, fiber: 0, sodium: 330 },
-  annotations: { hero: "sortie du four à 55 °C", detail: "l’eau du bain-marie à 70 °C" },
+  annotations: { hero: "tranché après 48 h de repos", detail: "l’eau du bain-marie à 70 °C" },
   images: {
     heroAlt:
-      "Terrine de foie gras mi-cuit maison dans un plat ovale bleu, entamée, sous une fine couche de graisse jaune",
+      "Foie gras mi-cuit en terrine, poivré, découpé en tranches épaisses sur un plat bleu, graisse jaune au bord",
     detailAlt: "Terrine de foie gras mi-cuit posée dans son bain-marie au moment d’entrer au four",
     credits: {
       hero: {
-        photographer: "DC",
-        url: "https://commons.wikimedia.org/wiki/File:Foie_gras_mi-cuit_%22maison%22.JPG",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 3.0",
+        photographer: "jackmac34",
+        url: "https://pixabay.com/fr/photos/foie-gras-canard-pays-basque-2531243/",
+        source: "Pixabay",
       },
       detail: {
         photographer: "Alpes de Haute Provence",
@@ -216,7 +215,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-11",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-28",
   hero,
   detail,
   theme: {
@@ -225,6 +224,6 @@ export default defineRecipe({
     ink: "#8E4636",
     tint: "#F8ECE8",
     deep: "#1B0F0C",
-    focus: "45% 50%",
+    focus: "62% 55%",
   },
 });
