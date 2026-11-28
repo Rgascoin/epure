@@ -191,14 +191,14 @@ export default defineRecipe({
   nutrition: { calories: 310, protein: 39, fat: 14, saturatedFat: 4, carbs: 7, sugar: 5, fiber: 2, sodium: 450 },
   annotations: { hero: "la marinade au yaourt dore vite", detail: "un légume tous les deux cubes" },
   images: {
-    heroAlt: "Brochettes de poulet marinées au yaourt, dorées et marquées, alignées sur la grille d’un barbecue",
+    heroAlt:
+      "Brochettes de poulet marinées, dorées, piquées d’oignon et de poivron vert, sur la grille au-dessus des braises",
     detailAlt: "Brochettes de poulet, légumes et tomates cerises sur la grille d’un barbecue, à côté de saucisses",
     credits: {
       hero: {
-        photographer: "Benoît Prieur",
-        url: "https://commons.wikimedia.org/w/index.php?curid=89108485",
-        source: "Wikimedia Commons",
-        license: "CC0",
+        photographer: "PublicDomainPictures",
+        url: "https://pixabay.com/photos/barbecue-bbq-beef-chicken-cooking-84671/",
+        source: "Pixabay",
       },
       detail: {
         photographer: "Benoît Prieur",
@@ -209,7 +209,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-11",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-28",
   hero,
   detail,
   theme: {
@@ -218,6 +218,6 @@ export default defineRecipe({
     ink: "#7F5A0B",
     tint: "#FBF4E2",
     deep: "#1C1505",
-    focus: "50% 50%",
+    focus: "45% 35%",
   },
 });
