@@ -203,12 +203,11 @@ export default defineRecipe({
     fiber: 4,
     sodium: 720,
   },
-  annotations: { hero: "des lardons grillés, posés au centre", detail: "mixé longtemps, lisse comme une crème" },
+  annotations: { hero: "quelques lardons, posés au centre", detail: "des marrons au naturel, jamais sucrés" },
   images: {
     heroAlt:
-      "Velouté de châtaignes brun et lisse, garni de lardons grillés au centre, dans une assiette creuse blanche à liseré doré",
-    detailAlt:
-      "Velouté de châtaignes tout juste mixé, lisse et brillant, dans une cocotte en fonte où plonge une cuillère",
+      "Velouté de châtaignes brun et lisse, garni de lardons au centre, dans une assiette creuse blanche à liseré doré",
+    detailAlt: "Châtaignes entières dans leur écorce brune et brillante, l’ingrédient du velouté de châtaignes",
     credits: {
       hero: {
         photographer: "gusset",
@@ -217,10 +216,9 @@ export default defineRecipe({
         license: "CC BY-NC-SA 2.0",
       },
       detail: {
-        photographer: "gusset",
-        url: "https://www.flickr.com/photos/55679616@N00/27363377589",
-        source: "Flickr",
-        license: "CC BY-NC-SA 2.0",
+        photographer: "Tijana Drndarski",
+        url: "https://www.pexels.com/photo/close-up-photo-of-chestnuts-on-white-background-5474401/",
+        source: "Pexels",
       },
     },
   },

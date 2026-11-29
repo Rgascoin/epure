@@ -293,20 +293,19 @@ export default defineRecipe({
     sodium: 110,
   },
   annotations: {
-    hero: "le centre tremble encore",
+    hero: "une cuillerée de crème peu sucrée",
     detail: "coupée froide, la part se tient",
   },
   images: {
     heroAlt:
-      "Tarte au potiron entière en gros plan, garniture orange brun lisse et brillante dans une pâte au bord ondulé",
+      "Part de tarte au potiron coiffée de crème fouettée et de cannelle, sur une assiette blanche, devant deux potirons orange",
     detailAlt:
       "Tarte au potiron entamée sur fond blanc, avec une part posée à côté qui montre la crème orange bien prise",
     credits: {
       hero: {
-        photographer: "Patricia (Brownies for Dinner)",
-        url: "https://commons.wikimedia.org/wiki/File:Pumpkin_Pie_from_a_*real*_pumpkin,_November_2007.jpg",
-        source: "Wikimedia Commons",
-        license: "CC BY 2.0",
+        photographer: "Daria-Yakovleva",
+        url: "https://pixabay.com/photos/pumpkin-pie-autumn-pumpkin-orange-1887230/",
+        source: "Pixabay",
       },
       detail: {
         photographer: "Evan-Amos",
@@ -317,7 +316,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-12",
-  dateModified: "2026-11-12",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -326,6 +325,6 @@ export default defineRecipe({
     ink: "#8A3F0E",
     tint: "#FAEEE4",
     deep: "#1F1009",
-    focus: "50% 45%",
+    focus: "50% 60%",
   },
 });
