@@ -1,5 +1,6 @@
 import { isTag } from "./tags";
 import type { Recipe } from "./types";
+import { licenceFamily } from "./licences";
 
 /**
  * Machine-checkable rules from docs/guide-redaction-recettes.md.
@@ -356,6 +357,17 @@ export function auditRecipe(r: Recipe): { errors: string[]; warnings: string[] }
       );
       if (c.source === "Wikimedia Commons" || c.source === "Flickr")
         err(Boolean(c.license), `images.credits.${k}.license : licence requise pour ${c.source}`);
+      if (c.license) {
+        const family = licenceFamily(c.license);
+        err(
+          family !== "nd",
+          `images.credits.${k}.license : « ${c.license} » interdit les modifications, or chaque photo est recadrée`,
+        );
+        err(
+          family !== "unknown",
+          `images.credits.${k}.license : « ${c.license} » n’est pas reconnue (CC0, Public domain, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, avec la version : « CC BY-NC 2.0 »)`,
+        );
+      }
       warn(c.photographer !== "Pexels", `images.credits.${k}.photographer : nom du photographe à retrouver`);
     }
   }

@@ -13,6 +13,8 @@ pnpm recipes:check -t tartiflette                                 # jusqu’à 0
 pnpm recipes:todo                                                 # coche la liste docs/a-ajouter.md et montre la suite
 ```
 
+La planche mêle Pexels et Pixabay (si leurs clés sont là), Wikimedia Commons et Flickr. Licences acceptées : Pexels, Pixabay, CC0, domaine public, CC BY, CC BY-SA, et les « non commercial » CC BY-NC et CC BY-NC-SA (marquées « NC » sur la planche ; permises parce que le site ne gagne rien). Jamais « ND » (sans modification), jamais Unsplash par nos outils, jamais d’image générée. Pour Flickr, l’outil va chercher tout seul la version 2048 px quand l’auteur l’autorise.
+
 Regarder la planche (une seule image) pour choisir. La photo principale montre **ce plat-là**, fini, net, sujet centré (recadrage en arche portrait). Celle de détail montre une texture, une part coupée ou un geste. Si rien n’est fidèle, chercher en anglais (`--en`) ou avec une autre formulation ; ne jamais publier une photo d’un autre plat. Vérifier le recadrage en ouvrant `public/images/recipes/<slug>/1x1.jpg`.
 
 ## Brouillons

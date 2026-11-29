@@ -237,14 +237,20 @@ Non négociable. À vérifier pour chaque recette :
 
 ## 13. Photos, notes manuscrites et crédits
 
-- **Source** : photos libres de droits ou photos maison. On cherche d’abord sur Pexels et Pixabay (licences Pexels et Pixabay : usage commercial, sans mention obligatoire, on crédite quand même) ; si aucune photo n’est fidèle, on élargit à Wikimedia Commons et Flickr via Openverse, en ne gardant que des licences qui autorisent l’usage commercial (CC0, domaine public, CC BY, CC BY-SA). Unsplash est écarté : son API impose d’afficher les images depuis ses serveurs, ce qui ne colle pas avec nos recadrages. Jamais d’image dont on ignore la licence, jamais d’image générée présentée comme une vraie photo.
+- **Source** : photos libres de droits ou photos maison. On cherche sur Pexels, Pixabay, Wikimedia Commons et Flickr (via Openverse) : `pnpm recipes:photos` les interroge ensemble. Jamais d’image dont on ignore la licence (blog, Pinterest, résultat de moteur de recherche : sans licence écrite, tout est réservé), jamais d’image générée présentée comme une vraie photo.
+- **Licences acceptées** **[auto]** :
+  - sans condition ou presque : licences Pexels et Pixabay, CC0, domaine public, CC BY, CC BY-SA ;
+  - « non commercial » : CC BY-NC et CC BY-NC-SA. Elles sont permises **parce qu’Épure ne gagne rien** : ni publicité, ni affiliation, ni vente. Le jour où cela change, toutes ces photos doivent être remplacées avant ; `pnpm recipes:licences` en donne la liste ;
+  - refusées : les licences « sans modification » (CC BY-ND, CC BY-NC-ND), puisque chaque photo est recadrée.
+- **Unsplash** : sa licence convient, mais son site bloque nos outils. Une photo Unsplash n’entre que téléchargée à la main par le propriétaire du site, avec le lien de sa page pour le crédit.
+- **Ce que demande une licence Creative Commons**, et que le site fait tout seul à partir des crédits : nommer l’auteur, lier la page d’origine, nommer la licence avec un lien vers son texte. La page À propos précise que les photos sont recadrées.
 - **Fidélité** : la photo montre **ce plat-là** (une tartiflette n’est pas illustrée par un gratin quelconque). Si aucune photo fidèle n’existe, on ne publie pas, ou on attend une photo maison.
 - **Deux photos** :
   - `hero` : le plat fini, net, appétissant, cadrage qui supporte un recadrage en arche (sujet centré, un peu d’air autour). Format portrait de préférence.
   - `detail` : un détail ou un autre angle (texture, part coupée, geste).
 - **Préparation** : `pnpm recipes:images <slug> <idHero> <idDétail> --focus "50% 45%"` crée `hero.jpg`, `detail.jpg` et les recadrages 1:1, 4:3, 16:9 **[auto : présence et poids]**. `theme.focus` reprend le même point focal.
 - **Texte alternatif** **[auto : 30 à 140 caractères]** : ce qu’on voit, avec le nom du plat, sans « image de » (« Quiche lorraine dorée dans un moule en céramique, une part découpée »).
-- **Crédits** : nom du photographe tel qu’affiché sur la page source et URL de la page de la photo **[auto]**. Hors Pexels, on renseigne aussi `source` (« Unsplash », « Pixabay », « Wikimedia Commons ») et, si la licence demande une mention, `license` (« CC BY 4.0 », « CC BY-SA 4.0 ») **[auto]** : le site affiche alors l’auteur, la source et la licence sous la recette et sur la page À propos. `photographer: "Pexels"` n’est toléré qu’en dernier recours.
+- **Crédits** : nom du photographe tel qu’affiché sur la page source et URL de la page de la photo **[auto]**. Hors Pexels, on renseigne aussi `source` (« Pixabay », « Wikimedia Commons », « Flickr », « Unsplash ») et, pour Commons et Flickr, `license` avec sa version (« CC BY 4.0 », « CC BY-NC-SA 2.0 ») **[auto]** : le site affiche alors l’auteur, la source et la licence sous la recette et sur la page À propos. `photographer: "Pexels"` n’est toléré qu’en dernier recours.
 - **Notes manuscrites** (`annotations`) : ce qu’un cuisinier griffonnerait au crayon à côté de la photo ; **≤ 7 mots** **[auto]**, en minuscules **[auto]**, utiles (« le fond cuit seul d’abord », « pas de gruyère, promis »). Pas deux notes sur le même tic (« …, toujours »).
 
 ---

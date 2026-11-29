@@ -6,6 +6,7 @@ import type { Recipe } from "@/lib/types";
 import { durationParts, formatDateFr, formatDuration, fr, isoDuration } from "@/lib/format";
 import { ArrowRight, Check, Plus, Warning } from "../icons";
 import { RecipeCard } from "../recipe-card";
+import { LicenceName } from "../licence-name";
 import type { CategoryInfo } from "@/lib/recipes";
 
 /* -------------------------------------------------------------------------- */
@@ -421,7 +422,13 @@ export function Byline({ recipe }: { recipe: Recipe }) {
             <a href={c.url} rel="noopener" className="underline underline-offset-2">
               {c.photographer}
             </a>{" "}
-            ({[c.source ?? "Pexels", c.license].filter(Boolean).join(", ")})
+            ({c.source ?? "Pexels"}
+            {c.license && (
+              <>
+                , <LicenceName licence={c.license} />
+              </>
+            )}
+            )
           </span>
         ))}
       </p>
