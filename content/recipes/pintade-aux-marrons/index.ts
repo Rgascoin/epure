@@ -212,12 +212,12 @@ export default defineRecipe({
     fiber: 6,
     sodium: 700,
   },
-  annotations: { hero: "74 °C dans la cuisse, pas ailleurs", detail: "peau blonde, pas brûlée : feu moyen" },
+  annotations: { hero: "74 °C dans la cuisse, pas ailleurs", detail: "le marron glacé, brillant et caramel" },
   images: {
     heroAlt:
       "Pintade rôtie entière à la peau dorée, posée sur un plat blanc parmi des légumes rôtis, une carafe de vin rouge derrière.",
     detailAlt:
-      "Gros plan sur la cuisse d’une pintade rôtie, peau dorée et brillante, entourée de pommes de terre et de choux de Bruxelles.",
+      "Pintade aux marrons à l’assiette : morceaux à la peau dorée, un marron glacé, jus, poireaux fondus et pomme de terre violette",
     credits: {
       hero: {
         photographer: "Jeremy Keith",
@@ -226,15 +226,15 @@ export default defineRecipe({
         license: "CC BY 2.0",
       },
       detail: {
-        photographer: "Jeremy Keith",
-        url: "https://commons.wikimedia.org/w/index.php?curid=39555444",
-        source: "Wikimedia Commons",
-        license: "CC BY 2.0",
+        photographer: "Gary Wong",
+        url: "https://www.flickr.com/photos/25142357@N08/4344474517",
+        source: "Flickr",
+        license: "CC BY-NC-SA 2.0",
       },
     },
   },
   datePublished: "2026-11-26",
-  dateModified: "2026-11-26",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
