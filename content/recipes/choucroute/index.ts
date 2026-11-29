@@ -214,20 +214,20 @@ export default defineRecipe({
     sodium: 3800,
   },
   annotations: {
-    hero: "les saucisses entrent en dernier",
+    hero: "viandes tranchées, pommes de terre autour",
     detail: "rosée, la montbéliard est cuite",
   },
   images: {
     heroAlt:
-      "Choucroute garnie dans une grande poêle, avec saucisses entières et coupées, jarret, viande fumée tranchée et pommes de terre sur le chou",
+      "Assiette de choucroute garnie : saucisses, palette et poitrine fumées en tranches, pommes de terre, chou et verre de vin blanc",
     detailAlt:
       "Assiette de choucroute garnie avec une tranche de viande fumée, deux saucisses, du chou et de la ciboulette",
     credits: {
       hero: {
-        photographer: "Brücke-Osteuropa",
-        url: "https://commons.wikimedia.org/w/index.php?curid=22527601",
+        photographer: "Jeffrey Bary from Brooklyn, USA",
+        url: "https://commons.wikimedia.org/wiki/File:Choucroute_alsacienne.jpg",
         source: "Wikimedia Commons",
-        license: "CC0",
+        license: "CC BY 2.0",
       },
       detail: {
         photographer: "Sebleouf",
@@ -238,7 +238,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-12",
-  dateModified: "2026-11-12",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -247,6 +247,6 @@ export default defineRecipe({
     ink: "#7A5600",
     tint: "#FAF3DF",
     deep: "#1A1406",
-    focus: "60% 55%",
+    focus: "52% 60%",
   },
 });

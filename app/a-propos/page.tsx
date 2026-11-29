@@ -6,6 +6,7 @@ import { fr } from "@/lib/format";
 import { breadcrumb, graph, organization, webPage, website } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
+import { LicenceName } from "@/components/licence-name";
 import { PageTransition } from "@/components/page-transition";
 import { Scribble } from "@/components/scribble";
 import { ArrowRight, ChevronDown } from "@/components/icons";
@@ -169,7 +170,7 @@ export default function AboutPage() {
         </h2>
         <p className="mt-3 max-w-2xl text-fg-2">
           {fr(
-            "Les photos viennent de Pexels et, pour quelques-unes, d’autres banques d’images libres ; chacune est utilisée selon sa licence, indiquée quand elle demande une mention. Les caractères sont Fraunces, Instrument Sans, IBM Plex Mono et Caveat, tous sous licence libre.",
+            "Épure est un site personnel : pas de publicité, pas de liens d’affiliation, rien à vendre. Les photos viennent de Pexels et d’autres banques d’images libres ; elles sont recadrées, et chacune est utilisée selon sa licence, indiquée avec un lien quand elle demande une mention. Les photos sous licence Creative Commons restent sous cette licence. Les caractères sont Fraunces, Instrument Sans, IBM Plex Mono et Caveat, tous sous licence libre.",
           )}
         </p>
         <details className="group mt-8 border-t border-line-strong">
@@ -195,7 +196,12 @@ export default function AboutPage() {
                   </a>
                   {r.images.credits[k].source && r.images.credits[k].source !== "Pexels" && (
                     <span className="ml-1.5 font-mono text-[0.75rem] text-fg-3">
-                      {[r.images.credits[k].source, r.images.credits[k].license].filter(Boolean).join(", ")}
+                      {r.images.credits[k].source}
+                      {r.images.credits[k].license && (
+                        <>
+                          , <LicenceName licence={r.images.credits[k].license} />
+                        </>
+                      )}
                     </span>
                   )}
                 </li>

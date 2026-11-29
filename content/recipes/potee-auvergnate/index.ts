@@ -226,7 +226,7 @@ export default defineRecipe({
     heroAlt:
       "Potée auvergnate dans un plat en terre : saucisses fumées, carottes, navets, pommes de terre, chou vert et porc salé.",
     detailAlt:
-      "Assiette de potée auvergnate avec une tranche de porc salé, des saucisses fumées, du chou vert frisé et des carottes.",
+      "Assiette de potée auvergnate sur une nappe vichy rouge : saucisse fumée entière, porc demi-sel tranché, carottes et chou frisé",
     credits: {
       hero: {
         photographer: "Arnaud 25",
@@ -235,15 +235,15 @@ export default defineRecipe({
         license: "CC BY-SA 4.0",
       },
       detail: {
-        photographer: "Arnaud 25",
-        url: "https://commons.wikimedia.org/w/index.php?curid=85108025",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 4.0",
+        photographer: "Stuart Mudie",
+        url: "https://www.flickr.com/photos/39283106@N00/24396780941",
+        source: "Flickr",
+        license: "CC BY-SA 2.0",
       },
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {

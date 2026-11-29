@@ -5,7 +5,8 @@
  *   pnpm recipes:images <slug> <hero> <detail> [--focus "50% 40%"]
  *
  * <hero> / <detail>: a Pexels photo id (e.g. 30628819), a direct image URL
- * (Wikimedia Commons, Pixabay, Unsplash…) or a path to a local JPEG.
+ * (Wikimedia Commons, Pixabay…), a Flickr photo page (https://www.flickr.com/photos/<auteur>/<id>,
+ * fetched at 2048 px when the author allows it) or a path to a local JPEG.
  * With --from <search>, they are numbers from `pnpm recipes:photos` and the
  * script prints the credits block to paste in the recipe.
  *
@@ -56,7 +57,36 @@ async function download(url, headers = {}) {
   }
 }
 
-async function load(arg) {
+/**
+ * Flickr: Openverse knows the 1024 px file only. The photo's « sizes » page gives
+ * the 2048 px or 1600 px file when the author allows downloads.
+ */
+async function flickrLarger(pageUrl, fallback) {
+  const id = pageUrl.match(/flickr\.com\/photos\/[^/]+\/(\d+)/)?.[1];
+  if (!id) return fallback;
+  for (const size of ["k", "h"]) {
+    try {
+      const html = (await download(`${pageUrl.replace(/\/$/, "")}/sizes/${size}/`)).toString("utf8");
+      const found = html.match(new RegExp(`https://live\\.staticflickr\\.com/\\d+/${id}_[0-9a-f]+_${size}\\.jpg`));
+      if (found) return found[0];
+    } catch {
+      // No such size, or downloads disabled: keep what we have.
+    }
+  }
+  return fallback;
+}
+
+async function load(arg, credit) {
+  const flickrPage = /flickr\.com\/photos\/[^/]+\/\d+/.test(arg)
+    ? arg
+    : credit?.source === "Flickr"
+      ? credit.url
+      : undefined;
+  if (flickrPage) {
+    const url = await flickrLarger(flickrPage, /staticflickr\.com/.test(arg) ? arg : undefined);
+    if (!url) throw new Error(`Flickr : aucune taille téléchargeable pour ${flickrPage}`);
+    return download(url);
+  }
   if (/^\d+$/.test(arg)) {
     return download(
       `https://images.pexels.com/photos/${arg}/pexels-photo-${arg}.jpeg?auto=compress&cs=tinysrgb&w=2400&fm=jpg&q=92`,
@@ -94,7 +124,7 @@ const publicDir = join(process.cwd(), "public/images/recipes", slug);
 mkdirSync(contentDir, { recursive: true });
 mkdirSync(publicDir, { recursive: true });
 
-const [hero, detail] = await Promise.all([load(heroArg), load(detailArg)]);
+const [hero, detail] = await Promise.all([load(heroArg, picked.hero?.credit), load(detailArg, picked.detail?.credit)]);
 await sharp(hero)
   .resize({ width: 2000, height: 2000, fit: "inside", withoutEnlargement: true })
   .jpeg(jpeg)

@@ -167,13 +167,14 @@ export default defineRecipe({
   },
   images: {
     heroAlt:
-      "Carottes glacées en rondelles épaisses, brillantes de leur glaçage, servies dans un plat en inox avec une cuillère",
+      "Carottes glacées en tronçons, brillantes de glaçage et parsemées de thym, servies dans une coupelle en faïence colorée",
     detailAlt: "Carottes cuites coupées en tronçons réguliers, posées sur une assiette noire et un set de table tressé",
     credits: {
       hero: {
-        photographer: "Portal cypr24.eu",
-        url: "https://www.pexels.com/photo/glazed-carrots-in-a-serving-tray-close-up-32894086/",
-        source: "Pexels",
+        photographer: "Thriving Vegetarian",
+        url: "https://www.flickr.com/photos/90155432@N02/8624681400",
+        source: "Flickr",
+        license: "CC BY 2.0",
       },
       detail: {
         photographer: "Alesia Kozik",
@@ -183,7 +184,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-11",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -192,6 +193,6 @@ export default defineRecipe({
     ink: "#9A4A0E",
     tint: "#FCEEE2",
     deep: "#1E0F06",
-    focus: "60% 70%",
+    focus: "50% 50%",
   },
 });

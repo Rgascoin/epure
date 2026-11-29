@@ -166,30 +166,30 @@ export default defineRecipe({
   },
   annotations: {
     hero: "à peine dorée, jamais brune",
-    detail: "le cœur reste crémeux",
+    detail: "roulée, la jointure dessous",
   },
   images: {
     heroAlt:
-      "Omelette pliée sur une assiette blanche, jaune pâle et souple, avec quelques tomates cerises poêlées glissées dedans",
+      "Omelette baveuse pliée en trois sur une assiette bleue, jaune pâle et brillante, sans coloration, le cœur moelleux visible au bord",
     detailAlt:
-      "Omelette roulée coupée en deux sur une assiette à motifs bleus, qui laisse voir sa garniture sombre aux truffes",
+      "Omelette roulée vue de dessus, jaune pâle et sans coloration, parsemée de ciboulette ciselée, sur une assiette à motifs colorés",
     credits: {
       hero: {
-        photographer: "Paul Goyette",
-        url: "https://commons.wikimedia.org/wiki/File:Omelette_with_butter_and_tomatoes.jpg",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 2.0",
+        photographer: "Peter Lindberg",
+        url: "https://www.flickr.com/photos/35237094214@N01/2314744873",
+        source: "Flickr",
+        license: "CC BY 2.0",
       },
       detail: {
-        photographer: "sgillies",
-        url: "https://commons.wikimedia.org/wiki/File:Omelette_fourr%C3%A9e_de_truffes.jpg",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 2.0",
+        photographer: "Kevin Lawver",
+        url: "https://www.flickr.com/photos/44124367235@N01/26331538831",
+        source: "Flickr",
+        license: "CC BY-NC 2.0",
       },
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -198,6 +198,6 @@ export default defineRecipe({
     ink: "#76570C",
     tint: "#FBF5E2",
     deep: "#17130A",
-    focus: "45% 50%",
+    focus: "45% 55%",
   },
 });

@@ -20,6 +20,7 @@
     "recipes:todo": "node scripts/backlog.mjs",
     "recipes:release": "bash scripts/release-batch.sh",
     "recipes:sheet": "node scripts/photo-sheet.mjs",
+    "recipes:licences": "node scripts/photo-licences.mjs",
     "a11y": "node scripts/a11y-audit.mjs"
   },
   "dependencies": {

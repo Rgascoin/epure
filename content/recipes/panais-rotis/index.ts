@@ -166,16 +166,17 @@ export default defineRecipe({
     fiber: 9,
     sodium: 510,
   },
-  annotations: { hero: "dorés sur deux faces, pas plus", detail: "le cœur des gros, on l’enlève" },
+  annotations: { hero: "les bouts fins brunissent les premiers", detail: "le cœur des gros, on l’enlève" },
   images: {
     heroAlt:
-      "Panais rôtis dorés dans un plat ovale en fonte, avec beurre mousseux, graines de moutarde, persil et pince de service",
+      "Bâtonnets de panais rôtis au four, dorés et brunis sur les arêtes, salés, en tas sur du papier cuisson dans une assiette blanche",
     detailAlt: "Tronçons de panais coupés vus de face, chair crème et cœur plus foncé au centre de chacun",
     credits: {
       hero: {
-        photographer: "L. Lum",
-        url: "https://www.pexels.com/photo/close-up-view-of-freshly-cut-parsnips-36517116/",
-        source: "Pexels",
+        photographer: "Isabelle Hurbain-Palatin",
+        url: "https://www.flickr.com/photos/22722986@N08/6032496238",
+        source: "Flickr",
+        license: "CC BY-SA 2.0",
       },
       detail: {
         photographer: "L. Lum",
@@ -185,7 +186,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -194,6 +195,6 @@ export default defineRecipe({
     ink: "#7A5508",
     tint: "#FBF5E3",
     deep: "#1A1405",
-    focus: "55% 50%",
+    focus: "50% 45%",
   },
 });

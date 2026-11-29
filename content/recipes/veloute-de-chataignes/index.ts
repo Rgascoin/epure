@@ -203,17 +203,17 @@ export default defineRecipe({
     fiber: 4,
     sodium: 720,
   },
-  annotations: { hero: "un trait d’huile, un peu de ciboulette", detail: "des marrons au naturel, jamais sucrés" },
+  annotations: { hero: "quelques lardons, posés au centre", detail: "des marrons au naturel, jamais sucrés" },
   images: {
     heroAlt:
-      "Velouté de châtaignes lisse dans une assiette creuse blanche, avec un filet d’huile et un peu de ciboulette ciselée",
+      "Velouté de châtaignes brun et lisse, garni de lardons au centre, dans une assiette creuse blanche à liseré doré",
     detailAlt: "Châtaignes entières dans leur écorce brune et brillante, l’ingrédient du velouté de châtaignes",
     credits: {
       hero: {
-        photographer: "Alpha from Melbourne, Australia",
-        url: "https://commons.wikimedia.org/wiki/File:Chestnut_and_parsnip_soup.jpg",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 2.0",
+        photographer: "gusset",
+        url: "https://www.flickr.com/photos/55679616@N00/38432484604",
+        source: "Flickr",
+        license: "CC BY-NC-SA 2.0",
       },
       detail: {
         photographer: "Tijana Drndarski",
@@ -223,7 +223,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-12",
-  dateModified: "2026-11-12",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -232,6 +232,6 @@ export default defineRecipe({
     ink: "#7A4E2A",
     tint: "#F8F1E9",
     deep: "#1A120C",
-    focus: "50% 45%",
+    focus: "40% 50%",
   },
 });

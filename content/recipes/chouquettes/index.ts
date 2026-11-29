@@ -193,14 +193,15 @@ export default defineRecipe({
   },
   annotations: { hero: "le sucre perlé ne fond pas", detail: "blond soutenu, fissures comprises" },
   images: {
-    heroAlt: "Saladier en verre rempli de chouquettes dorées, parsemées de gros grains de sucre perlé blancs.",
+    heroAlt:
+      "Chouquettes empilées en gros plan, brun doré et craquelées, parsemées de gros grains de sucre perlé blancs.",
     detailAlt: "Gros plan sur une chouquette dorée couverte de sucre perlé, encore posée sur sa plaque de cuisson.",
     credits: {
       hero: {
-        photographer: "Aerith (Wikipédia en français)",
-        url: "https://commons.wikimedia.org/w/index.php?curid=19357597",
-        source: "Wikimedia Commons",
-        license: "CC0",
+        photographer: "Roland Tanglao",
+        url: "https://www.flickr.com/photos/35034347371@N01/9707770426",
+        source: "Flickr",
+        license: "CC BY 2.0",
       },
       detail: {
         photographer: "Begimai Nurmametova",
@@ -209,7 +210,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {

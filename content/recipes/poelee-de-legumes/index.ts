@@ -181,21 +181,23 @@ export default defineRecipe({
   annotations: { hero: "du plus dur au plus tendre", detail: "brocoli vert vif, pas kaki" },
   images: {
     heroAlt:
-      "Poêlée de légumes dans une poêle noire : rondelles de carotte, pommes de terre, brocoli, haricots verts et poivron, spatule en bois",
-    detailAlt: "Bouquets de brocoli et morceaux de carotte qui sautent dans une poêle, encore vert vif et orange",
+      "Poêlée de légumes dans une sauteuse noire : bouquets de brocoli, carottes taillées en biais et morceaux de poivron vert",
+    detailAlt:
+      "Poêlée de légumes en début de cuisson : bouquets de brocoli vert vif et jeunes carottes entières dans la poêle",
     credits: {
       hero: {
-        photographer: "Mateusz Feliksik",
-        url: "https://www.pexels.com/photo/close-up-shot-of-delicious-cooked-vegetables-on-frying-pan-13376605/",
-      },
-      detail: {
         photographer: "Ravi Sharma",
         url: "https://www.pexels.com/photo/a-broccoli-and-carrots-on-the-frying-pan-7515373/",
+      },
+      detail: {
+        photographer: "RitaE",
+        url: "https://pixabay.com/photos/carrots-yellow-beets-vegetables-2106825/",
+        source: "Pixabay",
       },
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -204,6 +206,6 @@ export default defineRecipe({
     ink: "#3D6B22",
     tint: "#EEF5E6",
     deep: "#0F1A0A",
-    focus: "45% 50%",
+    focus: "62% 58%",
   },
 });

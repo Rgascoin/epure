@@ -34,7 +34,7 @@ pnpm recipes:new <slug> --category <Catégorie> --tags <t1,t2>   # crée index.t
 pnpm recipes:check -t <slug>                               # jusqu’à 0 erreur et 0 avertissement
 ```
 
-- **Photos** : elles montrent ce plat-là, nettes et appétissantes, sans marque ni visage. Si les sources libres n’ont rien de bon, chercher sur Pexels (recherche web limitée à pexels.com), passer l’identifiant numérique à `recipes:images`, et relever le nom du photographe sur la page de la photo. Jamais de nom deviné.
+- **Photos** : elles montrent ce plat-là, nettes et appétissantes, sans marque, sans texte imprimé ni visage. Licences : voir la fiche mémo (les « NC » sont permises, les « ND » et Unsplash non). Si les sources libres n’ont rien de bon, chercher sur Pexels (recherche web limitée à pexels.com), passer l’identifiant numérique à `recipes:images`, et relever le nom du photographe sur la page de la photo. Jamais de nom deviné.
 - **Version facile** : seulement si un produit tout prêt remplace honnêtement une étape (voir la fiche mémo).
 - **Interdits** : faits inventés, ton publicitaire, tiret cadratin. Les règles de sécurité alimentaire de la fiche mémo sont obligatoires.
 

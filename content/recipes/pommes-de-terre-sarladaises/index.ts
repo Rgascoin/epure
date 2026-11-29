@@ -190,18 +190,18 @@ export default defineRecipe({
     fiber: 4,
     sodium: 350,
   },
-  annotations: { hero: "chair ferme, les tranches se tiennent", detail: "bords dorés, cœur fondant" },
+  annotations: { hero: "sous un confit, comme il se doit", detail: "bords dorés, cœur fondant" },
   images: {
     heroAlt:
-      "Pommes de terre sarladaises en rondelles brillantes de graisse de canard, dorées par endroits, avec des éclats bien rissolés",
+      "Pommes de terre sarladaises en rondelles dorées, parsemées de persillade, servies sous une cuisse de canard confite",
     detailAlt:
       "Rondelles de pommes de terre dorées et croustillantes sur les bords, posées dans un plat à motifs bleus",
     credits: {
       hero: {
-        photographer: "Arnaud 25",
-        url: "https://commons.wikimedia.org/wiki/File:Pommes_de_terre_sarladaises_02.jpg",
+        photographer: "Roboppy at English Wikipedia",
+        url: "https://commons.wikimedia.org/wiki/File:Confitdecanard.jpg",
         source: "Wikimedia Commons",
-        license: "CC0",
+        license: "Public domain",
       },
       detail: {
         photographer: "MemorySlashVision",
@@ -210,7 +210,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-14",
-  dateModified: "2026-11-14",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -219,6 +219,6 @@ export default defineRecipe({
     ink: "#7A5500",
     tint: "#FAF2DC",
     deep: "#1A1306",
-    focus: "45% 50%",
+    focus: "72% 68%",
   },
 });

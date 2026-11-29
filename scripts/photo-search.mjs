@@ -5,8 +5,10 @@
  *
  *   pnpm recipes:photos "tartiflette" [--n 15] [--en "tartiflette potatoes reblochon"]
  *
- * Sources: Openverse (Flickr, Wikimedia… CC0 / public domain / CC BY / CC BY-SA only),
- * Wikimedia Commons, plus, when their free keys are set in the environment:
+ * Sources: Openverse (Flickr, Wikimedia… CC0, public domain, CC BY, CC BY-SA, and the
+ * non-commercial CC BY-NC and CC BY-NC-SA, which the site may use because it earns
+ * nothing; never « NoDerivatives », since every photo is cropped), Wikimedia Commons,
+ * plus, when their free keys are set in the environment:
  *   PEXELS_API_KEY                               pexels.com/api (best food photos)
  *   PIXABAY_API_KEY                              pixabay.com/api/docs (1280 px max without full access)
  *   OPENVERSE_CLIENT_ID + OPENVERSE_CLIENT_SECRET  api.openverse.org (higher limits, fewer 5xx)
@@ -30,7 +32,9 @@ const n = Number(args[args.indexOf("--n") + 1]) || 15;
 const en = args.includes("--en") ? args[args.indexOf("--en") + 1] : undefined;
 const UA = { "User-Agent": "epure-recipe-tools/1.0 (recipe photo research)" };
 const MIN_WIDTH = 1400;
-const OK_LICENCES = new Set(["cc0", "pdm", "by", "by-sa"]);
+// Openverse lists Flickr photos at 1024 px; `recipes:images` then fetches the 2048 px size when the author allows it.
+const MIN_WIDTH_FLICKR = 1024;
+const OK_LICENCES = new Set(["cc0", "pdm", "by", "by-sa", "by-nc", "by-nc-sa"]);
 
 const get = async (url, headers = {}, tries = 2) => {
   const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(30_000) });
@@ -64,10 +68,12 @@ async function openverseHeaders() {
 async function openverse(q) {
   const headers = await openverseHeaders();
   const size = headers.Authorization ? 40 : 20; // anonymous requests are capped at 20
-  const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=cc0,pdm,by,by-sa&page_size=${size}`;
+  const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=${[...OK_LICENCES].join(",")}&page_size=${size}`;
   const data = await get(url, headers);
   return data.results
-    .filter((r) => OK_LICENCES.has(r.license) && (r.width ?? 0) >= MIN_WIDTH)
+    .filter(
+      (r) => OK_LICENCES.has(r.license) && (r.width ?? 0) >= (r.provider === "flickr" ? MIN_WIDTH_FLICKR : MIN_WIDTH),
+    )
     .map((r) => ({
       arg: r.url,
       thumb: smallVersion(r.url) ?? r.thumbnail,
@@ -115,7 +121,7 @@ async function commons(q) {
 async function pixabay(q) {
   if (!process.env.PIXABAY_API_KEY) return [];
   const data = await get(
-    `https://pixabay.com/api/?key=${process.env.PIXABAY_API_KEY}&q=${encodeURIComponent(q)}&image_type=photo&safesearch=true&per_page=40`,
+    `https://pixabay.com/api/?key=${process.env.PIXABAY_API_KEY}&q=${encodeURIComponent(q)}&image_type=photo&category=food&safesearch=true&per_page=40`,
   );
   // The free API serves up to 1280 px (largeImageURL); the original size is only for reference.
   return data.hits
@@ -148,11 +154,15 @@ async function pexels(q) {
 }
 
 const queries = [query, en].filter(Boolean);
-const settled = await Promise.allSettled(queries.flatMap((q) => [pexels(q), pixabay(q), openverse(q), commons(q)]));
+const settled = await Promise.allSettled(queries.flatMap((q) => [pexels(q), openverse(q), commons(q), pixabay(q)]));
 for (const s of settled) if (s.status === "rejected") console.warn(`(source ignorée : ${s.reason.message})`);
+// One photo from each source in turn, so that no source floods the sheet.
+const lists = settled.map((s) => (s.status === "fulfilled" ? s.value : []));
 const seen = new Set();
-const results = settled
-  .flatMap((s) => (s.status === "fulfilled" ? s.value : []))
+const results = Array.from({ length: Math.max(0, ...lists.map((l) => l.length)) }, (_, i) =>
+  lists.map((l) => l[i]).filter(Boolean),
+)
+  .flat()
   .filter((r) => !seen.has(r.arg) && seen.add(r.arg))
   .slice(0, n);
 
@@ -205,7 +215,8 @@ for (const { img, i } of tiles) {
     top = Math.floor(i / COLS) * (H + LABEL);
   if (img) composite.push({ input: img, left, top });
   const r = results[i];
-  const label = `${i + 1} · ${r.credit.source.replace("Wikimedia Commons", "Commons")} · ${r.width}×${r.height}`;
+  const nc = /-NC/.test(r.credit.license ?? "") ? " · NC" : "";
+  const label = `${i + 1} · ${r.credit.source.replace("Wikimedia Commons", "Commons")} · ${r.width}×${r.height}${nc}`;
   composite.push({
     input: Buffer.from(
       `<svg width="${W}" height="${LABEL}"><rect width="100%" height="100%" fill="#fff"/><text x="6" y="18" font-size="14" font-family="sans-serif">${label.replace(/&/g, "&amp;")}</text></svg>`,
@@ -238,7 +249,7 @@ writeFileSync(
 console.log(`Planche : ${sheet}`);
 results.forEach((r, i) =>
   console.log(
-    `${String(i + 1).padStart(2)}. ${r.credit.source} · ${r.width}×${r.height} · ${r.credit.license ?? "licence Pexels"} · ${r.credit.photographer} · ${(r.title ?? "").slice(0, 60)}`,
+    `${String(i + 1).padStart(2)}. ${r.credit.source} · ${r.width}×${r.height} · ${r.credit.license ?? `licence ${r.credit.source}`} · ${r.credit.photographer} · ${(r.title ?? "").slice(0, 60)}`,
   ),
 );
 console.log(`\nEnsuite : pnpm recipes:images <slug> <n° hero> <n° détail> --from ${base} --focus "50% 45%"`);

@@ -102,7 +102,7 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [ ] `semoule-aux-legumes` · **Semoule aux légumes** · ete · gonflage à froid ou à chaud
 - [x] `aligot` · **Aligot** · montagne, hiver · tome fraîche, le ruban
 - [x] `choux-de-bruxelles-rotis` · **Choux de Bruxelles rôtis** · hiver · face coupée caramélisée
-- [ ] `panais-rotis` · **Panais rôtis au miel** · hiver · écrite, en brouillon : il manque une photo libre de panais rôtis (la photo principale est provisoire)
+- [x] `panais-rotis` · **Panais rôtis au miel** · hiver
 - [x] `puree-de-celeri` · **Purée de céleri** · hiver
 - [x] `pommes-de-terre-duchesse` · **Pommes de terre duchesse** · noel · purée sèche, rosaces
 
@@ -193,36 +193,36 @@ Le raccourci doit être honnête (voir la fiche mémo). Coché automatiquement q
 
 Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm recipes:images`).
 
-- [ ] `carottes-glacees` · bac de buffet, couleur trop rouge
+- [x] `carottes-glacees` · remplacée : bol de carottes brillantes au thym (variante miel et thym)
 - [ ] `crumble-aux-pommes` · le plat est petit dans le cadre
 - [x] `brochettes-de-poulet` · brochettes encore pâles → principale remplacée le 28/11 : brochettes bien dorées au-dessus des braises (Pixabay, PublicDomainPictures, 1280 px)
 - [x] `foie-gras-mi-cuit` · terrine entamée sous la graisse, peu flatteuse → principale remplacée le 28/11 : terrine tranchée et poivrée (Pixabay, jackmac34, 1280 px)
-- [ ] `pot-au-feu` · photo douce, en résolution limitée
+- [x] `pot-au-feu` · remplacée : plat ovale net, viande et légumes
 - [ ] `poulet-basquaise` · poulet pâle, source en 2048 px
-- [ ] `sables-de-noel` · la photo principale montre des biscuits au pain d’épices glacés
+- [x] `sables-de-noel` · gardée : la pâte de la recette est aux épices, avec glaçage facultatif, comme sur la photo
 - [ ] `oeufs-mimosa` · œufs farcis à la poche, pas de jaune tamisé
 - [ ] `legumes-rotis-au-four` · légumes différents de ceux de la recette
-- [ ] `veloute-de-chataignes` · velouté châtaigne-panais sur fond froid ; détail = châtaignes crues
-- [ ] `choucroute` · grande poêle de marché avec un jarret absent de la recette
-- [ ] `tarte-au-potiron` · photo principale en 2000 × 1333, peu de profondeur
-- [ ] `terrine-de-campagne` · assiette de restaurant ; détail sur fond rouge vif
+- [x] `veloute-de-chataignes` · principale remplacée : velouté brun aux lardons ; le détail reste les châtaignes
+- [x] `choucroute` · remplacée : assiette de choucroute garnie, sans jarret
+- [ ] `tarte-au-potiron` · nouvelle photo (part avec chantilly) plus parlante mais en 853 px, limite de Pixabay : à réimporter en grand
+- [x] `terrine-de-campagne` · remplacée : tranches à gros grain et cornichons ; détail = terrine crue dans son moule
 - [ ] `endives-braisees` · photo amateur, endives grillées un peu brûlées ; chercher des endives braisées ambrées
 - [ ] `poires-belle-helene` · source en 1280 px, sans la boule de glace
-- [ ] `pommes-de-terre-sarladaises` · photo amateur, lumière plate
+- [x] `pommes-de-terre-sarladaises` · remplacée : rondelles dorées en persillade, sous une cuisse de confit
 - [ ] `quiche-aux-poireaux` · quiche poireaux, pommes de terre et lardons (variante), pas la quiche simple
 - [ ] `avocat-crevettes` · garniture avocat-tomate, sans la sauce cocktail rose
 - [ ] `petit-sale-aux-lentilles` · deux vues presque identiques, surtout de la saucisse, 1024 px
-- [ ] `oeufs-cocotte` · sources Flickr en 1024 px (originaux bloqués au téléchargement)
+- [x] `oeufs-cocotte` · mêmes photos, réimportées en 2000 px
 - [ ] `filet-mignon-moutarde` · boîte à lunch et fourchette en plastique, médaillons ; détail tiré de la même photo
-- [ ] `poelee-de-legumes` · mélange façon surgelé (maïs, carottes cannelées), pas la combinaison d’hiver
+- [x] `poelee-de-legumes` · remplacée : brocoli et carottes à la poêle
 - [ ] `parmentier-de-canard` · photos correctes sans plus ; détail = parmentier de restaurant en cercle
 - [ ] `brandade-de-morue` · photo de téléphone, un peu molle
-- [ ] `far-breton` · far en vitrine, reflets
+- [x] `far-breton` · remplacée : far entier dans son plat, sans vitrine
 - [ ] `puree-de-celeri` · assiette d’œufs cocotte où la purée est secondaire, 1024 px
-- [ ] `potee-auvergnate` · photos de potée savoyarde (mêmes ingrédients)
-- [ ] `omelette` · omelette pliée aux tomates, pas roulée
-- [ ] `salade-d-endives` · photo de restaurant un peu douce, endives rouges
+- [ ] `potee-auvergnate` · le détail est maintenant une vraie potée auvergnate ; la principale reste une potée savoyarde
+- [x] `omelette` · remplacée : omelette pliée, pâle, sans garniture ; détail = omelette roulée
+- [x] `salade-d-endives` · remplacée : endives blanches, poire, noix et bleu
 - [x] `creme-au-chocolat` · principale et détail tirés de la même photo → principale remplacée le 28/11 par des petits pots (Pixabay, tomwieden, 1280 px) ; l’ancienne principale devient le détail
-- [ ] `chouquettes` · photo au flash, tons chauds
-- [ ] `pintade-aux-marrons` · pintade rôtie aux légumes, sans marrons ; détail tiré de la même photo
-- [ ] `mendiants` · principale au chocolat blanc et au lait (la recette est au noir)
+- [x] `chouquettes` · remplacée : gros plan à la lumière du jour
+- [ ] `pintade-aux-marrons` · le détail montre un marron ; la principale reste une pintade aux légumes, sans marrons
+- [x] `mendiants` · remplacée : mendiants au chocolat noir

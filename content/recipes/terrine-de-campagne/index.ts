@@ -234,27 +234,28 @@ export default defineRecipe({
     fiber: 0.2,
     sodium: 640,
   },
-  annotations: { hero: "tranchée après 48 h de repos", detail: "une baguette, et c’est tout" },
+  annotations: { hero: "tranchée après 48 h de repos", detail: "le laurier dessus, avant le four" },
   images: {
-    heroAlt: "Tranche de terrine de campagne aux pistaches sur une assiette, avec une salade verte et des cornichons",
-    detailAlt: "Tranche de terrine de campagne à la texture grossière, posée près d’une baguette et d’un couteau",
+    heroAlt:
+      "Deux tranches de terrine de campagne au grain grossier, entourées de cornichons, sur une assiette blanche",
+    detailAlt: "Terrine de campagne crue dans son moule blanc, enveloppée de barde et couverte de feuilles de laurier",
     credits: {
       hero: {
-        photographer: "lazy fri13th",
-        url: "https://commons.wikimedia.org/w/index.php?curid=111087874",
+        photographer: "Romainbehar",
+        url: "https://commons.wikimedia.org/wiki/File:La_Tuili%C3%A8re_-_Montloup_-_Ferme_auberge_Au_pr%C3%A9_de_mon_arbre_-_Terrine_de_campagne.jpg",
         source: "Wikimedia Commons",
-        license: "CC BY 2.0",
+        license: "CC0",
       },
       detail: {
-        photographer: "Julien Bertrand",
-        url: "https://commons.wikimedia.org/wiki/File:Camp_pat.JPG",
-        source: "Wikimedia Commons",
-        license: "Public domain",
+        photographer: "Ronald van der Graaf",
+        url: "https://www.flickr.com/photos/91830216@N03/16816034917",
+        source: "Flickr",
+        license: "CC BY 2.0",
       },
     },
   },
   datePublished: "2026-11-13",
-  dateModified: "2026-11-13",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -263,6 +264,6 @@ export default defineRecipe({
     ink: "#8C4632",
     tint: "#F7ECE7",
     deep: "#1C100C",
-    focus: "72% 50%",
+    focus: "50% 52%",
   },
 });

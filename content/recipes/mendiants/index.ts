@@ -203,16 +203,18 @@ export default defineRecipe({
     fiber: 1.4,
     sodium: 2,
   },
-  annotations: { hero: "au lait ou blanc, mêmes gestes", detail: "une amande, un raisin, et c’est tout" },
+  annotations: { hero: "garnis avant que le chocolat fige", detail: "une amande, un raisin, et c’est tout" },
   images: {
     heroAlt:
-      "Mendiants au chocolat blanc et au lait garnis d’amandes, de pistaches, de raisins et d’orange confite, sur papier cuisson",
+      "Mendiants au chocolat noir alignés sur un tapis de cuisson, garnis chacun d’abricot sec, d’une cerise séchée et d’une pistache",
     detailAlt:
       "Gros plan sur des mendiants au chocolat noir garnis d’amandes, de cranberries séchées et de raisins secs",
     credits: {
       hero: {
-        photographer: "Pinklime Foody",
-        url: "https://www.pexels.com/photo/flat-lay-shot-of-chocolate-candy-11074275/",
+        photographer: "Donna Martin",
+        url: "https://www.flickr.com/photos/44124369679@N01/2322877314",
+        source: "Flickr",
+        license: "CC BY-NC 2.0",
       },
       detail: {
         photographer: "Steven Depolo",
@@ -223,7 +225,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-26",
-  dateModified: "2026-11-26",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -232,6 +234,6 @@ export default defineRecipe({
     ink: "#7A4416",
     tint: "#F8EEE5",
     deep: "#1C110B",
-    focus: "50% 50%",
+    focus: "50% 55%",
   },
 });

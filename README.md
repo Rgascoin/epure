@@ -127,6 +127,6 @@ Une recette peut proposer une **version facile** (`easy`) : le même plat avec u
 
 ## Crédits
 
-- Photographies : [Pexels](https://www.pexels.com) (licence Pexels), auteurs crédités sur chaque recette et sur `/a-propos`.
+- Photographies : Pexels, Pixabay, Wikimedia Commons et Flickr, chacune selon sa licence ; auteurs, sources et licences crédités sur chaque recette et sur `/a-propos`. Le site est non commercial (ni publicité, ni affiliation, ni vente) : c’est la condition des photos sous licence Creative Commons « non commercial », listées par `pnpm recipes:licences`.
 - Polices : Fraunces, Instrument Sans, IBM Plex Mono et Caveat (SIL Open Font License) ; copies WOFF dans `assets/fonts/` pour les images Open Graph.
 - Valeurs nutritionnelles : estimations calculées à partir des listes d’ingrédients.
