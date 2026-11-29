@@ -192,14 +192,14 @@ export default defineRecipe({
   annotations: { hero: "le bleu sale, la poire sucre", detail: "le cône amer, à jeter" },
   images: {
     heroAlt:
-      "Salade d’endives rouges et blanches avec noix caramélisées, morceaux de bleu et lamelles de poire sur une assiette blanche",
+      "Salade d’endives vue de dessus : feuilles blanches, lamelles de poire, cerneaux de noix et miettes de bleu dans une assiette blanche",
     detailAlt: "Feuilles d’endive rouge détachées dans un bol, à côté d’un couteau et des trognons coniques retirés",
     credits: {
       hero: {
-        photographer: "Neil Conway from Oakland, USA",
-        url: "https://commons.wikimedia.org/wiki/File:Endive_%26_Watercress_Salad_(5026734694).jpg",
-        source: "Wikimedia Commons",
-        license: "CC BY 2.0",
+        photographer: "Simon Aughton",
+        url: "https://www.flickr.com/photos/23954783@N00/5134628713",
+        source: "Flickr",
+        license: "CC BY-NC-SA 2.0",
       },
       detail: {
         photographer: "Micheile Henderson",
@@ -209,7 +209,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -218,6 +218,6 @@ export default defineRecipe({
     ink: "#8C2A3E",
     tint: "#FBEEF1",
     deep: "#1C0B10",
-    focus: "52% 45%",
+    focus: "50% 50%",
   },
 });

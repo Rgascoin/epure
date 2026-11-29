@@ -210,18 +210,18 @@ export default defineRecipe({
     },
   ],
   nutrition: { calories: 715, protein: 61, fat: 34, saturatedFat: 14, carbs: 40, sugar: 10, fiber: 8, sodium: 1100 },
-  annotations: { hero: "la viande se défait à la fourchette", detail: "trois morceaux, des os, des racines" },
+  annotations: { hero: "les cornichons, toujours à part", detail: "trois morceaux, des os, des racines" },
   images: {
     heroAlt:
-      "Pot-au-feu servi dans une assiette creuse blanche, plat de côtes sur l’os, pomme de terre, légumes et brin de persil",
+      "Pot-au-feu dressé sur un plat ovale : bœuf bouilli, carottes, pommes de terre, poireau et persil frisé, cornichons à part",
     detailAlt:
       "Ingrédients du pot-au-feu sur papier kraft : jarret de bœuf avec son os à moelle, carottes, poireaux, céleri, navets et oignon",
     credits: {
       hero: {
-        photographer: "[puamelia]",
-        url: "https://commons.wikimedia.org/wiki/File:Pot-au-feu_au_plat_de_c%C3%B4te.jpg",
+        photographer: "Muesse",
+        url: "https://commons.wikimedia.org/w/index.php?curid=48238699",
         source: "Wikimedia Commons",
-        license: "CC BY-SA 2.0",
+        license: "CC BY-SA 4.0",
       },
       detail: {
         photographer: "Andrea_Nguyen",
@@ -232,7 +232,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-11",
-  dateModified: "2026-11-11",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -241,6 +241,6 @@ export default defineRecipe({
     ink: "#87420F",
     tint: "#FAF1E8",
     deep: "#1C110A",
-    focus: "50% 50%",
+    focus: "35% 55%",
   },
 });

@@ -197,15 +197,15 @@ export default defineRecipe({
   annotations: { hero: "brun foncé par endroits, c’est voulu", detail: "les pruneaux tombent au fond" },
   images: {
     heroAlt:
-      "Un far breton entier dans son moule rond, la croûte brun doré et caramélisée, quelques pruneaux affleurant à la surface",
+      "Far breton tout juste cuit dans un plat rectangulaire émaillé, la croûte brun doré semée de taches claires, les bords plus foncés",
     detailAlt:
       "Une part de far breton sur une assiette blanche, la mie jaune pâle et dense, les pruneaux noirs au fond sous la croûte brune",
     credits: {
       hero: {
-        photographer: "Arnaud 25",
-        url: "https://commons.wikimedia.org/w/index.php?curid=120412895",
-        source: "Wikimedia Commons",
-        license: "CC BY-SA 4.0",
+        photographer: "MarionIon",
+        url: "https://www.flickr.com/photos/63822543@N00/2768687814",
+        source: "Flickr",
+        license: "CC BY-NC-SA 2.0",
       },
       detail: {
         photographer: "paiprou",
@@ -216,7 +216,7 @@ export default defineRecipe({
     },
   },
   datePublished: "2026-11-21",
-  dateModified: "2026-11-21",
+  dateModified: "2026-11-29",
   hero,
   detail,
   theme: {
@@ -225,6 +225,6 @@ export default defineRecipe({
     ink: "#7E4515",
     tint: "#FAF0E4",
     deep: "#1B0F07",
-    focus: "50% 50%",
+    focus: "45% 50%",
   },
 });
