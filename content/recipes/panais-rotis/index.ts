@@ -166,7 +166,7 @@ export default defineRecipe({
     fiber: 9,
     sodium: 510,
   },
-  annotations: { hero: "dorés sur deux faces, pas plus", detail: "le cœur des gros, on l’enlève" },
+  annotations: { hero: "les bouts fins brunissent les premiers", detail: "le cœur des gros, on l’enlève" },
   images: {
     heroAlt:
       "Bâtonnets de panais rôtis au four, dorés et brunis sur les arêtes, salés, en tas sur du papier cuisson dans une assiette blanche",

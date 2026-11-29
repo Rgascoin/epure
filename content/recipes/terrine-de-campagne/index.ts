@@ -236,7 +236,8 @@ export default defineRecipe({
   },
   annotations: { hero: "tranchée après 48 h de repos", detail: "le laurier dessus, avant le four" },
   images: {
-    heroAlt: "Deux tranches de terrine de campagne au grain grossier, entourées de cornichons, sur une assiette blanche",
+    heroAlt:
+      "Deux tranches de terrine de campagne au grain grossier, entourées de cornichons, sur une assiette blanche",
     detailAlt: "Terrine de campagne crue dans son moule blanc, enveloppée de barde et couverte de feuilles de laurier",
     credits: {
       hero: {

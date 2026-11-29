@@ -193,7 +193,8 @@ export default defineRecipe({
   },
   annotations: { hero: "le sucre perlé ne fond pas", detail: "blond soutenu, fissures comprises" },
   images: {
-    heroAlt: "Chouquettes empilées en gros plan, brun doré et craquelées, parsemées de gros grains de sucre perlé blancs.",
+    heroAlt:
+      "Chouquettes empilées en gros plan, brun doré et craquelées, parsemées de gros grains de sucre perlé blancs.",
     detailAlt: "Gros plan sur une chouquette dorée couverte de sucre perlé, encore posée sur sa plaque de cuisson.",
     credits: {
       hero: {

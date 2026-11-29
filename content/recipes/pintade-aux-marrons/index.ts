@@ -212,12 +212,12 @@ export default defineRecipe({
     fiber: 6,
     sodium: 700,
   },
-  annotations: { hero: "74 °C dans la cuisse, pas ailleurs", detail: "le marron glacé, brillant et caramel" },
+  annotations: { hero: "74 °C dans la cuisse, pas ailleurs", detail: "le marron, roulé dans les sucs" },
   images: {
     heroAlt:
       "Pintade rôtie entière à la peau dorée, posée sur un plat blanc parmi des légumes rôtis, une carafe de vin rouge derrière.",
     detailAlt:
-      "Pintade aux marrons à l’assiette : morceaux à la peau dorée, un marron glacé, jus, poireaux fondus et pomme de terre violette",
+      "Pintade aux marrons à l’assiette : morceaux à la peau dorée, un marron entier, jus, poireaux fondus et pomme de terre violette",
     credits: {
       hero: {
         photographer: "Jeremy Keith",
