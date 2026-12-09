@@ -1,68 +1,70 @@
 #!/usr/bin/env node
 /**
- * Resized WebP copies of every photo of the build, written next to the
- * originals in .next/static: the site serves these plain files instead of
- * asking the host to resize photos on the fly (on Vercel that service has a
- * monthly quota, and answers « 402 Payment Required » once it is used up).
+ * Resized WebP copies of every recipe photo, written to public/photos before
+ * `next build` (see the `build` script). The site serves these plain files
+ * instead of asking the host to resize photos on the fly: on Vercel that
+ * service has a monthly quota, and answers « 402 Payment Required » once it
+ * is used up.
  *
- *   hero.<hash>.jpg  →  hero.<hash>-w160.webp, -w320.webp, … (never enlarged)
+ *   content/recipes/<slug>/hero.jpg  →  public/photos/<slug>/hero-w160.webp, -w320.webp, …
  *
- * Runs after `next build` (see the `build` script). The widths are those of
- * next.config.ts (`images.imageSizes` + `deviceSizes`), read from the build;
- * lib/image-loader.ts builds the same file names. Copies are kept in
- * .next/cache between builds: only new photos are encoded.
+ *   node scripts/image-variants.mjs                 every recipe
+ *   node scripts/image-variants.mjs --skip-drafts   what ships (production build)
+ *
+ * The widths are those of lib/photo-widths.json, which next.config.ts gives to
+ * next/image; lib/image-loader.ts builds the same addresses. A photo is never
+ * enlarged. Encoded copies are kept in node_modules/.cache, named after the
+ * content of the photo: only new or replaced photos are encoded.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, extname, join } from "node:path";
 import sharp from "sharp";
 
 const QUALITY = 72;
-const root = join(process.cwd(), ".next");
-const cache = join(root, "cache", "image-variants");
-
-const manifest = join(root, "images-manifest.json");
-if (!existsSync(manifest)) {
-  console.error("image-variants : pas de build (.next/images-manifest.json introuvable)");
-  process.exit(1);
-}
-const { images } = JSON.parse(readFileSync(manifest, "utf8"));
-const widths = [...images.imageSizes, ...images.deviceSizes].sort((a, b) => a - b);
-
-/** Every `media` folder under .next/static (its place depends on the host). */
-function mediaFolders(dir) {
-  const found = [];
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory()) continue;
-    const path = join(dir, entry.name);
-    if (entry.name === "media") found.push(path);
-    else found.push(...mediaFolders(path));
-  }
-  return found;
-}
+const root = process.cwd();
+const recipes = join(root, "content/recipes");
+const out = join(root, "public/photos");
+const cache = join(root, "node_modules/.cache/epure-photos");
+const widths = JSON.parse(readFileSync(join(root, "lib/photo-widths.json"), "utf8"));
+const skipDrafts = process.argv.includes("--skip-drafts");
 
 const jobs = [];
-for (const folder of mediaFolders(join(root, "static")))
-  for (const file of readdirSync(folder))
-    if (/\.(jpe?g|png)$/i.test(file))
-      for (const width of widths) {
-        const name = `${basename(file, extname(file))}-w${width}.webp`;
-        if (!existsSync(join(folder, name)))
-          jobs.push({ source: join(folder, file), out: join(folder, name), name, width });
-      }
+for (const entry of readdirSync(recipes, { withFileTypes: true })) {
+  if (!entry.isDirectory()) continue;
+  const folder = join(recipes, entry.name);
+  if (!existsSync(join(folder, "index.ts"))) continue;
+  if (skipDrafts && existsSync(join(folder, ".draft"))) continue;
+  for (const file of readdirSync(folder)) {
+    if (!/\.(jpe?g|png)$/i.test(file)) continue;
+    const source = join(folder, file);
+    const name = basename(file, extname(file));
+    const hash = createHash("sha256").update(readFileSync(source)).digest("hex").slice(0, 16);
+    for (const width of widths)
+      jobs.push({
+        source,
+        width,
+        kept: join(cache, `${hash}-q${QUALITY}-w${width}.webp`),
+        target: join(out, entry.name, `${name}-w${width}.webp`),
+      });
+  }
+}
 
+// Start from nothing: a photo that left the site leaves public/photos too.
+rmSync(out, { recursive: true, force: true });
 mkdirSync(cache, { recursive: true });
+for (const folder of new Set(jobs.map((job) => join(job.target, "..")))) mkdirSync(folder, { recursive: true });
+
 let encoded = 0;
 let bytes = 0;
-async function run({ source, out, name, width }) {
-  // The file name carries a hash of the photo: a cached copy is always the right one.
-  const kept = join(cache, name);
+async function run({ source, width, kept, target }) {
   if (!existsSync(kept)) {
     await sharp(source).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: QUALITY }).toFile(kept);
     encoded++;
   }
-  copyFileSync(kept, out);
-  bytes += statSync(out).size;
+  copyFileSync(kept, target);
+  bytes += statSync(target).size;
 }
 
 const started = Date.now();
@@ -73,5 +75,5 @@ await Promise.all(
   }),
 );
 console.log(
-  `image-variants : ${jobs.length} fichiers (${widths.join(", ")} px), ${encoded} encodés, ${(bytes / 1024 / 1024).toFixed(1)} Mo, ${((Date.now() - started) / 1000).toFixed(1)} s`,
+  `public/photos : ${jobs.length} fichiers (${widths.join(", ")} px), ${encoded} encodés, ${(bytes / 1024 / 1024).toFixed(1)} Mo, ${((Date.now() - started) / 1000).toFixed(1)} s`,
 );
