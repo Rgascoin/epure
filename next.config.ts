@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import photoWidths from "./lib/photo-widths.json";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -23,20 +24,25 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Photos are resized once, at build time (scripts/image-variants.mjs), and
-  // served as plain files: the host's image service and its quota are not used.
-  // One WebP copy per width below; every width next/image may ask for is here.
+  // Photos are resized once, before the build (scripts/image-variants.mjs), and
+  // served as plain files from public/photos: the host's image service and its
+  // quota are not used. One WebP copy per width of lib/photo-widths.json.
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.ts",
-    imageSizes: [160, 320],
-    deviceSizes: [640, 960, 1440],
+    imageSizes: photoWidths.filter((width) => width < 640),
+    deviceSizes: photoWidths.filter((width) => width >= 640),
   },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
         source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // Resized photos: their address carries a version (lib/image-loader.ts).
+        source: "/photos/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
