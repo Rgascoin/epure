@@ -26,6 +26,8 @@ import {
   Variations,
 } from "@/components/recipe/sections";
 import { Stamp } from "@/components/stamp";
+import { GestureLinks } from "@/components/tools/gesture-links";
+import { gesturesForRecipe } from "@/lib/fish/guide";
 import { Scribble } from "@/components/scribble";
 
 export function generateStaticParams() {
@@ -63,6 +65,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
   const { slug } = await params;
   const recipe = getRecipe(slug);
   if (!recipe) notFound();
+  const gestures = gesturesForRecipe(recipe.slug);
   const { next } = getNeighbours(recipe.slug);
   const related = relatedRecipes(recipe.slug, 3);
   const category = categoryOf(recipe);
@@ -280,8 +283,15 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
             equipment={recipe.equipment}
             hero={recipe.hero}
             heroAlt={recipe.images.heroAlt}
+            gestures={gestures.flatMap((g) => (g.at ? [{ at: g.at, href: g.href, label: g.gesture }] : []))}
           />
         </div>
+
+        {gestures.some((g) => !g.at) && (
+          <div className="mt-[clamp(3rem,8vh,5rem)]">
+            <GestureLinks slug={recipe.slug} />
+          </div>
+        )}
 
         <div className="mt-[clamp(4rem,12vh,8rem)]">
           <Science recipe={recipe} />

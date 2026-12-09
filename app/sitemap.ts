@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
 import { collectionPath, publishedCollections, recipesInCollection } from "@/lib/collections";
+import { cutSections } from "@/lib/cuts";
 import { absoluteUrl } from "@/lib/site";
+import { hub, tools } from "@/lib/tools";
 
 /** XML sitemap with image extensions (Google Images is a major entry point for recipes). */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -51,6 +53,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
       images: r.seoImages.map((p) => absoluteUrl(p)),
     })),
+    {
+      url: absoluteUrl(hub.path),
+      lastModified: [...tools, ...cutSections.flatMap((c) => c.gestures)].reduce(
+        (max, t) => (t.dateModified > max ? t.dateModified : max),
+        "",
+      ),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
+    ...tools.map((t) => ({
+      url: absoluteUrl(t.path),
+      lastModified: t.dateModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...cutSections.flatMap(({ category, gestures }) => [
+      {
+        url: absoluteUrl(category.path),
+        lastModified: [category, ...gestures].reduce((max, t) => (t.dateModified > max ? t.dateModified : max), ""),
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      },
+      ...gestures.map((g) => ({
+        url: absoluteUrl(g.path),
+        lastModified: g.dateModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      })),
+    ]),
     {
       url: absoluteUrl("/a-propos"),
       lastModified: latest,

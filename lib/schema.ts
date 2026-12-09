@@ -2,6 +2,7 @@ import type {
   BreadcrumbList,
   FAQPage,
   Graph,
+  HowTo,
   HowToSection,
   HowToStep,
   ItemList,
@@ -9,11 +10,13 @@ import type {
   Recipe as SchemaRecipe,
   RestrictedDiet,
   Thing,
+  WebApplication,
   WebPage,
   WebSite,
 } from "schema-dts";
 import { absoluteUrl, site } from "./site";
 import type { Recipe } from "./types";
+import type { GestureGuide } from "./fish/guide";
 import { ingredientPhrase, isoDuration } from "./format";
 
 /**
@@ -171,7 +174,7 @@ export function recipeSchema(r: Recipe): SchemaRecipe {
   } as SchemaRecipe;
 }
 
-export function faqSchema(path: string, faq: Recipe["faq"]): FAQPage {
+export function faqSchema(path: string, faq: Array<{ q: string; a: string }>): FAQPage {
   return {
     "@type": "FAQPage",
     "@id": absoluteUrl(`${path}#faq`),
@@ -197,6 +200,84 @@ export function recipeList(path: string, list: Recipe[], name = "Les recettes d�
       name: r.title,
     })),
   };
+}
+
+/** A list of pages of the site (the tools, the gestures of a tool), in order. */
+export function pageList(path: string, name: string, items: Array<{ name: string; path: string }>): ItemList {
+  return {
+    "@type": "ItemList",
+    "@id": absoluteUrl(`${path}#liste`),
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(item.path),
+      name: item.name,
+    })),
+  };
+}
+
+/** A « geste » as a HowTo: its steps point to the anchors of the page (#etape-3). */
+export function howToSchema(path: string, guide: GestureGuide): HowTo {
+  const url = absoluteUrl(path);
+  return {
+    "@type": "HowTo",
+    "@id": `${url}#howto`,
+    name: guide.title,
+    description: guide.description,
+    abstract: guide.summary,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "fr-FR",
+    isAccessibleForFree: true,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    datePublished: guide.datePublished,
+    dateModified: guide.dateModified,
+    totalTime: isoDuration(guide.minutes),
+    keywords: guide.keywords.join(", "),
+    supply: [{ "@type": "HowToSupply", name: guide.supply }],
+    tool: guide.tools.map((name) => ({ "@type": "HowToTool", name })),
+    step: guide.steps.map((s, i) => ({
+      "@type": "HowToStep",
+      position: i + 1,
+      name: s.title,
+      text: s.text,
+      url: `${url}#etape-${i + 1}`,
+    })),
+  } as HowTo;
+}
+
+/** A tool that runs in the browser, free of charge. */
+export function webAppSchema(opts: {
+  path: string;
+  name: string;
+  description: string;
+  features: string[];
+  datePublished: string;
+  dateModified: string;
+}): WebApplication {
+  const url = absoluteUrl(opts.path);
+  return {
+    "@type": "WebApplication",
+    "@id": `${url}#app`,
+    name: opts.name,
+    description: opts.description,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    inLanguage: "fr-FR",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Tous (navigateur web)",
+    browserRequirements: "JavaScript activé",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    featureList: opts.features,
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+  } as WebApplication;
 }
 
 export function graph(...nodes: Thing[]): Graph {

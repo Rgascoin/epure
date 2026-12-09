@@ -18,7 +18,8 @@ import {
 } from "@/lib/format";
 import { Check, ChefHat, Copy, Minus, Plus, Reset } from "../icons";
 import { CookingMode, type FlatStep } from "./cooking-mode";
-import { TimerButton, TimersProvider } from "./timers";
+import { TimerButton } from "../timers/timers";
+import { GestureChip, type StepGesture } from "../tools/gesture-chip";
 
 interface Props {
   slug: string;
@@ -30,6 +31,8 @@ interface Props {
   equipment: string[];
   hero: StaticImageData;
   heroAlt: string;
+  /** Links to a 3D guide, each shown in the step that calls for the gesture. */
+  gestures?: StepGesture[];
 }
 
 type Version = "maison" | "facile";
@@ -98,18 +101,16 @@ export function RecipeInteractive({
 
   const isEasy = Boolean(easy && version === "facile");
   return (
-    <TimersProvider>
-      <div id="recette" className="scroll-mt-[calc(var(--header-h)+1rem)]">
-        {easy && <VersionSwitch version={version} onChange={setVersion} easy={easy} fullMinutes={totalMinutes} />}
-        <RecipeInteractiveInner
-          key={version}
-          {...props}
-          slug={isEasy ? `${props.slug}-facile` : props.slug}
-          ingredients={isEasy ? easy!.ingredients : props.ingredients}
-          method={isEasy ? easy!.method : props.method}
-        />
-      </div>
-    </TimersProvider>
+    <div id="recette" className="scroll-mt-[calc(var(--header-h)+1rem)]">
+      {easy && <VersionSwitch version={version} onChange={setVersion} easy={easy} fullMinutes={totalMinutes} />}
+      <RecipeInteractiveInner
+        key={version}
+        {...props}
+        slug={isEasy ? `${props.slug}-facile` : props.slug}
+        ingredients={isEasy ? easy!.ingredients : props.ingredients}
+        method={isEasy ? easy!.method : props.method}
+      />
+    </div>
   );
 }
 
@@ -211,6 +212,7 @@ function RecipeInteractiveInner({
   equipment,
   hero,
   heroAlt,
+  gestures,
 }: Props) {
   const [servings, setServings] = useState(baseServings);
   const [checked, updateChecked] = usePersistentSet(`epure:${slug}:ingredients`);
@@ -223,8 +225,15 @@ function RecipeInteractiveInner({
 
   const flatSteps = useMemo<FlatStep[]>(() => {
     let n = 0;
-    return method.flatMap((section) => section.steps.map((s) => ({ ...s, n: ++n, section: section.title })));
-  }, [method]);
+    return method.flatMap((section) =>
+      section.steps.map((s) => ({
+        ...s,
+        n: ++n,
+        section: section.title,
+        gesture: gestures?.find((g) => g.at === s.title),
+      })),
+    );
+  }, [method, gestures]);
 
   const openCooking = (at = 0) => {
     setStartAt(at);
@@ -477,6 +486,7 @@ function RecipeInteractiveInner({
           <MethodList
             method={method}
             slug={slug}
+            gestures={gestures}
             done={done}
             onToggle={(id) => updateDone((s) => (s.has(id) ? s.delete(id) : s.add(id)))}
             onCookFrom={(n) => openCooking(n - 1)}
@@ -527,12 +537,14 @@ function RecipeInteractiveInner({
 function MethodList({
   method,
   slug,
+  gestures,
   done,
   onToggle,
   onCookFrom,
 }: {
   method: MethodSection[];
   slug: string;
+  gestures?: StepGesture[];
   done: Set<string>;
   onToggle: (id: string) => void;
   onCookFrom: (n: number) => void;
@@ -556,6 +568,7 @@ function MethodList({
               const num = offsets[si] + idx + 1;
               const id = `step-${num}`;
               const isDone = done.has(id);
+              const gesture = gestures?.find((g) => g.at === step.title);
               return (
                 <li
                   key={id}
@@ -610,6 +623,7 @@ function MethodList({
                       {step.timer && (
                         <TimerButton id={`${slug}-step-${num}`} label={step.timer.label} minutes={step.timer.minutes} />
                       )}
+                      {gesture && <GestureChip gesture={gesture} />}
                       <button
                         type="button"
                         onClick={() => onCookFrom(num)}

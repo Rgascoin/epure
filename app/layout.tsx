@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
 import { SiteFooter } from "@/components/site-footer";
 import { Providers } from "@/components/providers";
-import { site } from "@/lib/site";
+import { site, TITLE_SUFFIX } from "@/lib/site";
 import "./globals.css";
 
 // Display: Fraunces, a soft "old style" serif with optical sizes.
@@ -54,7 +54,7 @@ const plexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: "%s · Épure" },
+  title: { default: site.title, template: `%s${TITLE_SUFFIX}` },
   description: site.description,
   applicationName: site.name,
   keywords: [...site.keywords],

@@ -1,0 +1,234 @@
+import { BackSide, Color, DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from "three";
+
+/**
+ * The look of the plate: a fish in flat, clean colours (a petrol blue back,
+ * silver flanks, a pale belly), soft shading, scales that catch the light and
+ * a thin ink contour. The plate itself follows the site's light or dark theme.
+ */
+
+export interface Palette {
+  /** Background of the plate. */
+  paper: string;
+  /** Contours and details. */
+  ink: string;
+  accent: string;
+  flesh: string;
+  back: string;
+  flank: string;
+  belly: string;
+  /** The inner side of the skin, once the flesh is off. */
+  inner: string;
+  /** Warm glint on the gill cover. */
+  sheen: string;
+  fin: string;
+  iris: string;
+  board: string;
+  boardRim: string;
+  steel: string;
+  grip: string;
+  rivet: string;
+  /** Opacity of the shadow under the fish. */
+  shadow: number;
+  /** How far the flesh fades when the bones are shown: less on a dark plate, where it would turn muddy. */
+  ghost: number;
+}
+
+export function createPalette(base: { paper: string; accent: string; dark: boolean }): Palette {
+  const shared = {
+    paper: base.paper,
+    accent: base.accent,
+    ink: "#1b1712",
+    belly: "#fbf6ea",
+    inner: "#dbe5e8",
+    iris: "#e8b248",
+    steel: "#e9eef0",
+    rivet: "#e2bd77",
+  };
+  return base.dark
+    ? {
+        ...shared,
+        flesh: "#f3c3ae",
+        back: "#4f8496",
+        flank: "#cfdde1",
+        sheen: "#f0c79a",
+        fin: "#86a7b3",
+        board: "#3f3229",
+        boardRim: "#63503f",
+        grip: "#8a4f33",
+        shadow: 0.5,
+        ghost: 0.34,
+      }
+    : {
+        ...shared,
+        flesh: "#f4c6b3",
+        back: "#3f7386",
+        flank: "#d3e0e4",
+        sheen: "#eec28f",
+        fin: "#8fafba",
+        board: "#ecd9b8",
+        boardRim: "#cfb489",
+        grip: "#7a432b",
+        shadow: 0.3,
+        ghost: 0.72,
+      };
+}
+
+const VIEW_LIGHT = new Vector3(-0.45, 0.75, 0.5).normalize();
+
+/** Skin: countershading (coloured back, silver flank, pale belly), soft shading and gloss, imbricated scales. */
+export function skinMaterial(palette: Palette, scales: { from: number; columns: number; rows: number }) {
+  return new ShaderMaterial({
+    uniforms: {
+      uBack: { value: new Color(palette.back) },
+      uFlank: { value: new Color(palette.flank) },
+      uBelly: { value: new Color(palette.belly) },
+      uSheen: { value: new Color(palette.sheen) },
+      uLight: { value: VIEW_LIGHT },
+      uOpacity: { value: 1 },
+      uScales: { value: new Vector3(scales.from, scales.columns / 2, scales.rows) },
+    },
+    vertexShader: /* glsl */ `
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      void main() {
+        vUv = uv;
+        vNormal = normalize(normalMatrix * normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uBack;
+      uniform vec3 uFlank;
+      uniform vec3 uBelly;
+      uniform vec3 uSheen;
+      uniform vec3 uLight;
+      uniform float uOpacity;
+      uniform vec3 uScales;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+
+      // One lattice of scales: the free edge of each is a half circle turned towards the tail.
+      // Returns the distance to that edge, in scale units, or 1 outside the half circle.
+      float edge(vec2 p) {
+        vec2 f = vec2(fract(p.x), p.y - floor(p.y + 0.5));
+        return mix(1.0, abs(length(f) - 0.5), step(f.x, 0.5));
+      }
+
+      void main() {
+        // From the dorsal ridge (0) to the ventral one (1).
+        float s = vUv.y;
+        vec3 color = mix(uBack, uFlank, smoothstep(0.14, 0.47, s));
+        color = mix(color, uBelly, smoothstep(0.56, 0.88, s));
+        // The head is smooth: a warm glint on the gill cover, a darker snout.
+        float head = 1.0 - smoothstep(uScales.x - 0.05, uScales.x + 0.03, vUv.x);
+        color = mix(color, uSheen, head * 0.3 * smoothstep(0.3, 0.52, s) * (1.0 - smoothstep(0.62, 0.86, s)));
+        color = mix(color, uBack, (1.0 - smoothstep(0.0, 0.07, vUv.x)) * 0.35);
+
+        vec2 p = vec2(vUv.x * uScales.y, vUv.y * uScales.z);
+        // Width of a pixel in scale units, taken from the continuous coordinates (not from the cells).
+        float px = max(fwidth(p.x), fwidth(p.y)) + 0.0001;
+        float d = min(edge(p), edge(p + vec2(0.5, 0.5)));
+        float where = smoothstep(uScales.x, uScales.x + 0.05, vUv.x) * (1.0 - smoothstep(0.84, 0.96, s));
+        where *= 1.0 - smoothstep(0.12, 0.3, px);
+        // Each scale: a darker rim, and a glint just inside it.
+        float rim = 1.0 - smoothstep(0.0, 1.5 * px, d);
+        float glint = (1.0 - smoothstep(0.02, 0.2, d)) * (1.0 - rim);
+        color = mix(color, uBack * 0.72, rim * where * 0.42);
+        color = mix(color, vec3(1.0), glint * where * 0.16);
+
+        float light = dot(normalize(vNormal), uLight);
+        color = mix(color, uBack * 0.5, (1.0 - smoothstep(-0.35, 0.3, light)) * 0.3);
+        color = mix(color, vec3(1.0), smoothstep(0.72, 0.98, light) * 0.2);
+
+        gl_FragColor = vec4(color, uOpacity);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
+
+/** Flesh: a flat tint, the chevrons of the muscle (myomères), a darker abdominal cavity. */
+export function fleshMaterial(
+  palette: Palette,
+  o: { cavity: [number, number, number, number]; midline: number; shade?: number },
+) {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: {
+      uFlesh: { value: new Color(palette.flesh) },
+      uInk: { value: new Color(palette.ink) },
+      uAccent: { value: new Color(palette.accent) },
+      uCavity: { value: new Vector4(...o.cavity) },
+      uMidline: { value: o.midline },
+      uShade: { value: o.shade ?? 0 },
+      uOpacity: { value: 1 },
+      // Keeps one side of x = uClip.x only (the sign in uClip.y says which); 0 keeps everything.
+      uClip: { value: new Vector2(0, 0) },
+    },
+    vertexShader: /* glsl */ `
+      varying vec3 vLocal;
+      void main() {
+        vLocal = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uFlesh;
+      uniform vec3 uInk;
+      uniform vec3 uAccent;
+      uniform vec4 uCavity;
+      uniform float uMidline;
+      uniform float uShade;
+      uniform float uOpacity;
+      uniform vec2 uClip;
+      varying vec3 vLocal;
+      void main() {
+        if ((vLocal.x - uClip.x) * uClip.y > 0.0) discard;
+        vec3 color = mix(uFlesh, uInk, uShade);
+        // Chevrons pointing to the head, along the lateral line.
+        float c = fract((vLocal.x - 0.55 * abs(vLocal.y - uMidline)) * 24.0);
+        float d = min(c, 1.0 - c);
+        float line = 1.0 - smoothstep(0.0, 1.5 * fwidth(d) + 0.0001, d);
+        vec2 q = (vLocal.xy - uCavity.xy) / uCavity.zw;
+        float cavity = 1.0 - smoothstep(0.92, 1.04, length(q));
+        color = mix(color, uAccent, line * 0.2 * (1.0 - cavity) * (1.0 - step(0.0001, uShade)));
+        color = mix(color, uInk, cavity * 0.13);
+        gl_FragColor = vec4(color, uOpacity);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
+
+/** Ink outline: the back faces, pushed out by a constant width on screen. */
+export function outlineMaterial(palette: Palette, thickness: number) {
+  return new ShaderMaterial({
+    side: BackSide,
+    uniforms: {
+      uInk: { value: new Color(palette.ink) },
+      uThickness: { value: thickness },
+      uResolution: { value: new Vector2(1, 1) },
+      uOpacity: { value: 1 },
+    },
+    vertexShader: /* glsl */ `
+      uniform float uThickness;
+      uniform vec2 uResolution;
+      void main() {
+        vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        vec4 n = projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0);
+        vec2 dir = n.xy * uResolution;
+        dir /= max(length(dir), 0.0001);
+        clip.xy += dir * uThickness * 2.0 / uResolution * clip.w;
+        gl_Position = clip;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uInk;
+      uniform float uOpacity;
+      void main() {
+        gl_FragColor = vec4(uInk, uOpacity);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
