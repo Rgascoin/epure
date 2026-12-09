@@ -233,7 +233,8 @@ export default defineRecipe({
         how: "Hachez-les au dernier moment, avec un couteau bien affûté, et ajoutez-les à la fin, une fois la vinaigrette montée.",
         effect:
           "Du vert et de la fraîcheur, avec la note anisée de l’estragon. Pour les tomates, les pommes de terre, les œufs durs, le poisson froid.",
-        caution: "Les herbes noircissent dans le vinaigre : à faire au dernier moment, 2 jours au réfrigérateur au plus.",
+        caution:
+          "Les herbes noircissent dans le vinaigre : à faire au dernier moment, 2 jours au réfrigérateur au plus.",
       },
       {
         id: "capres-cornichons",

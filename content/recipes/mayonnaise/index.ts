@@ -344,7 +344,16 @@ export default defineRecipe({
       a: "Oui, c’est plus sûr : à température ambiante, la mayonnaise prend plus vite et tranche moins. L’huile l’est déjà dans le placard. L’œuf, lui, se garde au réfrigérateur : plongez-le entier 5 minutes dans l’eau tiède juste avant, ou sortez-le une demi-heure plus tôt.",
     },
   ],
-  nutrition: { calories: 286, protein: 0.5, fat: 31.5, saturatedFat: 3.6, carbs: 0.2, sugar: 0.1, fiber: 0, sodium: 75 },
+  nutrition: {
+    calories: 286,
+    protein: 0.5,
+    fat: 31.5,
+    saturatedFat: 3.6,
+    carbs: 0.2,
+    sugar: 0.1,
+    fiber: 0,
+    sodium: 75,
+  },
   annotations: { hero: "en pot fermé, au frais", detail: "le fouet laisse des sillons" },
   images: {
     heroAlt:

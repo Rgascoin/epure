@@ -60,13 +60,18 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
   useEffect(() => {
     if (!ready) return;
     const base = defaultChoice(lab);
-    const href = labHref(
-      sauce.slug,
-      { dial: choice.dial === base.dial ? undefined : choice.dial, additions: choice.additions },
-      servings === sauce.servings ? undefined : servings,
-    );
+    // Nothing chosen yet: the address stays the page's own.
+    const pristine = sauce.slug === sauces[0].slug && choice.dial === base.dial && !choice.additions.length;
+    const href =
+      pristine && servings === sauce.servings
+        ? labHref()
+        : labHref(
+            sauce.slug,
+            { dial: choice.dial === base.dial ? undefined : choice.dial, additions: choice.additions },
+            servings === sauce.servings ? undefined : servings,
+          );
     if (href !== window.location.pathname + window.location.search) window.history.replaceState(null, "", href);
-  }, [ready, sauce, lab, choice, servings]);
+  }, [ready, sauces, sauce, lab, choice, servings]);
 
   const setChoice = (next: LabChoice) => setChoices((all) => ({ ...all, [sauce.slug]: sanitizeChoice(lab, next) }));
   const toggle = (id: string) =>
@@ -278,7 +283,7 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
         {/* ------------------------------------------------------------ */}
         {/* The sheet: what you get                                       */}
         {/* ------------------------------------------------------------ */}
-        <section aria-labelledby="labo-resultat" className="lg:col-span-6">
+        <section aria-label="La sauce obtenue" className="lg:col-span-6">
           <div className="rounded-[calc(var(--radius-card)*1.2)] bg-elevated p-6 shadow-[var(--shadow-card)] ring-1 ring-line sm:p-8 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
             <p className="text-eyebrow text-ink">Vous obtenez</p>
             <h2

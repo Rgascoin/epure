@@ -217,7 +217,9 @@ export default defineRecipe({
         id: "vanille",
         label: "gousse de vanille",
         name: "Caramel au beurre salé à la vanille",
-        items: [{ qty: 1, name: "gousse de vanille", plural: "gousses de vanille", note: "fendue et grattée", step: 1 }],
+        items: [
+          { qty: 1, name: "gousse de vanille", plural: "gousses de vanille", note: "fendue et grattée", step: 1 },
+        ],
         how: "Grattez la gousse dans la crème froide, ajoutez-la, chauffez, puis laissez infuser 10 minutes à couvert. Retirez la gousse et réchauffez la crème avant de la verser.",
         effect:
           "La vanille arrondit le caramel et adoucit son amertume. Pour les crêpes, le riz au lait et les pommes cuites.",

@@ -153,11 +153,11 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 
 Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (`lab`) : voir la fiche mémo, « Sauces ».
 
-- [ ] `vinaigrette` · **Vinaigrette** · · la base des salades
-- [ ] `mayonnaise` · **Mayonnaise maison** · barbecue, pique-nique · œuf cru : règles
-- [ ] `bechamel` · **Béchamel** · hiver · la base des gratins
-- [ ] `sauce-bearnaise` · **Sauce béarnaise** · barbecue, fete-des-peres · émulsion chaude
-- [ ] `caramel-au-beurre-sale` · **Caramel au beurre salé** · chandeleur · sucre cuit : sécurité
+- [x] `vinaigrette` · **Vinaigrette** · · la base des salades
+- [x] `mayonnaise` · **Mayonnaise maison** · barbecue, pique-nique · œuf cru : règles
+- [x] `bechamel` · **Béchamel** · hiver · la base des gratins
+- [x] `sauce-bearnaise` · **Sauce béarnaise** · barbecue, fete-des-peres · émulsion chaude
+- [x] `caramel-au-beurre-sale` · **Caramel au beurre salé** · chandeleur · sucre cuit : sécurité
 - [ ] `sauce-hollandaise` · **Sauce hollandaise** · printemps, paques · asperges, poissons, œufs ; dérivées : mousseline, maltaise
 - [ ] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
 - [ ] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac

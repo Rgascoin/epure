@@ -257,7 +257,8 @@ export default defineRecipe({
           },
         ],
         how: "Délayez le concentré dans une cuillerée de sauce, puis incorporez-le au fouet à la béarnaise finie, hors du feu. Classiquement, on se passe alors des herbes hachées de la fin.",
-        effect: "Une béarnaise rosée, plus douce et un peu fruitée, pour les viandes et les poissons grillés, ou les œufs.",
+        effect:
+          "Une béarnaise rosée, plus douce et un peu fruitée, pour les viandes et les poissons grillés, ou les œufs.",
         excludes: ["menthe"],
       },
       {
@@ -292,7 +293,8 @@ export default defineRecipe({
           },
         ],
         how: "Faites tiédir la glace de viande pour qu’elle soit liquide, puis incorporez-la au fouet à la sauce finie, hors du feu. Salez seulement après avoir goûté.",
-        effect: "Une béarnaise couleur café au lait, plus corsée, pour le bœuf grillé. On l’appelle aussi sauce Valois.",
+        effect:
+          "Une béarnaise couleur café au lait, plus corsée, pour le bœuf grillé. On l’appelle aussi sauce Valois.",
         caution: "La sauce n’est plus végétarienne, et la glace de viande est déjà salée.",
       },
       {
@@ -351,7 +353,8 @@ export default defineRecipe({
   nutrition: { calories: 420, protein: 3, fat: 45, saturatedFat: 28, carbs: 2, sugar: 1, fiber: 0, sodium: 110 }, // par portion
   annotations: { hero: "tiède, jamais chaude", detail: "à côté de la viande" },
   images: {
-    heroAlt: "Sauce béarnaise jaune vif parsemée d’herbes hachées, dans une saucière en inox posée sur un set de table rouge",
+    heroAlt:
+      "Sauce béarnaise jaune vif parsemée d’herbes hachées, dans une saucière en inox posée sur un set de table rouge",
     detailAlt: "Pavé de bœuf grillé et pommes de terre sautées, servis avec un ramequin de sauce béarnaise aux herbes",
     credits: {
       hero: {
