@@ -4,7 +4,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import clsx from "clsx";
-import { displayQty, formatDuration, fr, ingredientName, plural, scaleQty } from "@/lib/format";
+import { capitalize, displayQty, formatDuration, fr, ingredientName, plural, scaleQty } from "@/lib/format";
 import {
   blockedAdditions,
   defaultChoice,
@@ -223,8 +223,7 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
               <ul className="mt-5 space-y-2.5 border-l-2 border-accent pl-4">
                 {result.additions.map((a) => (
                   <li key={a.id} className="text-[0.9375rem] leading-relaxed text-fg-2">
-                    <span className="font-semibold text-fg first-letter:uppercase">{a.label}</span>&nbsp;:{" "}
-                    {fr(a.effect)}
+                    <span className="font-semibold text-fg">{capitalize(a.label)}</span>&nbsp;: {fr(a.effect)}
                   </li>
                 ))}
               </ul>
@@ -301,8 +300,7 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
             )}
             {result.text && <p className="mt-4 text-body text-fg-2">{fr(result.text)}</p>}
             <p className="mt-3 font-mono text-[0.8125rem] text-fg-3">
-              {sauce.title} · {lab.dial.label.toLowerCase()} {result.step.label} · pour {servings}{" "}
-              {plural(servings, sauce.servingsLabel)}
+              {sauce.title} · {result.step.label} · pour {servings} {plural(servings, sauce.servingsLabel)}
             </p>
 
             <div className="mt-7 space-y-5">
@@ -332,13 +330,7 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
                               {shown ? `${shown.num}${shown.unit ? ` ${shown.unit}` : ""}` : "au goût"}
                             </span>
                           </div>
-                          {(ing.note || state === "changed") && (
-                            <p className="mt-0.5 text-[0.875rem] text-fg-3">
-                              {state === "changed" && "quantité du réglage"}
-                              {state === "changed" && ing.note && " · "}
-                              {ing.note && fr(ing.note)}
-                            </p>
-                          )}
+                          {ing.note && <p className="mt-0.5 text-[0.875rem] text-fg-3">{fr(ing.note)}</p>}
                         </li>
                       );
                     })}
@@ -360,7 +352,7 @@ export function SauceLab({ sauces }: { sauces: LabSauce[] }) {
                     <li key={c.label} className="grid grid-cols-[1.75rem_1fr] text-[1rem] leading-relaxed">
                       <span className="font-mono text-[0.8125rem] leading-[1.7rem] text-ink">{i + 1}.</span>
                       <span>
-                        <span className="font-semibold first-letter:uppercase">{c.label}.</span>{" "}
+                        <span className="font-semibold">{capitalize(c.label)}.</span>{" "}
                         <span className="text-fg-2">{fr(c.text)}</span>
                       </span>
                     </li>

@@ -89,7 +89,12 @@ export function SaucesForDish({ slug }: { slug: string }) {
 export function DishesForSauce({ recipe }: { recipe: Recipe }) {
   const dishes = dishesFor(recipe);
   if (!dishes.length && !recipe.lab) return null;
-  const names = recipe.lab ? namedSauces(recipe.lab).map((n) => n.name) : [];
+  // The sauces with a name of their own first (« Sauce Mornay » before « Béchamel au fromage »).
+  const names = recipe.lab
+    ? namedSauces(recipe.lab)
+        .map((n) => n.name)
+        .sort((a, b) => Number(a.includes(recipe.title)) - Number(b.includes(recipe.title)))
+    : [];
   return (
     <div className="container-page space-y-[clamp(3rem,8vh,5rem)]" data-print="hide">
       {dishes.length > 0 && (
