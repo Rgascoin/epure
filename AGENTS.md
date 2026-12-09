@@ -15,3 +15,7 @@ Start from `docs/recette-brief.md` (short brief) and the tools: `pnpm recipes:ph
 Tag recipes for seasonal collections with `tags` (vocabulary in `lib/tags.ts`, calendar in `lib/collections.ts`).
 The site is non-commercial (no ads, no affiliate links, nothing for sale); some photos rely on that (Creative Commons « NonCommercial », listed by `pnpm recipes:licences`). Do not add any monetisation without replacing them first.
 To write and publish a whole batch on your own (scheduled sessions included), follow `docs/publier-un-lot.md` step by step: drafts, `pnpm recipes:release <slugs>`, pull request, squash merge, production check.
+
+## Images
+
+Photos are imported in the code and shown with `next/image`. They are not resized on the fly: `pnpm build` runs `scripts/image-variants.mjs` after `next build`, which writes one WebP copy per width of `next.config.ts` (`images.imageSizes` + `deviceSizes`) next to each original in `.next/static`, and `lib/image-loader.ts` points `next/image` at them. Do not switch back to the default loader: Vercel's image service has a monthly quota on this plan and answers « 402 Payment Required » once it is used up (it took most photos down in December 2026). Adding a width adds a file per photo to every deployment.
