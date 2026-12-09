@@ -58,6 +58,14 @@ export const categories: CategoryInfo[] = [
     description:
       "Crêpes, gaufres, pancakes, gâteaux de goûter : les recettes qu’on refait le week-end, en version précise.",
   },
+  {
+    name: "Sauce",
+    slug: "sauces",
+    label: "Sauces",
+    seoTitle: "Recettes de sauces maison, froides et chaudes",
+    description:
+      "Les sauces de base, froides et chaudes, salées et sucrées : les proportions, le geste qui les fait tenir, et les plats du carnet avec lesquels les servir.",
+  },
 ];
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);

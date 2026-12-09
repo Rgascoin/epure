@@ -78,7 +78,7 @@ export default function ToolsPage() {
           )}
         </p>
 
-        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:gap-8">
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {tools.map((tool, i) => (
             <li key={tool.slug} className="intro-fade" style={{ "--d": `${480 + i * 90}ms` } as CSSProperties}>
               <ToolCard tool={tool} number={i + 1} />

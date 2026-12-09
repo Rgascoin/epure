@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { LabCard } from "@/components/recipe/sauce-sections";
+import { getTool } from "@/lib/tools";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { categories, categoryBySlug, categoryPath, recipesIn } from "@/lib/recipes";
@@ -140,6 +142,16 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[c
           items={list.map((r) => browsable(r))}
         />
       </section>
+
+      {category.name === "Sauce" && (
+        <div className="container-page pb-[clamp(4rem,10vh,7rem)]">
+          <LabCard
+            href={getTool("sauces").path}
+            title="Une base, un réglage, des ajouts."
+            text="Chaque sauce du carnet se règle et se décline au labo : plus épaisse, plus vive, avec du fromage, des herbes ou un condiment. Il donne le nom de la sauce obtenue et ses quantités."
+          />
+        </div>
+      )}
 
       <section className="container-page pb-[clamp(5rem,14vh,10rem)]" aria-labelledby="others-title">
         <p className="text-eyebrow text-fg-3">Ailleurs dans le carnet</p>

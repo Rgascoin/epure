@@ -23,7 +23,9 @@ export function ToolCard({ tool, number, headingLevel = 2 }: { tool: Tool; numbe
             className={
               tool.slug === "minuteur"
                 ? "h-[78%] w-auto transition-transform duration-700 ease-[var(--ease-out)] group-hover:rotate-[8deg]"
-                : "h-auto w-[86%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-x-1"
+                : tool.slug === "sauces"
+                  ? "h-[74%] w-auto transition-transform duration-700 ease-[var(--ease-out)] group-hover:-rotate-[4deg]"
+                  : "h-auto w-[86%] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-x-1"
             }
           />
         </div>
