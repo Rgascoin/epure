@@ -149,13 +149,33 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [x] `manalas` · **Manalas** · hiver, noel · Saint-Nicolas, brioche
 - [x] `mendiants` · **Mendiants au chocolat** · noel · tempérage simple
 
+## Sauces
+
+Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (`lab`) : voir la fiche mémo, « Sauces ».
+
+- [ ] `vinaigrette` · **Vinaigrette** · · la base des salades
+- [ ] `mayonnaise` · **Mayonnaise maison** · barbecue, pique-nique · œuf cru : règles
+- [ ] `bechamel` · **Béchamel** · hiver · la base des gratins
+- [ ] `sauce-bearnaise` · **Sauce béarnaise** · barbecue, fete-des-peres · émulsion chaude
+- [ ] `caramel-au-beurre-sale` · **Caramel au beurre salé** · chandeleur · sucre cuit : sécurité
+- [ ] `sauce-hollandaise` · **Sauce hollandaise** · printemps, paques · asperges, poissons, œufs ; dérivées : mousseline, maltaise
+- [ ] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
+- [ ] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
+- [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
+- [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
+- [ ] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble
+- [ ] `sauce-au-chocolat` · **Sauce au chocolat** · · profiteroles, poires, crêpes
+- [ ] `coulis-de-fruits-rouges` · **Coulis de fruits rouges** · ete · panna cotta, cheesecake
+- [ ] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
+- [ ] `aioli` · **Aïoli** · ete · le vrai, monté sur l’ail
+
 ## Catégories à créer
 
 Une catégorie s’ouvre quand au moins 4 recettes sont prêtes (ajout dans `lib/types.ts` `Category` et `lib/recipes.ts` `categories`).
 
 - [ ] **Apéritifs** · gougères (à déplacer), blinis, feuilletés, rillettes de saumon, houmous, tapenade, guacamole, cake salé, caviar d’aubergine, tzatziki
 - [ ] **Salades** · niçoise, César, lentilles, piémontaise, grecque, salade de pâtes, carottes râpées, quinoa (taboulé et salade de pommes de terre à rattacher)
-- [ ] **Sauces & bases** · mayonnaise, vinaigrette, béchamel, sauce tomate, pâte brisée, pâte sablée, pâte à choux, crème pâtissière, crème chantilly, caramel au beurre salé, pesto, sauce au poivre, beurre blanc, hollandaise, bouillon (les recettes y renverront)
+- [ ] **Bases de pâtisserie et de cuisine** · pâte brisée, pâte sablée, pâte à choux, crème pâtissière, crème chantilly, bouillon (les recettes y renverront)
 - [ ] **Pains & viennoiseries** · pain maison sans pétrissage, pain de mie, brioche, focaccia, pains au lait, naans, pita, croissants (exigeant)
 - [ ] **Boissons** · chocolat chaud, vin chaud (alcool : le dire), citronnade, thé glacé, smoothie, lait d’or
 

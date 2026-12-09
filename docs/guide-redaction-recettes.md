@@ -190,6 +190,16 @@ Quand une étape de la recette est couramment remplacée par un produit tout pr�
 - `times`, `ingredients`, `method` : une recette complète en soi, au gramme près, avec les mêmes règles que la version maison (étapes et minuteurs annoncés dans le texte **[auto]**, 2 à 10 étapes **[auto]**). Elle doit être **plus courte** que la recette complète **[auto]**.
 - Les sections éditoriales (science, astuces, FAQ…) restent communes : si la version facile change un point de sécurité (une pâte crue du commerce, par exemple), la FAQ le dit.
 
+### Les sauces (`pairings` et `lab`)
+
+Une sauce (catégorie « Sauce ») s’écrit comme une autre recette, avec la même exigence : les proportions, le geste, et surtout **le rattrapage** (une émulsion qui tourne, des grumeaux, un caramel qui masse), que les gens cherchent autant que la recette. Elle porte deux blocs en plus.
+
+- **`pairings` : ses plats.** C’est la sauce qui cite les plats du carnet avec lesquels elle va, jamais l’inverse **[auto : plats existants, pas de doublon]**. Le plat l’affiche alors sous sa méthode (« Côté sauce »), et la sauce liste ses plats. `role` vaut `"base"` quand le plat repose sur elle, `"with"` quand on la sert avec. `why` suit le nom de la sauce : minuscule au début, pas de point final, **15 à 90 caractères** **[auto]**. On ne cite un plat que si l’accord est d’usage : pas de remplissage. Au moins 3 plats **[auto : avertissement]**.
+- **`lab` : ce que le labo des sauces (`/outils/sauces`) sait en faire.** Un seul réglage (`dial`, 2 à 4 positions dont une seule est la recette, `base: true`), 3 à 7 ajouts (`additions`), et les mélanges d’ajouts qui portent un nom (`blends`) **[auto : nombres, longueurs, ingrédients cités, exclusions réciproques]**. Les quantités sont données pour le nombre de portions de la recette ; le labo les recalcule.
+- **Tout doit être juste en cuisine** : des quantités qui marchent telles quelles, un nom classique seulement quand la composition est bien celle de cette sauce (une béchamel au fromage n’est une Mornay qu’avec le jaune d’œuf), aucune histoire invérifiable. Un mélange sans nom reste sans nom : le labo le dit.
+- Les `variations` ne recopient pas les ajouts du labo : elles servent à ce que le labo ne couvre pas (une autre méthode, un autre ustensile).
+- La sécurité (§10) vaut pour chaque ajout : un alcool ajouté hors du feu n’est pas cuit, un ajout frais raccourcit la conservation. On le dit dans `caution`.
+
 ## 9. FAQ
 
 - **4 à 8 questions** **[auto]**, celles que les gens tapent vraiment (« Peut-on congeler… ? », « Pourquoi ma … est liquide ? », « Par quoi remplacer… ? »).

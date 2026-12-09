@@ -88,7 +88,6 @@ export function SaucesForDish({ slug }: { slug: string }) {
 /** On a sauce: the dishes of the site it goes with, then what the lab can make of it. */
 export function DishesForSauce({ recipe }: { recipe: Recipe }) {
   const dishes = dishesFor(recipe);
-  const lab = getTool("sauces");
   if (!dishes.length && !recipe.lab) return null;
   const names = recipe.lab ? namedSauces(recipe.lab).map((n) => n.name) : [];
   return (
@@ -112,29 +111,37 @@ export function DishesForSauce({ recipe }: { recipe: Recipe }) {
       )}
 
       {recipe.lab && (
-        <aside aria-label={lab.name}>
-          <Link
-            href={labHref(recipe.slug) as Route}
-            className="group grid items-center gap-x-8 gap-y-5 rounded-[calc(var(--radius-card)*1.4)] border-2 border-fg p-5 transition-shadow duration-500 hover:shadow-[6px_6px_0_var(--accent)] md:grid-cols-[11rem_1fr_auto] md:p-8"
-          >
-            <SauceArt className="h-auto w-full max-w-[11rem] text-fg transition-transform duration-700 ease-[var(--ease-out)] group-hover:-rotate-[4deg]" />
-            <span className="min-w-0">
-              <span className="block text-eyebrow text-fg-3">{lab.name}</span>
-              <span className="mt-2 block font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.05] [font-weight:calc(430+var(--dw))] tracking-[-0.02em]">
-                Et si on la changeait un peu&nbsp;?
-              </span>
-              <span className="mt-2 block text-body text-fg-2">
-                {fr(
-                  `Un réglage (${recipe.lab.dial.label.toLowerCase()}) et ${recipe.lab.additions.length} ajouts, avec les quantités recalculées. On y passe à : ${names.slice(0, 5).join(", ")}${names.length > 5 ? "…" : "."}`,
-                )}
-              </span>
-            </span>
-            <span className="link-arrow whitespace-nowrap">
-              {lab.cta} <ArrowRight size={18} />
-            </span>
-          </Link>
-        </aside>
+        <LabCard
+          href={labHref(recipe.slug)}
+          title="Et si on la changeait un peu ?"
+          text={`Un réglage (${recipe.lab.dial.label.toLowerCase()}) et ${recipe.lab.additions.length} ajouts, avec les quantités recalculées. On y passe à : ${names.slice(0, 5).join(", ")}${names.length > 5 ? "…" : "."}`}
+        />
       )}
     </div>
+  );
+}
+
+/** The door to the sauce lab: its drawing, a title, what one finds there. */
+export function LabCard({ href, title, text }: { href: string; title: string; text: string }) {
+  const lab = getTool("sauces");
+  return (
+    <aside aria-label={lab.name} data-print="hide">
+      <Link
+        href={href as Route}
+        className="group grid items-center gap-x-8 gap-y-5 rounded-[calc(var(--radius-card)*1.4)] border-2 border-fg p-5 transition-shadow duration-500 hover:shadow-[6px_6px_0_var(--accent)] md:grid-cols-[11rem_1fr_auto] md:p-8"
+      >
+        <SauceArt className="h-auto w-full max-w-[11rem] text-fg transition-transform duration-700 ease-[var(--ease-out)] group-hover:-rotate-[4deg]" />
+        <span className="min-w-0">
+          <span className="block text-eyebrow text-fg-3">{lab.name}</span>
+          <span className="mt-2 block font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.05] [font-weight:calc(430+var(--dw))] tracking-[-0.02em]">
+            {fr(title)}
+          </span>
+          <span className="mt-2 block text-body text-fg-2">{fr(text)}</span>
+        </span>
+        <span className="link-arrow whitespace-nowrap">
+          {lab.cta} <ArrowRight size={18} />
+        </span>
+      </Link>
+    </aside>
   );
 }
