@@ -225,6 +225,30 @@ function proseFields(r: Recipe): Array<[string, string]> {
           ]),
         ]
       : []),
+    ...(r.pairings ?? []).map((p, i) => [`pairings[${i}].why`, p.why] as [string, string]),
+    ...(r.lab
+      ? [
+          ["lab.makes", r.lab.makes] as [string, string],
+          ...r.lab.dial.steps.flatMap((d) => [
+            [`lab.dial « ${d.id} » effect`, d.effect] as [string, string],
+            [`lab.dial « ${d.id} » use`, d.use] as [string, string],
+          ]),
+          ...r.lab.additions.flatMap((a) => [
+            [`lab.additions « ${a.id} » name`, a.name] as [string, string],
+            [`lab.additions « ${a.id} » how`, a.how] as [string, string],
+            [`lab.additions « ${a.id} » effect`, a.effect] as [string, string],
+            ...(a.caution ? [[`lab.additions « ${a.id} » caution`, a.caution] as [string, string]] : []),
+            ...a.items.flatMap((it) => [
+              [`lab.additions « ${a.id} » ${it.name}`, it.name] as [string, string],
+              ...(it.note ? [[`lab.additions « ${a.id} » ${it.name} note`, it.note] as [string, string]] : []),
+            ]),
+          ]),
+          ...r.lab.blends.flatMap((b) => [
+            [`lab.blends « ${b.name} » name`, b.name] as [string, string],
+            [`lab.blends « ${b.name} » text`, b.text] as [string, string],
+          ]),
+        ]
+      : []),
   ];
   return out;
 }
@@ -301,6 +325,123 @@ export function auditRecipe(r: Recipe): { errors: string[]; warnings: string[] }
     );
     checkIngredients(e.ingredients, "easy.", err, warn);
     checkMethod(e.method, "easy.", 2, 10, err, warn);
+  }
+
+  /* Sauces: the dishes they go with, and what the lab can do with them */
+  const isSauce = r.category === "Sauce";
+  const isId = (id: string) => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(id);
+  const lower = (t: string) => t.charAt(0) === t.charAt(0).toLowerCase();
+  err(isSauce || !r.pairings, "pairings : réservé aux sauces (c’est la sauce qui déclare ses plats)");
+  err(isSauce || !r.lab, "lab : réservé aux sauces");
+  if (isSauce) warn((r.pairings ?? []).length >= 3, "pairings : une sauce cite au moins 3 plats du carnet");
+  if (r.pairings) {
+    const slugs = r.pairings.map((p) => p.slug);
+    err(new Set(slugs).size === slugs.length, "pairings : un plat est cité deux fois");
+    err(!slugs.includes(r.slug), "pairings : une sauce ne se cite pas elle-même");
+    r.pairings.forEach((p) => {
+      err(isId(p.slug), `pairings « ${p.slug} » : slug de recette attendu`);
+      err(
+        p.why.length >= 15 && p.why.length <= 90,
+        `pairings « ${p.slug} » : why de 15 à 90 caractères (actuel : ${p.why.length})`,
+      );
+      err(
+        lower(p.why) && !/[.!]$/.test(p.why.trim()),
+        `pairings « ${p.slug} » : why commence par une minuscule et ne finit pas par un point (il suit le nom de la sauce)`,
+      );
+    });
+  }
+  if (r.lab) {
+    const lab = r.lab;
+    const names = new Set(r.ingredients.flatMap((g) => g.items.map((it) => it.name)));
+    err(
+      lab.makes.length >= 10 && lab.makes.length <= 80,
+      `lab.makes : 10 à 80 caractères (actuel : ${lab.makes.length})`,
+    );
+    err(lower(lab.makes), "lab.makes : commence par une minuscule (« environ 50 cl… »)");
+    err(lab.dial.label.length >= 3 && lab.dial.label.length <= 24, "lab.dial.label : 3 à 24 caractères");
+    const steps = lab.dial.steps;
+    err(steps.length >= 2 && steps.length <= 4, `lab.dial.steps : 2 à 4 positions (actuel : ${steps.length})`);
+    err(
+      steps.filter((d) => d.base).length === 1,
+      "lab.dial.steps : exactement une position est la recette telle qu’elle est écrite (base: true)",
+    );
+    err(new Set(steps.map((d) => d.id)).size === steps.length, "lab.dial.steps : id en double");
+    steps.forEach((d) => {
+      const where = `lab.dial « ${d.id} »`;
+      err(isId(d.id), `${where} : id en minuscules, chiffres et tirets`);
+      err(
+        d.label.length >= 2 && d.label.length <= 24 && lower(d.label),
+        `${where} : label de 2 à 24 caractères, en minuscules`,
+      );
+      err(!(d.base && d.set && Object.keys(d.set).length), `${where} : la position de base ne change aucune quantité`);
+      for (const [name, qty] of Object.entries(d.set ?? {})) {
+        err(names.has(name), `${where} : « ${name} » n’est pas un ingrédient de la recette`);
+        err(qty > 0, `${where} : quantité > 0 pour « ${name} »`);
+      }
+      err(
+        d.effect.length >= 30 && d.effect.length <= 200,
+        `${where} : effect de 30 à 200 caractères (actuel : ${d.effect.length})`,
+      );
+      err(
+        d.use.length >= 10 && d.use.length <= 110,
+        `${where} : use de 10 à 110 caractères (actuel : ${d.use.length})`,
+      );
+    });
+    const adds = lab.additions;
+    const ids = new Set(adds.map((a) => a.id));
+    err(adds.length >= 3 && adds.length <= 7, `lab.additions : 3 à 7 ajouts (actuel : ${adds.length})`);
+    err(ids.size === adds.length, "lab.additions : id en double");
+    adds.forEach((a) => {
+      const where = `lab.additions « ${a.id} »`;
+      err(isId(a.id), `${where} : id en minuscules, chiffres et tirets`);
+      err(
+        a.label.length >= 2 && a.label.length <= 32 && lower(a.label),
+        `${where} : label de 2 à 32 caractères, en minuscules`,
+      );
+      err(
+        a.name.length >= 5 && a.name.length <= 48,
+        `${where} : name de 5 à 48 caractères (actuel : ${a.name.length})`,
+      );
+      err(a.items.length >= 1, `${where} : au moins un ingrédient`);
+      a.items.forEach((it) => {
+        err(lower(it.name), `${where} : ingrédient « ${it.name} » en minuscules`);
+        if (it.qty !== undefined) err(it.qty > 0, `${where} : quantité > 0 pour « ${it.name} »`);
+      });
+      for (const name of a.replaces ?? [])
+        err(names.has(name), `${where} : replaces « ${name} » n’est pas un ingrédient de la recette`);
+      for (const id of a.excludes ?? []) {
+        err(ids.has(id) && id !== a.id, `${where} : excludes « ${id} » n’est pas un autre ajout`);
+        err(
+          adds.find((x) => x.id === id)?.excludes?.includes(a.id) ?? false,
+          `${where} : l’exclusion de « ${id} » doit être déclarée des deux côtés`,
+        );
+      }
+      err(
+        a.how.length >= 20 && a.how.length <= 200,
+        `${where} : how de 20 à 200 caractères (actuel : ${a.how.length})`,
+      );
+      err(
+        a.effect.length >= 20 && a.effect.length <= 160,
+        `${where} : effect de 20 à 160 caractères (actuel : ${a.effect.length})`,
+      );
+      if (a.caution) err(a.caution.length <= 160, `${where} : caution de 160 caractères au plus`);
+    });
+    const keys = lab.blends.map((b) => [...b.with].sort().join("+"));
+    err(new Set(keys).size === keys.length, "lab.blends : deux mélanges ont les mêmes ajouts");
+    lab.blends.forEach((b) => {
+      const where = `lab.blends « ${b.name} »`;
+      err(b.with.length >= 2 && new Set(b.with).size === b.with.length, `${where} : au moins deux ajouts différents`);
+      for (const id of b.with) err(ids.has(id), `${where} : « ${id} » n’est pas un ajout`);
+      err(
+        !b.with.some((id) => adds.find((a) => a.id === id)?.excludes?.some((x) => b.with.includes(x))),
+        `${where} : réunit deux ajouts qui s’excluent`,
+      );
+      err(b.name.length >= 5 && b.name.length <= 48, `${where} : name de 5 à 48 caractères`);
+      err(
+        b.text.length >= 40 && b.text.length <= 240,
+        `${where} : text de 40 à 240 caractères (actuel : ${b.text.length})`,
+      );
+    });
   }
 
   /* Editorial blocks */

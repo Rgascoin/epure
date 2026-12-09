@@ -30,6 +30,39 @@ mkdirSync(dir, { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
 const TODO = "À ÉCRIRE";
 
+// Sauces declare the dishes they go with and what the lab (/outils/sauces) can do with them.
+const sauceBlock =
+  category !== "Sauce"
+    ? ""
+    : `
+  pairings: [
+    // Les plats du carnet avec lesquels elle va (≥ 3). role "base" : le plat repose sur elle ; "with" : on la sert avec.
+    // why : suit le nom de la sauce sur la page du plat ; minuscule au début, pas de point final, 15–90 car.
+    { slug: "${TODO}", role: "with", why: "${TODO}" },
+  ],
+  lab: {
+    makes: "${TODO}", // ce que donne la recette : « environ 50 cl, de quoi napper un gratin pour 4 » (minuscule, ≤ 80 car.)
+    dial: {
+      label: "${TODO}", // ce qu’on règle : « Épaisseur », « Acidité », « Couleur »
+      steps: [
+        // 2 à 4 positions dans l’ordre ; une seule est la recette telle quelle (base: true, sans set).
+        // set : les quantités qui changent, par nom d’ingrédient de la recette, pour le nombre de portions de la recette.
+        { id: "${TODO}", label: "${TODO}", set: {}, effect: "${TODO}", use: "${TODO}" },
+        { id: "${TODO}", label: "${TODO}", base: true, effect: "${TODO}", use: "${TODO}" },
+        { id: "${TODO}", label: "${TODO}", set: {}, effect: "${TODO}", use: "${TODO}" },
+      ],
+    },
+    additions: [
+      // 3 à 7 ajouts. name : le nom de la sauce avec cet ajout seul. how : quand et comment, à l’impératif.
+      // replaces : ingrédients de la recette que l’ajout remplace. excludes : ajouts incompatibles (des deux côtés).
+      { id: "${TODO}", label: "${TODO}", name: "${TODO}", items: [{ qty: 1, unit: "g", name: "${TODO}" }], how: "${TODO}", effect: "${TODO}" },
+    ],
+    blends: [
+      // Les mélanges de deux ajouts ou plus qui portent un nom (« Sauce Mornay »). Pas d’histoire invérifiable.
+      { with: ["${TODO}", "${TODO}"], name: "${TODO}", text: "${TODO}" },
+    ],
+  },`;
+
 const template = `import { defineRecipe } from "@/lib/define-recipe";
 import hero from "./hero.jpg";
 import detail from "./detail.jpg";
@@ -47,7 +80,7 @@ export default defineRecipe({
   description: "${TODO}", // 120–160 car., répond tout de suite (quantités, temps)
   summary: "${TODO}", // 150–480 car., « Pour N … » + chiffres clés + temps total
   intro: ["${TODO}", "${TODO}"], // 2–3 paragraphes ≤ 90 mots : le plat, le point qui fait rater, le conseil
-  category: "${category}", // Entrée | Plat | Accompagnement | Dessert | Goûter
+  category: "${category}", // Entrée | Plat | Accompagnement | Dessert | Goûter | Sauce
   cuisine: "Française",
   keywords: ["${TODO}"], // 5–12, minuscules, requêtes réelles
   // diet: ["vegetarian"],
@@ -98,7 +131,7 @@ export default defineRecipe({
   ],
   storage: "${TODO}", // durées précises, réfrigérateur / congélateur
   pairing: "${TODO}",
-  // easy: { … } si un produit tout prêt remplace honnêtement une étape (docs/recette-brief.md, « Version facile »)
+  // easy: { … } si un produit tout prêt remplace honnêtement une étape (docs/recette-brief.md, « Version facile »)${sauceBlock}
   faq: [
     // 4–8 vraies questions (« Peut-on… ? »), réponses ≤ 75 mots
     { q: "${TODO} ?", a: "${TODO}" },

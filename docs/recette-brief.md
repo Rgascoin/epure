@@ -60,6 +60,21 @@ Dans l’ordre d’utilisation. Groupes titrés dès qu’il y a plusieurs prép
 
 Quand une étape se remplace couramment par un produit tout prêt (pâte à pizza, pâte brisée ou feuilletée, bouillon, compote), ajouter `easy` : `shortcut` (ce qu’on achète, ≤ 60 car., sans marque), `note` (ce qu’on gagne, ce qu’on perd, comment choisir le produit ; 60–320 car.), puis `times`, `ingredients` et `method` complets (2 à 10 étapes, mêmes règles de minuteurs). Plus courte que la recette maison. Pas de version facile si aucun raccourci honnête n’existe. Exemple : `content/recipes/pizza-margherita/index.ts`.
 
+## Sauces (catégorie « Sauce »)
+
+Une sauce est une recette comme les autres (`pnpm recipes:new <slug> --category Sauce`), avec deux blocs en plus. `servings` = le nombre de personnes qu’elle accompagne. Pas de champ `pairing` (« À boire avec »).
+
+**`pairings` : les plats du carnet avec lesquels elle va** (au moins 3). C’est toujours la sauce qui cite ses plats, jamais l’inverse : le plat affiche alors la sauce sous sa méthode, et la sauce liste ses plats. `role: "base"` quand le plat repose sur elle (la béchamel d’un gratin), `"with"` quand on la sert avec. `why` suit le nom de la sauce sur la page du plat : minuscule au début, pas de point final, 15 à 90 caractères (« pour y tremper les frites, tiède »). Un plat écrit plus tard qui va avec une sauce existante : on l’ajoute aux `pairings` de la sauce.
+
+**`lab` : ce que le labo des sauces (`/outils/sauces`) sait en faire.**
+
+- `makes` : ce que donne la recette (« environ 50 cl, de quoi napper un gratin pour 4 »), minuscule au début.
+- `dial` : **un seul réglage** (« Épaisseur », « Acidité », « Cuisson »), en 2 à 4 positions dans l’ordre. Une seule est la recette telle quelle (`base: true`). Les autres donnent dans `set` les quantités qui changent, **par nom exact d’ingrédient de la recette**, pour le nombre de portions de la recette. `effect` : ce que ça donne et ce qu’on fait autrement ; `use` : à quoi sert cette position.
+- `additions` : 3 à 7 ajouts. `name` = le nom de la sauce avec cet ajout seul (« Béchamel au fromage », « Sauce Choron »). `items` = ce qu’on ajoute, pour les portions de la recette. `replaces` = les ingrédients de la recette qu’il remplace (la menthe à la place de l’estragon). `how` = quand et comment, à l’impératif. `effect` = ce que ça apporte. `caution` = alcool non cuit, allergène, conservation plus courte. `excludes` = ajouts incompatibles, déclarés des deux côtés.
+- `blends` : les mélanges de deux ajouts ou plus qui portent un nom (fromage + jaune d’œuf = « Sauce Mornay »). Le tableau peut rester vide.
+
+Tout ce que le labo affiche doit être juste en cuisine : des quantités qui marchent, un nom classique seulement quand la composition est bien celle-là, aucune histoire invérifiable. Exemple : `content/recipes/bechamel/index.ts`.
+
 ## Temps, difficulté, coût
 
 `prep` = travail actif, `cook` = cuisson, `rest` = repos nécessaire (marinade facultative exclue). Le total doit coller au résumé. `Facile` = aucune technique délicate, `Intermédiaire` = un geste à réussir, `Exigeant` = plusieurs techniques. `€` < 2 €/pers., `€€` 2–5 €, `€€€` > 5 €.

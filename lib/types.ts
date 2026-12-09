@@ -103,7 +103,7 @@ export interface RecipeTheme {
 }
 
 /** Editorial categories. Each one has its own page: /categories/<slug>. */
-export type Category = "Entrée" | "Plat" | "Accompagnement" | "Dessert" | "Goûter";
+export type Category = "Entrée" | "Plat" | "Accompagnement" | "Dessert" | "Goûter" | "Sauce";
 
 export interface RecipeContent {
   slug: string;
@@ -146,6 +146,13 @@ export interface RecipeContent {
   pairing?: string;
   /** Optional shortcut version (docs/guide-redaction-recettes.md, « Version facile »). */
   easy?: EasyVersion;
+  /**
+   * Sauces only: the dishes of the site this sauce goes with. Each dish then
+   * shows the sauce under its method, and the sauce lists the dishes.
+   */
+  pairings?: SaucePairing[];
+  /** Sauces only: what the « labo des sauces » (/outils/sauces) can do with this one. */
+  lab?: SauceLab;
   faq: { q: string; a: string }[];
   nutrition: Nutrition;
   /**
@@ -174,6 +181,87 @@ export interface EasyVersion {
   times: { prep: number; cook: number; rest?: number };
   ingredients: IngredientGroup[];
   method: MethodSection[];
+}
+
+/** A dish a sauce goes with. Declared on the sauce, never on the dish. */
+export interface SaucePairing {
+  /** Slug of the dish (a recipe of another category). */
+  slug: string;
+  /**
+   * « base »: the dish is built on this sauce (the béchamel of a gratin);
+   * « with »: the sauce is served with the dish.
+   */
+  role: "base" | "with";
+  /**
+   * Why, said after the sauce's name on the dish page: lowercase start, no
+   * final full stop (15–90 characters), e.g. « pour y tremper les frites, encore tiède ».
+   */
+  why: string;
+}
+
+/**
+ * What the lab can do with a sauce: one dial (thickness, sharpness, colour…)
+ * and a few additions. Every combination gives the quantities and what
+ * changes in the method; some have a name of their own (« Sauce Mornay »).
+ */
+export interface SauceLab {
+  /** What the recipe as written makes: « environ 50 cl, de quoi napper un gratin pour 4 » (≤ 80 characters). */
+  makes: string;
+  dial: {
+    /** What the dial sets, one or two words: « Épaisseur », « Acidité ». */
+    label: string;
+    /** 2 to 4 positions, in order. Exactly one is the recipe as written (`base`). */
+    steps: LabDialStep[];
+  };
+  /** 3 to 7 things one can add (or swap in). */
+  additions: LabAddition[];
+  /** Combinations of two additions or more that have a name. */
+  blends: LabBlend[];
+}
+
+export interface LabDialStep {
+  /** Address-safe id: « nappante ». */
+  id: string;
+  /** Lowercase label (≤ 24 characters). */
+  label: string;
+  /** The position that is the recipe as written. It has no `set`. */
+  base?: boolean;
+  /** Quantities that change, by ingredient name, for the recipe's servings. */
+  set?: Record<string, number>;
+  /** What it gives, and what to do differently if anything (30–200 characters). */
+  effect: string;
+  /** What this position is for (10–110 characters). */
+  use: string;
+}
+
+export interface LabAddition {
+  /** Address-safe id: « fromage ». */
+  id: string;
+  /** Lowercase label of the switch (≤ 32 characters): « fromage râpé ». */
+  label: string;
+  /** Name of the sauce with this addition alone (≤ 48 characters): « Béchamel au fromage ». */
+  name: string;
+  /** What to add, for the recipe's servings. */
+  items: Ingredient[];
+  /** Names of ingredients of the recipe this addition takes the place of. */
+  replaces?: string[];
+  /** When and how to add it, in the imperative (20–200 characters). */
+  how: string;
+  /** What it brings (20–160 characters). */
+  effect: string;
+  /** A caution worth showing: uncooked alcohol, an allergen, a shorter storage (≤ 160 characters). */
+  caution?: string;
+  /** Ids of additions it cannot be combined with. */
+  excludes?: string[];
+}
+
+export interface LabBlend {
+  /** Ids of the additions that make it (two or more). */
+  with: string[];
+  /** Its name (≤ 48 characters): « Sauce Mornay ». */
+  name: string;
+  /** What it is and what it goes with (40–240 characters). No history that cannot be checked. */
+  text: string;
 }
 
 /** What a recipe file declares (content/recipes/<slug>/index.ts). */
