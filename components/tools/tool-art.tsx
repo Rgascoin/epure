@@ -105,6 +105,45 @@ export function TimerArt({
   );
 }
 
+/** A saucepan, its whisk, and the sauce in the accent colour. */
+export function SauceArt({
+  className,
+  ink = "currentColor",
+  accent = "var(--accent)",
+  paper = "none",
+  width,
+  height,
+}: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 270 210"
+      className={className}
+      width={width}
+      height={height}
+      fill="none"
+      stroke={ink}
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {/* steam */}
+      <path d="M62 64q-9-12 0-24t0-24M88 60q-8-10 0-20" strokeWidth="2.5" />
+      {/* pan */}
+      <path d="M40 96h146v58a24 24 0 0 1-24 24H64a24 24 0 0 1-24-24z" fill={paper} />
+      <path d="M30 96h166" />
+      <path d="M190 110h64" strokeWidth="9" />
+      {/* the sauce */}
+      <path d="M52 124q15-10 30 0t30 0t30 0t30 0" stroke={accent} strokeWidth="9" />
+      {/* whisk */}
+      <path d="M170 14 134 96" strokeWidth="5" />
+      <path d="M134 96c-26 12-40 42-22 62M134 96c8 26-2 52-22 62M134 96c-12 20-18 42-22 62" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
 export function ToolArt({ tool, ...props }: ArtProps & { tool: Tool["slug"] }) {
-  return tool === "minuteur" ? <TimerArt {...props} /> : <FishArt {...props} />;
+  if (tool === "minuteur") return <TimerArt {...props} />;
+  if (tool === "sauces") return <SauceArt {...props} />;
+  return <FishArt {...props} />;
 }

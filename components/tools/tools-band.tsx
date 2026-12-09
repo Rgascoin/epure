@@ -18,7 +18,7 @@ export function ToolsBand() {
           Tous les outils <ArrowRight size={18} />
         </Link>
       </div>
-      <ul className="grid gap-6 md:grid-cols-2 lg:gap-8">
+      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
         {tools.map((tool, i) => (
           <li key={tool.slug}>
             <ToolCard tool={tool} number={i + 1} headingLevel={3} />

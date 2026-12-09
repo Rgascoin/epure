@@ -13,10 +13,11 @@ export const TOOLS_PATH = "/outils";
 export const TIMER_PATH = "/outils/minuteur";
 export const CUT_PATH = "/outils/decoupe";
 export const FISH_PATH = "/outils/decoupe/poisson";
+export const SAUCE_LAB_PATH = "/outils/sauces";
 
 export interface Tool {
-  slug: "minuteur" | "decoupe";
-  path: typeof TIMER_PATH | typeof CUT_PATH;
+  slug: "minuteur" | "decoupe" | "sauces";
+  path: typeof TIMER_PATH | typeof CUT_PATH | typeof SAUCE_LAB_PATH;
   /** Short name, for menus and cards. */
   name: string;
   /** One line under the name: what you get, said plainly. */
@@ -37,10 +38,16 @@ export interface Tool {
 export const hub = {
   path: TOOLS_PATH,
   name: "Outils",
-  seoTitle: "Outils de cuisine en ligne : minuteur, découpe du poisson",
+  seoTitle: "Outils de cuisine en ligne : minuteur, découpe, sauces",
   description:
-    "Minuteur de cuisine en ligne et découpe du poisson en 3D, étape par étape : les outils d’Épure, gratuits, sans publicité et sans compte, à côté des recettes.",
-  keywords: ["outils de cuisine en ligne", "minuteur de cuisine", "découper un poisson", "lever des filets"],
+    "Minuteur de cuisine, découpe du poisson en 3D et labo des sauces : les outils d’Épure, gratuits, sans publicité et sans compte, à côté des recettes.",
+  keywords: [
+    "outils de cuisine en ligne",
+    "minuteur de cuisine",
+    "découper un poisson",
+    "lever des filets",
+    "sauces dérivées",
+  ],
 } as const;
 
 export const tools: Tool[] = [
@@ -77,6 +84,29 @@ export const tools: Tool[] = [
       "plusieurs minuteurs",
     ],
     cta: "Lancer un minuteur",
+    datePublished: "2026-12-09",
+    dateModified: "2026-12-09",
+  },
+  {
+    slug: "sauces",
+    path: SAUCE_LAB_PATH,
+    name: "Labo des sauces",
+    hook: "Une base, un réglage, des ajouts.",
+    pitch:
+      "Partez d’une sauce du carnet, réglez-la plus épaisse ou plus vive, ajoutez ce que vous avez sous la main : le labo dit quelle sauce vous obtenez, avec ses quantités et ce qui change dans le geste.",
+    seoTitle: "Labo des sauces : dérivées, variantes, proportions",
+    description:
+      "Partez d’une béchamel, d’une mayonnaise ou d’une vinaigrette, réglez-la, ajoutez un ingrédient : le labo donne la sauce obtenue, ses quantités et le geste.",
+    keywords: [
+      "sauces dérivées",
+      "variantes de sauces",
+      "sauce mornay",
+      "sauce tartare",
+      "sauce choron",
+      "proportions béchamel",
+      "sauces mères",
+    ],
+    cta: "Ouvrir le labo",
     datePublished: "2026-12-09",
     dateModified: "2026-12-09",
   },

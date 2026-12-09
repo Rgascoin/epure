@@ -25,9 +25,11 @@ import {
   TipsAndMistakes,
   Variations,
 } from "@/components/recipe/sections";
+import { DishesForSauce, SaucesForDish } from "@/components/recipe/sauce-sections";
 import { Stamp } from "@/components/stamp";
 import { GestureLinks } from "@/components/tools/gesture-links";
 import { gesturesForRecipe } from "@/lib/fish/guide";
+import { saucesFor } from "@/lib/sauces";
 import { Scribble } from "@/components/scribble";
 
 export function generateStaticParams() {
@@ -291,6 +293,19 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           <div className="mt-[clamp(3rem,8vh,5rem)]">
             <GestureLinks slug={recipe.slug} />
           </div>
+        )}
+
+        {/* Sauces: on a dish, the ones that go with it; on a sauce, its dishes and the lab. */}
+        {recipe.category === "Sauce" ? (
+          <div className="mt-[clamp(4rem,10vh,7rem)]">
+            <DishesForSauce recipe={recipe} />
+          </div>
+        ) : (
+          saucesFor(recipe.slug).length > 0 && (
+            <div className="mt-[clamp(3rem,8vh,5rem)]">
+              <SaucesForDish slug={recipe.slug} />
+            </div>
+          )
         )}
 
         <div className="mt-[clamp(4rem,12vh,8rem)]">

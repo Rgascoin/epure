@@ -1,6 +1,8 @@
 import type { Recipe } from "./types";
 import { absoluteUrl, site } from "./site";
 import { formatDuration, ingredientPhrase, plural } from "./format";
+import { labHref } from "./sauce-lab";
+import { dishesFor, saucesFor } from "./sauces";
 
 /**
  * Clean Markdown rendition of a recipe — served at /recettes/<slug>.md and
@@ -89,6 +91,70 @@ export function recipeToMarkdown(r: Recipe): string {
       }
       push("");
     }
+  }
+
+  // Sauces: on a dish, the ones that go with it; on a sauce, its dishes and what the lab makes of it.
+  const itsSauces = saucesFor(r.slug);
+  if (itsSauces.length)
+    push(
+      "## Côté sauce",
+      "",
+      ...itsSauces.map(
+        ({ sauce, pairing }) =>
+          `- [${sauce.title}](${absoluteUrl(`/recettes/${sauce.slug}`)}) (${pairing.role === "base" ? "la base du plat" : "à servir avec"}) : ${pairing.why}.`,
+      ),
+      "",
+    );
+  const itsDishes = dishesFor(r);
+  if (itsDishes.length)
+    push(
+      "## Avec quoi la servir",
+      "",
+      ...itsDishes.map(
+        ({ dish, pairing }) => `- [${dish.title}](${absoluteUrl(`/recettes/${dish.slug}`)}) : ${pairing.why}.`,
+      ),
+      "",
+    );
+  if (r.lab) {
+    const lab = r.lab;
+    push(
+      "## Au labo des sauces",
+      "",
+      `La recette donne ${lab.makes}. Le [labo des sauces](${absoluteUrl(labHref(r.slug))}) recalcule les quantités de chaque variante.`,
+      "",
+      `### Le réglage : ${lab.dial.label.toLowerCase()}`,
+      "",
+      ...lab.dial.steps.map((d) => {
+        const set = Object.entries(d.set ?? {});
+        const quantities = set.length
+          ? ` (${set
+              .map(([name, qty]) => {
+                const ing = r.ingredients.flatMap((g) => g.items).find((it) => it.name === name);
+                return ing ? ingredientPhrase({ ...ing, qty }) : name;
+              })
+              .join(", ")})`
+          : "";
+        return `- **${d.label}**${d.base ? " (la recette)" : ""}${quantities} : ${d.effect} Pour : ${d.use}`;
+      }),
+      "",
+      "### Les ajouts",
+      "",
+      ...lab.additions.map(
+        (a) =>
+          `- **${a.name}** : ${a.items.map((it) => ingredientPhrase(it).toLowerCase()).join(", ")}. ${a.how} ${a.effect}${a.caution ? ` Attention : ${a.caution}` : ""}`,
+      ),
+      "",
+    );
+    if (lab.blends.length)
+      push(
+        "### Les mélanges qui ont un nom",
+        "",
+        ...lab.blends.map(
+          (b) =>
+            `- **${b.name}** (${b.with.map((id) => lab.additions.find((a) => a.id === id)?.label ?? id).join(" + ")}) : ${b.text}`,
+        ),
+        "",
+      );
   }
 
   push("## Pourquoi ça marche", "", ...r.science.flatMap((s) => [`### ${s.title}`, "", s.text, ""]));
