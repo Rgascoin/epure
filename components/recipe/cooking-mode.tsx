@@ -8,11 +8,14 @@ import clsx from "clsx";
 import type { IngredientGroup, Step } from "@/lib/types";
 import { displayQty, fr, ingredientName, scaleQty } from "@/lib/format";
 import { ArrowLeft, ArrowRight, Close, List } from "../icons";
-import { TimerButton, TimerTray } from "./timers";
+import { TimerButton, TimerTray } from "../timers/timers";
+import { GestureChip, type StepGesture } from "../tools/gesture-chip";
 
 export interface FlatStep extends Step {
   n: number;
   section: string;
+  /** A 3D guide that shows the gesture of this step. */
+  gesture?: StepGesture;
 }
 
 /**
@@ -250,15 +253,18 @@ export function CookingMode({
                         {fr(step.tip)}
                       </p>
                     )}
-                    {step.timer && (
-                      <div className="mt-9">
-                        <TimerButton
-                          id={`${slug}-step-${step.n}`}
-                          label={step.timer.label}
-                          minutes={step.timer.minutes}
-                          tone="dark"
-                          size="lg"
-                        />
+                    {(step.timer || step.gesture) && (
+                      <div className="mt-9 flex flex-wrap items-center gap-3">
+                        {step.timer && (
+                          <TimerButton
+                            id={`${slug}-step-${step.n}`}
+                            label={step.timer.label}
+                            minutes={step.timer.minutes}
+                            tone="dark"
+                            size="lg"
+                          />
+                        )}
+                        {step.gesture && <GestureChip gesture={step.gesture} tone="dark" />}
                       </div>
                     )}
                   </div>

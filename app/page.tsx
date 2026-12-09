@@ -14,6 +14,7 @@ import { Ticket } from "@/components/home/ticket";
 import { RecipeIndex } from "@/components/home/recipe-index";
 import { RecipeCard } from "@/components/recipe-card";
 import { InSeason } from "@/components/in-season";
+import { ToolsBand } from "@/components/tools/tools-band";
 import { ArrowRight } from "@/components/icons";
 
 export const metadata: Metadata = {
@@ -131,6 +132,8 @@ export default function HomePage() {
             })}
         />
       </section>
+
+      <ToolsBand />
 
       <section className="container-page pb-[clamp(5rem,14vh,10rem)]" aria-labelledby="latest-title">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6">

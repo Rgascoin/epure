@@ -7,6 +7,7 @@ import { useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
+import { hub, inTools, tools } from "@/lib/tools";
 import { LogoMark, Wordmark } from "./logo";
 import { ArrowRight, ChevronDown } from "./icons";
 
@@ -18,8 +19,35 @@ export interface NavCategory {
 
 const NAV = [
   { href: "/recettes", label: "Recettes" },
+  { href: hub.path, label: hub.name },
   { href: "/a-propos", label: "À propos" },
 ] as const;
+
+interface MenuItem {
+  label: string;
+  href: string;
+  /** Right-aligned figure (a count). */
+  meta?: string;
+  /** One line under the label. */
+  hint?: string;
+}
+
+interface Menu {
+  id: string;
+  /** Accessible name of the chevron button. */
+  button: string;
+  heading: string;
+  items: MenuItem[];
+  links: Array<{ label: string; href: string }>;
+}
+
+const TOOLS_MENU: Menu = {
+  id: "menu-outils",
+  button: "Liste des outils",
+  heading: "Outils",
+  items: tools.map((t) => ({ label: t.name, href: t.path, hint: t.hook })),
+  links: [{ label: "Tous les outils", href: hub.path }],
+};
 
 export function SiteHeader({ categories, total }: { categories: NavCategory[]; total: number }) {
   const pathname = usePathname();
@@ -30,6 +58,19 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
   const isRecipe = pathname.startsWith("/recettes/");
   const inRecipes =
     pathname.startsWith("/recettes") || pathname.startsWith("/categories/") || pathname.startsWith("/collections");
+  const menus: Partial<Record<string, Menu>> = {
+    "/recettes": {
+      id: "menu-categories",
+      button: "Catégories de recettes",
+      heading: "Catégories",
+      items: categories.map((c) => ({ label: c.label, href: c.href, meta: String(c.count) })),
+      links: [
+        { label: `Toutes les recettes (${total})`, href: "/recettes" },
+        { label: "Collections de saison", href: "/collections" },
+      ],
+    },
+    [hub.path]: TOOLS_MENU,
+  };
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -38,6 +79,12 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
     if (y > 360 && y > prev + 4) setHidden(true);
     else if (y < prev - 4 || y < 360) setHidden(false);
   });
+
+  // A sticky element under the header (the 3D plate) moves up when the header leaves.
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-header-hidden", hidden);
+    return () => document.documentElement.removeAttribute("data-header-hidden");
+  }, [hidden]);
 
   return (
     <m.header
@@ -57,7 +104,7 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
       >
         Aller au contenu
       </a>
-      <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-6 md:grid-cols-[1fr_auto_1fr]">
+      <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-3 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className="group flex items-center gap-2.5 justify-self-start text-fg"
@@ -65,7 +112,8 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
           transitionTypes={["nav-back"]}
         >
           <LogoMark className="size-8 transition-transform duration-700 ease-[var(--ease-spring)] group-hover:rotate-[200deg]" />
-          <Wordmark className="text-[1.5rem] leading-none" />
+          {/* Under 360 px the three links need the room: the mark alone says « Épure ». */}
+          <Wordmark className="text-[1.5rem] leading-none max-[359px]:hidden" />
         </Link>
 
         <p className="hidden text-eyebrow text-fg-3 md:block" aria-hidden>
@@ -73,16 +121,20 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
         </p>
 
         <nav aria-label="Navigation principale" className="justify-self-end">
-          <ul className="flex items-center gap-1 text-[0.9375rem] font-medium">
+          <ul className="flex items-center text-[0.9375rem] font-medium sm:gap-1">
             {NAV.map((item) => {
-              const active = pathname === item.href || (item.href === "/recettes" && inRecipes);
+              const menu = menus[item.href];
+              const active =
+                pathname === item.href ||
+                (item.href === "/recettes" && inRecipes) ||
+                (item.href === hub.path && inTools(pathname));
               return (
-                <li key={item.href} className={item.href === "/recettes" ? "relative flex items-center" : undefined}>
+                <li key={item.href} className={menu ? "relative flex items-center" : undefined}>
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={clsx(
-                      "relative px-3 py-2 transition-colors duration-300",
+                      "relative px-1.5 py-2 whitespace-nowrap transition-colors duration-300 min-[375px]:px-2 xs:px-3",
                       active ? "text-fg" : "text-fg-2 hover:text-fg",
                     )}
                   >
@@ -106,7 +158,7 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
                       </m.svg>
                     )}
                   </Link>
-                  {item.href === "/recettes" && <CategoryMenu categories={categories} total={total} />}
+                  {menu && <NavMenu menu={menu} />}
                 </li>
               );
             })}
@@ -125,11 +177,11 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
 }
 
 /**
- * Categories under « Recettes » (desktop): opens on hover, or with the
- * chevron button for keyboard and touch. Phones go straight to /recettes,
- * where the same categories are filters.
+ * The menu under « Recettes » (categories) or « Outils » (the tools), on
+ * desktop: opens on hover, or with the chevron button for keyboard and touch.
+ * Phones go straight to the page, which lists the same entries.
  */
-function CategoryMenu({ categories, total }: { categories: NavCategory[]; total: number }) {
+function NavMenu({ menu }: { menu: Menu }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const root = useRef<HTMLDivElement>(null);
@@ -160,7 +212,7 @@ function CategoryMenu({ categories, total }: { categories: NavCategory[]; total:
     };
   }, [open]);
 
-  // Hovering the whole « Recettes » item (link + chevron) opens the menu.
+  // Hovering the whole item (link + chevron) opens the menu.
   useEffect(() => {
     const item = root.current?.parentElement;
     if (!item) return;
@@ -193,15 +245,15 @@ function CategoryMenu({ categories, total }: { categories: NavCategory[]; total:
       <button
         type="button"
         aria-expanded={open}
-        aria-controls="menu-categories"
-        aria-label="Catégories de recettes"
+        aria-controls={menu.id}
+        aria-label={menu.button}
         onClick={() => setOpen((o) => !o)}
         className="-ml-2 grid size-8 place-items-center rounded-full text-fg-2 transition-colors hover:bg-fill hover:text-fg aria-expanded:text-fg"
       >
         <ChevronDown size={16} className={clsx("transition-transform duration-300", open && "rotate-180")} />
       </button>
       <m.div
-        id="menu-categories"
+        id={menu.id}
         initial={false}
         animate={
           open
@@ -216,35 +268,39 @@ function CategoryMenu({ categories, total }: { categories: NavCategory[]; total:
         )}
       >
         <div className="rounded-[var(--radius-card)] bg-elevated p-2 shadow-[var(--shadow-float)] ring-1 ring-line">
-          <p className="px-3 pt-2 pb-1 text-eyebrow text-fg-3">Catégories</p>
+          <p className="px-3 pt-2 pb-1 text-eyebrow text-fg-3">{menu.heading}</p>
           <ul>
-            {categories.map((c) => (
-              <li key={c.href}>
+            {menu.items.map((item) => (
+              <li key={item.href}>
                 <Link
-                  href={c.href as Route}
-                  aria-current={pathname === c.href ? "page" : undefined}
+                  href={item.href as Route}
+                  aria-current={pathname === item.href ? "page" : undefined}
                   className="flex items-baseline justify-between gap-4 rounded-[10px] px-3 py-2.5 text-[1rem] text-fg transition-colors hover:bg-fill aria-[current=page]:bg-fill"
                 >
-                  <span className="font-display text-[1.125rem] [font-weight:calc(420+var(--dw))]">{c.label}</span>
-                  <span className="font-mono text-[0.8125rem] text-fg-3 tabular">{c.count}</span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-[1.125rem] [font-weight:calc(420+var(--dw))]">
+                      {item.label}
+                    </span>
+                    {item.hint && <span className="mt-0.5 block text-[0.875rem] text-fg-3">{item.hint}</span>}
+                  </span>
+                  {item.meta && <span className="font-mono text-[0.8125rem] text-fg-3 tabular">{item.meta}</span>}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link
-            href="/recettes"
-            className="mt-1 flex items-center justify-between rounded-[10px] border-t border-line px-3 pt-3 pb-2.5 text-[0.9375rem] font-semibold transition-colors hover:bg-fill"
-          >
-            Toutes les recettes ({total})
-            <ArrowRight size={16} />
-          </Link>
-          <Link
-            href="/collections"
-            className="flex items-center justify-between rounded-[10px] px-3 pt-1.5 pb-2.5 text-[0.9375rem] font-semibold transition-colors hover:bg-fill"
-          >
-            Collections de saison
-            <ArrowRight size={16} />
-          </Link>
+          {menu.links.map((link, i) => (
+            <Link
+              key={link.href}
+              href={link.href as Route}
+              className={clsx(
+                "flex items-center justify-between rounded-[10px] px-3 pb-2.5 text-[0.9375rem] font-semibold transition-colors hover:bg-fill",
+                i === 0 ? "mt-1 border-t border-line pt-3" : "pt-1.5",
+              )}
+            >
+              {link.label}
+              <ArrowRight size={16} />
+            </Link>
+          ))}
         </div>
       </m.div>
     </div>

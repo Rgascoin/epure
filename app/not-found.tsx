@@ -29,6 +29,11 @@ export default function NotFound() {
             </li>
           ))}
         <li>
+          <Link href="/outils" className="btn btn-ghost h-10 px-4 text-[0.9375rem]">
+            Outils
+          </Link>
+        </li>
+        <li>
           <Link href="/recettes" className="btn btn-primary h-10 px-4 text-[0.9375rem]">
             Chercher une recette
           </Link>

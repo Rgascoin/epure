@@ -1,5 +1,8 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
+import { cutSections } from "@/lib/cuts";
+import { hub, tools } from "@/lib/tools";
 import { LogoMark } from "./logo";
 import { Scribble } from "./scribble";
 
@@ -21,8 +24,8 @@ export function SiteFooter() {
           />
         </p>
 
-        <div className="mt-16 grid gap-12 border-t border-paper/15 pt-12 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="mt-16 grid gap-12 border-t border-paper/15 pt-12 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-12">
+          <div className="sm:col-span-2 md:col-span-4 lg:col-span-3">
             <LogoMark className="size-10 text-paper [--bg:#1b1712]" />
             <p className="mt-5 max-w-sm text-[0.9375rem] leading-relaxed text-paper/70">
               Épure est un carnet de recettes en ligne. Chacune est écrite au gramme près et reprise quand on trouve
@@ -30,7 +33,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <nav aria-label="Catégories" className="md:col-span-3">
+          <nav aria-label="Catégories" className="lg:col-span-3">
             <h2 className="text-eyebrow text-paper/60">Catégories</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               {categories
@@ -51,7 +54,40 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Le site" className="md:col-span-2">
+          <nav aria-label="Outils" className="lg:col-span-2">
+            <h2 className="text-eyebrow text-paper/60">Outils</h2>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+              {tools.map((t) => (
+                <li key={t.slug}>
+                  <Link href={t.path} className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
+                    {t.name}
+                  </Link>
+                </li>
+              ))}
+              {cutSections
+                .flatMap(({ category, gestures }) => [
+                  { key: category.slug, label: category.title, path: category.path as string },
+                  ...gestures.map((g) => ({ key: g.slug, label: g.title, path: g.path })),
+                ])
+                .map((item) => (
+                  <li key={item.key}>
+                    <Link
+                      href={item.path as Route}
+                      className="text-paper/80 underline-offset-4 hover:text-paper hover:underline"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              <li>
+                <Link href={hub.path} className="text-paper underline underline-offset-4">
+                  Tous les outils
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Le site" className="lg:col-span-2">
             <h2 className="text-eyebrow text-paper/60">Le site</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
@@ -77,7 +113,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Pour les robots" className="md:col-span-2">
+          <nav aria-label="Pour les robots" className="lg:col-span-2">
             <h2 className="text-eyebrow text-paper/60">Pour les robots</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>

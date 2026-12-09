@@ -49,3 +49,12 @@ export const site = {
 } as const;
 
 export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+
+/** What the root layout adds after a page title (its `title.template`). */
+export const TITLE_SUFFIX = " · Épure";
+
+/** A page title as search engines show it: with the site name while it fits in 60 characters, alone beyond. */
+export const shownTitle = (title: string) => (title.length + TITLE_SUFFIX.length <= 60 ? title + TITLE_SUFFIX : title);
+
+/** The same rule, as the `title` of a page's metadata. */
+export const metaTitle = (title: string) => (shownTitle(title) === title ? { absolute: title } : title);

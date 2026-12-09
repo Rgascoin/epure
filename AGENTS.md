@@ -15,3 +15,14 @@ Start from `docs/recette-brief.md` (short brief) and the tools: `pnpm recipes:ph
 Tag recipes for seasonal collections with `tags` (vocabulary in `lib/tags.ts`, calendar in `lib/collections.ts`).
 The site is non-commercial (no ads, no affiliate links, nothing for sale); some photos rely on that (Creative Commons « NonCommercial », listed by `pnpm recipes:licences`). Do not add any monetisation without replacing them first.
 To write and publish a whole batch on your own (scheduled sessions included), follow `docs/publier-un-lot.md` step by step: drafts, `pnpm recipes:release <slugs>`, pull request, squash merge, production check.
+
+## Outils
+
+The « Outils » section (`/outils`) is declared in `lib/tools.ts`: the header menu, the footer, the hub, the home page block, the sitemap and `llms.txt` all read that list. A new tool is an entry there plus its page under `app/outils/<slug>/` (metadata, JSON-LD and `opengraph-image.tsx`, like the existing ones).
+« Découpe » (`/outils/decoupe`) is one tool with categories, declared in `cutCategories` (same file) and listed with their gestures by `lib/cuts.ts`; a category has its page at `/outils/decoupe/<categorie>`. The fish gestures are data in `lib/fish/guide.ts` (`fishGuides`); each one gets its page at `/outils/decoupe/poisson/<slug>`. To link a recipe to a gesture, add it to the guide's `recipes` (the recipe page then shows the link, and the guide lists the recipe); do not edit the recipe. With `at` (the title of the recipe step where the gesture is made) the link sits in that step and in cooking mode; without it, the recipe gets a card under its method.
+Timers are one site-wide store (`components/timers/store.ts`, pure logic in `lib/timers.ts`): recipe steps and the standalone timer share it, and the floating tray is mounted once in `components/providers.tsx`. The ring is planned on the audio clock (`components/timers/alarm.ts`); with the site open in several tabs, only one rings.
+`pnpm test` checks the tools' metadata lengths, sitemap entries and recipe links (`tests/tools.test.ts`, `tests/timers.test.ts`).
+
+## Images
+
+Photos are imported in the code and shown with `next/image`. They are not resized on the fly: `pnpm build` runs `scripts/image-variants.mjs` after `next build`, which writes one WebP copy per width of `next.config.ts` (`images.imageSizes` + `deviceSizes`) next to each original in `.next/static`, and `lib/image-loader.ts` points `next/image` at them. Do not switch back to the default loader: Vercel's image service has a monthly quota on this plan and answers « 402 Payment Required » once it is used up (it took most photos down in December 2026). Adding a width adds a file per photo to every deployment.
