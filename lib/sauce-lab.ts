@@ -142,7 +142,7 @@ export function resolveLab(
     });
 
   const changes = [
-    ...(step.base ? [] : [{ label: `${lab.dial.label} ${step.label}`, text: step.effect }]),
+    ...(step.base ? [] : [{ label: `${lab.dial.label} : ${step.label}`, text: step.effect }]),
     ...additions.map((a) => ({ label: a.label, text: a.how })),
   ];
 

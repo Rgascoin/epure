@@ -89,7 +89,7 @@ describe("le labo des sauces", () => {
     const butter = r.groups[0].lines.find((l) => l.ing.name === "beurre")!;
     expect(butter).toMatchObject({ state: "changed", ing: { qty: 20 } });
     expect(r.groups[0].lines.find((l) => l.ing.name === "lait entier")!.state).toBe("same");
-    expect(r.changes[0].label).toBe("Épaisseur légère");
+    expect(r.changes[0].label).toBe("Épaisseur : légère");
   });
 
   it("nomme un ajout seul, un mélange connu, et le reste honnêtement", () => {
