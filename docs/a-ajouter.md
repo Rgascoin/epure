@@ -139,7 +139,7 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [ ] `beignets` · **Beignets au sucre** · mardi-gras · pâte levée, friture
 - [x] `granola` · **Granola maison** · · au four, en grappes
 - [x] `porridge` · **Porridge** · hiver · flocons, proportions, garnitures
-- [ ] `roses-des-sables` · **Roses des sables** · · sans cuisson, avec les enfants
+- [x] `roses-des-sables` · **Roses des sables** · · sans cuisson, avec les enfants
 - [x] `gateau-au-fromage-blanc` · **Gâteau au fromage blanc** · · à l’alsacienne
 - [ ] `kouign-amann` · **Kouign-amann** · · exigeant, pâte levée feuilletée
 
@@ -246,3 +246,4 @@ Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm 
 - [x] `chouquettes` · remplacée : gros plan à la lumière du jour
 - [ ] `pintade-aux-marrons` · le détail montre un marron ; la principale reste une pintade aux légumes, sans marrons
 - [x] `mendiants` · remplacée : mendiants au chocolat noir
+- [ ] `roses-des-sables` · photo de détail petite (1024 px) et un peu floue
