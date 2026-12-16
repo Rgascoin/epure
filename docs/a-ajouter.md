@@ -141,7 +141,7 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [x] `porridge` · **Porridge** · hiver · flocons, proportions, garnitures
 - [x] `roses-des-sables` · **Roses des sables** · · sans cuisson, avec les enfants
 - [x] `gateau-au-fromage-blanc` · **Gâteau au fromage blanc** · · à l’alsacienne
-- [ ] `kouign-amann` · **Kouign-amann** · · exigeant, pâte levée feuilletée
+- [x] `kouign-amann` · **Kouign-amann** · · exigeant, pâte levée feuilletée
 
 ---
 
