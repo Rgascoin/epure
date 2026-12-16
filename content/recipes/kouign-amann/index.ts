@@ -10,7 +10,7 @@ export default defineRecipe({
   slug: "kouign-amann",
   title: "Kouign-amann",
   seoTitle: "Kouign-amann maison : la recette bretonne pas à pas",
-  tagline: "Le beurre et le sucre font le reste.",
+  tagline: "Beurre et sucre font tout le reste.",
   description:
     "Kouign-amann maison pour 8 : 250 g de farine, 200 g de beurre demi-sel et 200 g de sucre, en trois tours. Cuit 40 minutes à 200 °C, il caramélise au moule.",
   summary:
