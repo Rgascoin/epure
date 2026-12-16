@@ -160,7 +160,7 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [x] `caramel-au-beurre-sale` · **Caramel au beurre salé** · chandeleur · sucre cuit : sécurité
 - [ ] `sauce-hollandaise` · **Sauce hollandaise** · printemps, paques · asperges, poissons, œufs ; dérivées : mousseline, maltaise
 - [ ] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
-- [ ] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
+- [x] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
 - [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
 - [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
 - [ ] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble

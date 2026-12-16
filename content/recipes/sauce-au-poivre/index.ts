@@ -256,11 +256,11 @@ export default defineRecipe({
     fiber: 0.9,
     sodium: 250,
   },
-  annotations: { hero: "le poivre grillé avant la crème", detail: "la sauce sur le côté, pas dessus" },
+  annotations: { hero: "le poivre grillé avant la crème", detail: "le steak frites, version bistrot" },
   images: {
     heroAlt:
       "Filet de bœuf grillé posé sur une sauce au poivre, avec gratin dauphinois et haricots verts dans une assiette blanche",
-    detailAlt: "Steak nappé de sauce au poivre servi avec des frites dorées dans une assiette blanche",
+    detailAlt: "Steak nappé de sauce au poivre servi avec des frites dorées dans une assiette jaune pâle",
     credits: {
       hero: {
         photographer: "HarshLight",
