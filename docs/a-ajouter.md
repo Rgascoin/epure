@@ -163,7 +163,7 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [x] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
 - [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
 - [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
-- [ ] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble
+- [x] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble
 - [ ] `sauce-au-chocolat` · **Sauce au chocolat** · · profiteroles, poires, crêpes
 - [ ] `coulis-de-fruits-rouges` · **Coulis de fruits rouges** · ete · panna cotta, cheesecake
 - [ ] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
