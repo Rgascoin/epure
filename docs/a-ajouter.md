@@ -159,7 +159,7 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [x] `sauce-bearnaise` · **Sauce béarnaise** · barbecue, fete-des-peres · émulsion chaude
 - [x] `caramel-au-beurre-sale` · **Caramel au beurre salé** · chandeleur · sucre cuit : sécurité
 - [ ] `sauce-hollandaise` · **Sauce hollandaise** · printemps, paques · asperges, poissons, œufs ; dérivées : mousseline, maltaise
-- [ ] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
+- [x] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
 - [x] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
 - [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
 - [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
@@ -247,3 +247,4 @@ Cocher à la main une fois la photo changée (`pnpm recipes:photos`, puis `pnpm 
 - [ ] `pintade-aux-marrons` · le détail montre un marron ; la principale reste une pintade aux légumes, sans marrons
 - [x] `mendiants` · remplacée : mendiants au chocolat noir
 - [ ] `roses-des-sables` · photo de détail petite (1024 px) et un peu floue
+- [ ] `beurre-blanc` · photo de détail : sauce peu visible, chemise de serveur en arrière-plan

@@ -241,7 +241,7 @@ export default defineRecipe({
     heroAlt:
       "Filets de bar dorés nappés de beurre blanc crémeux, avec des pommes de terre grenaille et une rondelle de citron",
     detailAlt:
-      "Pavé de saumon servi sur un beurre blanc pâle, avec des haricots verts et du riz dans une assiette blanche",
+      "Pavé de poisson à la peau grillée sur un beurre blanc pâle, avec des haricots verts et du riz dans une assiette blanche",
     credits: {
       hero: {
         photographer: "Lamerie",
