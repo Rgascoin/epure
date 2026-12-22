@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import {
   collectionBySlug,
   collectionPath,
-  MIN_RECIPES_FOR_PAGE,
+  hasPage,
   publishedCollections,
   recipesInCollection,
 } from "@/lib/collections";
@@ -53,7 +53,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   const collection = collectionBySlug(slug);
   if (!collection) notFound();
   const all = recipesInCollection(collection);
-  if (all.length < MIN_RECIPES_FOR_PAGE) notFound();
+  if (!hasPage(collection)) notFound();
   const list = all;
   const path = collectionPath(collection);
   const fastest = Math.min(...list.map((r) => r.totalMinutes));
@@ -92,7 +92,8 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="intro-fade text-eyebrow text-fg-3" style={{ "--d": "60ms" } as CSSProperties}>
-              Collection · mise en avant {collection.period}
+              Collection · {collection.permanent ? "" : "mise en avant "}
+              {collection.period}
             </p>
             <h1 className="mt-5 text-display text-balance">
               {collection.title.split(" ").map((word, i, words) => (

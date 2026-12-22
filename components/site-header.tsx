@@ -106,7 +106,7 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
       >
         Aller au contenu
       </a>
-      <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-3 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
+      <div className="container-page grid h-[var(--header-h)] grid-cols-[1fr_auto] items-center gap-1 sm:gap-6 md:grid-cols-[1fr_auto_1fr]">
         <Link
           href="/"
           className="group flex items-center gap-2.5 justify-self-start text-fg"

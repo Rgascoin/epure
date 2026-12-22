@@ -1,10 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import type { Route } from "next";
 import clsx from "clsx";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { CardData } from "@/lib/wine/card";
+import { fr } from "@/lib/format";
+import { familyPathOf, type CardData } from "@/lib/wine/card";
+import { family } from "@/lib/wine/families";
 import { Search } from "../icons";
+import type { ToolMention } from "./pairing-tool";
 
 const plain = (s: string) =>
   s
@@ -16,10 +21,13 @@ const plain = (s: string) =>
 /** The dishes, as a row of round plates one slides, with a filter. */
 export function DishStrip({
   dishes,
+  mentions,
   value,
   onChange,
 }: {
   dishes: CardData[];
+  /** Every recipe that names a wine: the search answers for them too, with what the recipe says. */
+  mentions: ToolMention[];
   value: string;
   onChange: (slug: string) => void;
 }) {
@@ -29,6 +37,11 @@ export function DishStrip({
     () => dishes.filter((d) => plain(`${d.title} ${d.phrase}`).includes(plain(query.trim()))),
     [dishes, query],
   );
+
+  const words = plain(query.trim());
+  const told = words
+    ? mentions.filter((m) => plain(m.title).includes(words) && !dishes.some((d) => d.slug === m.slug)).slice(0, 4)
+    : [];
 
   // Keep the chosen plate in view when a link or the address chose it.
   useEffect(() => {
@@ -89,12 +102,34 @@ export function DishStrip({
             </button>
           );
         })}
-        {!shown.length && (
-          <p className="py-6 text-[1rem] text-fg-2">
-            Ce plat n’y est pas encore. L’accordeur connaît {dishes.length} plats.
-          </p>
+        {!shown.length && !told.length && (
+          <p className="py-6 text-[1rem] text-fg-2">Aucune recette du carnet ne porte ce nom avec un conseil de vin.</p>
         )}
       </div>
+      {told.length > 0 && (
+        <ul className="mt-3 grid gap-3 md:grid-cols-2" aria-label="Ce qu’en dit la recette">
+          {told.map((m) => (
+            <li key={m.slug} className="rounded-[14px] border-[1.5px] border-line-strong p-4">
+              <p className="font-semibold">{m.title}</p>
+              <p className="mt-1 text-[1rem] leading-relaxed text-fg-2">{fr(m.said)}</p>
+              <p className="mt-2 flex flex-wrap gap-x-5">
+                <Link
+                  href={familyPathOf(m.families[0])}
+                  className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+                >
+                  Pourquoi {family(m.families[0]).phrase}
+                </Link>
+                <Link
+                  href={`/recettes/${m.slug}` as Route}
+                  className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+                >
+                  La recette
+                </Link>
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

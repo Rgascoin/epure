@@ -96,6 +96,8 @@ export interface Mention {
   title: string;
   wines: string[];
   families: FamilySlug[];
+  /** The advice of the recipe, as written. */
+  said: string;
 }
 export const mentions = (): Mention[] =>
   recipes
@@ -105,5 +107,6 @@ export const mentions = (): Mention[] =>
       title: r.title,
       wines: winesIn(r.pairing ?? "").map((x) => x.name),
       families: familiesIn(r.pairing ?? ""),
+      said: r.pairing ?? "",
     }))
     .filter((m) => m.families.length > 0);

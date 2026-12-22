@@ -2,7 +2,8 @@ import type { Metadata, Route } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
-import { categoryOf, categoryPath, getNeighbours, getRecipe, recipes, relatedRecipes } from "@/lib/recipes";
+import { categoryOf, categoryPath, getNeighbours, getRecipe, recipes } from "@/lib/recipes";
+import { relatedRecipes } from "@/lib/related";
 import { collectionPath, collectionsOf } from "@/lib/collections";
 import { absoluteUrl, PRODUCTION_URL } from "@/lib/site";
 import { formatDuration, plural } from "@/lib/format";
@@ -82,7 +83,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
       .map((s, i) => ({ title: s.title, number: i + 1, minutes: s.timer?.minutes })),
   };
   const { next } = getNeighbours(recipe.slug);
-  const related = relatedRecipes(recipe.slug, 3);
+  const related = relatedRecipes(recipe.slug);
   const category = categoryOf(recipe);
   const path = `/recettes/${recipe.slug}`;
   const t = recipe.theme;

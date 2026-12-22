@@ -35,6 +35,10 @@ export interface Collection {
   match?: (r: Recipe) => boolean;
   /** Highlight window for a given year, inclusive. May start the year before. */
   window: (year: number) => [Day, Day];
+  /** A question people ask all year: linked from the list of recipes whatever the date. */
+  permanent?: boolean;
+  /** Opens its page from this many recipes on (MIN_RECIPES_FOR_PAGE by default). */
+  min?: number;
   /** Higher wins when several collections are in season. */
   priority: number;
   /** Slugs to show first (the dishes that best carry the occasion). */
@@ -194,11 +198,13 @@ export const collections: Collection[] = [
   {
     slug: "galette-des-rois",
     title: "Galette des rois",
+    // The two great versions are the whole subject: the page opens with them.
+    min: 2,
     seoTitle: "Galette des rois maison : frangipane et feuilletage",
     description:
-      "La galette des rois maison pour l’Épiphanie : frangipane, dorure, rayures et cuisson, avec les repères pour un feuilletage qui monte bien droit.",
+      "La galette des rois maison pour l’Épiphanie, feuilletée à la frangipane ou briochée aux fruits confits, avec les repères de dorure et de cuisson.",
     headline: "C’est le mois de la galette.",
-    lede: "Frangipane, fève et feuilletage : de quoi tirer les rois tout le mois de janvier.",
+    lede: "Feuilletée à la frangipane ou briochée comme dans le Midi : de quoi tirer les rois tout le mois de janvier.",
     period: "tout le mois de janvier",
     tags: ["epiphanie"],
     window: (y) => [day(y, 1, 2), day(y, 1, 31)],
@@ -336,17 +342,34 @@ export const collections: Collection[] = [
     priority: 85,
   },
   {
-    slug: "rentree",
-    title: "Plats rapides de la rentrée",
+    slug: "plats-rapides",
+    title: "Plats prêts en 45 minutes",
+    permanent: true,
     seoTitle: "Plats rapides du soir, prêts en 45 minutes",
     description:
-      "Des plats complets prêts en 45 minutes ou moins, pour les soirs de semaine de la rentrée, avec les quantités exactes et les gestes qui vont vite.",
+      "Des plats complets prêts en 45 minutes ou moins, pour les soirs de semaine : les quantités exactes, les minuteurs et les gestes qui font gagner du temps.",
     headline: "C’est la rentrée.",
     lede: "Des plats complets en 45 minutes ou moins, pour les soirs de semaine.",
-    period: "de fin août à fin septembre",
+    period: "toute l’année",
     match: (r) => r.category === "Plat" && r.totalMinutes <= 45,
     window: (y) => [day(y, 8, 25), day(y, 9, 30)],
     priority: 60,
+  },
+  {
+    // Opens by itself once there is enough to choose from.
+    slug: "plats-vegetariens",
+    title: "Plats végétariens",
+    permanent: true,
+    min: 15,
+    seoTitle: "Plats végétariens qui font un vrai repas",
+    description:
+      "Des plats complets sans viande ni poisson, pour un soir de semaine ou pour recevoir : au gramme près, avec ce qui les rend nourrissants.",
+    headline: "Un mois sans viande, ou presque.",
+    lede: "Des plats complets sans viande ni poisson.",
+    period: "toute l’année",
+    match: (r) => r.category === "Plat" && Boolean(r.diet?.some((d) => d === "vegetarian" || d === "vegan")),
+    window: (y) => [day(y, 1, 10), day(y, 1, 31)],
+    priority: 30,
   },
   {
     slug: "printemps",
@@ -428,9 +451,9 @@ export function recipesInCollection(c: Collection): Recipe[] {
     );
 }
 
-/** Collections that have a page (enough recipes). */
-export const publishedCollections = (): Collection[] =>
-  collections.filter((c) => recipesInCollection(c).length >= MIN_RECIPES_FOR_PAGE);
+/** Does it have a page (enough recipes)? */
+export const hasPage = (c: Collection) => recipesInCollection(c).length >= (c.min ?? MIN_RECIPES_FOR_PAGE);
+export const publishedCollections = (): Collection[] => collections.filter(hasPage);
 
 /** Collections of a recipe that have a page, most specific first. */
 export function collectionsOf(recipe: Recipe): Collection[] {
