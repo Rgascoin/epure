@@ -4,7 +4,11 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { fishGuidePath, fishGuides, gesturesForRecipe } from "@/lib/fish/guide";
 import { fishPlate } from "@/lib/fish/plate";
+import { createBody } from "@/lib/fish/body";
+import { filletPiece, filletPinBones, filletShape, filletSkin, slanted } from "@/lib/fish/fillet";
 import { bar } from "@/lib/fish/species/bar";
+import { cabillaud } from "@/lib/fish/species/cabillaud";
+import { saumon } from "@/lib/fish/species/saumon";
 import { recipes } from "@/lib/recipes";
 import { absoluteUrl, shownTitle } from "@/lib/site";
 import { timerFaq } from "@/lib/timer-faq";
@@ -116,13 +120,57 @@ describe("le minuteur", () => {
   });
 });
 
-describe("le dessin du bar", () => {
+const species = { bar, saumon, cabillaud };
+
+describe.each(Object.values(species).map((sp) => [sp.slug, sp] as const))("le dessin du %s", (_, sp) => {
   it("ne contient que des tracés valides", () => {
-    const plate = fishPlate(bar);
-    for (const d of [plate.body, ...plate.fins, ...plate.marks, ...plate.cuts]) {
-      expect(d.startsWith("M")).toBe(true);
-      expect(d).not.toMatch(/NaN|undefined|Infinity/);
+    for (const marked of ["fillet", "portions", "slices"] as const) {
+      const plate = fishPlate(sp, marked);
+      expect(plate.cuts.length).toBeGreaterThan(0);
+      for (const d of [plate.body, ...plate.fins, ...plate.marks, ...plate.cuts]) {
+        expect(d.startsWith("M")).toBe(true);
+        expect(d).not.toMatch(/NaN|undefined|Infinity/);
+      }
+      expect(plate.width).toBeGreaterThan(plate.height);
     }
-    expect(plate.width).toBeGreaterThan(plate.height);
+  });
+
+  it("donne un filet fermé, posé sur la planche", () => {
+    const shape = filletShape(createBody(sp));
+    const pieces = [
+      filletPiece(shape, { from: () => 0, to: () => 1 }),
+      filletPiece(shape, { from: slanted(shape, 0.6, 2), to: slanted(shape, 0.65, 2), floor: 0.2 }),
+      filletSkin(shape, { from: () => 0, to: () => 1 }),
+    ];
+    for (const { geometry, contour } of pieces) {
+      const at = Array.from(geometry.getAttribute("position").array);
+      expect(at.every(Number.isFinite)).toBe(true);
+      expect(Array.from(geometry.getAttribute("normal").array).every(Number.isFinite)).toBe(true);
+      expect(Math.min(...at.filter((_, i) => i % 3 === 1))).toBeGreaterThan(-0.002);
+      expect(contour.flat(2).every(Number.isFinite)).toBe(true);
+    }
+  });
+});
+
+describe("les arêtes laissées dans le filet", () => {
+  it("sont une trentaine chez le saumon, 11 à 17 chez le cabillaud", () => {
+    const count = (sp: (typeof species)["bar"]) => filletPinBones(filletShape(createBody(sp))).tips.length;
+    expect(count(saumon)).toBeGreaterThanOrEqual(26);
+    expect(count(saumon)).toBeLessThanOrEqual(31);
+    expect(count(cabillaud)).toBeGreaterThanOrEqual(11);
+    expect(count(cabillaud)).toBeLessThanOrEqual(17);
+  });
+});
+
+describe("chaque guide", () => {
+  it("nomme son poisson comme la fiche de l’espèce", () => {
+    for (const g of fishGuides) {
+      expect(species[g.species.slug].latin).toBe(g.species.latin);
+      expect(species[g.species.slug].name).toBe(g.species.name);
+    }
+  });
+  it("a des notes distinctes à chaque étape", () => {
+    for (const g of fishGuides)
+      for (const s of g.steps) expect(new Set(s.notes.map((n) => n.id)).size, s.title).toBe(s.notes.length);
   });
 });

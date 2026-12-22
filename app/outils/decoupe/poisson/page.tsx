@@ -50,6 +50,14 @@ const GLOSSARY: Array<[string, string]> = [
   ],
   ["Désarêter", "Retirer une à une, à la pince, les arêtes restées dans le filet."],
   ["Lever la peau", "Glisser la lame à plat entre la chair et la peau pour les séparer."],
+  [
+    "Pavé",
+    "Morceau épais taillé en travers du filet, le plus souvent au milieu, là où la hauteur est régulière. Avec ou sans peau.",
+  ],
+  [
+    "Effeuiller",
+    "Séparer à la main les feuillets d’un poisson cuit, comme le cabillaud ou la morue, en retirant les arêtes au passage.",
+  ],
   ["Fumet", "Bouillon court tiré des arêtes, des têtes et des parures, base des sauces de poisson."],
 ];
 

@@ -1,86 +1,63 @@
 import {
   BackSide,
-  BufferGeometry,
   CanvasTexture,
-  CircleGeometry,
-  Color,
-  DoubleSide,
-  ExtrudeGeometry,
   Group,
-  Matrix4,
   Mesh,
   MeshBasicMaterial,
+  type BufferGeometry,
   type Object3D,
-  PerspectiveCamera,
   PlaneGeometry,
-  Scene,
-  ShaderMaterial,
-  Shape,
-  ShapeGeometry,
-  Vector2,
+  type ShaderMaterial,
   Vector3,
-  WebGLRenderer,
 } from "three";
-import { Line2 } from "three/addons/lines/Line2.js";
-import { LineGeometry } from "three/addons/lines/LineGeometry.js";
-import { LineMaterial } from "three/addons/lines/LineMaterial.js";
-import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
-import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
-import { createBody, type Body, type Side, type Species, type Vec3 } from "./body";
+import type { Line2 } from "three/addons/lines/Line2.js";
+import type { LineMaterial } from "three/addons/lines/LineMaterial.js";
+import type { LineSegments2 } from "three/addons/lines/LineSegments2.js";
+import type { Side, Vec3 } from "./body";
 import {
   backCutPath,
-  caudalFin,
   cutFace,
   edgeFace,
   fleshContour,
   headCutPath,
   medianFace,
-  medianFin,
-  pairedFin,
-  segments,
-  skeleton,
-  skinCircle,
   skinLine,
   skinPatch,
   trimPath,
-  type Fin,
 } from "./build";
-import type { Note } from "./guide";
-import { createPalette, fleshMaterial, outlineMaterial, skinMaterial } from "./materials";
+import type { Anchor } from "./guide";
+import { fleshMaterial, outlineMaterial, skinMaterial } from "./materials";
+import {
+  type BasePose,
+  type Fadable,
+  type Grip,
+  Part,
+  PlateStage,
+  SIDES,
+  type StageOptions,
+  along,
+  carry,
+  clamp,
+  dir,
+  easeInOut,
+  phase,
+  v3,
+} from "./plate-stage";
 
 /**
- * The 3D plate of a « geste »: a fish laid on a board, a knife, pliers, and
- * one pose per step of the guide. The fish is made of three pieces a cook
+ * The plate of « Lever les filets »: a whole fish laid on a board, and one
+ * pose per step of the guide. The fish is made of three pieces a cook
  * separates (the carcass and the two fillets); each fillet can in turn lose
- * its ventral edge, its pin bones and its skin. The plate renders on demand
- * (no idle loop) and reports where the handwritten notes go, so that they
- * stay crisp HTML.
+ * its ventral edge, its pin bones and its skin.
  */
 
-export interface NotePoint {
-  id: string;
-  x: number;
-  y: number;
-}
-
-export interface StageOptions {
-  species: Species;
-  /** Background of the plate, the site's accent, and whether the plate is the dark one. */
-  palette: { paper: string; accent: string; dark: boolean };
-  /** Notes of each step, pinned on the fish. */
-  notes: Note[][];
-  reducedMotion: boolean;
-  onNotes: (points: NotePoint[]) => void;
-}
-
-interface Pose {
+interface Pose extends BasePose {
   /** Rotation of the fish about its length: −π/2 shows a flank back up, +π/2 lays it back towards the cook. */
   roll: number;
   /** Turned over for the second fillet: π puts the head on the right, the back still towards the cook. */
   turn: number;
   /** Fins still on (1) or trimmed, ébarbées (0). */
   fins: number;
-  board: number;
   /** First fillet in place (0) or lifted and turned flesh up (1); `second` is the same for the other one. */
   fillet: number;
   second: number;
@@ -98,148 +75,19 @@ interface Pose {
   /** Parer: the cut along the ventral edge, then the edge leaving (1) and gone (2). */
   trimCut: number;
   trim: number;
-  /** Share of the pin bones pulled out, and whether the pliers hold one. */
+  /** Share of the pin bones pulled out. */
   pins: number;
-  grip: number;
   /** Lever la peau: the blade travels up to 0.8, then the flesh leaves its skin. */
   peel: number;
-  /** In hand: the knife (0) or the pliers (1). */
-  tool: number;
-  tip: Vector3;
-  handle: Vector3;
-  edge: Vector3;
-  target: Vector3;
-  azimuth: number;
-  polar: number;
-  /** Width and height of the scene that must fit in view. */
-  width: number;
-  height: number;
-}
-
-const NUMBERS = [
-  "roll",
-  "turn",
-  "fins",
-  "board",
-  "fillet",
-  "second",
-  "cutHead",
-  "cutBack",
-  "cutHead2",
-  "cutBack2",
-  "park",
-  "carcass",
-  "first",
-  "focus",
-  "trimCut",
-  "trim",
-  "pins",
-  "grip",
-  "peel",
-  "tool",
-  "azimuth",
-  "polar",
-  "width",
-  "height",
-] as const satisfies ReadonlyArray<keyof Pose>;
-
-interface StepScene {
-  start: Pose;
-  /** `linear` gestures run several phases one after the other and ease each of them on their own. */
-  gesture?: { duration: number; linear?: boolean; apply: (pose: Pose, t: number) => void };
-}
-
-interface Motion {
-  from: Pose;
-  to: Pose;
-  t0: number;
-  duration: number;
-  gesture: boolean;
 }
 
 const BOARD_Y = -0.074;
-const BLADE = 0.42;
-const PLIERS = 0.26;
 /** The ventral edge that is trimmed off a fillet starts here, between back (0) and belly (1). */
 const SPLIT = 0.8;
 /** How far the first fillet is set aside, and the second one brought to the middle. */
 const PARK = 0.6;
 const FOCUS = 0.29;
-const SIDES = [1, -1] as const;
-
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
-/** Progress of one phase of a gesture, eased. */
-const phase = (t: number, a: number, b: number) => easeInOut(clamp((t - a) / (b - a), 0, 1));
-const v3 = (p: Vec3) => new Vector3(p[0], p[1], p[2]);
-const dir = (x: number, y: number, z: number) => new Vector3(x, y, z).normalize();
 const lift = (roll: number) => 0.06 * Math.cos(roll) ** 2;
-
-function clonePose(p: Pose): Pose {
-  return {
-    ...p,
-    tip: p.tip.clone(),
-    handle: p.handle.clone(),
-    edge: p.edge.clone(),
-    target: p.target.clone(),
-  };
-}
-
-function mixPose(a: Pose, b: Pose, t: number, out: Pose) {
-  for (const k of NUMBERS) out[k] = a[k] + (b[k] - a[k]) * t;
-  out.tip.lerpVectors(a.tip, b.tip, t);
-  out.handle.lerpVectors(a.handle, b.handle, t).normalize();
-  out.edge.lerpVectors(a.edge, b.edge, t).normalize();
-  out.target.lerpVectors(a.target, b.target, t);
-}
-
-function along(path: Vector3[], t: number, out: Vector3) {
-  const f = clamp(t, 0, 1) * (path.length - 1);
-  const i = Math.min(path.length - 2, Math.floor(f));
-  return out.lerpVectors(path[i], path[i + 1], f - i);
-}
-
-/** How a tool is held: where its tip is, where its handle points, where its cutting edge faces. */
-interface Grip {
-  tip: Vector3;
-  handle: Vector3;
-  edge: Vector3;
-}
-
-/** Carries the tool from one grip to another, lifting it off the board on the way. */
-function carry(pose: Pose, from: Grip, to: Grip, k: number, rise = 0.07) {
-  pose.tip.lerpVectors(from.tip, to.tip, k);
-  pose.tip.y += rise * Math.sin(Math.PI * k);
-  pose.handle.lerpVectors(from.handle, to.handle, k).normalize();
-  pose.edge.lerpVectors(from.edge, to.edge, k).normalize();
-}
-
-type Fadable = ShaderMaterial | MeshBasicMaterial | LineMaterial;
-
-/** A piece of the scene that can fade as a whole, and turn to tracing paper for « Voir les arêtes ». */
-class Part {
-  readonly group = new Group();
-  private readonly entries: Array<{ material: Fadable; base: number; ghost: number }> = [];
-
-  /** `ghost` is how much of the material fades when the bones are shown. */
-  add<T extends Fadable>(material: T, ghost = 0, base = 1): T {
-    this.entries.push({ material, base, ghost });
-    return material;
-  }
-
-  apply(alpha: number, xray: number) {
-    this.group.visible = alpha > 0.01;
-    for (const { material, base, ghost } of this.entries) {
-      const opacity = base * (1 - ghost * xray) * alpha;
-      if (material instanceof LineMaterial || material instanceof MeshBasicMaterial) {
-        material.opacity = opacity;
-      } else {
-        material.uniforms.uOpacity.value = opacity;
-        material.transparent = opacity < 0.999;
-      }
-    }
-  }
-}
 
 /** One fillet: its skin and flesh, its ventral edge, its pin bones, and the rig that turns it over. */
 interface Fillet {
@@ -254,98 +102,38 @@ interface Fillet {
   meatFree: Group;
   fleshOn: ShaderMaterial;
   fleshFree: ShaderMaterial;
+  sliceFree: ShaderMaterial;
   pins: LineSegments2[];
   /** The contour of the flesh, shown once it has left its skin. */
   contour: LineSegments2;
   trimLine: Line2;
 }
 
-export class FishStage {
-  private readonly renderer: WebGLRenderer;
-  private readonly scene = new Scene();
-  private readonly camera = new PerspectiveCamera(24, 1, 0.05, 30);
-  private readonly body: Body;
+export class FishStage extends PlateStage<Pose> {
   private readonly carcass = new Part();
   private readonly fins = new Part();
   private readonly first: Fillet;
   private readonly second: Fillet;
-  private readonly knife = new Group();
-  private readonly pliers = new Group();
-  private readonly pulled: LineSegments2;
-  private readonly resize: ResizeObserver;
-  private readonly disposables: Array<{ dispose: () => void }> = [];
-
-  private readonly outlines: ShaderMaterial[] = [];
-  /** Inks that show through the flesh when « Voir les arêtes » is on. */
-  private readonly boneInks: LineMaterial[] = [];
   private readonly cutInks: Record<Side, LineMaterial>;
   private readonly cutLines: Record<Side, { head: Line2; back: Line2 }>;
   private readonly trimInk: LineMaterial;
-  private readonly boardFill: MeshBasicMaterial;
-  private readonly boardInk: LineMaterial;
   private readonly shadow: MeshBasicMaterial;
-  private readonly boardGroup = new Group();
   private readonly hinge: number;
   /** Where the flesh of a fillet starts and ends along the fish, for the blade that lifts the skin. */
   private readonly span: [number, number];
 
-  private readonly steps: StepScene[];
-  private pose: Pose;
-  private motion: Motion | null = null;
-  private step = 0;
-  private xray = 0;
-  private xrayTarget = 0;
-  private user = { azimuth: 0, polar: 0, zoom: 1 };
-  private raf = 0;
-  private last = 0;
-  private size = new Vector2(1, 1);
-  private pointers = new Map<number, { x: number; y: number; type: string }>();
-  private pinch = 0;
-  private disposed = false;
-
-  constructor(
-    private readonly canvas: HTMLCanvasElement,
-    private readonly host: HTMLElement,
-    private readonly options: StageOptions,
-  ) {
-    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
-    this.renderer.setClearColor(0x000000, 0);
-    this.body = createBody(options.species);
-    const body = this.body;
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions) {
+    super(canvas, host, options, { size: [0.9, 0.56, 0.05], at: [0, BOARD_Y, -0.08] });
+    const { body, palette } = this;
     const sp = options.species;
-    const palette = createPalette(options.palette);
     const { headCut, tail } = sp.fillet;
     this.hinge = body.bottom(0.4);
     this.span = [body.x(headCut(0)), body.x(tail)];
 
-    /* ------------------------------ helpers ------------------------------ */
-    const ink = (linewidth: number, color = palette.ink) =>
-      this.keep(new LineMaterial({ color, linewidth, transparent: true, depthWrite: false }));
-    const fill = (color: string, opacity = 1) =>
-      this.keep(
-        new MeshBasicMaterial({ color, side: DoubleSide, transparent: true, opacity, depthWrite: opacity === 1 }),
-      );
-    const mesh = (geometry: BufferGeometry, material: Mesh["material"], parent: Object3D, order = 0) => {
-      this.keep(geometry);
-      const m = new Mesh(geometry, material);
-      m.renderOrder = order;
-      parent.add(m);
-      return m;
-    };
-    const strokes = (lines: Vec3[][], material: LineMaterial, parent: Object3D, order = 2) => {
-      const geometry = this.keep(new LineSegmentsGeometry().setPositions(segments(lines)));
-      const line = new LineSegments2(geometry, material);
-      line.renderOrder = order;
-      parent.add(line);
-      return line;
-    };
-    const path = (points: Vec3[], material: LineMaterial, parent: Object3D) => {
-      const geometry = this.keep(new LineGeometry().setPositions(points.flat()));
-      const line = new Line2(geometry, material);
-      line.renderOrder = 7;
-      parent.add(line);
-      return line;
-    };
+    const ink = this.ink.bind(this);
+    const mesh = this.mesh.bind(this);
+    const strokes = this.strokes.bind(this);
+    const path = this.path.bind(this);
 
     const cavity: [number, number, number, number] = [body.x(sp.cavity.x), sp.cavity.y, sp.cavity.rx, sp.cavity.ry];
     const flesh = (part: Part, shade = 0) =>
@@ -384,58 +172,9 @@ export class FishStage {
     // The flesh left on the bones, in the median plane.
     mesh(medianFace(body, { from: headCut, to: () => tail, nu: 48, ns: 14, facing: 1 }), ck.flesh, fish, -2);
 
-    /* ------------------------- drawing on the head ------------------------ */
-    const skinInk = carcass.add(ink(1.5), 0.55);
-    const head: Vec3[][] = [];
-    const fine: Vec3[][] = [];
-    for (const side of SIDES) {
-      head.push(skinLine(body, sp.head.opercle, side), skinLine(body, sp.head.mouth, side, 12));
-      head.push(skinCircle(body, sp.head.eye.u, sp.head.eye.y, sp.head.eye.r, side));
-      fine.push(skinLine(body, sp.head.preopercle, side, 14));
-      // The eye: a golden iris, the pupil and a glint, as small discs laid on the skin.
-      const th = body.theta(side, body.sAt(sp.head.eye.u, sp.head.eye.y));
-      const out = v3(body.normal(sp.head.eye.u, th));
-      const disc = (radius: number, color: string, off: number, du = 0, dy = 0) => {
-        const centre = v3(body.onSkin(sp.head.eye.u + du, sp.head.eye.y + dy, side, off));
-        const m = mesh(new CircleGeometry(radius, 24), carcass.add(fill(color)), fish);
-        m.position.copy(centre);
-        m.lookAt(centre.clone().add(out));
-      };
-      const r = sp.head.eye.r;
-      disc(r, palette.iris, 0.002);
-      disc(r * 0.55, palette.ink, 0.003, -0.002);
-      disc(r * 0.17, "#ffffff", 0.004, -0.006, r * 0.3);
-    }
-    strokes(head, skinInk, fish);
-    strokes(fine, ck.fine, fish);
-
-    /* -------------------------------- fins -------------------------------- */
-    const finRay = `#${new Color(palette.fin).lerp(new Color(palette.ink), 0.62).getHexString()}`;
-    const addFin = (fin: Fin, part: Part, fillMaterial: MeshBasicMaterial, inkMaterial: LineMaterial) => {
-      mesh(fin.geometry, fillMaterial, part.group, 1);
-      strokes([fin.outline, ...fin.rays], inkMaterial, part.group);
-    };
-    const finFill = this.fins.add(fill(palette.fin, 0.9), 0.7, 0.9);
-    const finInk = this.fins.add(ink(1, finRay), 0.45);
-    for (const fin of [...sp.fins.dorsal, sp.fins.anal]) addFin(medianFin(body, fin), this.fins, finFill, finInk);
-    for (const side of SIDES) {
-      addFin(pairedFin(body, sp.fins.pectoral, side), this.fins, finFill, finInk);
-      addFin(pairedFin(body, sp.fins.pelvic, side), this.fins, finFill, finInk);
-    }
-    fish.add(this.fins.group);
-    addFin(caudalFin(body), carcass, carcass.add(fill(palette.fin, 0.9), 0.7, 0.9), carcass.add(ink(1, finRay)));
-
-    /* -------------------------------- bones ------------------------------- */
-    const bones = skeleton(body);
-    const boneThick = carcass.add(ink(3.4));
-    const boneThin = carcass.add(ink(1.5));
-    this.boneInks.push(boneThick, boneThin);
-    // Drawn on both sides of the median plane: the carcass is looked at from each flank in turn.
-    for (const side of SIDES) {
-      const flank = (lines: Vec3[][]) => lines.map((l) => l.map((q): Vec3 => [q[0], q[1], -side * q[2]]));
-      strokes(flank(bones.spine), boneThick, fish, 6);
-      strokes(flank([...bones.bones, bones.cavity]), boneThin, fish, 6);
-    }
+    this.drawHead(carcass, ck.fine);
+    this.drawFins(carcass, this.fins);
+    const bones = this.drawBones(carcass);
 
     /* ------------------------------ cut lines ----------------------------- */
     const headPaths: Record<Side, Vec3[]> = { 1: headCutPath(body, 1), [-1]: headCutPath(body, -1) };
@@ -457,6 +196,7 @@ export class FishStage {
       const part = new Part();
       const k = kit(part);
       const fleshFree = flesh(part);
+      const sliceFree = flesh(part, 0.1);
       const edgeFlesh = flesh(part);
       const inner = part.add(
         this.keep(
@@ -495,7 +235,8 @@ export class FishStage {
       // Trimming leaves a slice along the belly: the thickness of the fillet, and of the edge taken off.
       const edge = this.keep(edgeFace(body, { ...whole, at: SPLIT, nu: 48, z: face.z }));
       meatOn.add(new Mesh(meat, k.flesh), new Mesh(edge, k.flesh));
-      meatFree.add(new Mesh(meat, fleshFree), new Mesh(edge, fleshFree));
+      meatFree.add(new Mesh(meat, fleshFree), new Mesh(edge, sliceFree));
+      mesh(cutFace(body, { side, at: headCut, ns: 16, facing: 1, band: back }), sliceFree, meatFree, -2);
       strip.add(new Mesh(edge, k.slice));
       mesh(medianFace(body, { ...face, ns: 4, band: belly }), edgeFlesh, strip, -2);
       mesh(cutFace(body, { side, at: headCut, ns: 16, facing: 1, band: back }), k.slice, meatOn, -2);
@@ -504,7 +245,10 @@ export class FishStage {
       mesh(cutFace(body, { side, at: () => tail, ns: 4, facing: -1, band: belly }), k.slice, strip, -2);
       for (const group of [meatOn, meatFree, strip]) {
         group.traverse((o) => {
-          if (o instanceof Mesh && (o.material === k.flesh || o.material === fleshFree || o.material === k.slice))
+          if (
+            o instanceof Mesh &&
+            (o.material === k.flesh || o.material === fleshFree || o.material === sliceFree || o.material === k.slice)
+          )
             o.renderOrder = -2;
         });
       }
@@ -528,6 +272,7 @@ export class FishStage {
         meatFree,
         fleshOn: k.flesh,
         fleshFree,
+        sliceFree,
         pins: [strokes(pins.bones, pinInk, main, 6), strokes(pins.dots, dotInk, main, 6)],
         contour,
         trimLine: path(trimPath(body, side, SPLIT), this.trimInk, main),
@@ -537,29 +282,10 @@ export class FishStage {
     this.second = buildFillet(1);
     // Only the second fillet is skinned on the plate: the first one keeps its flesh in one piece.
     this.first.fleshFree.uniforms.uClip.value.set(1e3, -1);
+    this.first.sliceFree.uniforms.uClip.value.set(1e3, -1);
     this.scene.add(fish, this.first.part.group, this.second.part.group);
 
-    /* --------------------------- board and shadow ------------------------- */
-    const plank = new Shape();
-    const [bw, bd, br] = [0.9, 0.56, 0.05];
-    plank.moveTo(-bw + br, -bd);
-    plank.lineTo(bw - br, -bd);
-    plank.quadraticCurveTo(bw, -bd, bw, -bd + br);
-    plank.lineTo(bw, bd - br);
-    plank.quadraticCurveTo(bw, bd, bw - br, bd);
-    plank.lineTo(-bw + br, bd);
-    plank.quadraticCurveTo(-bw, bd, -bw, bd - br);
-    plank.lineTo(-bw, -bd + br);
-    plank.quadraticCurveTo(-bw, -bd, -bw + br, -bd);
-    this.boardFill = fill(palette.board);
-    this.boardInk = ink(2.2, palette.boardRim);
-    mesh(new ShapeGeometry(plank, 6), this.boardFill, this.boardGroup, -5);
-    const rim = plank.getPoints(6).map((p): Vec3 => [p.x, p.y, 0]);
-    strokes([[...rim, rim[0]]], this.boardInk, this.boardGroup, -4);
-    this.boardGroup.rotation.x = -Math.PI / 2;
-    this.boardGroup.position.set(0, BOARD_Y, -0.08);
-    this.scene.add(this.boardGroup);
-
+    /* ------------------------------- shadow ------------------------------- */
     const blot = document.createElement("canvas");
     blot.width = blot.height = 128;
     const ctx = blot.getContext("2d");
@@ -577,107 +303,6 @@ export class FishStage {
     const shadow = mesh(new PlaneGeometry(1.32, 0.46), this.shadow, this.scene, -3);
     shadow.rotation.x = -Math.PI / 2;
     shadow.position.set(0.02, BOARD_Y + 0.0015, 0);
-
-    /* -------------------------------- knife ------------------------------- */
-    // Couteau filet de sole: the origin is the tip, +x runs to the handle, −y is the cutting edge.
-    const blade: Array<[number, number]> = [
-      [0, 0],
-      [0.1, 0.0125],
-      [BLADE, 0.017],
-      [BLADE, -0.014],
-      [0.26, -0.0125],
-      [0.09, -0.007],
-    ];
-    // A little thickness, so that the blade still reads when it is seen from its back.
-    const thick = 0.0036;
-    const toolInk = ink(1.5);
-    const steel = mesh(
-      new ExtrudeGeometry(new Shape(blade.map((p) => new Vector2(p[0], p[1]))), { depth: thick, bevelEnabled: false }),
-      fill(palette.steel),
-      this.knife,
-    );
-    steel.position.z = -thick / 2;
-    strokes(
-      [thick / 2 + 0.0004, -thick / 2 - 0.0004].flatMap((z): Vec3[][] => [
-        [...blade, blade[0]].map((p): Vec3 => [p[0], p[1], z]),
-        [
-          [0.05, -0.0015, z],
-          [0.26, -0.0065, z],
-          [BLADE, -0.008, z],
-        ],
-      ]),
-      toolInk,
-      this.knife,
-      9,
-    );
-    const grip = new Shape();
-    const [g0, g1, gy, gr] = [BLADE, BLADE + 0.27, 0.02, 0.012];
-    grip.moveTo(g0, -gy + 0.004);
-    grip.lineTo(g1 - gr, -gy);
-    grip.quadraticCurveTo(g1, -gy, g1, -gy + gr);
-    grip.lineTo(g1, gy - gr);
-    grip.quadraticCurveTo(g1, gy, g1 - gr, gy);
-    grip.lineTo(g0, gy - 0.002);
-    grip.closePath();
-    const handle = mesh(
-      new ExtrudeGeometry(grip, { depth: 0.02, bevelEnabled: false }),
-      fill(palette.grip),
-      this.knife,
-    );
-    handle.position.z = -0.01;
-    for (const x of [BLADE + 0.07, BLADE + 0.19]) {
-      for (const z of [0.0104, -0.0104]) {
-        const rivet = mesh(new CircleGeometry(0.0048, 14), fill(palette.rivet), this.knife);
-        rivet.position.set(x, 0, z);
-      }
-    }
-
-    /* ------------------------------- pliers ------------------------------- */
-    // Pince à désarêter: two flat jaws that meet at the tip (the origin) and are joined at the back.
-    const P = PLIERS;
-    const jaws: Array<[number, number]> = [
-      [0, 0.003],
-      [P, 0.017],
-      [P + 0.028, 0.012],
-      [P + 0.036, 0],
-      [P + 0.028, -0.012],
-      [P, -0.017],
-      [0, -0.003],
-      [0, -0.0012],
-      [P - 0.01, -0.0105],
-      [P + 0.008, 0],
-      [P - 0.01, 0.0105],
-      [0, 0.0012],
-    ];
-    const wide = 0.014;
-    const tongs = mesh(
-      new ExtrudeGeometry(new Shape(jaws.map((p) => new Vector2(p[0], p[1]))), { depth: wide, bevelEnabled: false }),
-      fill(palette.steel),
-      this.pliers,
-    );
-    tongs.position.z = -wide / 2;
-    strokes(
-      [wide / 2 + 0.0004, -wide / 2 - 0.0004].map((z) => [...jaws, jaws[0]].map((p): Vec3 => [p[0], p[1], z])),
-      toolInk,
-      this.pliers,
-      9,
-    );
-    // The bone the pliers have just pulled out.
-    this.pulled = strokes(
-      [
-        [
-          [0.006, 0, 0],
-          [-0.03, 0, 0],
-        ],
-      ],
-      ink(1.6),
-      this.pliers,
-      9,
-    );
-    for (const tool of [this.knife, this.pliers]) {
-      tool.traverse((o) => (o.renderOrder = Math.max(o.renderOrder, 8)));
-      this.scene.add(tool);
-    }
 
     /* -------------------------------- steps ------------------------------- */
     const rest: Grip = {
@@ -962,157 +587,8 @@ export class FishStage {
         },
       },
     ];
-    this.pose = this.finalPose(0);
-
-    /* ------------------------------- wiring ------------------------------- */
-    this.resize = new ResizeObserver(() => this.fit());
-    this.resize.observe(host);
-    canvas.addEventListener("pointerdown", this.onPointerDown);
-    canvas.addEventListener("pointermove", this.onPointerMove);
-    canvas.addEventListener("pointerup", this.onPointerUp);
-    canvas.addEventListener("pointercancel", this.onPointerUp);
-    canvas.addEventListener("wheel", this.onWheel, { passive: false });
-    canvas.addEventListener("dblclick", this.recenter);
-    this.fit();
+    this.start();
   }
-
-  /* ------------------------------ public API ------------------------------ */
-
-  setStep(index: number, immediate = false) {
-    const i = clamp(index, 0, this.steps.length - 1);
-    this.step = i;
-    if (immediate || this.options.reducedMotion) {
-      this.motion = null;
-      this.user = { azimuth: 0, polar: 0, zoom: 1 };
-      this.pose = this.finalPose(i);
-    } else {
-      const to = clonePose(this.steps[i].start);
-      const from = this.foldUser();
-      const flips = Math.abs(to.roll - from.roll) > 0.1 || Math.abs(to.turn - from.turn) > 0.1;
-      this.motion = { from, to, t0: performance.now(), duration: flips ? 1500 : 950, gesture: false };
-    }
-    this.request();
-  }
-
-  /** Plays the gesture of the current step again. */
-  replay() {
-    const scene = this.steps[this.step];
-    if (!scene.gesture || this.options.reducedMotion) return;
-    this.motion = {
-      from: this.foldUser(),
-      to: clonePose(scene.start),
-      t0: performance.now(),
-      duration: 450,
-      gesture: false,
-    };
-    this.request();
-  }
-
-  /** « Voir les arêtes »: skin and flesh turn to tracing paper, bones show through. */
-  setXray(on: boolean) {
-    this.xrayTarget = on ? 1 : 0;
-    if (this.options.reducedMotion) this.xray = this.xrayTarget;
-    this.request();
-  }
-
-  /** Draws again, for instance once the notes exist in the page and need their positions. */
-  refresh() {
-    this.request();
-  }
-
-  recenter = () => {
-    this.user = { azimuth: 0, polar: 0, zoom: 1 };
-    this.request();
-  };
-
-  dispose() {
-    this.disposed = true;
-    cancelAnimationFrame(this.raf);
-    this.resize.disconnect();
-    const c = this.canvas;
-    c.removeEventListener("pointerdown", this.onPointerDown);
-    c.removeEventListener("pointermove", this.onPointerMove);
-    c.removeEventListener("pointerup", this.onPointerUp);
-    c.removeEventListener("pointercancel", this.onPointerUp);
-    c.removeEventListener("wheel", this.onWheel);
-    c.removeEventListener("dblclick", this.recenter);
-    for (const d of this.disposables) d.dispose();
-    this.renderer.dispose();
-  }
-
-  /* -------------------------------- motion -------------------------------- */
-
-  private keep<T extends { dispose: () => void }>(resource: T): T {
-    this.disposables.push(resource);
-    return resource;
-  }
-
-  private finalPose(i: number): Pose {
-    const pose = clonePose(this.steps[i].start);
-    this.steps[i].gesture?.apply(pose, 1);
-    return pose;
-  }
-
-  /** The current pose with the visitor's own orbit folded in, so a transition starts from what is on screen. */
-  private foldUser(): Pose {
-    const from = clonePose(this.pose);
-    from.azimuth += this.user.azimuth;
-    from.polar = clamp(from.polar + this.user.polar, 0.06, 1.4);
-    from.width /= this.user.zoom;
-    from.height /= this.user.zoom;
-    this.user = { azimuth: 0, polar: 0, zoom: 1 };
-    return from;
-  }
-
-  private request() {
-    if (!this.raf && !this.disposed) this.raf = requestAnimationFrame(this.frame);
-  }
-
-  private frame = (now: number) => {
-    this.raf = 0;
-    const dt = Math.min(0.05, (now - (this.last || now)) / 1000);
-    this.last = now;
-    let busy = false;
-
-    const m = this.motion;
-    if (m) {
-      const t = clamp((now - m.t0) / m.duration, 0, 1);
-      const scene = this.steps[this.step];
-      if (m.gesture) {
-        mixPose(m.from, m.from, 0, this.pose);
-        scene.gesture?.apply(this.pose, scene.gesture.linear ? t : easeInOut(t));
-      } else {
-        mixPose(m.from, m.to, easeInOut(t), this.pose);
-      }
-      if (t >= 1) {
-        this.motion =
-          !m.gesture && scene.gesture
-            ? {
-                from: clonePose(scene.start),
-                to: scene.start,
-                t0: now,
-                duration: scene.gesture.duration,
-                gesture: true,
-              }
-            : null;
-      }
-      busy = true;
-    }
-
-    if (Math.abs(this.xray - this.xrayTarget) > 0.002) {
-      this.xray += (this.xrayTarget - this.xray) * Math.min(1, dt * 7);
-      busy = true;
-    } else {
-      this.xray = this.xrayTarget;
-    }
-
-    this.draw();
-    if (busy || this.pointers.size) {
-      this.request();
-    } else {
-      this.last = 0;
-    }
-  };
 
   /** Puts every piece where a pose says: the fish, its two fillets, what has been cut off them. */
   private place(p: Pose) {
@@ -1149,6 +625,7 @@ export class FishStage {
     const threshold = this.span[1] + 0.02 - travel * (this.span[1] - this.span[0] + 0.06);
     s.fleshOn.uniforms.uClip.value.set(threshold, 1);
     s.fleshFree.uniforms.uClip.value.set(threshold, -1);
+    s.sliceFree.uniforms.uClip.value.set(threshold, -1);
     const away = 0.3 * easeInOut(clamp((p.peel - 0.8) / 0.2, 0, 1));
     // Freed flesh rides a little higher and further, so that the skin shows along its edge.
     const freed = clamp(p.peel / 0.06, 0, 1);
@@ -1158,37 +635,27 @@ export class FishStage {
     this.first.contour.visible = false;
   }
 
-  private draw() {
-    const p = this.pose;
-    const x = this.xray;
+  protected turnsOver(from: Pose, to: Pose) {
+    return Math.abs(to.roll - from.roll) > 0.1 || Math.abs(to.turn - from.turn) > 0.1;
+  }
+
+  protected arrange(p: Pose, x: number) {
     this.place(p);
 
     // Presence of each piece, and « Voir les arêtes ».
+    this.paleBones = x * (1 - clamp(Math.max(p.fillet, p.second) * 3, 0, 1));
     this.carcass.apply(p.carcass, x);
     this.fins.apply(p.carcass * p.fins, x);
     this.first.part.apply(p.first, x);
     this.second.part.apply(1, x);
     this.shadow.opacity = p.carcass;
-    const through = x > 0.5;
-    for (const material of this.boneInks) material.depthTest = !through;
-
-    this.boardGroup.visible = p.board > 0.01;
-    this.boardFill.opacity = p.board;
-    this.boardInk.opacity = p.board;
-
-    // Cut lines are drawn as far as the blade has gone, and leave once the piece is off.
-    const drawn = (line: Line2, progress: number, gone: number) => {
-      const total = line.geometry.attributes.instanceStart.count;
-      line.geometry.instanceCount = Math.round(total * clamp(progress, 0, 1));
-      line.visible = progress > 0.001 && gone < 0.3;
-    };
-    drawn(this.cutLines[-1].head, p.cutHead, p.fillet);
-    drawn(this.cutLines[-1].back, p.cutBack, p.fillet);
-    drawn(this.cutLines[1].head, p.cutHead2, p.second);
-    drawn(this.cutLines[1].back, p.cutBack2, p.second);
+    this.drawn(this.cutLines[-1].head, p.cutHead, p.fillet);
+    this.drawn(this.cutLines[-1].back, p.cutBack, p.fillet);
+    this.drawn(this.cutLines[1].head, p.cutHead2, p.second);
+    this.drawn(this.cutLines[1].back, p.cutBack2, p.second);
     this.cutInks[-1].opacity = (1 - clamp(p.fillet / 0.25, 0, 1)) * p.carcass;
     this.cutInks[1].opacity = (1 - clamp(p.second / 0.25, 0, 1)) * p.carcass;
-    drawn(this.second.trimLine, p.trimCut, p.trim);
+    this.drawn(this.second.trimLine, p.trimCut, p.trim);
     this.first.trimLine.visible = false;
     this.trimInk.opacity = 1 - clamp(p.trim / 0.25, 0, 1);
 
@@ -1199,136 +666,28 @@ export class FishStage {
       line.geometry.instanceCount = left;
       line.visible = left > 0;
     }
-
-    // The tool in hand: x from the tip to the handle, −y along the cutting edge.
-    const ax = p.handle;
-    const ay = TMP_A.copy(p.edge).multiplyScalar(-1);
-    ay.addScaledVector(ax, -ay.dot(ax)).normalize();
-    const az = TMP_B.crossVectors(ax, ay);
-    TMP_M.makeBasis(ax, ay, az);
-    for (const [tool, size] of [
-      [this.knife, clamp(1 - 2 * p.tool, 0, 1)],
-      [this.pliers, clamp(2 * p.tool - 1, 0, 1)],
-    ] as const) {
-      tool.visible = size > 0.01;
-      tool.scale.setScalar(Math.max(size, 0.001));
-      tool.quaternion.setFromRotationMatrix(TMP_M);
-      tool.position.copy(p.tip);
-    }
-    this.pulled.visible = p.grip > 0.5;
-
-    // Camera: fit the width, and the height on narrow screens.
-    const aspect = this.size.x / this.size.y;
-    const tanV = Math.tan((this.camera.fov * Math.PI) / 360);
-    const zoom = this.user.zoom;
-    const distance = Math.max(p.width / zoom / 2 / (tanV * aspect), p.height / zoom / 2 / tanV);
-    const polar = clamp(p.polar + this.user.polar, 0.06, 1.4);
-    const azimuth = p.azimuth + this.user.azimuth;
-    this.camera.position.set(
-      p.target.x + distance * Math.sin(polar) * Math.sin(azimuth),
-      p.target.y + distance * Math.cos(polar),
-      p.target.z + distance * Math.sin(polar) * Math.cos(azimuth),
-    );
-    this.camera.lookAt(p.target);
-
-    this.renderer.render(this.scene, this.camera);
-    this.reportNotes();
   }
 
-  private reportNotes() {
+  protected locate(a: Exclude<Anchor, { on: "knife" }>, v: Vector3) {
     const p = this.pose;
     // The flank that faces up.
     const up: Side = p.roll < 0 || p.turn > Math.PI / 2 ? 1 : -1;
-    const points: NotePoint[] = [];
-    for (const note of this.options.notes[this.step] ?? []) {
-      const a = note.anchor;
-      const v = TMP_A;
-      if (a.on === "skin") {
-        v.set(...this.body.onSkin(a.u, a.y, a.side ?? up, 0.002));
-        this.carcass.group.localToWorld(v);
-      } else if (a.on === "median") {
-        v.set(this.body.x(a.u), a.y, up * 0.002);
-        this.carcass.group.localToWorld(v);
-      } else if (a.on === "fillet") {
-        const fillet = a.second ? this.second : this.first;
-        // On the flesh side by default; `skin` is the inner side of the skin, under the flesh.
-        const z = a.part === "skin" ? fillet.side * 0.5 * this.body.width(a.u) : -fillet.side * 0.002;
-        v.set(this.body.x(a.u), a.y, z);
-        const group = a.part === "strip" ? fillet.strip : a.part === "meat" ? fillet.meatFree : fillet.frame;
-        group.localToWorld(v);
-      } else {
-        const pliers = p.tool > 0.5;
-        v.set(a.t * (pliers ? PLIERS : BLADE), 0, 0);
-        (pliers ? this.pliers : this.knife).localToWorld(v);
-      }
-      v.project(this.camera);
-      points.push({ id: note.id, x: (v.x * 0.5 + 0.5) * this.size.x, y: (-v.y * 0.5 + 0.5) * this.size.y });
+    if (a.on === "skin") {
+      v.set(...this.body.onSkin(a.u, a.y, a.side ?? up, 0.002));
+      this.carcass.group.localToWorld(v);
+    } else if (a.on === "median") {
+      v.set(this.body.x(a.u), a.y, up * 0.002);
+      this.carcass.group.localToWorld(v);
+    } else if (a.on === "fillet") {
+      const fillet = a.second ? this.second : this.first;
+      // On the flesh side by default; `skin` is the inner side of the skin, under the flesh.
+      const z = a.part === "skin" ? fillet.side * 0.5 * this.body.width(a.u) : -fillet.side * 0.002;
+      v.set(this.body.x(a.u), a.y, z);
+      const group = a.part === "strip" ? fillet.strip : a.part === "meat" ? fillet.meatFree : fillet.frame;
+      group.localToWorld(v);
     }
-    this.options.onNotes(points);
   }
-
-  private fit() {
-    const w = Math.max(1, this.host.clientWidth);
-    const h = Math.max(1, this.host.clientHeight);
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    this.size.set(w, h);
-    this.renderer.setPixelRatio(ratio);
-    this.renderer.setSize(w, h, false);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
-    for (const outline of this.outlines) {
-      outline.uniforms.uResolution.value.set(w * ratio, h * ratio);
-      outline.uniforms.uThickness.value = 1.5 * ratio;
-    }
-    // Draw now: a resized canvas is cleared, and waiting for the next frame would flash.
-    if (!this.disposed) this.draw();
-  }
-
-  /* ------------------------------- pointers ------------------------------- */
-
-  private onPointerDown = (e: PointerEvent) => {
-    this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
-    this.canvas.setPointerCapture(e.pointerId);
-    this.pinch = 0;
-    this.request();
-  };
-
-  private onPointerMove = (e: PointerEvent) => {
-    const prev = this.pointers.get(e.pointerId);
-    if (!prev) return;
-    const dx = e.clientX - prev.x;
-    const dy = e.clientY - prev.y;
-    prev.x = e.clientX;
-    prev.y = e.clientY;
-    if (this.pointers.size >= 2) {
-      const [a, b] = [...this.pointers.values()];
-      const span = Math.hypot(a.x - b.x, a.y - b.y);
-      if (this.pinch) this.user.zoom = clamp((this.user.zoom * span) / this.pinch, 0.7, 3);
-      this.pinch = span;
-    } else {
-      this.user.azimuth -= dx * 0.006;
-      // On a touch screen, a vertical drag scrolls the page (touch-action: pan-y).
-      if (prev.type !== "touch") this.user.polar -= dy * 0.005;
-    }
-    this.request();
-  };
-
-  private onPointerUp = (e: PointerEvent) => {
-    this.pointers.delete(e.pointerId);
-    this.pinch = 0;
-  };
-
-  private onWheel = (e: WheelEvent) => {
-    // Only a pinch on a trackpad (or Ctrl + wheel) zooms: a plain wheel keeps scrolling the page.
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    this.user.zoom = clamp(this.user.zoom * Math.exp(-e.deltaY * 0.01), 0.7, 3);
-    this.request();
-  };
 }
 
-const TMP_A = new Vector3();
-const TMP_B = new Vector3();
 const TMP_C = new Vector3();
 const TMP_D = new Vector3();
-const TMP_M = new Matrix4();

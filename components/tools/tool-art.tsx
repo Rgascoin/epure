@@ -1,5 +1,8 @@
-import { fishPlate } from "@/lib/fish/plate";
+import type { PlateName, SpeciesSlug } from "@/lib/fish/guide";
+import { fishPlate, type FishPlate, type PlateCuts } from "@/lib/fish/plate";
 import { bar } from "@/lib/fish/species/bar";
+import { cabillaud } from "@/lib/fish/species/cabillaud";
+import { saumon } from "@/lib/fish/species/saumon";
 import type { Tool } from "@/lib/tools";
 
 /*
@@ -18,9 +21,22 @@ interface ArtProps {
   height?: number;
 }
 
-const plate = fishPlate(bar);
+const species = { bar, saumon, cabillaud };
+const marked: Record<PlateName, PlateCuts> = {
+  filets: "fillet",
+  "filet-de-saumon": "portions",
+  gravlax: "slices",
+  "filet-de-cabillaud": "portions",
+};
+const drawn = new Map<string, FishPlate>();
+function plateOf(slug: SpeciesSlug, name: PlateName): FishPlate {
+  const key = `${slug}:${name}`;
+  const plate = drawn.get(key) ?? fishPlate(species[slug], marked[name]);
+  drawn.set(key, plate);
+  return plate;
+}
 
-/** A bar in profile, with the two cuts of a fillet marked in the accent colour. */
+/** The fish of a guide in profile (a bar by default), with the cuts of its gesture in the accent colour. */
 export function FishArt({
   className,
   ink = "currentColor",
@@ -28,7 +44,9 @@ export function FishArt({
   paper = "none",
   width,
   height,
-}: ArtProps) {
+  of,
+}: ArtProps & { of?: { species: SpeciesSlug; plate: PlateName } }) {
+  const plate = plateOf(of?.species ?? "bar", of?.plate ?? "filets");
   return (
     <svg
       viewBox={plate.viewBox}

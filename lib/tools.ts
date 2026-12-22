@@ -57,14 +57,14 @@ export const tools: Tool[] = [
     name: "Découpe",
     hook: "Le geste en 3D, étape par étape.",
     pitch:
-      "Les gestes de découpe montrés en trois dimensions, à commencer par le poisson : on le tourne du doigt, et le couteau montre où inciser, lever, parer, désarêter.",
+      "Les gestes de découpe montrés en trois dimensions, à commencer par le poisson : lever les filets d’un bar, préparer un filet de saumon ou de cabillaud, trancher un gravlax.",
     seoTitle: "Gestes de découpe en 3D : le poisson, pas à pas",
     description:
-      "Les gestes de découpe montrés en 3D, étape par étape, à commencer par le poisson : lever des filets, parer, désarêter, retirer la peau. Gratuit et sans publicité.",
+      "Les gestes de découpe en 3D, étape par étape, sur un bar, un saumon et un cabillaud : lever des filets, désarêter, lever la peau, trancher. Gratuit, sans publicité.",
     keywords: ["gestes de découpe", "découper un poisson", "lever des filets de poisson", "techniques de découpe"],
     cta: "Voir les gestes",
     datePublished: "2026-12-09",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-22",
   },
   {
     slug: "minuteur",
@@ -144,16 +144,19 @@ export const cutCategories: CutCategory[] = [
     hook: "Les gestes du poissonnier.",
     seoTitle: "Découper un poisson : les gestes en 3D, pas à pas",
     description:
-      "Lever des filets, parer, désarêter, retirer la peau : les gestes du poissonnier montrés sur un poisson en 3D, étape par étape, avec le lexique et les bons outils.",
+      "Bar, saumon, cabillaud : lever des filets, désarêter, lever la peau, tailler des pavés, trancher un gravlax. Les gestes du poissonnier en 3D, étape par étape.",
     keywords: [
       "découper un poisson",
       "lever des filets de poisson",
       "désarêter un filet",
       "retirer la peau d’un filet",
       "lever les filets d’un bar",
+      "préparer un filet de saumon",
+      "trancher un gravlax",
+      "enlever les arêtes du cabillaud",
     ],
     datePublished: "2026-12-09",
-    dateModified: "2026-12-09",
+    dateModified: "2026-12-22",
   },
 ];
 

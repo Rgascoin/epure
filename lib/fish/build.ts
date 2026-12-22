@@ -251,7 +251,7 @@ export function medianFin(body: Body, fin: MedianFin): Fin {
   return {
     geometry: shapeOf(polygon),
     outline: outline.map((p) => [p[0], p[1], 0] as Vec3),
-    rays: bases.map((b, k) => [
+    rays: (fin.adipose ? [] : bases).map((b, k) => [
       [b[0], b[1], 0],
       [tips[k][0], tips[k][1], 0],
     ]),
@@ -412,7 +412,8 @@ export function skeleton(body: Body): Skeleton {
     }
   }
   // Fin supports (ptérygophores) under each ray of the median fins.
-  for (const fin of [...sp.fins.dorsal, sp.fins.anal]) {
+  for (const fin of [...sp.fins.dorsal, ...sp.fins.anal]) {
+    if (fin.adipose) continue;
     const dir = fin.edge === "dorsal" ? 1 : -1;
     const n = fin.rays.length;
     for (let k = 0; k < n; k++) {

@@ -11,6 +11,15 @@ export const bar: Species = {
   slug: "bar",
   name: "Bar",
   latin: "Dicentrarchus labrax",
+  look: {
+    light: { flesh: "#f4c6b3", back: "#3f7386", flank: "#d3e0e4", sheen: "#eec28f", fin: "#8fafba" },
+    dark: { flesh: "#f3c3ae", back: "#4f8496", flank: "#cfdde1", sheen: "#f0c79a", fin: "#86a7b3" },
+    belly: "#fbf6ea",
+    iris: "#e8b248",
+    inner: "#dbe5e8",
+    seam: "#e9a78f",
+    darkFlesh: "#b98672",
+  },
   x0: 0.59,
   top: [
     [0, 0.004],
@@ -80,13 +89,15 @@ export const bar: Species = {
         lean: 0.55,
       },
     ],
-    anal: {
-      from: 0.635,
-      to: 0.775,
-      edge: "ventral",
-      rays: [0.03, 0.05, 0.066, 0.068, 0.063, 0.057, 0.05, 0.043, 0.036, 0.03],
-      lean: 0.55,
-    },
+    anal: [
+      {
+        from: 0.635,
+        to: 0.775,
+        edge: "ventral",
+        rays: [0.03, 0.05, 0.066, 0.068, 0.063, 0.057, 0.05, 0.043, 0.036, 0.03],
+        lean: 0.55,
+      },
+    ],
     caudal: { length: 0.185, spread: 0.118, fork: 0.06 },
     pectoral: { u: 0.262, y: -0.036, length: 0.108, width: 0.05, droop: 0.28, flare: 0.2, rays: 6 },
     pelvic: { u: 0.3, y: -0.112, length: 0.085, width: 0.034, droop: 0.5, flare: 0.12, rays: 4 },

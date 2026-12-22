@@ -24,6 +24,6 @@ export default async function Image({ params }: { params: Promise<{ guide: strin
     title,
     accent,
     facts: [`${guide.steps.length} étapes`, formatDuration(guide.minutes), guide.level],
-    art: <FishArt {...TOOL_OG_ART} width={390} height={141} />,
+    art: <FishArt {...TOOL_OG_ART} of={{ species: guide.species.slug, plate: guide.plate }} width={390} height={150} />,
   });
 }

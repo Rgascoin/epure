@@ -73,6 +73,8 @@ export interface MedianFin {
   lean: number;
   /** Spiny fins have a scalloped membrane between hard rays. */
   spiny?: boolean;
+  /** The adipose fin of the salmon: a flap of flesh, with neither rays nor bones. */
+  adipose?: boolean;
 }
 
 /** A paired fin (pectoral, pelvic), attached to each flank. */
@@ -89,10 +91,38 @@ export interface PairedFin {
   rays: number;
 }
 
+/** Colours that change with the theme of the plate. */
+export interface LookColours {
+  flesh: string;
+  back: string;
+  flank: string;
+  /** Warm glint on the gill cover. */
+  sheen: string;
+  fin: string;
+}
+
+/** The coat of a species (la robe), and its flesh. */
+export interface Look {
+  light: LookColours;
+  dark: LookColours;
+  belly: string;
+  iris: string;
+  /** The inner side of the skin, once the flesh is off. */
+  inner: string;
+  /** Lines between the leaves of flesh, and the darker muscle that runs under the skin. */
+  seam: string;
+  darkFlesh: string;
+  /** What is drawn on the skin: a few round spots above the lateral line, or marbling and speckles. */
+  marks?: { kind: "spots" | "mottle"; colour: string };
+  /** Colour of the lateral line, when it is lighter than the skin. */
+  lateral?: string;
+}
+
 export interface Species {
   slug: string;
   name: string;
   latin: string;
+  look: Look;
   /** Offset that centres the whole fish (tail fin included) on x = 0. */
   x0: number;
   /** Profiles along the standard length, as shares of that length. */
@@ -110,7 +140,7 @@ export interface Species {
   pinBones: { from: number; to: number };
   fins: {
     dorsal: MedianFin[];
-    anal: MedianFin;
+    anal: MedianFin[];
     caudal: { length: number; spread: number; fork: number };
     pectoral: PairedFin;
     pelvic: PairedFin;
@@ -121,6 +151,8 @@ export interface Species {
     mouth: Knots;
     opercle: Knots;
     preopercle: Knots;
+    /** A barbel under the chin (barbillon), as (u, y) pairs in the median plane. */
+    barbel?: Knots;
   };
   lateralLine: Knots;
   /** Where the scales start, and how many columns and rows of them are drawn. */

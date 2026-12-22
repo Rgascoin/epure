@@ -4,7 +4,8 @@ import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import clsx from "clsx";
 import type { GestureGuide, Note } from "@/lib/fish/guide";
-import type { FishStage, NotePoint } from "@/lib/fish/stage";
+import { loadPlate } from "@/lib/fish/load";
+import type { NotePoint, Stage } from "@/lib/fish/plate-stage";
 import { fr } from "@/lib/format";
 import { ArrowLeft, ArrowRight, Play, Reset } from "../icons";
 
@@ -13,8 +14,13 @@ type Status = "loading" | "ready" | "unsupported";
 interface NoteElements {
   box?: HTMLElement | null;
   path?: SVGPathElement | null;
+  /** The same leader, wider and in the colour of the plate: it lifts the note off what it crosses. */
+  halo?: SVGPathElement | null;
   dot?: SVGCircleElement | null;
 }
+
+/** A note about the result of a gesture waits until the gesture is over. */
+const AFTER = "transition-opacity duration-500 group-data-playing/plate:opacity-0 group-data-playing/plate:duration-0";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
@@ -24,7 +30,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
  * beside it; three.js and the model are fetched after the page is shown.
  * The step and the bones view are shareable: ?etape=3&aretes=1.
  */
-export function FishGuide({ guide }: { guide: GestureGuide }) {
+export function FishGuide({ guide, number }: { guide: GestureGuide; number: number }) {
   const total = guide.steps.length;
   const [step, setStep] = useState(0);
   const [bones, setBones] = useState(false);
@@ -37,7 +43,7 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
   /** The step asked for in the address bar, until it is the one shown. */
   const arrival = useRef<number | null>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const stage = useRef<FishStage | null>(null);
+  const stage = useRef<Stage | null>(null);
   const elements = useRef(new Map<string, NoteElements>());
   const current = useRef({ step, bones, notes: guide.steps[0].notes });
 
@@ -48,9 +54,10 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
   };
 
   // The stage says where each anchor is on screen; the notes are laid out here, in HTML.
-  const place = useCallback((points: NotePoint[]) => {
+  const place = useCallback((points: NotePoint[], playing: boolean) => {
     const el = host.current;
     if (!el) return;
+    el.toggleAttribute("data-playing", playing);
     const w = el.clientWidth;
     const h = el.clientHeight;
     const k = clamp(w / 720, 0.5, 1.1);
@@ -111,10 +118,9 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
       const bend = 0.16 * (ex < p.x ? -1 : 1);
       const cx = (p.x + ex) / 2 - (ey - p.y) * bend;
       const cy = (p.y + ey) / 2 + (ex - p.x) * bend;
-      parts.path.setAttribute(
-        "d",
-        `M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-      );
+      const d = `M${p.x.toFixed(1)} ${p.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      parts.path.setAttribute("d", d);
+      parts.halo?.setAttribute("d", d);
       parts.dot.setAttribute("cx", p.x.toFixed(1));
       parts.dot.setAttribute("cy", p.y.toFixed(1));
     }
@@ -124,7 +130,7 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const wanted = Number(query.get("etape"));
-    if (query.get("aretes") === "1") setBones(true);
+    if (query.get("aretes") === "1" && !guide.boneless) setBones(true);
     if (!Number.isInteger(wanted) || wanted < 2 || wanted > total) return;
     arrival.current = wanted - 1;
     setStep(wanted - 1);
@@ -147,21 +153,21 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
     }, 100);
     for (const type of ["wheel", "touchstart", "keydown"]) window.addEventListener(type, stop, { passive: true });
     return stop;
-  }, [total]);
+  }, [total, guide.boneless]);
 
   // The stage: three.js and the fish are loaded here, never on the server.
   useEffect(() => {
     let cancelled = false;
-    let instance: FishStage | null = null;
+    let instance: Stage | null = null;
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
     const onScheme = () => setScheme((n) => n + 1);
     dark.addEventListener("change", onScheme);
-    Promise.all([import("@/lib/fish/stage"), import("@/lib/fish/species/bar")])
-      .then(([{ FishStage }, { bar }]) => {
+    loadPlate(guide.plate, guide.species.slug)
+      .then(([Plate, species]) => {
         if (cancelled || !host.current || !canvas.current) return;
         const css = getComputedStyle(host.current);
-        instance = new FishStage(canvas.current, host.current, {
-          species: bar,
+        instance = new Plate(canvas.current, host.current, {
+          species,
           palette: {
             paper: css.getPropertyValue("--plate").trim() || "#fffdf8",
             accent: css.getPropertyValue("--accent").trim() || "#c6462b",
@@ -283,24 +289,26 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
         <figure className="overflow-hidden rounded-[var(--radius-card)] bg-(--plate) text-fg shadow-[var(--shadow-card)] ring-1 ring-line [--plate:var(--paper-card)] dark:[--plate:var(--bg-elevated)]">
           <figcaption className="flex items-center justify-between gap-3 px-4 pt-3 pb-2">
             <p className="min-w-0 truncate text-eyebrow text-fg-3">
-              <span className="max-sm:hidden">Planche n°&nbsp;1 · </span>
+              <span className="max-sm:hidden">Planche n°&nbsp;{number} · </span>
               {guide.species.name}{" "}
               <span className="serif-accent text-[1.05em] tracking-normal normal-case max-xs:hidden">
                 {guide.species.latin}
               </span>
             </p>
             <div className="flex shrink-0 items-center gap-1.5">
-              <button
-                type="button"
-                aria-pressed={bones}
-                onClick={() => setBones((v) => !v)}
-                className={clsx(
-                  "h-10 rounded-[11px] border-[1.5px] px-3 text-[0.875rem] font-semibold transition-colors",
-                  bones ? "border-fg bg-fg text-bg" : "border-line-strong text-fg hover:border-fg",
-                )}
-              >
-                Voir les arêtes
-              </button>
+              {!guide.boneless && (
+                <button
+                  type="button"
+                  aria-pressed={bones}
+                  onClick={() => setBones((v) => !v)}
+                  className={clsx(
+                    "h-10 rounded-[11px] border-[1.5px] px-3 text-[0.875rem] font-semibold transition-colors",
+                    bones ? "border-fg bg-fg text-bg" : "border-line-strong text-fg hover:border-fg",
+                  )}
+                >
+                  Voir les arêtes
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => stage.current?.replay()}
@@ -320,7 +328,7 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
             </div>
           </figcaption>
 
-          <div ref={host} className="relative aspect-[5/4] select-none sm:aspect-[4/3]">
+          <div ref={host} className="group/plate relative aspect-[5/4] select-none sm:aspect-[4/3]">
             <canvas
               ref={canvas}
               role="img"
@@ -331,15 +339,32 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
               <>
                 <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible text-ink">
                   {active.notes.map((n) => (
-                    <g key={`${step}-${n.id}`} className="intro-fade" style={{ "--d": "700ms" } as CSSProperties}>
-                      <path
-                        ref={register(n.id, "path")}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                      />
-                      <circle ref={register(n.id, "dot")} r="3" fill="currentColor" />
+                    <g key={`${step}-${n.id}`} className={clsx(n.after && AFTER)}>
+                      <g className="intro-fade" style={{ "--d": "700ms" } as CSSProperties}>
+                        <path
+                          ref={register(n.id, "halo")}
+                          fill="none"
+                          stroke="var(--plate)"
+                          strokeOpacity="0.75"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          ref={register(n.id, "path")}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          ref={register(n.id, "dot")}
+                          r="3.6"
+                          fill="currentColor"
+                          stroke="var(--plate)"
+                          strokeWidth="1.6"
+                          paintOrder="stroke"
+                        />
+                      </g>
                     </g>
                   ))}
                 </svg>
@@ -348,7 +373,10 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
                     key={`${step}-${n.id}`}
                     ref={register(n.id, "box")}
                     aria-hidden
-                    className="pointer-events-none absolute top-0 left-0 w-max max-w-[46%] will-change-transform"
+                    className={clsx(
+                      "pointer-events-none absolute top-0 left-0 w-max max-w-[46%] will-change-transform",
+                      n.after && AFTER,
+                    )}
                   >
                     <p
                       className="intro-fade hand text-[clamp(1.05rem,2.6vw,1.45rem)] text-ink [text-shadow:0_0_4px_var(--plate),0_0_4px_var(--plate),0_0_2px_var(--plate)]"
@@ -367,7 +395,7 @@ export function FishGuide({ guide }: { guide: GestureGuide }) {
                   : "La planche en 3D ne peut pas s’afficher sur cet appareil. Les étapes, elles, sont complètes."}
               </p>
             )}
-            <p className="pointer-events-none absolute bottom-2 left-4 hidden font-mono text-[0.6875rem] text-fg-3 sm:block">
+            <p className="pointer-events-none absolute bottom-2 left-4 hidden font-mono text-[0.6875rem] text-fg-3 [text-shadow:0_0_3px_var(--plate),0_0_3px_var(--plate),0_0_2px_var(--plate)] sm:block">
               glissez pour tourner · pincez pour zoomer
             </p>
           </div>
