@@ -4,7 +4,8 @@ import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import clsx from "clsx";
 import type { GestureGuide, Note } from "@/lib/fish/guide";
-import type { FishStage, NotePoint } from "@/lib/fish/stage";
+import type { NotePoint } from "@/lib/fish/plate-stage";
+import type { FishStage } from "@/lib/fish/stage";
 import { fr } from "@/lib/format";
 import { ArrowLeft, ArrowRight, Play, Reset } from "../icons";
 

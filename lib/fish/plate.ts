@@ -103,14 +103,15 @@ export function fishPlate(species: Species): FishPlate {
   const maxX = 1 + caudal.length + 0.03;
   const maxY =
     Math.max(...species.fins.dorsal.flatMap((f) => f.rays)) + Math.max(...species.top.map((k) => k[1])) + 0.02;
-  const minY = Math.min(...species.bottom.map((k) => k[1])) - Math.max(...species.fins.anal.rays) - 0.02;
+  const minY =
+    Math.min(...species.bottom.map((k) => k[1])) - Math.max(...species.fins.anal.flatMap((f) => f.rays)) - 0.02;
 
   return {
     viewBox: `${n(minX)} ${n(-maxY)} ${n(maxX - minX)} ${n(maxY - minY)}`,
     width: n(maxX - minX),
     height: n(maxY - minY),
     body,
-    fins: [...species.fins.dorsal.map(median), median(species.fins.anal), tail, pectoralPath],
+    fins: [...species.fins.dorsal.map(median), ...species.fins.anal.map(median), tail, pectoralPath],
     marks: [line(species.head.opercle), line(species.head.mouth), line(species.lateralLine)],
     eye: { cx: n(species.head.eye.u), cy: n(-species.head.eye.y), r: n(species.head.eye.r) },
     cuts: [smooth(head), smooth(back)],
