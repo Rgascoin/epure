@@ -1,9 +1,12 @@
 import { Group, Vector3 } from "three";
 import { steam, stream } from "../fx";
 import { grid } from "../geometry";
-import { TAU, clamp, easeInOut, easeOut, hold, lerp, smooth, span } from "../math";
+import { TAU, clamp, easeIn, easeInOut, easeOut, hold, lerp, phase, smooth, span } from "../math";
 import { TIN, rising, tin, wedge } from "../props/cake";
-import { bowl, linen } from "../props/cookware";
+import { LOAF, lining, loafPiece, loafTin, risingLoaf } from "../props/loaf";
+import { rack } from "../props/cookware";
+import { knife } from "../props/tools";
+import { BOARD, board, bowl, linen } from "../props/cookware";
 import { jug } from "../props/tools";
 import type { DishScene, ServeScene } from "../script";
 import type { SceneBuilder } from "../types";
@@ -23,9 +26,25 @@ export const fillTin =
     kit.cast(cloth, group, 0);
     const mould = new Group();
     mould.position.y = 0.05;
-    mould.add(tin(kit));
+    const loaf = script.contents.cover === "cake";
+    mould.add(loaf ? loafTin(kit) : tin(kit));
     kit.cast(mould, group, 0.12);
-    const batter = rising(kit, mould, colour);
+    const batter = loaf ? risingLoaf(kit, mould, colour) : rising(kit, mould, colour);
+    const paper = loaf ? lining(kit, mould) : null;
+    if (script.empty)
+      return {
+        group,
+        update(t) {
+          batter(0, 0, 0);
+          paper?.(phase(t, 1, 2.7), t > 0.55);
+        },
+        camera: follow([
+          [0, { target: [0, 0.7, 0], azimuth: -24, elevation: 32, width: 4.4, height: 3.2 }],
+          [end, { target: [0, 0.4, 0], azimuth: 0, elevation: 40, width: 3.9, height: 2.7 }],
+        ]),
+        mood: () => room(ROOM[script.room ?? "rose"]),
+        locate: (_id, out) => void out.set(0.6, LOAF.h + 0.2, LOAF.hd + 0.1),
+      };
     const holder = new Group();
     holder.add(jug(kit, colour));
     kit.cast(holder, group, 0.75, end - 1.35);
@@ -41,6 +60,7 @@ export const fillTin =
       update(t) {
         const full = smooth(span(t, a + 0.2, b + 0.1));
         batter(full, 0, 0, t);
+        paper?.(1);
         const tip = hold(t, a - 0.5, a, b, b + 0.4);
         const around = t * 1.5;
         holder.position.set(
@@ -69,6 +89,7 @@ export const fillTin =
 export const serveCake =
   (script: ServeScene): SceneBuilder =>
   (kit, marks) => {
+    if (script.contents.cover === "cake") return serveLoaf(script)(kit, marks);
     const group = new Group();
     const table = marks.length > 2 ? marks[1] : 0.5;
     const end = marks[marks.length - 1];
@@ -164,5 +185,93 @@ export const serveCake =
       locate(_id, out) {
         out.set(0.4, 0.6, 0.4);
       },
+    };
+  };
+
+/** The loaf cools on its rack, then goes to the board, where the knife takes three slices. */
+const serveLoaf =
+  (script: ServeScene): SceneBuilder =>
+  (kit, marks) => {
+    const group = new Group();
+    const table = marks.length > 2 ? marks[1] : 0.4;
+    const end = marks[marks.length - 1];
+    const colour = script.contents.colour ?? BATTER;
+    const cloth = linen(kit, 4.8, 3.2);
+    cloth.rotation.y = 0.14;
+    kit.cast(cloth, group, 0);
+    const grille = rack(kit);
+    kit.cast(grille, group, 0.05, table - 0.45);
+    const plank = board(kit, 2.3, 1.15);
+    kit.cast(plank, group, table - 0.1);
+
+    // From the right-hand end: the heel, then three slices.
+    const cuts = [0.72, 0.56, 0.4, 0.24];
+    const loaf = new Group();
+    loaf.rotation.y = 0.22;
+    const whole = loafPiece(kit, -1, 1, colour);
+    const rest = loafPiece(kit, -1, cuts[3], colour);
+    const slices = cuts.map((c, i) => {
+      const x = c * LOAF.hw;
+      // Each one tips over on its lower right edge.
+      const x1 = (i === 0 ? 1 : cuts[i - 1]) * LOAF.hw;
+      const hinge = new Group();
+      const piece = loafPiece(kit, c, i === 0 ? 1 : cuts[i - 1], colour);
+      hinge.position.x = x1;
+      piece.position.x = -x1;
+      hinge.add(piece);
+      loaf.add(hinge);
+      return { hinge, x, x1 };
+    });
+    loaf.add(whole, rest);
+    kit.cast(loaf, group, 0.12);
+    const blade = new Group();
+    const chef = knife(kit, 2.2);
+    chef.rotation.y = -Math.PI / 2;
+    blade.add(chef);
+    blade.rotation.y = 0.22;
+    const from = table + 0.75;
+    const each = Math.min(1.15, (end - 1.6 - from) / cuts.length);
+    const holder = new Group();
+    holder.add(blade);
+    kit.cast(holder, group, table + 0.2, from + each * cuts.length + 0.25);
+    const warm = steam(kit, group, [0, 0.85, 0], 2.6, 2, 3);
+    return {
+      group,
+      update(t) {
+        const down = smooth(span(t, table - 0.4, table + 0.15));
+        loaf.position.y = lerp(0.29, BOARD, down) + 0.35 * Math.sin(Math.PI * down);
+        loaf.position.x = -0.35 * down;
+        whole.visible = t < from + each * 0.5;
+        rest.visible = !whole.visible;
+        slices.forEach(({ hinge, x1 }, i) => {
+          hinge.visible = !whole.visible;
+          const k = easeIn(span(t, from + each * (i + 0.55), from + each * (i + 0.95)));
+          hinge.rotation.z = -k * (Math.PI / 2 - 0.16 - 0.1 * i);
+          // They lie on one another, like tiles.
+          hinge.position.x = x1 + k * (0.3 - i * 0.09);
+          hinge.position.y = k * 0.03 * i;
+        });
+        const f = clamp((t - from) / each, 0, cuts.length - 0.001);
+        const i = Math.floor(f);
+        const w = f - i;
+        const next = Math.min(cuts.length - 1, i + 1);
+        const x = lerp(slices[i].x, slices[next].x, smooth(clamp((w - 0.68) / 0.32)));
+        const cut = t < from ? 0 : smooth(clamp(w / 0.5)) * (1 - smooth(clamp((w - 0.55) / 0.2)));
+        const saw = 0.14 * Math.sin(w * 26) * cut;
+        blade.position.set(
+          loaf.position.x + x * Math.cos(0.22) + saw * Math.sin(0.22),
+          BOARD + 0.02 + (1 - cut) * 1.05,
+          -x * Math.sin(0.22) + 0.15 + saw * Math.cos(0.22),
+        );
+        warm(t, 0.6 * smooth(span(t, 0.4, 1.2)) * (1 - span(t, 1.5, table + 0.5)));
+      },
+      camera: follow([
+        [0, { target: [0, 0.55, 0], azimuth: -26, elevation: 26, width: 4.6, height: 3 }],
+        [Math.max(0.6, table), { target: [0, 0.5, 0], azimuth: -4, elevation: 30, width: 4.5, height: 3 }],
+        [from + each * 2, { target: [0.4, 0.5, 0], azimuth: 22, elevation: 30, width: 4.6, height: 2.9 }],
+        [end, { target: [0.35, 0.45, 0], azimuth: 30, elevation: 32, width: 4.4, height: 2.8 }],
+      ]),
+      mood: () => room(ROOM[script.room ?? "sage"]),
+      locate: (_id, out) => void out.set(0.5, 0.9, 0.3),
     };
   };

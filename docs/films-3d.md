@@ -26,25 +26,47 @@ Exemples complets : `content/recipes/tartiflette/film.ts` (plat, four) et `conte
 
 Une scène = un décor (`set`) et ses chapitres. Un chapitre montre une étape (`step` = son titre exact : le numéro et les minutes viennent de la recette) ou porte un `title`.
 
-| `set`                               | Ce qu’on y met                                                                                                  |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `table`                             | `items` : aliments avec leur `label` (« 200 g de lardons ») ; se rangent tout seuls. `dish` : `plat` ou `moule` |
-| `sauteuse`, `casserole`, `saladier` | `holds` : ce qu’il contient au départ (`{ add, done }`, `{ pour, level }`) ; chaque chapitre a ses verbes `do`  |
-| `planche`                           | `food`, et `peel: true` s’il s’épluche                                                                          |
-| `plat`, `moule`, `four`, `service`  | les mêmes `contents` : `under` (morceaux) et `cover` (`gratin`, `reblochon`, `gateau`) ; `prepare`, `beside`    |
+| `set`                               | Ce qu’on y met                                                                                                              |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `table`                             | `items` : aliments avec leur `label` (« 200 g de lardons ») ; se rangent tout seuls. `dish` : `plat` ou `moule`             |
+| `sauteuse`, `casserole`, `saladier` | `holds` : ce qu’il contient au départ (`{ add, done }`, `{ pour, level }`) ; chaque chapitre a ses verbes `do`              |
+| `planche`                           | `food`, et `peel: true` s’il s’épluche, `chop: true` s’il se hache                                                          |
+| `plat`, `moule`, `four`, `service`  | les mêmes `contents` : `under` (morceaux) et `cover` (`gratin`, `reblochon`, `gateau`) ; `prepare`, `beside`                |
+| `bain-marie`                        | comme `saladier`, posé sur une casserole                                                                                    |
+| `frigo`                             | `holds` (saladier, bocal, truffes, roses, saumon), `colour`, `freezer: true` ; le minuteur tourne, en heures au-delà de 3 h |
+
+Les décors à **actes** : chaque chapitre y joue un geste, `act`, et rien d’autre à régler.
+
+| `set`                                                    | `act`                                                                    | Exemple                |
+| -------------------------------------------------------- | ------------------------------------------------------------------------ | ---------------------- |
+| `plaque` (`what` : `truffe`, `rose`)                     | `papier`, `poser`, `rouler`, `enrober`, `servir`                         | truffes-au-chocolat    |
+| `blinis`                                                 | `cuire`, `garnir`                                                        | blinis                 |
+| `volaille` (`bird`, `roast`, `stuffing`), sur la planche | `sortir`, `farcir`, `brider`, `beurrer`, `sonder`, `reposer`, `decouper` | dinde-farcie           |
+| `volaille`, au four (une scène à part)                   | `couvert`, `flanc`, `autre flanc`, `dos`, `dorer`                        | chapon-roti            |
+| `saumon`                                                 | `aretes`, `refermer`, `rincer`, `trancher`                               | saumon-gravlax         |
+| `croque` (`griller` dans une scène à part)               | `beurrer`, `monter`, `griller`, `couper`                                 | croque-monsieur        |
+| `bocal` (`colour`)                                       | `empoter`                                                                | caramel-au-beurre-sale |
 
 **Verbes** (`do`) : ceux d’un même objet vont ensemble, les objets se suivent.
 
-| Verbe                           | Effet                                                         |
-| ------------------------------- | ------------------------------------------------------------- |
-| `add: "lardons*34"`             | des morceaux tombent (nombre facultatif)                      |
-| `pour: "vin blanc", level: 0.9` | on verse ; `level` : hauteur atteinte, de 0 à 1               |
-| `cook: 1`                       | cuisson, de 0 (cru) à 1 (doré) ; lance le minuteur de l’étape |
-| `stir: 1.7`                     | tours de spatule                                              |
-| `reduce: 0.1`                   | le liquide s’évapore ; part qui reste                         |
-| `sprinkle: "poivre"`            | sel, poivre, sucre, persil, farine, cacao                     |
-| `blend: "#f8e6ae"`              | au saladier : fouetté en une pâte lisse de cette couleur      |
-| `poke: true`                    | la pointe du couteau vérifie                                  |
+| Verbe                           | Effet                                                                              |
+| ------------------------------- | ---------------------------------------------------------------------------------- |
+| `add: "lardons*34"`             | des morceaux tombent (nombre facultatif)                                           |
+| `pour: "vin blanc", level: 0.9` | on verse ; `level` : hauteur atteinte, de 0 à 1                                    |
+| `cook: 1`                       | cuisson, de 0 (cru) à 1 (doré) ; lance le minuteur de l’étape                      |
+| `stir: 1.7`                     | tours de spatule                                                                   |
+| `reduce: 0.1`                   | le liquide s’évapore ; part qui reste                                              |
+| `sprinkle: "poivre"`            | sel, poivre, sucre, persil, farine, cacao                                          |
+| `blend: "#f8e6ae"`              | au saladier : une pâte lisse de cette couleur ; en casserole : le liquide la prend |
+| `coat: "#4a2616"`               | au saladier : les morceaux sont enrobés, entiers                                   |
+| `drip: true`                    | avec `pour` : goutte à goutte                                                      |
+| `firm: 0.9`                     | au saladier : le mélange tient les sillons du fouet                                |
+| `rise: true, level: 0.6`        | au saladier : la pâte lève                                                         |
+| `off: true`                     | hors du feu, jusqu’au prochain `cook`                                              |
+| `foam: true`                    | avec `pour`, en casserole : ça monte et ça crache                                  |
+| `poke: true`                    | la pointe du couteau vérifie                                                       |
+
+`tool` change ce qui remue (`fouet`, `spatule`).
 
 `sign` : le signe que c’est prêt (45 caractères). `line` : quoi faire (90 caractères). `notes` : écrites à la main, `on` désigne un aliment. `seconds` : seulement si la durée proposée ne va pas.
 

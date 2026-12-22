@@ -224,10 +224,54 @@ export function linen(kit: Kit, w: number, d: number, stripe = "#b8402a") {
   );
 }
 
+/** A cooling rack, 24 cm deep. Its wires are 0.26 above the table. */
+export function rack(kit: Kit, w = 3.2, d = 1.9) {
+  const g = new Group();
+  const bar = (len: number, r: number, x: number, y: number, z: number, along: "x" | "z") => {
+    const b = kit.mesh(new CylinderGeometry(r, r, len, 10), kit.steel(), g);
+    b.rotation[along === "x" ? "z" : "x"] = Math.PI / 2;
+    b.position.set(x, y, z);
+  };
+  for (let i = 0; i < 17; i++) bar(d, 0.016, -w / 2 + (i * w) / 16, 0.25, 0, "z");
+  for (const z of [-d / 2, 0, d / 2]) bar(w, 0.026, 0, 0.22, z, "x");
+  for (const x of [-w / 2 + 0.2, w / 2 - 0.2])
+    for (const z of [-d / 2 + 0.05, d / 2 - 0.05])
+      kit.mesh(new CylinderGeometry(0.03, 0.03, 0.22, 10), kit.steel(), g).position.set(x, 0.11, z);
+  return g;
+}
+
 /** Three feet of cork under a hot dish. */
 export function trivet(kit: Kit, r = 1.2) {
   const g = new Group();
   const cork = kit.mat("cork", () => ({ color: "#c99a66", roughness: 0.95, bumpMap: kit.grain(30, 3), bumpScale: 2 }));
   kit.mesh(new CylinderGeometry(r, r, 0.09, 64), cork, g).position.y = 0.045;
+  return g;
+}
+
+/** A tin of 500 g, that serves as a weight. */
+export function tin(kit: Kit, r = 0.37, h = 0.8) {
+  const g = new Group();
+  const lid = kit.mesh(new CylinderGeometry(r, r, h, 48), kit.steel(), g);
+  lid.position.y = h / 2;
+  for (const y of [0.02, h]) {
+    const rim = kit.mesh(new TorusGeometry(r, 0.018, 10, 48), kit.steel(), g);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = y;
+  }
+  const label = kit.mat("tin label", () => ({
+    roughness: 0.7,
+    map: kit.painted(512, 160, (c, w, d) => {
+      c.fillStyle = "#b8402a";
+      c.fillRect(0, 0, w, d);
+      c.fillStyle = "#f6efdf";
+      c.fillRect(0, 34, w, 92);
+      c.fillStyle = "#1b1712";
+      c.textAlign = "center";
+      c.font = "italic 54px Georgia, serif";
+      for (const x of [w * 0.25, w * 0.75]) c.fillText("500 g", x, 98);
+    }),
+  }));
+  const band = kit.mesh(new CylinderGeometry(r + 0.006, r + 0.006, h * 0.8, 48, 1, true), label, g);
+  band.position.y = h / 2;
   return g;
 }

@@ -23,7 +23,7 @@ import { pepperMaterial } from "../props/ingredients";
 import { MANNERS, cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { flask } from "../props/wholes";
 import { bottle, jug, knife, mill, spatula, whisk } from "../props/tools";
-import { type Cue, type Pieces, type VesselScene, cuesOf, piecesOf } from "../script";
+import { type Cue, type Pieces, type VesselScene, cuesOf, isBowl, piecesOf } from "../script";
 import type { SceneBuilder, Shot } from "../types";
 import { ROOM, follow, room } from "./common";
 
@@ -55,9 +55,14 @@ const VESSELS: Record<VesselScene["set"], Vessel> = {
     brim: 1.11,
   },
   saladier: { base: 0, floor: 0.08, low: 0.62, high: 1.32, depth: 0.95, brim: 0.72 },
+  // The bowl rests on the rim of the pot.
+  "bain-marie": { base: RING + POT.height - 0.36, floor: 0.08, low: 0.62, high: 1.32, depth: 0.95, brim: 0.72 },
 };
 
 const listOf = (p: Pieces | Pieces[] | undefined) => (p ? (Array.isArray(p) ? p : [p]) : []);
+
+const blendTone = new Color();
+const coatTone = new Color();
 
 /** What falls as powder rather than in pieces. */
 const isPowder = (f: Food) => !f.piece && f.whole === "poudre";
@@ -67,6 +72,9 @@ interface Pile {
   food: Food;
   swarm: Swarm;
   tint: ReturnType<typeof cookTint>;
+  /** Height of its lowest piece; the tint that turns it into a given colour. */
+  low: number;
+  coated: (to: Color) => Color;
   /** When its first piece falls, and how done it is then. */
   from: number;
   done: number;
@@ -78,20 +86,27 @@ export const vessel =
     const { cues } = cuesOf(script);
     const kind = script.set;
     const V = VESSELS[kind];
-    const inBowl = kind === "saladier";
+    const inBowl = isBowl(kind);
+    const stove = kind !== "saladier";
+    const zoom = script.scale ?? 1;
     const group = new Group();
     const end = marks[marks.length - 1];
     const each = <K extends keyof Cue>(k: K) => cues.filter((c) => c[k] !== undefined);
 
     /* ------------------------------ what it is ------------------------------ */
     const ring = new Group();
-    if (inBowl) {
+    if (!stove) {
       const cloth = linen(kit, 3.1, 2.3);
       cloth.rotation.y = 0.3;
       kit.cast(cloth, group, 0);
     } else {
       ring.add(burner(kit));
       kit.cast(ring, group, 0);
+    }
+    if (kind === "bain-marie") {
+      const under = pot(kit);
+      under.position.y = RING;
+      kit.cast(under, group, 0.05);
     }
     const body = new Group();
     body.position.y = V.base;
@@ -113,9 +128,21 @@ export const vessel =
         if (c.to > from) k = lerp(k, Math.max(k, c.cook!), span(t, Math.max(from + 0.5, c.from), c.to - 0.15));
       return k;
     };
+    /** Warmed gently, a liquid does not bubble; from 0.6 on, it boils. */
+    const boil = smooth(span(Math.max(0, ...cooking.map((c) => c.cook!), each("reduce").length ? 1 : 0), 0.4, 0.6));
     const heats = [...cooking, ...each("reduce")];
-    const lit = inBowl ? Infinity : (heats[0]?.from ?? 0.7);
-    const hot = (t: number) => smooth(span(t, lit, lit + 0.9));
+    const lit = stove ? (heats[0]?.from ?? 0.7) : Infinity;
+    /** Off the heat, until something cooks again. */
+    const offs = each("off").map((c) => ({ from: c.from, to: heats.find((h) => h.from > c.from)?.from ?? Infinity }));
+    const hot = (t: number) =>
+      stove
+        ? smooth(span(t, lit, lit + 0.9)) *
+          offs.reduce((k, o) => k * (1 - hold(t, o.from, o.from + 0.6, o.to, o.to + 0.7)), 1)
+        : 0;
+    /** Cream on boiling sugar: it rises at once, then falls back. */
+    const foams = each("foam");
+    const foam = (t: number) =>
+      foams.reduce((m, c) => Math.max(m, hold(t, c.from + 1, c.from + 1.5, c.to - 0.6, c.to + 0.5)), 0);
 
     /* -------------------------------- liquids ------------------------------- */
     const held = (script.holds ?? []).flatMap((h) => ("pour" in h ? [h] : []));
@@ -130,7 +157,7 @@ export const vessel =
       return l;
     };
     const juice = first ? food(first).liquid : undefined;
-    const top = (t: number) => V.floor + 0.02 + V.brim * level(t);
+    const top = (t: number) => V.floor + 0.02 + V.brim * (level(t) + 0.17 * foam(t));
     const liquidMaterial =
       juice &&
       kit.mat(`liquid ${first}`, () => ({
@@ -143,7 +170,9 @@ export const vessel =
         depthWrite: juice.opacity > 0.9,
         envMapIntensity: 1.25,
       }));
-    const surface = !inBowl && liquidMaterial ? pool(kit, body, 1, liquidMaterial, 28) : null;
+    // Clear water in a bowl is a surface like that of a pot; anything else makes a batter.
+    const clear = inBowl && Boolean(held[0] && juice && juice.opacity < 0.9);
+    const surface = (!inBowl || clear) && liquidMaterial ? pool(kit, body, 1, liquidMaterial, 28) : null;
     const boilings =
       surface &&
       bubbles(
@@ -231,9 +260,12 @@ export const vessel =
       }
       if (!f.piece) return;
       const m = MANNERS[f.piece];
+      const raw = new Color(f.raw);
       const rand = seeded(s);
-      const size = f.size ?? 1;
+      const size = (f.size ?? 1) * zoom;
       const deepWater = kind === "casserole" && held.length > 0;
+      // Butter floats on what is in the pot when it falls.
+      const floats = deepWater && name === "beurre";
       const reach = Math.max(0.25, radius(V.floor + heap + 0.1) - (m.margin - 0.12) * Math.min(1.1, size));
       const lie = V.floor + m.lift * size + heap;
       const layers = Math.max(1, n / 2.2);
@@ -245,11 +277,13 @@ export const vessel =
         shape: i % 4,
         at: new Vector3(
           x,
-          deepWater
-            ? i < low
-              ? V.floor + m.lift * size
-              : top(0) - 0.2 * size
-            : lie + m.step * size * Math.floor(i / layers),
+          floats
+            ? top(to + 0.5) + 0.03
+            : deepWater
+              ? i < low
+                ? V.floor + m.lift * size
+                : top(0) - 0.2 * size
+              : lie + m.step * size * Math.floor(i / layers),
           z,
         ),
         turn: tilt(rand, m.lean),
@@ -270,6 +304,10 @@ export const vessel =
           bits,
         ),
         tint: cookTint(f),
+        low: lie,
+        // Pieces are painted with their raw colour: the tint is what brings it to the other one.
+        coated: (to) =>
+          coatTone.setRGB(to.r / Math.max(raw.r, 0.02), to.g / Math.max(raw.g, 0.02), to.b / Math.max(raw.b, 0.02)),
         from,
         done,
       });
@@ -278,18 +316,65 @@ export const vessel =
     for (const c of cues) for (const p of listOf(c.add)) pile(p, c.from, c.to - 0.05, 0);
     for (const c of cues) if (c.sprinkle === "persil") pile("persil*26", c.from, c.to, 0);
 
+    /** In a pot, a powder stands in a heap until it is mixed or dissolved. */
+    const heaps = inBowl
+      ? []
+      : powders.map((p) => {
+          const r = p.r * 1.25;
+          const mesh = kit.mesh(
+            grid(
+              14,
+              40,
+              (u, v) => {
+                const [x, z] = [Math.cos(v * TAU) * u * r, -Math.sin(v * TAU) * u * r];
+                return [x, p.h * 1.5 * Math.exp(-u * u * 3.2) * (1 + 0.16 * (fbm(x * 6 + 2, z * 6) - 0.5)) - 0.03, z];
+              },
+              { wrap: true, flat: true },
+            ),
+            kit.food(`heap #${p.colour.getHexString()}`, {
+              color: `#${p.colour.getHexString()}`,
+              rough: 0.95,
+              relief: 0.8,
+              cells: 40,
+            }),
+            body,
+          );
+          const melt = cues.find((c) => (c.blend || c.cook !== undefined) && c.to > p.from + 1);
+          return (t: number, y: number) => {
+            const k = smooth(span(t, p.from + 0.25, p.from + 1)) * (melt ? 1 - phase(t, melt.from, melt.to - 0.5) : 1);
+            mesh.visible = k > 0.01;
+            mesh.position.set(p.x * 0.4, V.floor, p.z * 0.4);
+            // It stands on the bottom and comes out of the liquid.
+            mesh.scale.set(0.7 + 0.3 * k, Math.max(0.01, k * (1 + (y - V.floor) * 1.6)), 0.7 + 0.3 * k);
+          };
+        });
+
     /* --------------------------------- batter ------------------------------- */
     const blends = each("blend");
-    const batter = inBowl
-      ? batterOf(kit, body, { powders, blends, pours, held, radius, floor: V.floor, brim: V.brim })
-      : null;
+    const coats = each("coat").map((c) => ({ c, colour: new Color(c.coat) }));
+    const batter =
+      inBowl && !clear
+        ? batterOf(kit, body, {
+            powders,
+            blends,
+            pours,
+            rises: each("rise"),
+            firms: each("firm"),
+            pieces: piles.map((p) => p.name),
+            held,
+            radius,
+            floor: V.floor,
+            brim: V.brim,
+          })
+        : null;
 
     /* ---------------------------------- hands ------------------------------- */
-    const stirs = cues.filter((c) => c.stir || c.blend);
-    const tool = inBowl ? whisk(kit) : spatula(kit);
+    const stirs = cues.filter((c) => c.stir || c.coat || (c.blend && inBowl));
+    const whisking = inBowl ? script.tool !== "spatule" : script.tool === "fouet";
+    const tool = whisking ? whisk(kit) : spatula(kit);
     const holder = new Group();
     holder.add(tool);
-    if (stirs.length) kit.cast(holder, group, stirs[0].from - 0.25, stirs[stirs.length - 1].to + 0.1);
+    if (stirs.length) kit.cast(holder, group, stirs[0].from - 0.25, stirs[stirs.length - 1].to + 0.4);
     const turnsOf = (c: Cue) => (c.stir ?? 2.6) * TAU;
     const turned = (t: number) =>
       stirs.reduce((sum, c) => sum + easeInOut(span(t, c.from + 0.1, c.to - 0.1)) * turnsOf(c), 0);
@@ -320,7 +405,9 @@ export const vessel =
         const grinder = pepper ? mill(kit) : null;
         if (grinder) {
           holderOf.add(grinder);
-          kit.cast(holderOf, group, c.from - 0.4, Math.max(c.to + 0.6, end));
+          // It makes room for what comes next in the same chapter.
+          const busy = cues.some((o) => o.chapter === c.chapter && o.from >= c.to - 0.01);
+          kit.cast(holderOf, group, c.from - 0.4, busy ? c.to + 0.1 : Math.max(c.to + 0.6, end));
         }
         const height = kind === "casserole" ? 2.9 : 1.55;
         const floor = kind === "casserole" ? top(c.to) : V.floor + 0.14 + heap * 2;
@@ -360,10 +447,41 @@ export const vessel =
     });
 
     /* ----------------------------------- air -------------------------------- */
-    const fire = inBowl
+    const fire = !stove
       ? null
       : flames(kit, ring, 0.27, kind === "sauteuse" ? 0.62 : 0.45, kind === "sauteuse" ? 40 : 30);
-    const mist = inBowl ? null : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
+    const mist = !stove ? null : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
+    const swelling = each("rise").length
+      ? bubbles(
+          kit,
+          body,
+          kit.mat("dough bubble", () => ({ color: "#efe0c0", roughness: 0.35, clearcoat: 0.5 })),
+          60,
+          (_, r) => {
+            const [a, d] = [r() * TAU, Math.sqrt(r()) * 0.95];
+            return [Math.cos(a) * d, 0, Math.sin(a) * d];
+          },
+          0.05,
+        )
+      : null;
+    const drips = jets.map(({ c, side }) =>
+      c.drip
+        ? grains(
+            kit,
+            body,
+            kit.mat(`drop of ${c.pour}`, () => ({ color: food(c.pour!).raw, roughness: 0.08, clearcoat: 1 })),
+            Math.round((c.to - c.from) * 5),
+            {
+              from: new Vector3(side * 0.33, 1.9, 0.05),
+              spread: 0.02,
+              floor: 0.2,
+              t0: c.from + 0.9,
+              t1: c.to - 0.1,
+              size: 0.048,
+            },
+          )
+        : null,
+    );
     const fatty = piles.some((p) => p.name === "lardons" || p.name === "beurre") || first === "huile";
     const grease =
       kind === "sauteuse" && fatty
@@ -402,7 +520,7 @@ export const vessel =
         const heat = hot(t);
         const angle = 0.4 + turned(t);
         const force = active(t);
-        fire?.(t, inBowl ? 0 : smooth(span(t, 0.65, 1)) * (each("reduce").length ? 1.25 : 1));
+        fire?.(t, !stove ? 0 : smooth(span(t, 0.65, 1)) * (each("reduce").length ? 1.25 : 1));
 
         const y = top(t);
         const splash = piles.reduce(
@@ -414,11 +532,12 @@ export const vessel =
         surface?.(
           t,
           y,
-          wet ? clamp(0.12 + heat * 0.85 + splash * 0.7, 0, 1.6) : 0.35 + 0.55 * heat,
+          wet ? clamp(0.12 + heat * boil * 0.85 + splash * 0.7, 0, 1.6) : 0.35 + 0.55 * heat,
           share > 0.03,
           radius(y) - (wet ? 0 : 0.05),
         );
-        boilings?.(t, heat * clamp(share * 1.6), y + 0.01);
+        boilings?.(t, Math.max(heat * boil * clamp(Math.max(share * 1.6, 0.35)), foam(t)), y + 0.01);
+        for (const h of heaps) h(t, y);
 
         for (const p of piles) {
           const cook = doneness(p.from, p.done, t);
@@ -426,7 +545,21 @@ export const vessel =
           p.swarm.draw((bit, look) => {
             dropBit(bit, look, t);
             look.s *= 1 - (p.food.shrink ?? 0) * cook;
+            // In a hot pan, butter is soon gone; in a hot sauce, it melts as it is stirred.
+            if (p.name === "beurre" && !inBowl)
+              look.s *=
+                1 -
+                Math.max(
+                  smooth(clamp(cook / 0.22)),
+                  ...blends.map((b) => (b.from > p.from ? smooth(span(t, b.from + 0.2, b.to - 0.7)) : 0)),
+                );
             p.tint(look.c, cook, bit.luck);
+            for (const k of coats)
+              if (k.c.to > bit.t0)
+                look.c.lerp(
+                  p.coated(k.colour),
+                  smooth(clamp(span(t, k.c.from + 0.3, k.c.to - 0.5) * 1.7 - bit.luck * 0.7)),
+                );
             if (wet) {
               const free = smooth(span(t, bit.t0 + 0.5, bit.t0 + 1.2));
               look.p.y += free * (0.03 + heat * 0.05) * (noise(t * 1.7, bit.luck * 50) - 0.5) * 2;
@@ -442,7 +575,11 @@ export const vessel =
             if (batter) {
               // Pieces rest on the batter, then melt into it.
               const s = clamp((t - bit.t0 - 0.5) / 0.3);
-              look.p.y = lerp(look.p.y, batter.height(look.p.x, look.p.z, t) + 0.05 * look.s, s);
+              // A lot of them make a heap, higher in its middle, that sinks as it melts.
+              const stack =
+                p.swarm.bits.length > 12 ? (bit.at.y - p.low) * (coats.length ? 1.7 : 1.15) * (1 - mixed) : 0;
+              const dome = Math.max(0.15, 1.25 - Math.hypot(look.p.x, look.p.z));
+              look.p.y = lerp(look.p.y, batter.height(look.p.x, look.p.z, t) + 0.05 * look.s + stack * dome, s);
               look.p.y -= mixed * 0.25;
               look.s *= 1 - smooth(mixed);
             }
@@ -453,25 +590,41 @@ export const vessel =
           });
         }
         batter?.draw(t, angle, force);
+        swelling?.(
+          t,
+          each("rise").reduce((m, c) => Math.max(m, smooth(span(t, c.from + 0.8, c.to))), 0) * (1 - 0.8 * force),
+          batter?.height(0.5, 0, t) ?? 0,
+        );
+        if (liquidMaterial && !batter) {
+          liquidMaterial.color.set(juice!.colour);
+          liquidMaterial.opacity = juice!.opacity;
+          for (const b of blends) {
+            const k = smooth(span(t, b.from + 0.2, b.to - 0.2));
+            liquidMaterial.color.lerp(blendTone.set(b.blend!), k);
+            liquidMaterial.opacity = lerp(liquidMaterial.opacity, 0.97, k);
+          }
+        }
         for (const snow of snows) snow(t);
 
         for (const { c, holder: h, from, thread, mouth, side } of jets) {
           const tip = hold(t, c.from + 0.3, c.from + 0.85, c.to - 0.2, c.to + 0.25);
           const rise = kind === "casserole" ? 0.95 : inBowl ? 0.55 : 0;
           const bottled = from === "bouteille";
-          const x = side * (bottled ? 1 : 0.55);
+          const x = side * (c.drip ? 0.35 : bottled ? 1 : 0.55);
           h.position.set(x + side * 0.25 * (1 - tip), V.base + (bottled ? 1.75 : 1.35) + rise + 0.45 * (1 - tip), 0.05);
           h.rotation.set(0, side > 0 ? Math.PI : 0, bottled ? lerp(-0.35, -1.98, tip) : lerp(0, -1.02, tip));
           mouth.set(h.position.x - side * 0.02, h.position.y - V.base - 0.02, h.position.z);
           const floor = batter ? batter.height(0, 0, t) : Math.max(y - 0.02, 0.2);
-          thread(
-            t,
-            mouth,
-            new Vector3(-side * (bottled ? 0.55 : 0.4), 0, 0.05),
-            floor,
-            span(t, c.from + 0.8, c.from + 1.05),
-            span(t, c.to - 0.15, c.to + 0.05),
-          );
+          drips[jets.findIndex((j) => j.c === c)]?.(t);
+          if (!c.drip)
+            thread(
+              t,
+              mouth,
+              new Vector3(-side * (bottled ? 0.55 : 0.4), 0, 0.05),
+              floor,
+              span(t, c.from + 0.8, c.from + 1.05),
+              span(t, c.to - 0.15, c.to + 0.05),
+            );
         }
 
         if (stirs.length)
@@ -508,10 +661,16 @@ export const vessel =
           kind === "sauteuse"
             ? pours.reduce((m, c) => Math.max(m, hold(t, c.from + 1.05, c.from + 1.65, c.to + 1.1, c.to + 3.1)), 0)
             : 0;
-        mist?.(t, (wet ? 0.95 : 0.42) * heat + 1.05 * burst);
+        mist?.(t, (wet ? 0.95 : 0.42) * heat + 1.05 * burst + 1.3 * foam(t));
       },
       camera: follow(shots),
-      mood: () => room(ROOM[script.room ?? (kind === "sauteuse" ? "ochre" : kind === "casserole" ? "sage" : "cream")]),
+      mood: () =>
+        room(
+          ROOM[
+            script.room ??
+              (kind === "sauteuse" ? "ochre" : kind === "casserole" ? "sage" : kind === "bain-marie" ? "sky" : "cream")
+          ],
+        ),
       locate(id, out) {
         const p = piles.find((q) => q.name === id);
         const jet = jets.find((j) => j.c.pour === id);
@@ -529,8 +688,8 @@ export const vessel =
 /** The camera: wide when something arrives, close when something changes, drifting from left to right all along. */
 function framing(script: VesselScene, cues: Cue[], end: number): Array<[number, Shot]> {
   const kind = script.set;
-  const y = kind === "casserole" ? 0.72 : kind === "saladier" ? -0.05 : 0;
-  const size = kind === "casserole" ? 1.06 : kind === "saladier" ? 1.08 : 1;
+  const y = kind === "casserole" ? 0.72 : kind === "bain-marie" ? 1.12 : kind === "saladier" ? -0.05 : 0;
+  const size = kind === "casserole" ? 1.06 : kind === "bain-marie" ? 1.32 : kind === "saladier" ? 1.08 : 1;
   const turn = (t: number) => lerp(-20, 16, t / end);
   const shot = (t: number, name: "open" | "add" | "close" | "tall" | "poke"): Shot => {
     const [h, elevation, width, height] = {
@@ -573,19 +732,25 @@ function batterOf(
     powders: Array<{ from: number; colour: Color; x: number; z: number; r: number; h: number }>;
     blends: Cue[];
     pours: Cue[];
+    rises: Cue[];
+    firms: Cue[];
     held: Array<{ pour: FoodName; level: number }>;
+    /** What lies in it, when nothing is poured: it is what melts. */
+    pieces: FoodName[];
     radius: (y: number) => number;
     floor: number;
     brim: number;
   },
 ) {
-  const start = new Color(food(o.held[0]?.pour ?? o.pours[0]?.pour ?? "crème").raw);
-  const material = kit.food("batter", {
+  const start = new Color(food(o.held[0]?.pour ?? o.pours[0]?.pour ?? o.pieces[0] ?? "crème").raw);
+  // Nothing wet in the bowl: flours, matt and dusty.
+  const dry = !o.pours.length && !o.held.length && o.powders.length > 1;
+  const material = kit.food(dry ? "dry mix" : "batter", {
     painted: true,
-    rough: 0.3,
-    wet: 0.7,
-    relief: 0.15,
-    cells: 8,
+    rough: dry ? 0.95 : 0.3,
+    wet: dry ? 0 : 0.7,
+    relief: dry ? 0.8 : 0.15,
+    cells: dry ? 40 : 8,
   }) as MeshPhysicalMaterial;
   const mixed = (t: number, since = -99) => {
     let k = 0;
@@ -601,7 +766,8 @@ function batterOf(
   const level = (t: number) => {
     let l = o.held[0]?.level ?? 0.05;
     for (const c of o.pours) l += (c.level ?? 0.25) * smooth(span(t, c.from + 1, c.to));
-    for (const p of o.powders) l += 0.05 * p.h * 3 * smooth(clamp(mixed(t, p.from)));
+    for (const p of o.powders) l += (dry ? 0.2 : 0.05) * p.h * 3 * smooth(clamp(mixed(t, p.from)));
+    for (const c of o.rises) l = lerp(l, Math.max(l, c.level ?? 0.9), smooth(span(t, c.from, c.to)));
     return Math.min(1, l);
   };
   const colourAt = (t: number, c: Color) => {
@@ -611,7 +777,7 @@ function batterOf(
     return c;
   };
   let heaps = standing(0);
-  let [base, spiral, sweep, now] = [0, 0, 0, 0];
+  let [base, spiral, sweep, now, firm, peak] = [0, 0, 0, 0, 0, 0];
   const mound = (x: number, z: number) => {
     let y = 0;
     for (const { p, k } of heaps) {
@@ -624,7 +790,10 @@ function batterOf(
   const relief = (x: number, z: number) => {
     const r = Math.hypot(x, z);
     const a = Math.atan2(-z, x);
-    return spiral * 0.035 * Math.sin(r * 17 - (a - sweep)) * smooth(clamp(r / 0.25)) * (1 - 0.5 * r);
+    return (
+      spiral * (0.035 + 0.1 * firm) * Math.sin(r * 17 - (a - sweep)) * smooth(clamp(r / 0.25)) * (1 - 0.5 * r) +
+      peak * Math.exp(-Math.pow(r / 0.15, 2))
+    );
   };
   const height = (x: number, z: number, t: number) => {
     if (t !== now) prepare(t);
@@ -634,6 +803,11 @@ function batterOf(
     now = t;
     heaps = standing(t);
     base = o.floor + 0.02 + o.brim * level(t);
+    // Only pieces so far: no surface to be seen.
+    if (!o.held.length && o.pieces.length && !o.powders.length) {
+      const there = o.pours.reduce((k, c) => Math.max(k, span(t, c.from + 0.9, c.from + 1.3)), clamp(mixed(t) * 5));
+      base -= 0.1 * (1 - there);
+    }
   };
   const tone = new Color();
   const out = new Color();
@@ -672,7 +846,10 @@ function batterOf(
       prepare(t);
       sweep = angle;
       const m = mixed(t);
-      spiral = Math.max(force, 0.55 * smooth(clamp(m * 1.4)));
+      firm = o.firms.reduce((k, c) => lerp(k, c.firm!, smooth(span(t, c.from + 0.3, c.to))), 0);
+      spiral = Math.max(force, (0.55 + 0.35 * firm) * smooth(clamp(m * 1.4)));
+      // Firm enough, it follows the whisk that leaves, and stands.
+      peak = 0.3 * smooth(clamp(firm * 2 - 1)) * (1 - force);
       streak = 4 * m * (1 - m) * 0.8;
       colourAt(t, tone);
       geometry.reshape(at, paint);

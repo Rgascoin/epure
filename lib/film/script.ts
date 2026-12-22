@@ -29,8 +29,20 @@ export interface Beat {
   reduce?: number;
   /** A pinch from above. */
   sprinkle?: "sel" | "poivre" | "sucre" | "persil" | "farine" | "cacao";
-  /** In a bowl: what is there becomes one smooth batter of this colour. */
+  /** In a bowl: what is there becomes one smooth batter of this colour. In a pot: the liquid takes this colour. */
   blend?: string;
+  /** In a bowl: the pieces are wrapped in what is there and take this colour, whole. */
+  coat?: string;
+  /** What is poured falls drop by drop. */
+  drip?: true;
+  /** In a bowl: how firm the mixture is at the end (0 runny, 1 holds the furrows of the whisk). */
+  firm?: number;
+  /** In a bowl: the dough rises, up to `level`, and its surface fills with bubbles. */
+  rise?: true;
+  /** Off the heat: the flame goes out, until the next `cook`. */
+  off?: true;
+  /** What is poured makes the pot rise and spit (cream on caramel). */
+  foam?: true;
   /** The point of a knife checks a piece. */
   poke?: true;
   /** Length, in seconds. Each verb has a good default. */
@@ -52,8 +64,12 @@ export interface Chapter {
 }
 
 export interface VesselScene {
-  set: "sauteuse" | "casserole" | "saladier";
+  set: "sauteuse" | "casserole" | "saladier" | "bain-marie";
   room?: Room;
+  /** What stirs: in a bowl a whisk, in a pan or a pot a spatula, unless it says otherwise. */
+  tool?: "fouet" | "spatule";
+  /** Size of the pieces, when there is very little in the bowl (one yolk). */
+  scale?: number;
   /** What is in it when the scene starts, with how done it is. */
   holds?: Array<{ add: Pieces; done?: number; seed?: number } | { pour: FoodName; level: number }>;
   chapters: Array<Chapter & { do: Beat[] }>;
@@ -87,6 +103,8 @@ export interface BoardScene {
   food: FoodName;
   /** Whether its skin comes off first. */
   peel?: boolean;
+  /** Chopped small instead of cut in rounds: chocolate, herbs. */
+  chop?: boolean;
   chapters: [Chapter];
 }
 
@@ -95,7 +113,7 @@ export interface Contents {
   /** Pieces, from the bottom up. */
   under?: readonly Pieces[];
   /** What covers them, and melts, sets or rises in the oven. */
-  cover: "reblochon" | "gratin" | "gateau";
+  cover: "reblochon" | "gratin" | "gateau" | "cake";
   /** A gratin has grated cheese on it, unless this is false. */
   cheese?: false;
   /** Colour of a cake or of a sauce. */
@@ -107,7 +125,9 @@ export interface DishScene {
   room?: Room;
   contents: Contents;
   /** Before it is filled. */
-  prepare?: Array<"ail" | "beurre">;
+  prepare?: Array<"ail" | "beurre" | "papier">;
+  /** Only the preparation: the tin is lined, nothing goes in yet. */
+  empty?: true;
   chapters: [Chapter];
 }
 
@@ -128,7 +148,88 @@ export interface ServeScene {
   chapters: [Chapter] | [Chapter, Chapter];
 }
 
-export type SceneScript = VesselScene | TableScene | BoardScene | DishScene | OvenScene | ServeScene;
+/** Small things made one by one on a tray: truffles, roses des sables. */
+export interface TrayScene {
+  set: "plaque";
+  room?: Room;
+  what: "truffe" | "rose";
+  /** papier: the paper is laid; poser: the spoon sets them down; rouler: they become balls; enrober: the cocoa; servir: the plate. */
+  chapters: Array<Chapter & { act: "papier" | "poser" | "rouler" | "enrober" | "servir" }>;
+}
+
+/** A rest in the cold, with the clock. */
+export interface FridgeScene {
+  set: "frigo";
+  room?: Room;
+  holds: "saladier" | "truffes" | "roses" | "bocal" | "saumon" | "saumon pressé";
+  /** Colour of what is in the bowl or in the jar. */
+  colour?: string;
+  /** The freezer: frost, and a colder light. */
+  freezer?: true;
+  chapters: Chapter[];
+}
+
+/** Blinis: cooked in the pan, then dressed on a plate. */
+export interface BliniScene {
+  set: "blinis";
+  room?: Room;
+  chapters: Array<Chapter & { act: "cuire" | "garnir" }>;
+}
+
+/** A whole bird: on its board, or in the oven. The acts of one scene are all of the same place. */
+export interface BirdScene {
+  set: "volaille";
+  room?: Room;
+  bird: "chapon" | "dinde";
+  /** How roasted it is when the scene starts, from 0 to 1. */
+  roast?: number;
+  /** What goes inside, for « farcir ». */
+  stuffing?: "aromates" | "farce";
+  chapters: Array<Chapter & { act: BirdAct }>;
+}
+export type BirdAct =
+  // on the board
+  | "sortir"
+  | "farcir"
+  | "brider"
+  | "beurrer"
+  | "sonder"
+  | "reposer"
+  | "decouper"
+  // in the oven
+  | "couvert"
+  | "flanc"
+  | "autre flanc"
+  | "dos"
+  | "dorer";
+export const OVEN_ACTS: readonly BirdAct[] = ["couvert", "flanc", "autre flanc", "dos", "dorer"];
+
+/** A side of salmon, from the pin bones to the slices. */
+export interface FishScene {
+  set: "saumon";
+  room?: Room;
+  chapters: Array<Chapter & { act: "aretes" | "refermer" | "rincer" | "trancher" }>;
+}
+
+/** Croque-monsieurs: buttered, filled, browned on both sides, then cut in two. « griller » is a scene of its own. */
+export interface CroqueScene {
+  set: "croque";
+  room?: Room;
+  chapters: Array<Chapter & { act: "beurrer" | "monter" | "griller" | "couper" }>;
+}
+
+/** A sauce that goes from the pot to its jar. */
+export interface JarScene {
+  set: "bocal";
+  room?: Room;
+  colour: string;
+  chapters: [Chapter & { act: "empoter" }];
+}
+
+/** The sets whose chapters each play one act. */
+export type StagedScene = TrayScene | FridgeScene | BliniScene | BirdScene | FishScene | CroqueScene | JarScene;
+
+export type SceneScript = VesselScene | TableScene | BoardScene | DishScene | OvenScene | ServeScene | StagedScene;
 
 export interface FilmScript {
   /** Not on the site yet: seen in development only. */
@@ -145,11 +246,15 @@ export const piecesOf = (p: Pieces): { food: FoodName; n: number } => {
   return { food: food as FoodName, n: n ? Number(n) : 24 };
 };
 
+/** Bowls: a batter forms in them, where a pan has pieces and a liquid. */
+export const isBowl = (set: string) => set === "saladier" || set === "bain-marie";
+
 export const itemsOf = (s: TableScene): TableItem[] => s.items.map((i) => (typeof i === "string" ? { food: i } : i));
 
 /** Room each kind of thing takes on the table, in units of 10 cm. */
 const ROOM_FOR: Record<WholeShape, number> = {
   patate: 3.1,
+  tranches: 1.7,
   bulbe: 0.85,
   ail: 0.65,
   racine: 2,
@@ -161,6 +266,9 @@ const ROOM_FOR: Record<WholeShape, number> = {
   pot: 0.95,
   bol: 1.35,
   poudre: 1.2,
+  bouquet: 1.6,
+  volaille: 2.9,
+  filet: 3.1,
 };
 const widthOf = (i: TableItem) => {
   const shape = food(i.food).whole ?? "bol";
@@ -238,6 +346,9 @@ function lengthOf(b: Beat): number {
     b.reduce !== undefined ? 2.8 : 0,
     b.sprinkle ? 1.1 : 0,
     b.blend ? 2.6 : 0,
+    b.coat ? 3.4 : 0,
+    b.rise ? 3.4 : 0,
+    b.off ? 0.8 : 0,
     b.poke ? 2.4 : 0,
   );
 }
@@ -266,7 +377,42 @@ export function cuesOf(scene: VesselScene): { cues: Cue[]; seconds: number[] } {
   return { cues, seconds };
 }
 
-const DEFAULT_SECONDS: Record<Exclude<SceneScript["set"], VesselScene["set"]>, number[]> = {
+/** Length of an act, and when the clock of its step runs in it (only for those that are a wait). */
+const ACTS: Record<string, { seconds: number; clock?: [number, number] }> = {
+  papier: { seconds: 4.4 },
+  poser: { seconds: 8 },
+  rouler: { seconds: 6 },
+  enrober: { seconds: 7.5 },
+  servir: { seconds: 6.5 },
+  frigo: { seconds: 6.2, clock: [1.9, 5.3] },
+  cuire: { seconds: 11.5, clock: [1.2, 9.6] },
+  garnir: { seconds: 10 },
+  sortir: { seconds: 5, clock: [1.3, 4.2] },
+  farcir: { seconds: 7 },
+  brider: { seconds: 5.2 },
+  beurrer: { seconds: 7.5 },
+  sonder: { seconds: 6 },
+  reposer: { seconds: 5.2, clock: [1.5, 4.4] },
+  decouper: { seconds: 11 },
+  couvert: { seconds: 7, clock: [2.6, 6.2] },
+  flanc: { seconds: 7, clock: [2.6, 6.2] },
+  "autre flanc": { seconds: 5.6, clock: [1.6, 4.8] },
+  dos: { seconds: 5.6, clock: [1.6, 4.8] },
+  dorer: { seconds: 6.4, clock: [1, 5.2] },
+  aretes: { seconds: 8.5 },
+  refermer: { seconds: 11 },
+  rincer: { seconds: 7 },
+  trancher: { seconds: 11 },
+  monter: { seconds: 11 },
+  griller: { seconds: 13, clock: [4.2, 11.8] },
+  couper: { seconds: 8 },
+  empoter: { seconds: 9, clock: [0.7, 2.6] },
+};
+const STAGED: readonly string[] = ["plaque", "frigo", "blinis", "volaille", "saumon", "croque", "bocal"];
+export const isStaged = (s: SceneScript): s is StagedScene => STAGED.includes(s.set);
+export const actOf = (c: Chapter): string => ("act" in c ? String(c.act) : "frigo");
+
+const DEFAULT_SECONDS: Record<Exclude<SceneScript["set"], VesselScene["set"] | StagedScene["set"]>, number[]> = {
   table: [5.6],
   planche: [10.4],
   plat: [9],
@@ -275,13 +421,16 @@ const DEFAULT_SECONDS: Record<Exclude<SceneScript["set"], VesselScene["set"]>, n
   service: [4.4, 8],
 };
 
-const isVessel = (s: SceneScript): s is VesselScene =>
-  s.set === "sauteuse" || s.set === "casserole" || s.set === "saladier";
+const isVessel = (s: SceneScript): s is VesselScene => s.set === "sauteuse" || s.set === "casserole" || isBowl(s.set);
 export { isVessel };
 
 /** How long the dish takes to be filled depends on what is done to it. */
 const dishSeconds = (s: DishScene) =>
-  s.set === "moule" ? 6.5 : 4.2 + 1.5 * (s.prepare?.length ?? 0) + (s.contents.cover === "reblochon" ? 5.8 : 2.4);
+  s.set === "moule"
+    ? s.empty
+      ? 4.6
+      : 6.5
+    : 4.2 + 1.5 * (s.prepare?.length ?? 0) + (s.contents.cover === "reblochon" ? 5.8 : 2.4);
 
 /** The chapters of a scene, with every moment worked out. Pure: used by the page, the checks and the stage. */
 export function chaptersOf(scene: SceneScript, index: number): FilmChapter[] {
@@ -289,18 +438,22 @@ export function chaptersOf(scene: SceneScript, index: number): FilmChapter[] {
   const many = scene.chapters.length;
   let start = 0;
   return scene.chapters.map((c, i) => {
+    const act = isStaged(scene) ? ACTS[actOf(c)] : undefined;
     const standard = isVessel(scene)
       ? 0
-      : scene.set === "plat" || scene.set === "moule"
-        ? dishSeconds(scene)
-        : (DEFAULT_SECONDS[scene.set][scene.set === "service" && many === 1 ? 1 : i] ?? 6);
+      : isStaged(scene)
+        ? act!.seconds
+        : scene.set === "plat" || scene.set === "moule"
+          ? dishSeconds(scene)
+          : (DEFAULT_SECONDS[scene.set][scene.set === "service" && many === 1 ? 1 : i] ?? 6);
     const duration = c.seconds ?? plan?.seconds[i] ?? (scene.set === "planche" && !scene.peel ? 6.6 : standard);
     let clock: FilmChapter["clock"];
     if (plan && isVessel(scene)) {
       const cooking = plan.cues.filter((q) => q.chapter === i && (q.cook !== undefined || q.reduce !== undefined));
       if (cooking.length)
         clock = { from: cooking[0].from - start, to: Math.min(duration - 0.9, cooking[cooking.length - 1].to - start) };
-    } else if (scene.set === "four") clock = { from: 4.2, to: duration - 1.1 };
+    } else if (act?.clock) clock = { from: act.clock[0], to: act.clock[1] + duration - act.seconds };
+    else if (scene.set === "four") clock = { from: 4.2, to: duration - 1.1 };
     else if (scene.set === "service" && many === 2 && i === 0) clock = { from: 0.7, to: duration - 0.5 };
     const chapter: FilmChapter = {
       id: `${index}-${i}`,

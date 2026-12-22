@@ -42,14 +42,34 @@ export const table =
           .add(holder.position),
       );
     }
-    const reach = Math.max(6.6, ...things.map((t) => (Math.abs(t.item.at[0]) + t.w / 2) * 2 + 0.6));
+    // Without a dish nor a bottle behind, the camera comes closer.
+    const near = !script.dish && things.every((t) => t.item.at[1] > -1.2);
+    const reach = Math.max(near ? 5 : 6.6, ...things.map((t) => (Math.abs(t.item.at[0]) + t.w / 2) * 2 + 0.6));
 
     return {
       group,
       update() {},
       camera: follow([
-        [0, { target: [-0.05, 1.5, -0.7], azimuth: -20, elevation: 38, width: reach + 1, height: 6.7 }],
-        [end, { target: [0, 1.4, -0.7], azimuth: 5, elevation: 42, width: reach + 0.2, height: 6.3 }],
+        [
+          0,
+          {
+            target: [-0.05, near ? 0.85 : 1.5, -0.7],
+            azimuth: -20,
+            elevation: 38,
+            width: reach + 1,
+            height: near ? 5 : 6.7,
+          },
+        ],
+        [
+          end,
+          {
+            target: [0, near ? 0.75 : 1.4, -0.7],
+            azimuth: 5,
+            elevation: 42,
+            width: reach + 0.2,
+            height: near ? 4.6 : 6.3,
+          },
+        ],
       ]),
       mood: () => room(ROOM[script.room ?? "cream"]),
       locate: (id, out) => void out.copy(spots.get(id) ?? out.set(0, 0, 0)),

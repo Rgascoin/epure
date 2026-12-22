@@ -100,6 +100,40 @@ export const MANNERS: Record<PieceShape, Manner> = {
     margin: 0.36,
     volume: 0.006,
   },
+  petale: {
+    rough: 0.42,
+    wet: 0.4,
+    relief: 0.9,
+    cells: 16,
+    lift: 0.09,
+    step: 0.1,
+    lean: 0.75,
+    margin: 0.3,
+    volume: 0.006,
+  },
+  noix: {
+    rough: 0.42,
+    wet: 0.4,
+    relief: 0.8,
+    cells: 12,
+    lift: 0.1,
+    step: 0.12,
+    lean: 0.5,
+    margin: 0.36,
+    volume: 0.012,
+  },
+  oeuf: { rough: 0.5, wet: 0.1, relief: 0.2, cells: 14, lift: 0.22, step: 0.4, lean: 0.12, margin: 0.4, volume: 0.05 },
+  brin: {
+    rough: 0.6,
+    wet: 0.15,
+    relief: 0.2,
+    cells: 14,
+    lift: 0.05,
+    step: 0.03,
+    lean: 0.35,
+    margin: 0.4,
+    volume: 0.002,
+  },
   patate: { rough: 0.72, wet: 0, relief: 1.6, cells: 22, lift: 0.35, step: 0.44, lean: 0.3, margin: 0.45, volume: 0.2 },
 };
 
@@ -120,6 +154,39 @@ function lump(seed: number, a: number, b: number, c: number, paint: (p: P3) => C
       return [p[0] * n, p[1] * n, p[2] * n];
     },
     { wrap: true, paint: (_u, _v, p) => paint(p) },
+  );
+}
+
+/** A sprig: a bent stem and its thread-like leaves, each a thin strip. One surface, folded: no geometry to merge. */
+function sprig(seed: number, raw: string) {
+  const [leaf, stem] = [new Color(raw), new Color(raw).lerp(new Color("#c9d79a"), 0.45)];
+  const n = 46;
+  const spine = (k: number): P3 => [
+    (k - 0.5) * 0.62,
+    0.05 * Math.sin(k * 3 + seed),
+    0.09 * Math.sin(k * 2.6 + seed * 2),
+  ];
+  return grid(
+    n * 2 + 1,
+    5,
+    (u, v) => {
+      const row = Math.round(u * (n * 2 + 1));
+      const i = Math.floor(row / 2);
+      const k = i / n;
+      const out = row % 2;
+      const c = spine(k);
+      if (!out) return [c[0], c[1] + 0.006 * Math.cos(v * TAU), c[2] + 0.006 * Math.sin(v * TAU)];
+      const side = i % 2 ? 1 : -1;
+      const len = (0.05 + 0.13 * Math.sin(Math.PI * Math.min(1, k * 0.9 + 0.12))) * (0.7 + 0.6 * noise(i * 3.7, seed));
+      const lift = (noise(i * 5.1, seed * 3) - 0.35) * 0.09;
+      const thin = 0.005;
+      return [
+        c[0] + len * 0.75 + thin * Math.cos(v * TAU),
+        c[1] + lift + thin * Math.sin(v * TAU),
+        c[2] + side * len + thin * Math.sin(v * TAU),
+      ];
+    },
+    { wrap: true, paint: (u) => (Math.round(u * (n * 2 + 1)) % 2 ? leaf : stem) },
   );
 }
 
@@ -149,6 +216,52 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
         },
         { wrap: true, paint: (_u, _v, p) => speck(p) },
       );
+    case "petale": {
+      // A thin chip, curled along its length, blistered, with a ragged edge.
+      const w = 0.15 + 0.05 * noise(seed * 4.1);
+      const chip = grid(
+        14,
+        26,
+        (u, v) => {
+          // Down one face, then back under the other: a chip has a thickness.
+          const under = u > 0.5;
+          const s = under ? (1 - u) * 2 : u * 2;
+          const a = v * TAU;
+          const r = w * s * (0.82 + 0.36 * noise(Math.cos(a) * 1.9 + seed * 7, Math.sin(a) * 1.9));
+          const [x, z] = [Math.cos(a) * r * 1.35, Math.sin(a) * r];
+          const curl = 1.9 * z * z * (seed % 2 ? 1 : 1.7) + 0.7 * x * x * (seed % 3 ? 1 : -1);
+          const blister = 0.035 * (fbm(x * 13 + seed * 3, z * 13) - 0.5);
+          return [x, curl + blister - (under ? 0.014 * (1 - s * 0.6) : 0) - 0.02, z];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.9) },
+      );
+      return chip;
+    }
+    case "noix":
+      return grid(
+        18,
+        26,
+        (u, v) => {
+          const [a, b] = [u * Math.PI, v * TAU];
+          const d = [Math.sin(a) * Math.cos(b), Math.cos(a), Math.sin(a) * Math.sin(b)];
+          const n = 0.125 * (0.72 + 0.62 * fbm(d[0] * 1.5 + seed * 5, d[1] * 1.5 + 3, d[2] * 1.5));
+          return [d[0] * n * 1.12, d[1] * n * 0.86, d[2] * n];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.8) },
+      );
+    case "oeuf":
+      return grid(
+        26,
+        32,
+        (u, v) => {
+          const a = u * Math.PI;
+          const r = Math.sin(a) * 0.215 * (1 - 0.14 * Math.cos(a));
+          return [Math.cos(a) * 0.29, Math.cos(v * TAU) * r, Math.sin(v * TAU) * r];
+        },
+        { wrap: true, paint: (_u, _v, p) => mix(raw, inner, fbm(p[0] * 20, p[1] * 20, p[2] * 20) * 0.35) },
+      );
+    case "brin":
+      return sprig(seed, f.raw);
     case "copeau":
       return grid(
         14,

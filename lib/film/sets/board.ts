@@ -15,6 +15,7 @@ import { knife } from "../props/tools";
 import type { BoardScene } from "../script";
 import type { SceneBuilder, Shot } from "../types";
 import { ROOM, follow, room } from "./common";
+import { chop } from "./chop";
 
 const SEED = 2;
 /** Length and radius of what can be cut, from its shape. */
@@ -31,6 +32,7 @@ const ROUNDS = 10;
 export const board =
   (script: BoardScene): SceneBuilder =>
   (kit, marks) => {
+    if (script.chop) return chop(script)(kit, marks);
     const f = food(script.food);
     const [L, R] = BUILD[f.whole ?? "patate"] ?? [1.45, 0.42];
     const peel = script.peel ?? false;
