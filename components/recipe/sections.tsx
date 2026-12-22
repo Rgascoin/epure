@@ -234,7 +234,11 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
     <section aria-label="Informations pratiques" className="container-page grid gap-12 md:grid-cols-12">
       <div className="space-y-5 md:col-span-7">
         {info.map((it) => (
-          <div key={it.title} className="rounded-[14px] border-[1.5px] border-dashed border-line-strong p-6">
+          <div
+            key={it.title}
+            className="rounded-[14px] border-[1.5px] border-dashed border-line-strong p-6 print:p-3"
+            data-print={it.title === "Conservation" ? undefined : "hide"}
+          >
             <h2 className="text-eyebrow text-ink">{it.title}</h2>
             <p className="mt-2 text-[1.0625rem] leading-relaxed text-fg-2">{fr(it.text)}</p>
             {it.drink && wine && (
@@ -247,7 +251,7 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
         ))}
       </div>
 
-      <section aria-labelledby="nutrition-title" className="md:col-span-5">
+      <section aria-labelledby="nutrition-title" className="md:col-span-5" data-print="hide">
         <div className="border-[2.5px] border-fg bg-elevated p-5 font-sans">
           <h2 id="nutrition-title" className="text-[1.6rem] leading-none font-bold tracking-[-0.02em]">
             Valeurs nutritionnelles

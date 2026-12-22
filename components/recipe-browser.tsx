@@ -7,6 +7,7 @@ import * as m from "motion/react-m";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { ArrowRight, Close, Search } from "./icons";
+import { RecentRecipes } from "./notebook/shelf";
 import { SEARCH_EVENT, SEARCH_HASH } from "@/lib/search-link";
 import { parseQuery, searchRecipes, type Searchable } from "@/lib/search";
 
@@ -328,6 +329,8 @@ export function RecipeBrowser({
           </p>
         )}
       </div>
+
+      {!filtering && !single && <RecentRecipes count={3} className="mt-8" />}
 
       {grouped ? (
         <div className="mt-6 space-y-[clamp(4rem,10vh,6rem)]">
