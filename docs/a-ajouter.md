@@ -161,13 +161,14 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [x] `sauce-hollandaise` · **Sauce hollandaise** · printemps, paques · asperges, poissons, œufs ; dérivées : mousseline, maltaise
 - [x] `beurre-blanc` · **Beurre blanc** · · poissons, Saint-Jacques ; dérivée : beurre nantais
 - [x] `sauce-au-poivre` · **Sauce au poivre** · · viandes poêlées, magret ; déglaçage au cognac
-- [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
-- [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
+- [x] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
+- [x] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
 - [x] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble
 - [x] `sauce-au-chocolat` · **Sauce au chocolat** · · profiteroles, poires, crêpes
 - [x] `coulis-de-fruits-rouges` · **Coulis de fruits rouges** · ete · panna cotta, cheesecake
-- [ ] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
+- [x] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
 - [x] `aioli` · **Aïoli** · ete · le vrai, monté sur l’ail
+- [x] `chimichurri` · **Chimichurri** · barbecue, ete · côte de bœuf, brochettes ; au couteau
 
 ## Catégories à créer
 
