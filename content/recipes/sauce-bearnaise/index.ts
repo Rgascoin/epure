@@ -207,6 +207,7 @@ export default defineRecipe({
     { slug: "brochettes-de-poulet", role: "with", why: "en sauce tiède, à côté de la volaille grillée" },
     { slug: "saumon-au-four", role: "with", why: "une cuillerée sur le pavé, à la sortie du four" },
     { slug: "magret-de-canard", role: "with", why: "à la place de la sauce au miel, façon brasserie" },
+    { slug: "cote-de-boeuf", role: "with", why: "en saucière tiède, l’accord de brasserie" },
     { slug: "gigot-d-agneau", role: "with", why: "avec l’agneau, surtout dans sa version à la menthe" },
     { slug: "poulet-roti", role: "with", why: "en saucière, pour le blanc qui en a besoin" },
     { slug: "pommes-de-terre-roties", role: "with", why: "pour y tremper les pommes de terre, encore tiède" },
