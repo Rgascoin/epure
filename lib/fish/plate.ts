@@ -17,7 +17,7 @@ export interface FishPlate {
   /** Thin marks: gill cover, mouth, lateral line. */
   marks: string[];
   eye: { cx: number; cy: number; r: number };
-  /** The oblique cut behind the head, then the long one along the back. */
+  /** The cuts of the gesture: by default the oblique one behind the head, then the long one along the back. */
   cuts: string[];
 }
 
@@ -43,7 +43,10 @@ function smooth(points: Array<[number, number]>): string {
   return d;
 }
 
-export function fishPlate(species: Species): FishPlate {
+/** What the drawing marks: the two cuts of a fillet, portions cut across, or slices on the bias. */
+export type PlateCuts = "fillet" | "portions" | "slices";
+
+export function fishPlate(species: Species, marked: PlateCuts = "fillet"): FishPlate {
   const top = curve(species.top);
   const bottom = curve(species.bottom);
   const steps = 48;
@@ -99,6 +102,14 @@ export function fishPlate(species: Species): FishPlate {
     return [u, top(u) - 0.012];
   });
 
+  // Portions: straight cuts across the thick of the fillet. Slices: leaning ones, closer, towards the tail.
+  const across = (u: number, lean: number): Array<[number, number]> => [
+    [u - lean, top(u - lean) - 0.012],
+    [u, bottom(u) + 0.012],
+  ];
+  const portions = [0.4, 0.48, 0.56, 0.64].map((u) => poly(across(u, 0)));
+  const slices = [0.52, 0.565, 0.61, 0.655, 0.7].map((u) => poly(across(u, 0.1)));
+
   const minX = -0.03;
   const maxX = 1 + caudal.length + 0.03;
   const maxY =
@@ -114,6 +125,7 @@ export function fishPlate(species: Species): FishPlate {
     fins: [...species.fins.dorsal.map(median), ...species.fins.anal.map(median), tail, pectoralPath],
     marks: [line(species.head.opercle), line(species.head.mouth), line(species.lateralLine)],
     eye: { cx: n(species.head.eye.u), cy: n(-species.head.eye.y), r: n(species.head.eye.r) },
-    cuts: [smooth(head), smooth(back)],
+    cuts:
+      marked === "portions" ? [smooth(head), ...portions] : marked === "slices" ? slices : [smooth(head), smooth(back)],
   };
 }

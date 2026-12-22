@@ -243,6 +243,148 @@ export function fleshMaterial(
   });
 }
 
+/**
+ * The flesh of a fillet cut in the round: the leaves of muscle run through its
+ * thickness, so every slice shows them; the darker muscle lies just under the
+ * skin, along the lateral line.
+ */
+export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: number }) {
+  return new ShaderMaterial({
+    side: DoubleSide,
+    uniforms: {
+      uFlesh: { value: new Color(palette.flesh) },
+      uSeam: { value: new Color(palette.seam) },
+      uDark: { value: new Color(palette.darkFlesh) },
+      uInk: { value: new Color(palette.ink) },
+      uDill: { value: new Color("#4f6b35") },
+      uLight: { value: VIEW_LIGHT },
+      uLeaves: { value: o.leaves },
+      uCavityTo: { value: o.cavityTo },
+      uOpacity: { value: 1 },
+      // The dark muscle is gone up to this u, and the black membrane of the belly too (cod); beyond 1, all of it.
+      uTrimmed: { value: 0 },
+      uMembrane: { value: 2 },
+      // Raw (0) to poached (1), and dill pressed on the flesh side (gravlax).
+      uCooked: { value: 0 },
+      uHerbs: { value: 0 },
+    },
+    vertexShader: /* glsl */ `
+      #ifdef DICE
+        // Dice are instances of one small cube: each knows where it sat in the fillet.
+        attribute vec3 rest;
+        attribute vec2 restUv;
+        varying vec3 vCube;
+        const float height = 0.5;
+      #else
+        attribute float height;
+      #endif
+      varying vec3 vLocal;
+      varying vec3 vNormal;
+      varying vec2 vUv;
+      varying float vHeight;
+      void main() {
+        vec4 p = vec4(position, 1.0);
+        vec3 n = normal;
+        vLocal = position;
+        #ifdef USE_INSTANCING
+          p = instanceMatrix * p;
+          n = mat3(instanceMatrix) * n;
+        #endif
+        vUv = uv;
+        #ifdef DICE
+          vCube = position;
+          vLocal = rest + position;
+          vUv = restUv;
+        #endif
+        vHeight = height;
+        vNormal = normalize(normalMatrix * n);
+        gl_Position = projectionMatrix * modelViewMatrix * p;
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uFlesh;
+      uniform vec3 uSeam;
+      uniform vec3 uDark;
+      uniform vec3 uInk;
+      uniform vec3 uDill;
+      uniform vec3 uLight;
+      uniform float uLeaves;
+      uniform float uCavityTo;
+      uniform float uOpacity;
+      uniform float uTrimmed;
+      uniform float uMembrane;
+      uniform float uCooked;
+      uniform float uHerbs;
+      varying vec3 vLocal;
+      varying vec3 vNormal;
+      varying vec2 vUv;
+      varying float vHeight;
+      #ifdef DICE
+        varying vec3 vCube;
+      #endif
+
+      vec2 hash(vec2 p) {
+        return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453);
+      }
+
+      void main() {
+        vec3 color = uFlesh;
+        // The leaves (myomères): chevrons along the middle of the fillet, leaning through its thickness.
+        float across = abs(vUv.y - 0.42);
+        float phase = (vLocal.x - 0.16 * across - 0.05 * across * across + 0.55 * vLocal.y) * uLeaves;
+        float d = abs(fract(phase) - 0.5);
+        float wide = mix(0.05, 0.12, smoothstep(0.5, 0.9, vUv.y));
+        float px = fwidth(phase);
+        float seam = 1.0 - smoothstep(wide - px, wide + px + 0.03, d);
+        seam *= 1.0 - smoothstep(0.35, 0.8, px);
+        color = mix(color, uSeam, seam * 0.75);
+
+        // The darker muscle: a wedge under the skin, along the lateral line; a grey film of fat around it.
+        float wedge = max(0.0, 1.0 - abs(vUv.y - 0.44) / 0.17);
+        float depth = vLocal.y;
+        float keep = step(uTrimmed, vUv.x);
+        float dark = 1.0 - smoothstep(0.013 * wedge - 0.0012, 0.013 * wedge + 0.0012, depth);
+        color = mix(color, uDark, dark * step(0.02, wedge) * keep * 0.85);
+        float film = (1.0 - smoothstep(0.0012, 0.0024, depth)) * keep;
+        color = mix(color, mix(uSeam, uDark, 0.4), film * 0.45);
+
+        // The black membrane that lines the belly of a cod.
+        vec2 q = vec2((vUv.x - 0.2) / (uCavityTo - 0.2), vUv.y);
+        float lined = smoothstep(0.5, 0.54, q.y + 0.03 * sin(q.x * 21.0)) * (1.0 - smoothstep(0.9, 0.95, q.x + 0.25 * (1.0 - q.y)));
+        color = mix(color, mix(uInk, uDark, 0.2), lined * step(0.985, vHeight) * step(uMembrane, vUv.x) * 0.72);
+
+        color = mix(color, vec3(1.0, 0.985, 0.95), uCooked * 0.62);
+
+        float light = dot(normalize(vNormal), uLight);
+        color = mix(color, mix(color, uInk, 0.55) , (1.0 - smoothstep(-0.2, 0.62, light)) * (0.34 - 0.12 * uCooked));
+        color = mix(color, vec3(1.0), smoothstep(0.86, 1.0, light) * 0.16);
+
+        // Chopped dill: short strokes in every direction.
+        vec2 g = vLocal.xz * 95.0;
+        float herb = 0.0;
+        for (int k = 0; k < 2; k++) {
+          vec2 cell = floor(g);
+          vec2 h = hash(cell + float(k) * 17.0);
+          float a = h.x * 6.2832;
+          vec2 r = mat2(cos(a), -sin(a), sin(a), cos(a)) * (g - cell - 0.5);
+          herb = max(herb, step(h.y, 0.72) * (1.0 - smoothstep(0.07, 0.13, abs(r.y))) * step(abs(r.x), 0.42));
+          g = g * 1.31 + 5.7;
+        }
+        color = mix(color, uDill, herb * uHerbs * step(0.985, vHeight));
+
+        #ifdef DICE
+          // The edges of the cube, in ink.
+          vec3 e = step(vec3(0.0029), abs(vCube));
+          color = mix(color, uInk, step(1.5, e.x + e.y + e.z) * 0.5);
+        #endif
+
+        gl_FragColor = vec4(color, uOpacity);
+        #include <colorspace_fragment>
+      }
+    `,
+  });
+}
+
 /** Ink outline: the back faces, pushed out by a constant width on screen. */
 export function outlineMaterial(palette: Palette, thickness: number) {
   return new ShaderMaterial({

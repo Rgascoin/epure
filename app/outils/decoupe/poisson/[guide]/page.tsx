@@ -78,10 +78,9 @@ export default async function FishGuidePage({ params }: PageProps<"/outils/decou
     faqSchema(path, guide.faq),
   );
 
-  const linked = guide.recipes.flatMap((r) => {
-    const recipe = getRecipe(r.slug);
-    return recipe ? [{ recipe, step: r.step, gesture: r.gesture }] : [];
-  });
+  // A recipe may call for several gestures of the guide: it is listed once.
+  const linked = [...new Set(guide.recipes.map((r) => r.slug))].flatMap((s) => getRecipe(s) ?? []);
+  const others = fishGuides.filter((g) => g !== guide);
 
   return (
     <PageTransition>
@@ -91,7 +90,7 @@ export default async function FishGuidePage({ params }: PageProps<"/outils/decou
           <div className="lg:col-span-7">
             <Breadcrumbs items={crumbs} />
             <p className="intro-fade mt-10 text-eyebrow text-ink" style={{ "--d": "60ms" } as CSSProperties}>
-              Geste · poisson rond · {guide.species.name.toLowerCase()}
+              Geste en 3D · {guide.species.name.toLowerCase()}
             </p>
             <h1 className="mt-5 text-display text-balance">
               {guide.title.split(" ").map((word, i) => (
@@ -149,7 +148,7 @@ export default async function FishGuidePage({ params }: PageProps<"/outils/decou
         </header>
 
         <div id="geste" className="mt-[clamp(3rem,8vh,5rem)] scroll-mt-[calc(var(--header-h)+1rem)]">
-          <FishGuide guide={guide} />
+          <FishGuide guide={guide} number={fishGuides.indexOf(guide) + 1} />
         </div>
 
         {linked.length > 0 && (
@@ -160,7 +159,7 @@ export default async function FishGuidePage({ params }: PageProps<"/outils/decou
             </h2>
             <p className="mt-4 max-w-2xl text-body text-fg-2">{fr(guide.recipesNote)}</p>
             <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-              {linked.map(({ recipe }) => (
+              {linked.map((recipe) => (
                 <li key={recipe.slug}>
                   <RecipeCard recipe={recipe} />
                 </li>
@@ -178,13 +177,27 @@ export default async function FishGuidePage({ params }: PageProps<"/outils/decou
           aria-labelledby="suite-title"
         >
           <div className="md:col-span-4">
-            <p className="text-eyebrow text-fg-3">Pas encore sur la planche</p>
+            <p className="text-eyebrow text-fg-3">Sur la planche</p>
             <h2 id="suite-title" className="mt-3 text-title">
-              Les prochains gestes
+              Les autres gestes
             </h2>
           </div>
           <div className="md:col-span-8">
             <ul className="border-t-2 border-fg">
+              {others.map((g) => (
+                <li key={g.slug} className="border-b border-line-strong">
+                  <Link
+                    href={fishGuidePath(g) as Route}
+                    className="group flex items-center justify-between gap-x-6 py-4 transition-colors hover:text-ink"
+                  >
+                    <span>
+                      <span className="font-semibold">{g.title}</span>
+                      <span className="block text-fg-2 sm:ml-3 sm:inline">{g.tagline}</span>
+                    </span>
+                    <ArrowRight size={18} />
+                  </Link>
+                </li>
+              ))}
               {upcomingFishGuides.map((g) => (
                 <li
                   key={g.gesture}

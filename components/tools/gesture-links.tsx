@@ -23,15 +23,18 @@ export function GestureLinks({ slug }: { slug: string }) {
               href={href as Route}
               className="group grid items-center gap-x-8 gap-y-5 rounded-[calc(var(--radius-card)*1.4)] border-2 border-fg p-5 transition-shadow duration-500 hover:shadow-[6px_6px_0_var(--accent)] md:grid-cols-[15rem_1fr_auto] md:p-8"
             >
-              <FishArt className="h-auto w-full max-w-[15rem] text-fg" />
+              <FishArt
+                of={{ species: guide.species.slug, plate: guide.plate }}
+                className="h-auto w-full max-w-[15rem] text-fg"
+              />
               <span className="min-w-0">
                 <span className="block text-eyebrow text-fg-3">Le geste en 3D</span>
                 <span className="mt-2 block font-display text-[clamp(1.5rem,2.6vw,2.125rem)] leading-[1.05] [font-weight:calc(430+var(--dw))] tracking-[-0.02em]">
                   {gesture}
                 </span>
                 <span className="mt-2 block text-body text-fg-2">
-                  Montré pas à pas sur un {guide.species.name.toLowerCase()}, étape {step} du guide «&#8239;
-                  {guide.title}&#8239;»&nbsp;: le geste est le même sur votre filet.
+                  Montré pas à pas sur un {guide.species.name.toLowerCase()}, à l’étape {step} du guide «&#8239;
+                  {guide.title}&#8239;».
                 </span>
               </span>
               <span className="link-arrow whitespace-nowrap">

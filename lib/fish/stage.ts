@@ -103,6 +103,7 @@ interface Fillet {
   meatFree: Group;
   fleshOn: ShaderMaterial;
   fleshFree: ShaderMaterial;
+  sliceFree: ShaderMaterial;
   pins: LineSegments2[];
   /** The contour of the flesh, shown once it has left its skin. */
   contour: LineSegments2;
@@ -196,6 +197,7 @@ export class FishStage extends PlateStage<Pose> {
       const part = new Part();
       const k = kit(part);
       const fleshFree = flesh(part);
+      const sliceFree = flesh(part, 0.1);
       const edgeFlesh = flesh(part);
       const inner = part.add(
         this.keep(
@@ -234,7 +236,8 @@ export class FishStage extends PlateStage<Pose> {
       // Trimming leaves a slice along the belly: the thickness of the fillet, and of the edge taken off.
       const edge = this.keep(edgeFace(body, { ...whole, at: SPLIT, nu: 48, z: face.z }));
       meatOn.add(new Mesh(meat, k.flesh), new Mesh(edge, k.flesh));
-      meatFree.add(new Mesh(meat, fleshFree), new Mesh(edge, fleshFree));
+      meatFree.add(new Mesh(meat, fleshFree), new Mesh(edge, sliceFree));
+      mesh(cutFace(body, { side, at: headCut, ns: 16, facing: 1, band: back }), sliceFree, meatFree, -2);
       strip.add(new Mesh(edge, k.slice));
       mesh(medianFace(body, { ...face, ns: 4, band: belly }), edgeFlesh, strip, -2);
       mesh(cutFace(body, { side, at: headCut, ns: 16, facing: 1, band: back }), k.slice, meatOn, -2);
@@ -243,7 +246,10 @@ export class FishStage extends PlateStage<Pose> {
       mesh(cutFace(body, { side, at: () => tail, ns: 4, facing: -1, band: belly }), k.slice, strip, -2);
       for (const group of [meatOn, meatFree, strip]) {
         group.traverse((o) => {
-          if (o instanceof Mesh && (o.material === k.flesh || o.material === fleshFree || o.material === k.slice))
+          if (
+            o instanceof Mesh &&
+            (o.material === k.flesh || o.material === fleshFree || o.material === sliceFree || o.material === k.slice)
+          )
             o.renderOrder = -2;
         });
       }
@@ -267,6 +273,7 @@ export class FishStage extends PlateStage<Pose> {
         meatFree,
         fleshOn: k.flesh,
         fleshFree,
+        sliceFree,
         pins: [strokes(pins.bones, pinInk, main, 6), strokes(pins.dots, dotInk, main, 6)],
         contour,
         trimLine: path(trimPath(body, side, SPLIT), this.trimInk, main),
@@ -276,6 +283,7 @@ export class FishStage extends PlateStage<Pose> {
     this.second = buildFillet(1);
     // Only the second fillet is skinned on the plate: the first one keeps its flesh in one piece.
     this.first.fleshFree.uniforms.uClip.value.set(1e3, -1);
+    this.first.sliceFree.uniforms.uClip.value.set(1e3, -1);
     this.scene.add(fish, this.first.part.group, this.second.part.group);
 
     /* ------------------------------- shadow ------------------------------- */
@@ -618,6 +626,7 @@ export class FishStage extends PlateStage<Pose> {
     const threshold = this.span[1] + 0.02 - travel * (this.span[1] - this.span[0] + 0.06);
     s.fleshOn.uniforms.uClip.value.set(threshold, 1);
     s.fleshFree.uniforms.uClip.value.set(threshold, -1);
+    s.sliceFree.uniforms.uClip.value.set(threshold, -1);
     const away = 0.3 * easeInOut(clamp((p.peel - 0.8) / 0.2, 0, 1));
     // Freed flesh rides a little higher and further, so that the skin shows along its edge.
     const freed = clamp(p.peel / 0.06, 0, 1);

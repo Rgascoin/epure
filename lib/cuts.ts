@@ -1,4 +1,4 @@
-import { fishGuidePath, fishGuides, upcomingFishGuides } from "./fish/guide";
+import { fishGuidePath, fishGuides, upcomingFishGuides, type PlateName, type SpeciesSlug } from "./fish/guide";
 import { cutCategories, type CutCategory } from "./tools";
 
 /** A gesture as the lists show it, whatever its category. */
@@ -11,6 +11,8 @@ export interface CutGesture {
   minutes: number;
   level: string;
   dateModified: string;
+  /** The fish drawn beside it, and the cuts marked on it. */
+  art: { species: SpeciesSlug; plate: PlateName };
 }
 
 interface CutSection {
@@ -31,6 +33,7 @@ const bySlug: Record<CutCategory["slug"], Omit<CutSection, "category">> = {
       minutes: g.minutes,
       level: g.level,
       dateModified: g.dateModified,
+      art: { species: g.species.slug, plate: g.plate },
     })),
     upcoming: upcomingFishGuides,
   },

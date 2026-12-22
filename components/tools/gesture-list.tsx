@@ -28,7 +28,10 @@ export function GestureList({
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="col-span-2 rounded-[14px] bg-fill px-5 py-4 text-fg md:col-span-1">
-              <FishArt className="h-auto w-full max-w-[22rem] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-x-1" />
+              <FishArt
+                of={g.art}
+                className="h-auto w-full max-w-[22rem] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-x-1"
+              />
             </span>
             <span className="min-w-0">
               <span className="block font-display text-[clamp(1.75rem,3.6vw,3rem)] leading-[1.02] [font-weight:calc(420+var(--dw))] tracking-[-0.025em] transition-colors duration-300 group-hover:text-ink">
