@@ -161,7 +161,7 @@ export default defineRecipe({
   ],
   storage:
     "Les sablés se gardent 2 semaines dans une boîte en fer bien fermée, à température ambiante, à l’abri de l’humidité. Glacés, attendez que le glaçage soit sec avant de les empiler. La pâte crue se congèle 3 mois, étalée entre ses feuilles de papier : découpez-la à peine sortie du congélateur.",
-  pairing: "Un thé noir, un chocolat chaud ou un verre de vin chaud, en fin d’après-midi.",
+  pairing: "Un thé noir, un chocolat chaud ou un jus de pomme chaud aux épices, en fin d’après-midi.",
   faq: [
     {
       q: "Faut-il mettre la pâte à sablés au frais ?",

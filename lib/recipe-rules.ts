@@ -1,6 +1,7 @@
 import { isTag } from "./tags";
 import type { Recipe } from "./types";
 import { licenceFamily } from "./licences";
+import { namesAlcohol } from "./wine/names";
 
 /**
  * Machine-checkable rules from docs/guide-redaction-recettes.md.
@@ -454,6 +455,11 @@ export function auditRecipe(r: Recipe): { errors: string[]; warnings: string[] }
     err(/\?$/.test(f.q.trim()), `faq[${i}] : la question finit par « ? »`);
     err(words(f.a) <= 75, `faq[${i}] : réponse de 75 mots maximum`);
   });
+  // Children bake and eat these: « À boire avec » never suggests alcohol.
+  err(
+    r.category !== "Goûter" || !namesAlcohol(r.pairing ?? ""),
+    "pairing : pas d’alcool dans « À boire avec » pour un goûter",
+  );
   err(r.equipment.length >= 2, "equipment : au moins 2 ustensiles");
   r.equipment.forEach((e) =>
     err(e.charAt(0) === e.charAt(0).toLowerCase(), `ustensile « ${e} » : en minuscules (affichés en phrase)`),

@@ -84,5 +84,5 @@ Ce n’est pas un avis juridique. Légifrance refusait les accès automatiques :
 - **On écrit** : l’origine, le cépage, la couleur, les arômes, le goût, la température, pourquoi deux goûts s’accordent.
 - **On n’écrit pas** : la fête, la convivialité, la séduction, le plaisir de boire, une quantité présentée comme suffisante, un superlatif, un bienfait, une marque, un domaine, un prix, un lien marchand.
 - **Toujours** : le message « L’abus d’alcool est dangereux pour la santé, à consommer avec modération », et une boisson sans alcool par plat. `tests/wine.test.ts` vérifie les deux, ainsi que les mots à éviter.
-- **Jeune public** : aucun goûter n’a de page.
+- **Jeune public** : aucun goûter n’a de page, et aucun ne conseille d’alcool dans « À boire avec » (règle de `lib/recipe-rules.ts`).
 - **À revoir avec un juriste** avant tout partenariat, échantillon, affiliation ou lien payé : la réponse changerait.

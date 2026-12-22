@@ -174,7 +174,7 @@ export default defineRecipe({
   ],
   storage:
     "Le kouign-amann se mange le jour même, tiède de préférence. Il se garde 2 jours à température ambiante, sous une cloche, jamais au réfrigérateur qui durcit le caramel. Réchauffez-le 5 minutes au four à 160 °C. Il se congèle 1 mois, emballé, puis se réchauffe 10 minutes à 160 °C sans décongélation.",
-  pairing: "Un cidre brut bien frais, ou un café noir.",
+  pairing: "Un jus de pomme brut bien frais, dont l’acidité allège le beurre, ou un café noir.",
   faq: [
     {
       q: "Peut-on faire le kouign-amann avec du beurre doux ?",

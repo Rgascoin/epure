@@ -156,7 +156,7 @@ export default defineRecipe({
   ],
   storage:
     "Elles se gardent 2 jours en boîte fermée à température ambiante, et 2 mois au congélateur. Repassez-les au grille-pain ou 5 minutes au four à 180 °C. La pâte crue se garde 24 heures au réfrigérateur, mais les blancs retombent.",
-  pairing: "Un chocolat chaud ou un grand verre de lait froid ; pour les adultes, un cidre doux.",
+  pairing: "Un chocolat chaud, un grand verre de lait froid ou un jus de pomme trouble.",
   faq: [
     {
       q: "Pourquoi mes gaufres sont molles ?",

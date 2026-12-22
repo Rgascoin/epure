@@ -165,7 +165,7 @@ export default defineRecipe({
   ],
   storage:
     "Les bugnes fines se gardent 3 jours dans une boîte en métal fermée, à température ambiante, de préférence sans sucre glace. Saupoudrez-les au moment de servir. Évitez le réfrigérateur : l’humidité les ramollit.",
-  pairing: "Un chocolat chaud épais, ou un cidre doux pour les grands.",
+  pairing: "Un chocolat chaud épais, ou un thé noir pour les grands.",
   faq: [
     {
       q: "Quelle température d’huile pour frire des bugnes ?",

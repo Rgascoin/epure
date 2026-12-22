@@ -144,7 +144,7 @@ export default defineRecipe({
   storage:
     "Emballé dans du film alimentaire ou dans une boîte hermétique, il se garde 10 jours à température ambiante et s’améliore les premiers jours. Il se congèle 3 mois, en tranches.",
   pairing:
-    "Une tranche avec du beurre demi-sel au goûter, ou toastée avec du foie gras à Noël. Un thé noir, un chocolat chaud ou un vin chaud.",
+    "Une tranche avec du beurre demi-sel au goûter, ou toastée avec du foie gras à Noël. Un thé noir, un chocolat chaud ou un jus de pomme chaud à la cannelle.",
   faq: [
     {
       q: "Pourquoi attendre le lendemain pour manger le pain d’épices ?",

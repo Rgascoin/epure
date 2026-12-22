@@ -149,8 +149,7 @@ export default defineRecipe({
   ],
   storage:
     "Dans une boîte hermétique, 4 jours à température ambiante, ou au frais s’il fait chaud. Il se congèle très bien en carrés filmés, 3 mois : laissez-les revenir 1 heure à température ambiante.",
-  pairing:
-    "Un café serré, ou pour les adultes un porto tawny, dont les notes de noix et de caramel vont bien avec le chocolat.",
+  pairing: "Un grand verre de lait froid, ou un café serré pour les adultes : son amertume répond à celle du chocolat.",
   faq: [
     {
       q: "Comment savoir si un brownie est cuit ?",

@@ -169,7 +169,7 @@ export default defineRecipe({
   ],
   storage:
     "Ils sont à leur meilleur le jour même. Le lendemain, gardés dans une boîte fermée à température ambiante, quelques secondes au micro-ondes leur rendent du moelleux. Au-delà, ils sèchent. Fourrés à la confiture, mangez-les dans la journée. La pâte crue attend une nuit au réfrigérateur, bien couverte.",
-  pairing: "Un chocolat chaud, un café au lait ou un verre de cidre doux.",
+  pairing: "Un chocolat chaud, un café au lait ou un verre de jus de pomme.",
   faq: [
     {
       q: "Quelle température pour frire des beignets ?",
