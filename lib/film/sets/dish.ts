@@ -26,7 +26,7 @@ import { OVEN, oven } from "../props/oven";
 import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { rising, tin } from "../props/cake";
 import { lining, loafTin, risingLoaf } from "../props/loaf";
-import { bottle, jug, knife, ladle, wineGlass } from "../props/tools";
+import { bottle, jug, knife, ladle, spatula, wineGlass } from "../props/tools";
 import type { Kit } from "../kit";
 import type { Contents, DishScene, OvenScene, ServeScene } from "../script";
 import type { SceneBuilder, Shot } from "../types";
@@ -137,7 +137,11 @@ function splitCheese(kit: Kit, group: Group, cheese: number): Finish {
 /** A gratin: the cream finds its way between the pieces, then the grated cheese snows down. */
 function creamAndCheese(kit: Kit, plat: Group, contents: Contents, from: number): Finish {
   const cream = meltingCheese(kit, plat, contents);
-  const snow = contents.cheese === false ? null : grated(kit, plat, [from + 2, from + 3.2]);
+  const snow =
+    contents.cheese === false
+      ? null
+      : grated(kit, plat, contents.mash ? [from + 2.9, from + 3.9] : [from + 2, from + 3.2]);
+  if (contents.mash) return mashAndCheese(kit, plat, cream, snow, from);
   const holder = new Group();
   holder.add(jug(kit, contents.colour ?? "#fdf1d8"));
   kit.cast(holder, plat, from - 0.1, from + 2.3);
@@ -168,6 +172,34 @@ function creamAndCheese(kit: Kit, plat: Group, contents: Contents, from: number)
     shots: [
       [from + 0.4, { target: [-0.1, 0.8, 0], azimuth: 6, elevation: 36, width: 4.9, height: 3.4 }],
       [from + 1.9, { target: [0, 0.75, 0], azimuth: 0, elevation: 40, width: 4.6, height: 3.2 }],
+    ],
+  };
+}
+
+/** A mash: the spatula pushes it from one side to the other, the fork draws its furrows, the cheese snows down. */
+function mashAndCheese(
+  kit: Kit,
+  plat: Group,
+  mash: ReturnType<typeof meltingCheese>,
+  snow: ReturnType<typeof grated> | null,
+  from: number,
+): Finish {
+  const hand = new Group();
+  const tool = spatula(kit);
+  tool.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(0.75, 1.5, 0.5).normalize());
+  hand.add(tool);
+  kit.cast(hand, plat, from - 0.1, from + 2.9);
+  return {
+    update(t) {
+      const k = span(t, from + 0.3, from + 2.5);
+      mash(0, 0, t, undefined, k);
+      snow?.(t, 0);
+      const on = hold(t, from, from + 0.3, from + 2.4, from + 2.8);
+      hand.position.set(lerp(-1.15, 1.1, smooth(k)), 0.5 + 0.9 * (1 - on), 0.42 * Math.sin(k * 15));
+    },
+    shots: [
+      [from + 0.4, { target: [-0.1, 0.6, 0], azimuth: 6, elevation: 40, width: 4.6, height: 3.2 }],
+      [from + 2.6, { target: [0, 0.6, 0], azimuth: 0, elevation: 44, width: 4.3, height: 3 }],
     ],
   };
 }

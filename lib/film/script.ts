@@ -18,6 +18,8 @@ export type Pieces = FoodName | `${FoodName}*${number}`;
 export interface Beat {
   /** Pieces that fall in. */
   add?: Pieces | Pieces[];
+  /** How done the pieces already are when they fall in: they come from another pan. */
+  done?: number;
   /** A liquid that is poured in, up to `level` (0 empty, 1 brim). */
   pour?: FoodName;
   level?: number;
@@ -73,6 +75,8 @@ export interface VesselScene {
   tool?: "fouet" | "spatule" | "mixeur";
   /** Colour of its first liquid from the start, when it is no longer that of the food: a soup, a sauce. */
   colour?: string;
+  /** A stew: its pieces come out of the sauce instead of lying under it. */
+  chunky?: true;
   /** Size of the pieces, when there is very little in the bowl (one yolk). */
   scale?: number;
   /** What is in it when the scene starts, with how done it is. */
@@ -129,6 +133,10 @@ export interface Contents {
   height?: number;
   /** Icing sugar on a round cake, before the first slice. */
   dusted?: true;
+  /** The cover is a mash: spread with a spatula, then furrowed with a fork. */
+  mash?: true;
+  /** Icing poured on a loaf, before the first slice: its colour. */
+  iced?: string;
   /** How much higher the sauce of a gratin comes, in units of 10 cm. */
   brimming?: number;
 }
@@ -283,6 +291,7 @@ const ROOM_FOR: Record<WholeShape, number> = {
   volaille: 2.9,
   filet: 3.1,
   gousse: 1.5,
+  banane: 1.7,
 };
 const widthOf = (i: TableItem) => {
   const shape = food(i.food).whole ?? "bol";
@@ -447,7 +456,7 @@ const dishSeconds = (s: DishScene) =>
     ? s.empty
       ? 4.6
       : 6.5
-    : 4.2 + 1.5 * (s.prepare?.length ?? 0) + (s.contents.cover === "reblochon" ? 5.8 : 2.4);
+    : 4.2 + 1.5 * (s.prepare?.length ?? 0) + (s.contents.cover === "reblochon" ? 5.8 : s.contents.mash ? 3.2 : 2.4);
 
 /** The chapters of a scene, with every moment worked out. Pure: used by the page, the checks and the stage. */
 export function chaptersOf(scene: SceneScript, index: number): FilmChapter[] {

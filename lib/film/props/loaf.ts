@@ -104,6 +104,46 @@ export function risingLoaf(kit: Kit, parent: Group, colour: string, { crust: own
   };
 }
 
+/** Icing on a loaf, from `a` to `b`: it covers the top and runs down the sides. `k`: how far it has come. */
+export function icing(kit: Kit, parent: Group, a: number, b: number, colour: string) {
+  const [x0, x1] = [a * LOAF.hw, b * LOAF.hw];
+  const at =
+    (k: number) =>
+    (u: number, v: number): P3 => {
+      const x = lerp(x0, x1, u);
+      const s = (v - 0.5) * 2;
+      const side = Math.sign(s) || 1;
+      const here = smooth(clamp(k * 2.4 - (x / LOAF.hw + 1) * 0.6));
+      const drip = 0.06 + 0.42 * Math.pow(noise(x * 5.5 + side * 7, 3), 2.2) + 0.05 * noise(x * 17, side);
+      const over = 0.72;
+      const d = Math.abs(s);
+      const thick = 0.02 * here * (1 - Math.pow(d, 5));
+      if (d < over) {
+        const z = side * (d / over) * LOAF.hd * 0.985;
+        return [x, crown(x, z, 1, 1) - LOAF.floor + thick - 0.03 * (1 - here), z];
+      }
+      const w = (d - over) / (1 - over);
+      const wall = crown(x, side * LOAF.hd * 0.97, 1, 1) - LOAF.floor;
+      const fall = drip * here * smooth(clamp(k * 2.4 - (x / LOAF.hw + 1) * 0.6 - 0.35));
+      return [
+        x,
+        wall - w * fall * wall + thick - 0.03 * (1 - here),
+        side * (LOAF.hd * 0.985 + (0.018 * Math.sqrt(1 - w * w) - 0.04 * w * w) * here - 0.05 * w * fall),
+      ];
+    };
+  const geometry = grid(Math.max(6, Math.round((b - a) * 60)), 40, at(0), { flat: true });
+  const mesh = kit.mesh(
+    geometry,
+    kit.mat(`icing ${colour}`, () => ({ color: colour, roughness: 0.22, clearcoat: 0.7, side: 2 })),
+    parent,
+  );
+  let known = -1;
+  return (k: number) => {
+    mesh.visible = k > 0.01;
+    if (mesh.visible && k !== known) geometry.reshape(at((known = k)));
+  };
+}
+
 /** The baked loaf from `a` to `b` (from −1 to 1 along its length): crust all round, crumb where it was cut. */
 export function loafPiece(kit: Kit, a: number, b: number, colour: string, { crust: own }: CakeLook = {}) {
   const [brownest, deep] = own ? [new Color(own), new Color(own).multiplyScalar(0.6)] : [CRUST, DEEP];

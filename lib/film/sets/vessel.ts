@@ -213,7 +213,7 @@ export const vessel =
       const from = f.liquid?.from ?? "pichet";
       const holder = new Group();
       if (from !== "bouteille") holder.add(jug(kit, pouring(c.pour!)));
-      else if (c.pour === "vin blanc" || c.pour === "vin rouge") holder.add(bottle(kit));
+      else if (c.pour === "vin blanc" || c.pour === "vin rouge") holder.add(bottle(kit, c.pour === "vin rouge"));
       else {
         // Its mouth at the origin, like the others.
         const plain = flask(kit, c.pour!, true);
@@ -347,7 +347,7 @@ export const vessel =
             : deepWater
               ? i < low
                 ? V.floor + m.lift * size
-                : top(0) - 0.2 * size
+                : top(0) - (script.chunky ? 0.03 : 0.2) * size
               : lie + m.step * size * Math.floor(i / layers),
           z,
         ),
@@ -379,7 +379,8 @@ export const vessel =
     };
     for (const h of script.holds ?? []) if ("add" in h) pile(h.add, -9, -8, h.done ?? 0, h.seed);
     for (const c of cues)
-      for (const p of listOf(c.add)) pile(p, c.from, c.to - 0.05, plated && !p.startsWith("beurre") ? 1 : 0);
+      for (const p of listOf(c.add))
+        pile(p, c.from, c.to - 0.05, c.done ?? (plated && !p.startsWith("beurre") ? 1 : 0));
     for (const c of cues) if (c.sprinkle === "persil") pile("persil*26", c.from, c.to, 0);
 
     /** In a pot, a powder stands in a heap until it is mixed or dissolved. */

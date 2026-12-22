@@ -2,7 +2,7 @@ import { Color } from "three";
 import { type Food, type FoodName, type PieceShape, food } from "../foods";
 import { grid, type Grid, type P3 } from "../geometry";
 import type { Kit } from "../kit";
-import { TAU, clamp, fbm, noise, smooth } from "../math";
+import { TAU, clamp, fbm, lerp, noise, smooth } from "../math";
 import { leafGeometry, lardonGeometry, onionSliver, potatoGeometry, roundGeometry } from "./ingredients";
 
 /** How a shape behaves: its gloss, and how it lies in a heap. */
@@ -56,6 +56,83 @@ export const MANNERS: Record<PieceShape, Manner> = {
   },
   de: { rough: 0.45, wet: 0.4, relief: 0.7, cells: 16, lift: 0.09, step: 0.11, lean: 0.5, margin: 0.34, volume: 0.008 },
   gousse: { rough: 0.5, wet: 0.5, relief: 1, cells: 24, lift: 0.05, step: 0.05, lean: 0.1, margin: 0.6, volume: 0.004 },
+  grain: {
+    rough: 0.35,
+    wet: 0.6,
+    relief: 0.1,
+    cells: 8,
+    lift: 0.045,
+    step: 0.045,
+    lean: 0.5,
+    margin: 0.26,
+    volume: 0.0009,
+  },
+  bouton: {
+    rough: 0.45,
+    wet: 0.4,
+    relief: 0.4,
+    cells: 12,
+    lift: 0.12,
+    step: 0.14,
+    lean: 0.9,
+    margin: 0.4,
+    volume: 0.012,
+  },
+  fleurette: {
+    rough: 0.6,
+    wet: 0.2,
+    relief: 1.4,
+    cells: 26,
+    lift: 0.14,
+    step: 0.16,
+    lean: 0.45,
+    margin: 0.44,
+    volume: 0.02,
+  },
+  penne: {
+    rough: 0.4,
+    wet: 0.5,
+    relief: 0.2,
+    cells: 12,
+    lift: 0.08,
+    step: 0.1,
+    lean: 0.45,
+    margin: 0.36,
+    volume: 0.008,
+  },
+  escalope: {
+    rough: 0.4,
+    wet: 0.5,
+    relief: 1,
+    cells: 16,
+    lift: 0.1,
+    step: 0.02,
+    lean: 0.06,
+    margin: 0.75,
+    volume: 0.03,
+  },
+  aiguillette: {
+    rough: 0.45,
+    wet: 0.4,
+    relief: 0.8,
+    cells: 16,
+    lift: 0.1,
+    step: 0.08,
+    lean: 0.35,
+    margin: 0.4,
+    volume: 0.02,
+  },
+  cuisse: {
+    rough: 0.38,
+    wet: 0.6,
+    relief: 1,
+    cells: 16,
+    lift: 0.17,
+    step: 0.02,
+    lean: 0.08,
+    margin: 0.75,
+    volume: 0.04,
+  },
   bille: { rough: 0.3, wet: 0.7, relief: 0.2, cells: 8, lift: 0.09, step: 0.1, lean: 0.5, margin: 0.3, volume: 0.008 },
   feuille: {
     rough: 0.45,
@@ -191,6 +268,25 @@ function sprig(seed: number, raw: string) {
   );
 }
 
+/** Something turned round its axis, standing: `profile` gives [radius, height] from its foot to its top. */
+function lathed(
+  profile: (u: number) => [number, number],
+  bump: (u: number, a: number) => number,
+  paint: (u: number, p: P3) => Color,
+  rows = 26,
+) {
+  return grid(
+    rows,
+    28,
+    (u, v) => {
+      const [r, y] = profile(u);
+      const k = 1 + bump(u, v * TAU);
+      return [Math.cos(v * TAU) * r * k, y * (u > 0.4 ? k : 1), Math.sin(v * TAU) * r * k];
+    },
+    { wrap: true, paint: (u, _v, p) => paint(u, p) },
+  );
+}
+
 /** One piece of a food, painted with its raw colours. `seed` makes the pieces differ. */
 export function pieceGeometry(name: FoodName, seed: number): Grid {
   const f = food(name);
@@ -238,6 +334,114 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
       );
       return chip;
     }
+    case "grain":
+      return grid(
+        8,
+        8,
+        (u, v) => {
+          const a = u * Math.PI;
+          const r = Math.sin(a) * 0.034;
+          return [Math.cos(a) * 0.072, Math.cos(v * TAU) * r, Math.sin(v * TAU) * r];
+        },
+        { wrap: true, paint: (u) => mix(raw, inner, Math.pow(Math.abs(u * 2 - 1), 4)) },
+      );
+    case "bouton":
+      // The foot, the gills under the cap, then the cap.
+      return lathed(
+        (u) => {
+          if (u < 0.1) return [(u / 0.1) * 0.06, -0.13];
+          if (u < 0.34)
+            return [0.06 - 0.008 * Math.sin(((u - 0.1) / 0.24) * Math.PI), lerp(-0.13, -0.015, (u - 0.1) / 0.24)];
+          if (u < 0.5) return [lerp(0.06, 0.165, (u - 0.34) / 0.16), lerp(-0.015, -0.035, (u - 0.34) / 0.16)];
+          const a = ((u - 0.5) / 0.5) * (Math.PI / 2 + 0.3) - 0.3;
+          return [Math.max(0, Math.cos(a)) * 0.175, Math.sin(a) * 0.14 + 0.01];
+        },
+        (u, a) => (u > 0.5 ? 0.1 * (noise(Math.cos(a) * 1.4 + seed * 3, Math.sin(a) * 1.4, u * 2) - 0.5) : 0),
+        (u, p) =>
+          u > 0.34 && u < 0.5 ? mix(inner, new Color("#8a6444"), 0.45) : u < 0.34 ? inner.clone() : speck(p, 0.35),
+      );
+    case "fleurette":
+      return lathed(
+        (u) => {
+          if (u < 0.08) return [(u / 0.08) * 0.05, -0.17];
+          if (u < 0.34) return [lerp(0.05, 0.085, (u - 0.08) / 0.26), lerp(-0.17, -0.03, (u - 0.08) / 0.26)];
+          const a = ((u - 0.34) / 0.66) * (Math.PI / 2 + 0.75) - 0.75;
+          return [Math.max(0, Math.cos(a)) * 0.19, Math.sin(a) * 0.14 + 0.05];
+        },
+        (u, a) => {
+          if (u < 0.36) return 0;
+          // Small domes, one against the other.
+          const [x, z] = [Math.cos(a) * (1.1 - u) * 9, Math.sin(a) * (1.1 - u) * 9];
+          return 0.3 * (noise(x + seed * 5, z, seed) - 0.5) + 0.14 * (noise(x * 2.4, z * 2.4 + seed, 3) - 0.5);
+        },
+        (u, p) => (u < 0.36 ? inner.clone() : speck(p, 0.2)),
+        40,
+      );
+    case "penne":
+      return grid(
+        22,
+        20,
+        (u, v) => {
+          // Out along the tube, then back inside: its ends are cut on the slant.
+          const out = u < 0.5;
+          const s = out ? u * 2 : (1 - u) * 2;
+          const a = v * TAU;
+          const r = out ? 0.066 + 0.004 * Math.cos(a * 10) : 0.046;
+          return [(s - 0.5) * 0.36 + Math.cos(a) * 0.05, Math.cos(a) * r, Math.sin(a) * r];
+        },
+        { wrap: true, paint: (u, _v, p) => (u > 0.5 ? mix(raw, inner, 0.9) : speck(p, 0.3)) },
+      );
+    case "escalope":
+      return grid(
+        34,
+        32,
+        (u, v) => {
+          const a = u * Math.PI;
+          const x = -Math.cos(a) * 0.52;
+          // Broad at one end, pointed at the other.
+          const w =
+            Math.pow(Math.sin(a), 0.75) * (0.3 - 0.13 * (x / 0.52)) * (1 + 0.1 * (noise(x * 4, seed * 3) - 0.5));
+          const b = v * TAU;
+          const h = Math.pow(Math.sin(a), 0.6) * (0.11 - 0.035 * (x / 0.52));
+          const y = Math.cos(b);
+          return [x, y > 0 ? y * h : y * h * 0.75, Math.sin(b) * w + 0.05 * Math.sin(x * 3 + seed)];
+        },
+        { wrap: true, paint: (_u, _v, p) => mix(raw, inner, 0.5 * fbm(p[0] * 3 + seed, p[2] * 14)) },
+      );
+    case "aiguillette":
+      return lump(
+        seed,
+        0.3,
+        0.07,
+        0.13,
+        (p) =>
+          mix(
+            mix(raw, new Color("#f3dcc0"), 0.5 * fbm(p[0] * 4, p[2] * 16)),
+            inner,
+            smooth(clamp((p[2] - 0.075) / 0.03)),
+          ),
+        0.55,
+      );
+    case "cuisse":
+      return grid(
+        40,
+        28,
+        (u, v) => {
+          const x = (u - 0.42) * 1.15;
+          // The thigh, the drumstick, then the end of the bone.
+          const r =
+            u < 0.02
+              ? 0
+              : 0.2 *
+                  Math.pow(Math.sin(Math.PI * clamp(u / 0.92)), 0.55) *
+                  (1 - 0.72 * smooth(clamp((u - 0.4) / 0.4))) +
+                (u > 0.8 ? 0.045 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.92) / 0.08, 2))) : 0);
+          const b = v * TAU;
+          const n = 1 + 0.12 * (noise(x * 5 + seed * 3, Math.cos(b) * 1.5, Math.sin(b) * 1.5) - 0.5);
+          return [x, Math.cos(b) * r * 0.8 * n, Math.sin(b) * r * n + 0.12 * u * u];
+        },
+        { wrap: true, paint: (u, _v, p) => mix(speck(p, 0.15), inner, smooth(clamp((u - 0.84) / 0.05))) },
+      );
     case "gousse":
       // Long, flat, a little bent, hooked at one end.
       return grid(

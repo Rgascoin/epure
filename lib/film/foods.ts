@@ -20,7 +20,14 @@ export type PieceShape =
   | "noix" // soft lump: mustard, minced meat, chestnut, beaten egg white
   | "oeuf" // egg in its shell
   | "brin" // sprig of dill or thyme
-  | "gousse"; // vanilla pod
+  | "gousse" // vanilla pod
+  | "grain" // rice
+  | "bouton" // whole button mushroom
+  | "fleurette" // floret of cauliflower
+  | "penne"
+  | "escalope" // boneless breast
+  | "aiguillette" // slice of a roasted breast
+  | "cuisse"; // leg of duck
 
 /** What stands on the table before the recipe starts. */
 export type WholeShape =
@@ -40,7 +47,8 @@ export type WholeShape =
   | "bouquet" // a bunch of herbs
   | "volaille" // a whole bird, ready to roast
   | "filet" // a side of fish
-  | "gousse"; // a vanilla pod or two, lying there
+  | "gousse" // a vanilla pod or two, lying there
+  | "banane";
 
 export interface Food {
   piece?: PieceShape;
@@ -158,6 +166,29 @@ export const FOODS = {
     whole: "bol",
   },
 
+  "champignons de Paris": {
+    piece: "bouton",
+    raw: "#f4e8d6",
+    inner: "#d9bd98",
+    cooked: "#c08a54",
+    brown: "#7d4e2c",
+    whole: "bol",
+    shrink: 0.18,
+  },
+  "oignons grelots": { piece: "bille", raw: "#fbf4e2", inner: "#eadfb8", cooked: "#e3b066", size: 1.35, whole: "bol" },
+  "chou-fleur": { piece: "fleurette", raw: "#fbf5e2", inner: "#dde3b0", cooked: "#f6e9c4", whole: "bol" },
+  "tronçons de carotte": {
+    piece: "rondelle",
+    raw: "#f0883a",
+    inner: "#f7a65c",
+    cooked: "#e67a2c",
+    size: 0.8,
+    whole: "racine",
+  },
+  banane: { piece: "rondelle", raw: "#f8e6b0", inner: "#efd48a", size: 0.72, whole: "banane" },
+  "lentilles corail": { piece: "bille", raw: "#ee8a50", inner: "#e2703a", cooked: "#e8a552", size: 0.42, whole: "bol" },
+  gingembre: { piece: "de", raw: "#f1dc9c", size: 0.4, whole: "bol" },
+
   /* meat, fish */
   lardons: {
     piece: "baton",
@@ -178,6 +209,30 @@ export const FOODS = {
     whole: "bol",
     shrink: 0.12,
   },
+  veau: { piece: "de", raw: "#eab3a4", inner: "#f6d8cc", cooked: "#d9c3aa", size: 1.35, whole: "bol", shrink: 0.1 },
+  "bœuf haché": {
+    piece: "noix",
+    raw: "#c0504a",
+    inner: "#e09a8c",
+    cooked: "#85543a",
+    brown: "#5f3a26",
+    size: 0.8,
+    whole: "bol",
+    shrink: 0.1,
+  },
+  "bœuf haché doré": { piece: "noix", raw: "#85543a", inner: "#6b412c", cooked: "#6f452f", size: 0.8, whole: "bol" },
+  "filets de poulet": {
+    piece: "escalope",
+    raw: "#f4cbb8",
+    inner: "#fbe3d4",
+    cooked: "#e0ab66",
+    brown: "#b8742f",
+    whole: "bol",
+  },
+  "poulet tranché": { piece: "aiguillette", raw: "#fbecd6", inner: "#cf8f48", whole: "bol" },
+  "cuisses de canard": { piece: "cuisse", raw: "#d3a06a", inner: "#efe0c4", cooked: "#b8783c", whole: "bol" },
+  "canard effiloché": { piece: "baton", raw: "#a5684a", inner: "#8a5238", cooked: "#95583a", size: 0.95, whole: "bol" },
+  "dés de jambon": { piece: "de", raw: "#f0aca0", inner: "#f8d6cb", cooked: "#e8a292", size: 0.8, whole: "bol" },
   jambon: { piece: "tranche", raw: "#f0aca0", inner: "#f8d6cb", size: 1.5, whole: "bol" },
   poulet: {
     piece: "de",
@@ -249,6 +304,18 @@ export const FOODS = {
     whole: "bouteille",
     liquid: { colour: "#8c4238", opacity: 0.6, from: "bouteille" },
   },
+  "riz rond": { piece: "grain", raw: "#fbf5e4", inner: "#efe4c4", cooked: "#fdf6e2", whole: "bol" },
+  penne: { piece: "penne", raw: "#f2cf78", inner: "#e6bb5c", cooked: "#f4d88e", brown: "#d79a4e", whole: "bol" },
+  "cerneaux de noix": { piece: "noix", raw: "#b98650", inner: "#8a5a30", size: 0.8, whole: "bol" },
+  "concentré de tomate": {
+    piece: "noix",
+    raw: "#b5321e",
+    inner: "#8f2414",
+    cooked: "#9c3420",
+    size: 0.7,
+    whole: "pot",
+  },
+  "sucre glace": { raw: "#ffffff", whole: "poudre" },
   riz: { piece: "copeau", raw: "#fbf5e4", cooked: "#fdf6e2", size: 0.55, whole: "bol" },
   chocolat: { piece: "de", raw: "#5a301c", cooked: "#4a2616", whole: "bloc" },
   sel: { raw: "#ffffff", whole: "poudre", size: 0.6 },
@@ -257,6 +324,10 @@ export const FOODS = {
   "eau de cuisson": { raw: "#dfe0b4", liquid: { colour: "#d9dcae", opacity: 0.4, from: "pichet" } },
   sirop: { raw: "#f4eedc", liquid: { colour: "#efe6cc", opacity: 0.5, from: "pichet" } },
   bouillon: { raw: "#e0b45c", whole: "pot", liquid: { colour: "#dfae52", opacity: 0.55, from: "pichet" } },
+  "graisse de canard": { raw: "#f7efd4", whole: "pot", liquid: { colour: "#f0d27a", opacity: 0.5, from: "pichet" } },
+  "lait de coco": { raw: "#fdfaf0", whole: "pot", liquid: { colour: "#fbf6e8", opacity: 0.97, from: "pichet" } },
+  "huile au paprika": { raw: "#c8481e", whole: "pot", liquid: { colour: "#c8481e", opacity: 1, from: "bol" } },
+  béchamel: { raw: "#fbf0d2", liquid: { colour: "#fbf0d2", opacity: 1, from: "pichet" } },
   "vin blanc": { raw: "#f7e29a", whole: "bouteille", liquid: { colour: "#f7e29a", opacity: 0.6, from: "bouteille" } },
   "vin rouge": { raw: "#6d1a28", whole: "bouteille", liquid: { colour: "#6d1a28", opacity: 0.85, from: "bouteille" } },
   huile: { raw: "#efc94c", whole: "bouteille", liquid: { colour: "#f0cd58", opacity: 0.5, from: "bouteille" } },

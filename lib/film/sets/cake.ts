@@ -3,7 +3,7 @@ import { grains, steam, stream } from "../fx";
 import { grid } from "../geometry";
 import { TAU, clamp, easeIn, easeInOut, easeOut, hold, lerp, phase, smooth, span } from "../math";
 import { TIN, rising, tin, wedge } from "../props/cake";
-import { LOAF, lining, loafPiece, loafTin, risingLoaf } from "../props/loaf";
+import { LOAF, icing, lining, loafPiece, loafTin, risingLoaf } from "../props/loaf";
 import { rack } from "../props/cookware";
 import { knife } from "../props/tools";
 import { BOARD, board, bowl, linen } from "../props/cookware";
@@ -234,12 +234,16 @@ const serveLoaf =
     loaf.rotation.y = 0.22;
     const whole = loafPiece(kit, -1, 1, colour, script.contents);
     const rest = loafPiece(kit, -1, cuts[3], colour, script.contents);
+    const { iced } = script.contents;
+    const glaze = iced ? icing(kit, whole, -1, 1, iced) : null;
+    if (iced) icing(kit, rest, -1, cuts[3], iced)(1);
     const slices = cuts.map((c, i) => {
       const x = c * LOAF.hw;
       // Each one tips over on its lower right edge.
       const x1 = (i === 0 ? 1 : cuts[i - 1]) * LOAF.hw;
       const hinge = new Group();
       const piece = loafPiece(kit, c, i === 0 ? 1 : cuts[i - 1], colour, script.contents);
+      if (iced) icing(kit, piece, c, i === 0 ? 1 : cuts[i - 1], iced)(1);
       hinge.position.x = x1;
       piece.position.x = -x1;
       hinge.add(piece);
@@ -253,11 +257,20 @@ const serveLoaf =
     chef.rotation.y = -Math.PI / 2;
     blade.add(chef);
     blade.rotation.y = 0.22;
-    const from = table + 0.75;
+    const from = table + (iced ? 3.6 : 0.75);
+    const pot = new Group();
+    pot.add(jug(kit, iced ?? "#ffffff"));
+    if (iced) kit.cast(pot, group, table, table + 2.9);
+    const ribbon = stream(
+      kit,
+      group,
+      kit.food("thread of icing", { color: iced ?? "#ffffff", rough: 0.25, wet: 0.7, relief: 0 }),
+    );
+    const lip = new Vector3();
     const each = Math.min(1.15, (end - 1.6 - from) / cuts.length);
     const holder = new Group();
     holder.add(blade);
-    kit.cast(holder, group, table + 0.2, from + each * cuts.length + 0.25);
+    kit.cast(holder, group, from - 0.55, from + each * cuts.length + 0.25);
     const warm = steam(kit, group, [0, 0.85, 0], 2.6, 2, 3);
     return {
       group,
@@ -265,6 +278,23 @@ const serveLoaf =
         const down = smooth(span(t, table - 0.4, table + 0.15));
         loaf.position.y = lerp(0.29, BOARD, down) + 0.35 * Math.sin(Math.PI * down);
         loaf.position.x = -0.35 * down;
+        if (glaze) {
+          const k = span(t, table + 0.9, table + 2.9);
+          glaze(k);
+          const tip = hold(t, table + 0.3, table + 0.8, table + 2.3, table + 2.7);
+          const along = lerp(-1.1, 1, span(t, table + 0.8, table + 2.4));
+          pot.position.set(loaf.position.x + along - 0.35, 1.95 + 0.4 * (1 - tip), -0.22 * along);
+          pot.rotation.z = lerp(0, -1.02, tip);
+          lip.set(pot.position.x + 0.02, pot.position.y - 0.02, pot.position.z);
+          ribbon(
+            t,
+            lip,
+            new Vector3(lip.x + 0.3, 0, lip.z),
+            BOARD + 0.72,
+            span(t, table + 0.75, table + 1),
+            span(t, table + 2.3, table + 2.5),
+          );
+        }
         whole.visible = t < from + each * 0.5;
         rest.visible = !whole.visible;
         slices.forEach(({ hinge, x1 }, i) => {
