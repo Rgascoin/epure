@@ -28,14 +28,32 @@ export function fr(text: string): string {
 /** 95 → "1 h 35", 45 → "45 min", 120 → "2 h", 1440 → "24 h" */
 export function formatDuration(minutes: number): string {
   if (minutes < 60) return `${minutes}${NBSP}min`;
+  if (minutes > DAY) {
+    const { days, hours } = daysAndHours(minutes);
+    return `${days}${NBSP}jour${days > 1 ? "s" : ""}${hours ? `${NBSP}et ${hours}${NBSP}h` : ""}`;
+  }
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return m === 0 ? `${h}${NBSP}h` : `${h}${NBSP}h${NBSP}${String(m).padStart(2, "0")}`;
 }
 
+const DAY = 24 * 60;
+
+/** Past a day, nobody counts minutes: 3 085 → 2 days and 3 hours. */
+function daysAndHours(minutes: number) {
+  const hours = Math.round(minutes / 60);
+  return { days: Math.floor(hours / 24), hours: hours % 24 };
+}
+
 /** Short split for big-number display: { value: "1 h 35", unit: "" } or { value: "45", unit: "min" } */
 export function durationParts(minutes: number): { value: string; unit: string } {
   if (minutes < 60) return { value: String(minutes), unit: "min" };
+  if (minutes > DAY) {
+    const { days, hours } = daysAndHours(minutes);
+    return hours
+      ? { value: `${days}${NBSP}j${NBSP}${hours}${NBSP}h`, unit: "" }
+      : { value: String(days), unit: days > 1 ? "jours" : "jour" };
+  }
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return m === 0

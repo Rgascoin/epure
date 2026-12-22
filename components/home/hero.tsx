@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { Stamp } from "../stamp";
 import { Scribble } from "../scribble";
 import { LogoMark } from "../logo";
+import { SearchForm } from "./search-form";
 
 interface Pill {
   image: StaticImageData;
@@ -23,7 +24,7 @@ export function Hero({ pills, count }: { pills: [Pill, Pill, Pill]; count: numbe
   );
 
   return (
-    <section className="relative overflow-hidden pt-[calc(var(--header-h)+clamp(2.5rem,8vh,6rem))] pb-[clamp(4rem,10vh,7rem)]">
+    <section className="relative overflow-hidden pt-[calc(var(--header-h)+clamp(1.5rem,6vh,5rem))] pb-[clamp(1.5rem,5vh,4rem)]">
       <div className="relative container-page">
         <p className="intro-fade text-eyebrow text-fg-3" style={{ "--d": "0ms" } as CSSProperties}>
           {count} recettes, et ça continue
@@ -43,7 +44,11 @@ export function Hero({ pills, count }: { pills: [Pill, Pill, Pill]; count: numbe
           {w(".")} <PhotoPill pill={pills[2]} delay={750} />
         </h1>
 
-        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:items-end">
+        <div className="intro-fade mt-8 md:mt-12" style={{ "--d": "550ms" } as CSSProperties}>
+          <SearchForm />
+        </div>
+
+        <div className="mt-8 grid gap-8 md:mt-10 md:grid-cols-12 md:items-end">
           <p
             className="intro-fade max-w-[34rem] text-lede text-fg-2 md:col-span-6"
             style={{ "--d": "650ms" } as CSSProperties}

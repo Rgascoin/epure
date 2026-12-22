@@ -7,10 +7,7 @@ import { graph, organization, recipeList, webPage, website } from "@/lib/schema"
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { Hero } from "@/components/home/hero";
-import { Marquee } from "@/components/home/marquee";
-import { Manifesto } from "@/components/home/manifesto";
 import { Carnet } from "@/components/home/carnet";
-import { Ticket } from "@/components/home/ticket";
 import { RecipeIndex } from "@/components/home/recipe-index";
 import { RecipeCard } from "@/components/recipe-card";
 import { InSeason } from "@/components/in-season";
@@ -50,54 +47,7 @@ export default function HomePage() {
         count={recipes.length}
       />
 
-      <Marquee
-        rows={[
-          [
-            "guanciale",
-            "pecorino romano",
-            "pinot noir",
-            "paleron",
-            "courgettes",
-            "thym frais",
-            "reinettes",
-            "chocolat noir",
-          ],
-          [
-            "poivre concassé",
-            "oignons grelots",
-            "huile d’olive",
-            "compote maison",
-            "blancs en neige",
-            "bouquet garni",
-            "beurre doux",
-          ],
-        ]}
-        thumbs={featuredRecipes.map((r) => ({ image: r.hero, focus: r.theme.focus }))}
-      />
-
       <InSeason />
-
-      <Manifesto />
-
-      <Carnet
-        pages={featuredRecipes.map((r) => ({
-          slug: r.slug,
-          title: r.title,
-          tagline: r.tagline,
-          category: `${r.category} · ${r.cuisine.toLowerCase()}`,
-          image: r.hero,
-          alt: r.images.heroAlt,
-          focus: r.theme.focus,
-          note: r.annotations.hero,
-          basket: r.ingredients.flatMap((g) => g.items.map((i) => i.plural ?? i.name)).slice(0, 5),
-          accent: r.theme.ink,
-          time: formatDuration(r.totalMinutes),
-          difficulty: r.difficulty,
-          servings: `${r.servings} ${plural(r.servings, r.servingsLabel)}`,
-        }))}
-      />
-
-      <Ticket count={recipes.length} />
 
       <section id="recettes" className="container-page pb-[clamp(4rem,10vh,7rem)]" aria-labelledby="index-title">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
@@ -159,6 +109,24 @@ export default function HomePage() {
           rattraper.
         </p>
       </section>
+
+      <Carnet
+        pages={featuredRecipes.map((r) => ({
+          slug: r.slug,
+          title: r.title,
+          tagline: r.tagline,
+          category: `${r.category} · ${r.cuisine.toLowerCase()}`,
+          image: r.hero,
+          alt: r.images.heroAlt,
+          focus: r.theme.focus,
+          note: r.annotations.hero,
+          basket: r.ingredients.flatMap((g) => g.items.map((i) => i.plural ?? i.name)).slice(0, 5),
+          accent: r.theme.ink,
+          time: formatDuration(r.totalMinutes),
+          difficulty: r.difficulty,
+          servings: `${r.servings} ${plural(r.servings, r.servingsLabel)}`,
+        }))}
+      />
     </PageTransition>
   );
 }

@@ -24,7 +24,8 @@ export const site = {
   url: resolveSiteUrl(),
   locale: "fr_FR",
   lang: "fr",
-  title: "Épure · Recettes de cuisine au gramme près, expliquées",
+  /** « Épure cuisine »: a publisher of cookbooks has a close name. */
+  title: "Épure cuisine · Recettes au gramme près, expliquées",
   tagline: "Un carnet de recettes, écrites au gramme près.",
   description:
     "Les grands classiques de la cuisine, écrits au gramme près : temps exacts, gestes expliqués, ce qu’il faut faire quand ça rate, et un mode cuisine.",

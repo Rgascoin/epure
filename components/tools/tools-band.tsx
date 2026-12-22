@@ -3,7 +3,10 @@ import { hub, tools } from "@/lib/tools";
 import { ArrowRight } from "../icons";
 import { ToolCard } from "./tool-card";
 
-/** Home page block: the tools, after the table of contents of the recipes. */
+/**
+ * Home page block: the tools, after the table of contents of the recipes. The
+ * wine tool stays out: dishes come first here, and alcohol is never pushed.
+ */
 export function ToolsBand() {
   return (
     <section className="container-page pb-[clamp(5rem,14vh,10rem)]" aria-labelledby="outils-title">
@@ -19,11 +22,13 @@ export function ToolsBand() {
         </Link>
       </div>
       <ul className="grid gap-6 md:grid-cols-2 lg:gap-8">
-        {tools.map((tool, i) => (
-          <li key={tool.slug}>
-            <ToolCard tool={tool} number={i + 1} headingLevel={3} />
-          </li>
-        ))}
+        {tools
+          .filter((tool) => tool.slug !== "vins")
+          .map((tool, i) => (
+            <li key={tool.slug}>
+              <ToolCard tool={tool} number={i + 1} headingLevel={3} />
+            </li>
+          ))}
       </ul>
     </section>
   );

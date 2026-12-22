@@ -7,17 +7,12 @@ import * as m from "motion/react-m";
 import { useDeferredValue, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { ArrowRight, Close, Search } from "./icons";
-import { normalize, searchTokens } from "@/lib/search";
+import { SEARCH_EVENT, SEARCH_HASH } from "@/lib/search-link";
+import { parseQuery, searchRecipes, type Searchable } from "@/lib/search";
 
-export interface BrowsableRecipe {
-  slug: string;
-  title: string;
+export interface BrowsableRecipe extends Searchable {
   /** Category slug. */
   category: string;
-  /** Lower-case, accent-free text the search runs on (title first). */
-  haystack: string;
-  vegetarian: boolean;
-  quick: boolean;
   easy: boolean;
   /** Has a « version facile » with a ready-made shortcut. */
   shortcut: boolean;
@@ -30,13 +25,17 @@ export interface BrowsableCategory {
   href: string;
 }
 
+/** `id` is what the address shows: ?filtres=vegetarien,30-minutes */
 const TOGGLES = [
-  { id: "vegetarian", label: "Végétarien" },
-  { id: "quick", label: "Moins d’une heure" },
-  { id: "easy", label: "Facile" },
-  { id: "shortcut", label: "Version facile" },
+  { id: "vegetarien", label: "Végétarien", keep: (r: BrowsableRecipe) => r.diets.includes("vegetarian") },
+  { id: "sans-gluten", label: "Sans gluten", keep: (r: BrowsableRecipe) => r.diets.includes("glutenFree") },
+  { id: "30-minutes", label: "30 minutes", keep: (r: BrowsableRecipe) => r.minutes <= 30 },
+  { id: "moins-d-une-heure", label: "Moins d’une heure", keep: (r: BrowsableRecipe) => r.minutes < 60 },
+  { id: "facile", label: "Facile", keep: (r: BrowsableRecipe) => r.easy },
+  { id: "raccourci", label: "Avec un raccourci", keep: (r: BrowsableRecipe) => r.shortcut },
 ] as const;
 type Toggle = (typeof TOGGLES)[number]["id"];
+const isToggle = (id: string): id is Toggle => TOGGLES.some((t) => t.id === id);
 
 /**
  * The recipe index: instant search (title, ingredients, keywords), one
@@ -48,18 +47,41 @@ export function RecipeBrowser({
   items,
   categories,
   placeholder = "Poulet, chocolat, courgette…",
+  intro,
 }: {
   items: BrowsableRecipe[];
   /** Categories to filter by; pass one (or none) on a category page to hide the chips. */
   categories: BrowsableCategory[];
   placeholder?: string;
+  /** Title and lede of the page: above the field on a desktop, under it on a phone. */
+  intro?: ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("all");
   const [toggles, setToggles] = useState<Toggle[]>([]);
+  const [ready, setReady] = useState(false);
   const deferredQuery = useDeferredValue(query);
   const input = useRef<HTMLInputElement>(null);
   const searchId = useId();
+
+  // The magnifier of the header, from this page or another one. Before the
+  // effects that write the address: they would drop the hash.
+  useEffect(() => {
+    const focus = () => {
+      window.scrollTo({ top: 0 });
+      input.current?.focus({ preventScroll: true });
+    };
+    if (window.location.hash === SEARCH_HASH) {
+      focus();
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+    window.addEventListener(SEARCH_EVENT, focus);
+    return () => window.removeEventListener(SEARCH_EVENT, focus);
+  }, []);
+
+  // A string: the array is a new one each time the server sends the page again,
+  // and reading the address again would undo what is being typed.
+  const slugs = categories.map((c) => c.slug).join();
 
   // Shareable state: ?q=chocolat&categorie=desserts
   useEffect(() => {
@@ -68,19 +90,24 @@ export function RecipeBrowser({
     const c = params.get("categorie");
     // One-time read of an external source (the address bar), after hydration.
     /* eslint-disable react-hooks/set-state-in-effect */
-    if (q) setQuery(q);
-    if (c && categories.some((x) => x.slug === c)) setCategory(c);
+    // The address decides, even when Next.js shows again a page it had kept.
+    setQuery(q ?? "");
+    setCategory(c && slugs.split(",").includes(c) ? c : "all");
+    setToggles((params.get("filtres") ?? "").split(",").filter(isToggle));
+    setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, [categories]);
+  }, [slugs]);
 
   useEffect(() => {
+    if (!ready) return;
     const params = new URLSearchParams();
     if (deferredQuery.trim()) params.set("q", deferredQuery.trim());
     if (category !== "all") params.set("categorie", category);
-    const search = params.toString();
+    if (toggles.length) params.set("filtres", toggles.join(","));
+    const search = params.toString().replaceAll("%2C", ",");
     const url = `${window.location.pathname}${search ? `?${search}` : ""}`;
     if (url !== `${window.location.pathname}${window.location.search}`) window.history.replaceState(null, "", url);
-  }, [deferredQuery, category]);
+  }, [ready, deferredQuery, category, toggles]);
 
   // « / » jumps to the search field, like on most indexes.
   useEffect(() => {
@@ -94,26 +121,23 @@ export function RecipeBrowser({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const words = useMemo(() => searchTokens(deferredQuery), [deferredQuery]);
-
-  /** Recipes matching the query and toggles, best title matches first. */
-  const matching = useMemo(() => {
-    const scored = items
-      .filter((i) => toggles.every((t) => i[t]))
-      .map((item, order) => {
-        if (!words.length) return { item, order, score: 0 };
-        const title = normalize(item.title);
-        if (!words.every((w) => item.haystack.includes(w))) return null;
-        const score = words.filter((w) => title.includes(w)).length;
-        return { item, order, score };
-      })
-      .filter((x): x is { item: BrowsableRecipe; order: number; score: number } => x !== null);
-    return scored.sort((a, b) => b.score - a.score || a.order - b.order).map((x) => x.item);
-  }, [items, toggles, words]);
+  const typed = deferredQuery.trim();
+  /** Recipes matching the query and toggles, best first (lib/search.ts). */
+  const { matching, kind, corrected } = useMemo(() => {
+    const kept = items.filter((i) => toggles.every((id) => TOGGLES.find((t) => t.id === id)!.keep(i)));
+    if (!typed) return { matching: kept, kind: "all" as const, corrected: undefined };
+    const { hits, ...rest } = searchRecipes(kept, typed);
+    return { matching: hits, corrected: undefined, ...rest };
+  }, [items, toggles, typed]);
+  // Someone who avoids gluten or eggs has to read the labels too: we only know the ingredients.
+  const allergy = useMemo(() => {
+    const q = parseQuery(typed);
+    return toggles.includes("sans-gluten") || q.diets.includes("glutenFree") || q.without.length > 0;
+  }, [toggles, typed]);
 
   const visible = category === "all" ? matching : matching.filter((i) => i.category === category);
   const single = categories.length <= 1;
-  const filtering = category !== "all" || words.length > 0 || toggles.length > 0;
+  const filtering = category !== "all" || typed.length > 0 || toggles.length > 0;
   const grouped = !single && !filtering;
 
   const reset = () => {
@@ -125,9 +149,10 @@ export function RecipeBrowser({
 
   return (
     <LayoutGroup>
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6">
+        {intro && <div className={clsx("order-2 md:order-none md:mb-4", filtering && "max-md:hidden")}>{intro}</div>}
         {/* Search */}
-        <div className="group relative max-w-2xl">
+        <div className={clsx("group relative w-full max-w-2xl", intro && "order-1 md:order-none")}>
           <label htmlFor={searchId} className="sr-only">
             Chercher une recette, un ingrédient
           </label>
@@ -181,7 +206,7 @@ export function RecipeBrowser({
           <div
             role="group"
             aria-label="Catégories"
-            className="-mx-[var(--gutter)] no-scrollbar flex gap-2 overflow-x-auto px-[var(--gutter)] pb-1"
+            className="order-3 -mx-[var(--gutter)] no-scrollbar flex gap-2 overflow-x-auto px-[var(--gutter)] pb-1 md:order-none"
           >
             {[{ slug: "all", label: "Tout" }, ...categories].map((c) => {
               const count = c.slug === "all" ? matching.length : matching.filter((i) => i.category === c.slug).length;
@@ -216,7 +241,11 @@ export function RecipeBrowser({
         )}
 
         {/* Toggles (combinable) */}
-        <div role="group" aria-label="Affiner" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div
+          role="group"
+          aria-label="Affiner"
+          className="order-4 -mx-[var(--gutter)] no-scrollbar flex items-center gap-x-5 gap-y-1 overflow-x-auto px-[var(--gutter)] md:order-none md:mx-0 md:flex-wrap md:overflow-visible md:px-0"
+        >
           {TOGGLES.map((t) => {
             const on = toggles.includes(t.id);
             return (
@@ -225,7 +254,7 @@ export function RecipeBrowser({
                 type="button"
                 aria-pressed={on}
                 onClick={() => setToggles((list) => (on ? list.filter((x) => x !== t.id) : [...list, t.id]))}
-                className="group/t inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] font-medium text-fg-2 transition-colors hover:text-fg aria-pressed:text-fg"
+                className="group/t inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[0.9375rem] font-medium text-fg-2 transition-colors hover:text-fg aria-pressed:text-fg"
               >
                 <span
                   aria-hidden
@@ -256,7 +285,7 @@ export function RecipeBrowser({
             <button
               type="button"
               onClick={reset}
-              className="inline-flex min-h-11 items-center gap-1.5 font-mono text-[0.8125rem] text-fg-3 underline underline-offset-4 transition-colors hover:text-fg"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-mono text-[0.8125rem] text-fg-3 underline underline-offset-4 transition-colors hover:text-fg"
             >
               Tout effacer
             </button>
@@ -264,15 +293,41 @@ export function RecipeBrowser({
         </div>
       </div>
 
-      <p aria-live="polite" className="mt-10 font-mono text-[0.8125rem] text-fg-3">
-        {filtering
-          ? visible.length
-            ? `${visible.length} recette${visible.length > 1 ? "s" : ""}${deferredQuery.trim() ? ` pour « ${deferredQuery.trim()} »` : ""}`
-            : ""
-          : single
-            ? `${items.length} recettes`
-            : `${items.length} recettes, rangées par catégorie`}
-      </p>
+      <div aria-live="polite" className="mt-8 space-y-2">
+        <p className="font-mono text-[0.8125rem] text-fg-3">
+          {filtering
+            ? visible.length && kind === "all"
+              ? `${visible.length} recette${visible.length > 1 ? "s" : ""}${typed ? ` pour « ${typed} »` : ""}`
+              : ""
+            : single
+              ? `${items.length} recettes`
+              : `${items.length} recettes, rangées par catégorie`}
+        </p>
+        {typed && visible.length > 0 && kind === "spelling" && corrected && (
+          <p className="text-[1.0625rem] text-fg-2">
+            Rien pour «&#8239;{typed}&#8239;». Vouliez-vous dire{" "}
+            <button
+              type="button"
+              onClick={() => setQuery(corrected)}
+              className="font-semibold text-fg underline underline-offset-4"
+            >
+              {corrected}
+            </button>
+            &#8239;?
+          </p>
+        )}
+        {typed && visible.length > 0 && kind === "some" && (
+          <p className="text-[1.0625rem] text-fg-2">
+            Aucune recette ne réunit tout ce que vous cherchez. Voici celles qui s’en approchent le plus.
+          </p>
+        )}
+        {allergy && visible.length > 0 && (
+          <p className="max-w-2xl text-[0.9375rem] text-fg-2">
+            Le tri se fait sur les ingrédients de chaque fiche. En cas d’allergie, vérifiez aussi l’étiquette des
+            produits du commerce (bouillon, moutarde, chocolat, charcuterie).
+          </p>
+        )}
+      </div>
 
       {grouped ? (
         <div className="mt-6 space-y-[clamp(4rem,10vh,6rem)]">
@@ -324,8 +379,8 @@ export function RecipeBrowser({
             Rien de ce côté-là.
           </p>
           <p className="mt-3 text-fg-2">
-            {deferredQuery.trim()
-              ? `Aucune recette ne parle de « ${deferredQuery.trim()} » avec ces filtres. Essayez un ingrédient plus courant, ou retirez un filtre.`
+            {typed
+              ? `Aucune recette ne parle de « ${typed} »${toggles.length || category !== "all" ? " avec ces filtres. Retirez un filtre, ou essayez" : ". Essayez"} un ingrédient plus courant.`
               : "Aucune recette ne coche toutes ces cases pour l’instant. Retirez un filtre."}
           </p>
           <button type="button" onClick={reset} className="btn btn-primary mt-6">

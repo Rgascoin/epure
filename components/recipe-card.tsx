@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Recipe } from "@/lib/types";
-import { formatDuration } from "@/lib/format";
-import { recipes } from "@/lib/recipes";
+import { cardTime } from "@/lib/recipe-time";
 
 /**
- * A recipe as a sheet of paper: arched photo, number, title. The photo shares
+ * A recipe as a sheet of paper: arched photo, category and time, title. The photo shares
  * a view-transition name with the recipe hero, so it morphs into the page.
  */
 export function RecipeCard({
@@ -20,7 +19,6 @@ export function RecipeCard({
   morph?: boolean;
 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
-  const number = String(recipes.indexOf(recipe) + 1).padStart(2, "0");
   const photo = (
     <div className="relative aspect-[4/5] w-[6.5rem] shrink-0 overflow-hidden rounded-[999px_999px_10px_10px] bg-fill sm:w-auto sm:rounded-[999px_999px_14px_14px]">
       <Image
@@ -51,10 +49,8 @@ export function RecipeCard({
         )}
         <div className="flex min-w-0 flex-1 flex-col px-3 py-2 sm:pt-5 sm:pb-3">
           <p className="flex flex-wrap justify-between gap-x-3 text-eyebrow text-fg-3">
-            <span>
-              N°&nbsp;{number} · {recipe.category}
-            </span>
-            <span className="tabular">{formatDuration(recipe.totalMinutes)}</span>
+            <span>{recipe.category}</span>
+            <span className="tabular">{cardTime(recipe)}</span>
           </p>
           <Heading className="mt-2 font-display text-[1.5rem] leading-[1.02] [font-weight:calc(430+var(--dw))] tracking-[-0.02em] text-balance [font-variation-settings:'SOFT'_60] sm:mt-3 sm:text-[1.875rem]">
             {recipe.title}

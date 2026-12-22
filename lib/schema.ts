@@ -54,7 +54,7 @@ export function website(): WebSite {
     "@id": WEBSITE_ID,
     url: absoluteUrl("/"),
     name: site.name,
-    alternateName: "Épure, carnet de recettes",
+    alternateName: ["Épure cuisine", "Épure, carnet de recettes"],
     description: site.description,
     inLanguage: "fr-FR",
     publisher: { "@id": ORG_ID },

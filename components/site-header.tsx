@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { hub, inTools, tools } from "@/lib/tools";
 import { LogoMark, Wordmark } from "./logo";
-import { ArrowRight, ChevronDown } from "./icons";
+import { SEARCH_EVENT, SEARCH_PATH } from "@/lib/search-link";
+import { ArrowRight, ChevronDown, Search } from "./icons";
 
 export interface NavCategory {
   label: string;
@@ -20,7 +21,8 @@ export interface NavCategory {
 const NAV = [
   { href: "/recettes", label: "Recettes" },
   { href: hub.path, label: hub.name },
-  { href: "/a-propos", label: "À propos" },
+  // Phones find it in the footer: the magnifier needs the room.
+  { href: "/a-propos", label: "À propos", wide: true },
 ] as const;
 
 interface MenuItem {
@@ -129,7 +131,10 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
                 (item.href === "/recettes" && inRecipes) ||
                 (item.href === hub.path && inTools(pathname));
               return (
-                <li key={item.href} className={menu ? "relative flex items-center" : undefined}>
+                <li
+                  key={item.href}
+                  className={clsx(menu && "relative flex items-center", "wide" in item && "max-sm:hidden")}
+                >
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
@@ -162,6 +167,20 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
                 </li>
               );
             })}
+            <li>
+              <Link
+                href={SEARCH_PATH}
+                aria-label="Chercher une recette"
+                onClick={(e) => {
+                  if (pathname !== "/recettes") return;
+                  e.preventDefault();
+                  window.dispatchEvent(new Event(SEARCH_EVENT));
+                }}
+                className="grid size-11 place-items-center rounded-full text-fg-2 transition-colors hover:bg-fill hover:text-fg"
+              >
+                <Search size={20} />
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
