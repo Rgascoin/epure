@@ -54,7 +54,7 @@ export default defineFilm({
           step: "Dorer les lardons",
           line: "À sec, sur feu moyen : ils rendent leur gras tout seuls.",
           do: [{ add: "lardons*34" }, { cook: 0.95 }],
-          notes: [{ on: "gras", text: "le gras fond", from: 3.2, to: 5.5, dx: 0.16, dy: 0.17, tall: [-0.26, 0.17] }],
+          notes: [{ on: "gras", text: "le gras fond", from: 3.2, to: 5.5, dx: 0.16, dy: 0.17, tall: [-0.22, 0.29] }],
         },
         {
           step: "Fondre les oignons",
