@@ -8,7 +8,7 @@
  *        [--workers 4] [--fps 24] [--url http://localhost:3000]
  *
  * For the site: public/films/<slug>/ gets two silent videos without words (wide
- * and tall), their posters and one picture per chapter; content/recipes/<slug>/
+ * and tall), each in AV1 and in H.264, their posters and one picture per chapter; content/recipes/<slug>/
  * film.json gets the chapters and where the notes point. The page lays the words
  * over the video itself (components/film/words.tsx).
  *
@@ -91,12 +91,18 @@ async function shoot(name, width, height, words) {
   return { dir, file, duration, chapters, spots, night, total, width, height };
 }
 
-const encode = (s, to, crf, keys) =>
+const H264 = ["-c:v", "libx264", "-preset", "slower", "-tune", "animation", "-pix_fmt", "yuv420p"];
+// The frames are JPEG, in full range: brought to the usual video range, which every decoder shows alike.
+const AV1 = [
+  ["-vf", "scale=out_range=tv,format=yuv420p10le", "-color_range", "tv"],
+  ["-c:v", "libsvtav1", "-preset", 4, "-svtav1-params", "tune=0"],
+].flat();
+const encode = (s, to, codec, crf, keys) =>
   ffmpeg(
     ["-framerate", fps, "-i", join(s.dir, "%05d.jpg"), "-frames:v", s.total],
     // A key frame at the start of each chapter: a step starts at once, without loading what comes before.
     keys?.length ? ["-force_key_frames", keys.join(",")] : [],
-    ["-c:v", "libx264", "-preset", "slower", "-tune", "animation", "-crf", crf, "-pix_fmt", "yuv420p"],
+    [...codec, "-crf", crf],
     ["-movflags", "+faststart", to],
   );
 
@@ -107,7 +113,7 @@ if (social) {
   const [w, h] = rw >= rh ? [even((short * rw) / rh), short] : [short, even((short * rh) / rw)];
   const s = await shoot(`social-${social}`, w, h, true);
   const to = join(".cache/films", `${slug}-${social}.mp4`);
-  encode(s, to, 20);
+  encode(s, to, H264, 20);
   console.log(`${to} · ${(statSync(to).size / 1e6).toFixed(1)} Mo`);
   process.exit(0);
 }
@@ -118,12 +124,9 @@ mkdirSync(out, { recursive: true });
 const shots = {};
 for (const [shape, [w, h]] of Object.entries(SHAPES)) {
   const s = (shots[shape] = await shoot(shape, w, h, false));
-  encode(
-    s,
-    join(out, `${shape}.mp4`),
-    27,
-    s.chapters.map((c) => c.start.toFixed(3)),
-  );
+  const keys = s.chapters.map((c) => c.start.toFixed(3));
+  encode(s, join(out, `${shape}.mp4`), H264, 27, keys);
+  encode(s, join(out, `${shape}.av1.mp4`), AV1, 40, keys);
 }
 const { chapters, duration } = shots.wide;
 
@@ -173,10 +176,9 @@ const night = Array.from({ length: Math.ceil(duration * NIGHT_RATE) }, (_, k) =>
   Math.round(100 * (shots.wide.night[k * (fps / NIGHT_RATE)] ?? 0)),
 );
 const round = (n) => Math.round(n * 1000) / 1000;
+const VIDEOS = ["wide.mp4", "tall.mp4", "wide.av1.mp4", "tall.av1.mp4"];
 const record = {
-  version: createHash("sha1")
-    .update(readFileSync(join(out, "wide.mp4")))
-    .update(readFileSync(join(out, "tall.mp4")))
+  version: VIDEOS.reduce((h, f) => h.update(readFileSync(join(out, f))), createHash("sha1"))
     .digest("hex")
     .slice(0, 8),
   exported: new Date().toISOString().slice(0, 10),
@@ -199,5 +201,4 @@ const record = {
 };
 writeFileSync(join("content/recipes", slug, "film.json"), `${JSON.stringify(record)}\n`);
 execFileSync("node", ["scripts/generate-recipe-index.mjs"], { stdio: "inherit" });
-for (const f of ["wide.mp4", "tall.mp4"])
-  console.log(`${join(out, f)} · ${(statSync(join(out, f)).size / 1e6).toFixed(1)} Mo`);
+for (const f of VIDEOS) console.log(`${join(out, f)} · ${(statSync(join(out, f)).size / 1e6).toFixed(1)} Mo`);

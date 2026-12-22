@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
-import { stillFile, videoFile, type FilmRecord } from "@/lib/film/record";
+import { stillFile, videoSources, type FilmRecord } from "@/lib/film/record";
 import { Pause, Play } from "../icons";
 import { useFilmVideo } from "./use-film-video";
 import { FilmWords, useFilmWords, type FilmStep } from "./words";
@@ -87,7 +87,6 @@ export function StepClip({
       />
       <video
         ref={video}
-        src={on ? videoFile(film.slug, film.record, "tall") : undefined}
         preload="none"
         muted
         playsInline
@@ -95,7 +94,9 @@ export function StepClip({
         tabIndex={-1}
         aria-hidden
         className={clsx("absolute inset-0 size-full object-cover", !on && "invisible")}
-      />
+      >
+        {on && videoSources(film.slug, film.record, "tall").map((s) => <source key={s.src} {...s} />)}
+      </video>
       {on && <FilmWords chapters={film.record.chapters} steps={film.steps} register={register} cards={false} />}
       <button
         type="button"

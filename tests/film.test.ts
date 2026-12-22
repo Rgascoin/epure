@@ -85,7 +85,16 @@ describe.each(slugs)("film de %s", (slug) => {
   it("a des vidéos à jour si le site la montre", () => {
     const record = filmRecords[slug];
     if (!record) return;
-    for (const f of ["wide.mp4", "tall.mp4", "wide.webp", "tall.webp", "video.jpg", "etape-0.webp"])
+    for (const f of [
+      "wide.mp4",
+      "tall.mp4",
+      "wide.av1.mp4",
+      "tall.av1.mp4",
+      "wide.webp",
+      "tall.webp",
+      "video.jpg",
+      "etape-0.webp",
+    ])
       expect(existsSync(`public/films/${slug}/${f}`), `public/films/${slug}/${f} manque : pnpm film:export`).toBe(true);
     for (const c of record.chapters)
       if (c.step) expect(titles, "la recette a changé : pnpm film:export").toContain(c.step);
