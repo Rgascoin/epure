@@ -30,7 +30,7 @@ export interface Beat {
   /** The liquid boils off, down to this share of what there was. */
   reduce?: number;
   /** A pinch from above. */
-  sprinkle?: "sel" | "poivre" | "sucre" | "persil" | "farine" | "cacao";
+  sprinkle?: "sel" | "poivre" | "épices" | "sucre" | "persil" | "farine" | "cacao";
   /** In a bowl: what is there becomes one smooth batter of this colour. In a pot: the liquid takes this colour. */
   blend?: string;
   /** In a bowl: the pieces are wrapped in what is there and take this colour, whole. */
@@ -77,6 +77,8 @@ export interface VesselScene {
   colour?: string;
   /** A stew: its pieces come out of the sauce instead of lying under it. */
   chunky?: true;
+  /** A cold soup: no steam over the plate. */
+  cold?: true;
   /** Size of the pieces, when there is very little in the bowl (one yolk). */
   scale?: number;
   /** What is in it when the scene starts, with how done it is. */

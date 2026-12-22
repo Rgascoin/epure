@@ -10,6 +10,8 @@ export type PieceShape =
   | "lamelle" // arc of onion, pepper, shallot
   | "rondelle" // round slice
   | "de" // cube
+  | "haricot" // bean
+  | "crevette" // peeled prawn, with its tail
   | "bille" // pea, berry, cherry tomato
   | "feuille" // herb, salad
   | "copeau" // grated cheese, zest
@@ -58,6 +60,8 @@ export interface Food {
   brown?: string;
   /** Second colour: fat of a lardon, rim of a round, skin of a wedge, vein of a leaf. */
   inner?: string;
+  /** A cube keeps its skin on one side, of the second colour (aubergine, courgette). */
+  skin?: true;
   size?: number;
   whole?: WholeShape;
   /** Shrinks by this share while it cooks. */
@@ -189,7 +193,100 @@ export const FOODS = {
   "lentilles corail": { piece: "bille", raw: "#ee8a50", inner: "#e2703a", cooked: "#e8a552", size: 0.42, whole: "bol" },
   gingembre: { piece: "de", raw: "#f1dc9c", size: 0.4, whole: "bol" },
 
+  basilic: { piece: "feuille", raw: "#4f9a3a", inner: "#86c05c", size: 0.55, whole: "bol" },
+  menthe: { piece: "feuille", raw: "#4a9a52", inner: "#8cc88a", size: 0.45, whole: "bol" },
+  "citron vert": { piece: "quartier", raw: "#86a548", inner: "#dfe6b4", size: 0.62, whole: "boule" },
+  "oignon nouveau": { piece: "rondelle", raw: "#dcecb8", inner: "#7fb34c", size: 0.34, whole: "bol" },
+  "fruits rouges": {
+    piece: "bille",
+    raw: "#c4213c",
+    inner: "#7d1230",
+    cooked: "#9e1734",
+    size: 1.1,
+    whole: "bol",
+    liquid: { colour: "#b01e3a", opacity: 1, from: "bol" },
+  },
+  framboises: { piece: "noix", raw: "#d8344f", inner: "#a81f3a", size: 0.75, whole: "bol" },
+  "patate douce": { piece: "de", raw: "#ec8f4a", inner: "#f3ab6c", cooked: "#e57f36", size: 1.2, whole: "bol" },
+  "patate douce rôtie": { piece: "patate", raw: "#ec9350", inner: "#a5583f", whole: "racine" },
+  "jeunes épinards": {
+    piece: "feuille",
+    raw: "#5f9a42",
+    inner: "#a9cf7c",
+    cooked: "#3f7030",
+    size: 0.6,
+    whole: "bol",
+    shrink: 0.2,
+  },
+  "dés de concombre": { piece: "de", raw: "#e8f0c8", inner: "#5c9448", skin: true, size: 0.5, whole: "bol" },
+  "dés de tomate": { piece: "de", raw: "#e2472f", inner: "#c4351f", size: 0.5, whole: "bol" },
+  croûtons: { piece: "de", raw: "#e6bd76", inner: "#c98f4a", size: 0.75, whole: "bol" },
+  "chou-fleur rôti": { piece: "fleurette", raw: "#e6bd78", inner: "#e2d3a0", size: 0.95, whole: "bol" },
+  "patates douces": { piece: "patate", raw: "#b8654a", whole: "racine" },
+  potimarron: { piece: "de", raw: "#f0a03c", inner: "#cf6530", skin: true, cooked: "#ea9030", size: 1.3, whole: "bol" },
+  aubergine: {
+    piece: "de",
+    raw: "#f1e7c6",
+    inner: "#4a2a4e",
+    skin: true,
+    cooked: "#cfa566",
+    brown: "#9a6a3a",
+    size: 1.2,
+    whole: "bol",
+  },
+  "dés de courgette": {
+    piece: "de",
+    raw: "#e6edb4",
+    inner: "#4f8a3f",
+    skin: true,
+    cooked: "#dcd88e",
+    brown: "#b9983f",
+    size: 1.1,
+    whole: "bol",
+  },
+  "poivron vert": { piece: "lamelle", raw: "#6fa044", cooked: "#7d9440", whole: "boule" },
+  concombre: { piece: "rondelle", raw: "#e4efc0", inner: "#4f8a3f", size: 0.8, whole: "racine" },
+  brocoli: { piece: "fleurette", raw: "#6aa544", inner: "#b9d488", cooked: "#4f9434", size: 0.9, whole: "bol" },
+  panais: {
+    piece: "rondelle",
+    raw: "#f3e8c6",
+    inner: "#e2cf9c",
+    cooked: "#ecd193",
+    brown: "#c9924a",
+    size: 0.66,
+    whole: "racine",
+  },
+  céleri: { piece: "de", raw: "#cfe0a0", inner: "#a9c874", cooked: "#c6cf86", size: 0.55, whole: "bol" },
+  chou: { piece: "feuille", raw: "#8fb35a", inner: "#dbe6ac", cooked: "#7c9a48", size: 0.6, whole: "bol" },
+  "haricots rouges": { piece: "haricot", raw: "#7d2a24", inner: "#5a1a18", whole: "bol" },
+  "haricots noirs": { piece: "haricot", raw: "#3a2c34", inner: "#241a22", size: 0.85, whole: "bol" },
+  "haricots blancs": { piece: "haricot", raw: "#f4ead0", inner: "#e2d2a8", whole: "bol" },
+  maïs: { piece: "bille", raw: "#f3c63c", inner: "#e0a828", size: 0.6, whole: "bol" },
+  "pois chiches": { piece: "bille", raw: "#e3bf7c", inner: "#c99a54", size: 0.85, whole: "bol" },
+  "pois cassés": { piece: "bille", raw: "#a9bb55", inner: "#8da044", cooked: "#98a648", size: 0.45, whole: "bol" },
+  "lentilles vertes": { piece: "bille", raw: "#7c7a45", inner: "#5f5a34", size: 0.4, whole: "bol" },
+
   /* meat, fish */
+  "poitrine de porc": {
+    piece: "de",
+    raw: "#e9a99a",
+    inner: "#fdf0e6",
+    cooked: "#a9602f",
+    brown: "#7d3d1a",
+    size: 1.35,
+    whole: "bol",
+    shrink: 0.1,
+  },
+  "cuisses de poulet": {
+    piece: "cuisse",
+    raw: "#f2cfb4",
+    inner: "#f7ead6",
+    cooked: "#cc8f48",
+    brown: "#a8682c",
+    whole: "bol",
+  },
+  morue: { piece: "escalope", raw: "#f8f3e6", inner: "#dfd6c4", whole: "bol" },
+  "morue effeuillée": { piece: "noix", raw: "#fbf6ea", inner: "#e6dac0", size: 0.95, whole: "bol" },
   lardons: {
     piece: "baton",
     raw: "#e88f84",
@@ -245,7 +342,7 @@ export const FOODS = {
     shrink: 0.1,
   },
   crevettes: {
-    piece: "lamelle",
+    piece: "crevette",
     raw: "#c9b8b4",
     cooked: "#f29a78",
     brown: "#e27a54",
@@ -277,6 +374,18 @@ export const FOODS = {
   yaourt: { raw: "#fdf9f0", whole: "pot", liquid: { colour: "#fdf9f0", opacity: 1, from: "bol" } },
 
   /* pantry */
+  "flocons d’avoine": { piece: "petale", raw: "#f8edd0", inner: "#e2cb98", cooked: "#fbf3de", size: 0.5, whole: "bol" },
+  "amandes effilées": { piece: "petale", raw: "#f7e8c8", inner: "#d9b27c", size: 0.55, whole: "bol" },
+  noisettes: { piece: "noix", raw: "#c89a62", inner: "#8f5f34", size: 0.5, whole: "bol" },
+  "graines de courge": { piece: "petale", raw: "#7d9550", inner: "#5f7a3c", size: 0.4, whole: "bol" },
+  "graines d’épices": { piece: "grain", raw: "#6a4626", inner: "#3a2616", size: 0.6, whole: "bol" },
+  "piments secs": { piece: "baton", raw: "#a8281c", inner: "#8a1c14", size: 0.7, whole: "bol" },
+  "petites pâtes": { piece: "penne", raw: "#f2cf78", inner: "#e6bb5c", cooked: "#f6e0a4", size: 0.55, whole: "bol" },
+  "tomates concassées": { raw: "#cf3f26", whole: "pot", liquid: { colour: "#cf3f26", opacity: 1, from: "bol" } },
+  "nuoc-mâm": { raw: "#8a4a1e", whole: "bouteille", liquid: { colour: "#8a4a1e", opacity: 0.7, from: "bouteille" } },
+  cognac: { raw: "#c98632", whole: "bouteille", liquid: { colour: "#c98632", opacity: 0.6, from: "bouteille" } },
+  "fond de veau": { raw: "#7a4424", whole: "pot", liquid: { colour: "#7a4424", opacity: 0.85, from: "pichet" } },
+  caramel: { raw: "#a24e16", liquid: { colour: "#a24e16", opacity: 0.85, from: "pichet" } },
   farine: { raw: "#fbf6ea", whole: "poudre" },
   sucre: { raw: "#ffffff", whole: "poudre" },
   "levure chimique": { raw: "#fdfaf2", whole: "poudre", size: 0.6 },

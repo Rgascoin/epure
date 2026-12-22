@@ -471,6 +471,7 @@ export const vessel =
       .filter((c) => c.sprinkle !== "persil")
       .map((c) => {
         const pepper = c.sprinkle === "poivre";
+        const fine = c.sprinkle === "épices";
         const f = food(c.sprinkle!);
         const holderOf = new Group();
         const grinder = pepper ? mill(kit) : null;
@@ -488,14 +489,14 @@ export const vessel =
           pepper
             ? pepperMaterial(kit)
             : kit.mat(`grain ${c.sprinkle}`, () => ({ color: f.raw, roughness: 0.4, clearcoat: 0.4 })),
-          pepper ? 90 : 70,
+          pepper ? 90 : fine ? 170 : 70,
           {
             from: new Vector3(pepper ? -0.35 : 0.15, pepper ? 1.35 : height, 0.05),
             spread: pepper ? 0.7 : 0.45,
             floor,
             t0: c.from + (pepper ? 0.25 : 0),
             t1: c.to,
-            size: pepper ? 0.013 : 0.026,
+            size: pepper ? 0.013 : fine ? 0.014 : 0.026,
             rest: kind !== "casserole" && c.sprinkle !== "sel",
           },
         );
@@ -521,7 +522,10 @@ export const vessel =
     const fire = !stove
       ? null
       : flames(kit, ring, 0.27, kind === "sauteuse" ? 0.62 : 0.45, kind === "sauteuse" ? 40 : 30);
-    const mist = !stove && !plated ? null : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
+    const mist =
+      script.cold || (!stove && !plated)
+        ? null
+        : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
     // Egg whites and cream rise without a bubble: only a dough has them.
     const swelling = each("rise").some((c) => c.firm === undefined)
       ? bubbles(

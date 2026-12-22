@@ -134,7 +134,7 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
       return { object: g, w: 2, tip: [0.3, 0.4, 0.15] };
     }
     case "boule":
-      if (name === "citron")
+      if (name === "citron" || name === "citron vert")
         return several((i) => {
           // Longer than wide, with a tip at each end, lying on its side.
           const lemon = kit.mesh(
@@ -180,7 +180,7 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
                 wrap: true,
                 paint: (u, v) =>
                   new Color(name === "pomme" ? (f.inner ?? f.raw) : f.raw).lerp(
-                    new Color(name === "tomate" || name === "poivron" ? "#5f8a3a" : "#e9c95a"),
+                    new Color(name === "tomate" || name.startsWith("poivron") ? "#5f8a3a" : "#e9c95a"),
                     u < 0.07 ? 0.75 : name === "pomme" ? 0.45 * noise(v * 14, u * 3) : 0,
                   ),
               },

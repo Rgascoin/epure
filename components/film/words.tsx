@@ -317,7 +317,7 @@ function ChapterWords({
           key={n.id}
           ref={register(`note-${i}-${n.id}`)}
           style={{ visibility: "hidden" }}
-          className="absolute top-0 left-0 w-max hand text-[length:calc(var(--u)*4.7)] leading-none"
+          className="absolute top-0 left-0 w-max hand text-[length:calc(var(--u)*4.7)] leading-none [text-shadow:0_0_0.16em_#ecdcc3,0_0_0.16em_#ecdcc3,0_0_0.1em_#ecdcc3,0_0_0.1em_#ecdcc3]"
         >
           {fr(n.text)}
         </p>
