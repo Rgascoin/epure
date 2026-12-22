@@ -132,8 +132,7 @@ export const wholeBird = (kit: Kit, parent: Object3D, step = 0.0085) =>
   cooked(kit, parent, solid(`whole ${step}`, WHOLE.faces, WHOLE.box, step), true);
 export const carcass = (kit: Kit, parent: Object3D) =>
   cooked(kit, parent, solid("carcass", CARCASS.faces, CARCASS.box, 0.01), true);
-const SIDES = [1, -1] as const;
-export type SideOf = (typeof SIDES)[number];
+export type SideOf = 1 | -1;
 /** A piece of one side: 1 is the side of the cook. */
 export function birdPiece(kit: Kit, parent: Object3D, name: PieceName, side: SideOf) {
   const { faces, box } = PIECES[name];

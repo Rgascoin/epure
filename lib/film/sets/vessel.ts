@@ -497,6 +497,8 @@ export const vessel =
           p.swarm.draw((bit, look) => {
             dropBit(bit, look, t);
             look.s *= 1 - (p.food.shrink ?? 0) * cook;
+            // In a hot pan, butter is soon gone.
+            if (p.name === "beurre" && !inBowl) look.s *= 1 - smooth(clamp(cook / 0.22));
             p.tint(look.c, cook, bit.luck);
             for (const k of coats)
               if (k.c.to > bit.t0)

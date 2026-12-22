@@ -51,7 +51,7 @@ export default defineFilm({
           line: "Cinq minutes dans le beurre, à feu moyen, sans les colorer.",
           sign: "translucides, pas dorées",
           do: [
-            { pour: "beurre fondu", level: 0.09, seconds: 1.6 },
+            { add: "beurre*3" },
             { add: "échalote*46" },
             { cook: 0.42, stir: 1.4, seconds: 3.8 },
           ],
