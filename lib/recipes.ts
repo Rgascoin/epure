@@ -119,23 +119,4 @@ export function getNeighbours(slug: string): { prev: Recipe; next: Recipe } {
   return { prev: pool[(i - 1 + n) % n], next: pool[(i + 1) % n] };
 }
 
-/** Recipes to suggest at the bottom of a page: same category first, then shared keywords. */
-export function relatedRecipes(slug: string, count = 3): Recipe[] {
-  const recipe = getRecipe(slug)!;
-  const { next } = getNeighbours(slug);
-  const words = new Set(recipe.keywords.flatMap((k) => k.split(" ")));
-  return recipes
-    .filter((r) => r.slug !== slug && r.slug !== next.slug)
-    .map((r) => ({
-      r,
-      score:
-        (r.category === recipe.category ? 10 : 0) +
-        r.keywords.flatMap((k) => k.split(" ")).filter((w) => w.length > 3 && words.has(w)).length +
-        (r.cuisine === recipe.cuisine ? 1 : 0),
-    }))
-    .sort((a, b) => b.score - a.score || collator.compare(a.r.title, b.r.title))
-    .slice(0, count)
-    .map((x) => x.r);
-}
-
 export const recipePath = (slug: string) => `/recettes/${slug}` as const;

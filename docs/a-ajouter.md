@@ -184,7 +184,7 @@ Une catégorie s’ouvre quand au moins 4 recettes sont prêtes (ajout dans `lib
 
 Une collection a sa page dès 3 recettes ; en dessous, la mise en avant renvoie directement à la recette.
 
-- [ ] **Galette des rois** (1 recette) · gâteau des rois brioché, galette pomme-frangipane
+- [ ] **Galette des rois** (2 recettes, page ouverte) · galette pomme-frangipane
 - [ ] **Halloween** (1 recette) · soupe de potiron, tarte au potiron, biscuits d’Halloween
 - [ ] **Apéro des fêtes** (1 recette) · blinis, feuilletés, rillettes de saumon
 - [ ] **À créer : Saint-Nicolas** (6 décembre, Est et Nord) · manalas, pain d’épices, bredele

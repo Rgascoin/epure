@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { Route } from "next";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { fr } from "@/lib/format";
 import { dishPathOf, familyPathOf, type CardData } from "@/lib/wine/card";
@@ -30,6 +30,7 @@ export interface ToolMention {
   title: string;
   wines: string[];
   families: FamilySlug[];
+  said: string;
 }
 
 const legend = "flex items-baseline gap-3 text-eyebrow text-fg-3";
@@ -54,6 +55,7 @@ export function PairingTool({ dishes, mentions }: { dishes: CardData[]; mentions
   const [bottle, setBottle] = useState("chablis");
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState(false);
+  const strip = useRef<HTMLDivElement>(null);
   const dish = dishes.find((d) => d.slug === slug) ?? dishes[0];
 
   // One-time read of the address, after hydration: a shared link opens on its result.
@@ -89,6 +91,8 @@ export function PairingTool({ dishes, mentions }: { dishes: CardData[]; mentions
     setSlug(next);
     setGlass(dishes.find((d) => d.slug === next)!.pick);
     setTweaks([]);
+    // One touch, one answer: on a phone it would come below the screen.
+    if (window.matchMedia("(max-width: 63.99rem)").matches) strip.current?.scrollIntoView({ block: "start" });
   };
   const copy = async () => {
     try {
@@ -140,13 +144,13 @@ export function PairingTool({ dishes, mentions }: { dishes: CardData[]; mentions
 
       {mode === "plat" ? (
         <>
-          <div className="mt-8">
-            <DishStrip dishes={dishes} value={slug} onChange={chooseDish} />
+          <div ref={strip} className="mt-8 scroll-mt-[calc(var(--header-h)+0.5rem)]">
+            <DishStrip dishes={dishes} mentions={mentions} value={slug} onChange={chooseDish} />
           </div>
           <div className="mt-6 grid gap-x-14 gap-y-7 lg:mt-8 lg:grid-cols-12">
-            {/* On a phone the answer comes right under the glasses, and the « et si » after it. */}
+            {/* On a phone the answer comes right under the dishes, then the glasses and the « et si ». */}
             <div className="contents self-start lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:col-span-5 lg:block lg:min-w-0 lg:space-y-10">
-              <fieldset className="order-1 min-w-0">
+              <fieldset className="order-2 min-w-0">
                 <legend className={legend}>
                   <span className={number}>01</span> Dans le verre
                 </legend>
@@ -238,7 +242,7 @@ export function PairingTool({ dishes, mentions }: { dishes: CardData[]; mentions
               <div className="hidden lg:block">{actions()}</div>
             </div>
 
-            <section aria-label="L’accord" className="order-2 min-w-0 lg:col-span-7">
+            <section aria-label="L’accord" className="order-1 min-w-0 lg:col-span-7">
               <PlateAndGlass dish={dish} glass={glass} tweakIds={tweaks} onGlass={setGlass} />
               <div className="mt-6 lg:hidden">{actions()}</div>
             </section>

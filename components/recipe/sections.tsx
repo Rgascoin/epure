@@ -8,10 +8,12 @@ import { ArrowRight, Check, Warning } from "../icons";
 import { FaqSection } from "../faq";
 import { RecipeCard } from "../recipe-card";
 import { LicenceName } from "../licence-name";
+import { Prose } from "./prose";
 import type { CategoryInfo } from "@/lib/recipes";
-import { dishPathOf, HEALTH_NOTICE } from "@/lib/wine/card";
+import { dishPathOf, familyPathOf, HEALTH_NOTICE } from "@/lib/wine/card";
 import { wineDishes } from "@/lib/wine/dishes";
-import { namesAlcohol } from "@/lib/wine/names";
+import { family } from "@/lib/wine/families";
+import { familiesIn, namesAlcohol } from "@/lib/wine/names";
 
 /* -------------------------------------------------------------------------- */
 /*  Key facts — an editorial table                                             */
@@ -88,11 +90,11 @@ export function Intro({ recipe }: { recipe: Recipe }) {
       <p className="text-eyebrow text-fg-3 md:col-span-3 md:pt-2">Avant de commencer</p>
       <div className="prose-recipe max-w-[42rem] md:col-span-8">
         <p className="dropcap font-display text-[clamp(1.3rem,2vw,1.6rem)] leading-[1.5] [font-weight:calc(380+var(--dw))] [font-variation-settings:'SOFT'_80]">
-          {fr(first)}
+          <Prose recipe={recipe} text={first} />
         </p>
         {rest.map((p, i) => (
           <p key={i} className="mt-5 text-[1.125rem] leading-[1.7] text-fg-2">
-            {fr(p)}
+            <Prose recipe={recipe} text={p} />
           </p>
         ))}
       </div>
@@ -124,7 +126,9 @@ export function Science({ recipe }: { recipe: Recipe }) {
             <li key={s.title} className="reveal-on-scroll border-t border-paper/20 pt-6">
               <span className="serif-accent text-[3.5rem] leading-none text-accent-bright">{i + 1}.</span>
               <h3 className="mt-4 text-[1.3125rem] leading-tight font-semibold">{s.title}</h3>
-              <p className="mt-3 text-[1rem] leading-relaxed text-paper/75">{fr(s.text)}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-paper/75">
+                <Prose recipe={recipe} text={s.text} />
+              </p>
             </li>
           ))}
         </ol>
@@ -148,7 +152,9 @@ export function TipsAndMistakes({ recipe }: { recipe: Recipe }) {
           {recipe.tips.map((t) => (
             <li key={t} className="flex gap-4 py-4 text-[1.0625rem] leading-relaxed text-fg-2">
               <Check size={20} strokeWidth={2.4} className="mt-1 shrink-0 text-ink" />
-              <span>{fr(t)}</span>
+              <span>
+                <Prose recipe={recipe} text={t} />
+              </span>
             </li>
           ))}
         </ul>
@@ -161,7 +167,9 @@ export function TipsAndMistakes({ recipe }: { recipe: Recipe }) {
           {recipe.mistakes.map((t) => (
             <li key={t} className="flex gap-4 py-4 text-[1.0625rem] leading-relaxed text-fg-2">
               <Warning size={19} strokeWidth={2} className="mt-1 shrink-0 text-fg-3" />
-              <span>{fr(t)}</span>
+              <span>
+                <Prose recipe={recipe} text={t} />
+              </span>
             </li>
           ))}
         </ul>
@@ -192,7 +200,9 @@ export function Variations({ recipe }: { recipe: Recipe }) {
               {v.title}
               <span className="font-mono text-[0.8125rem] text-[#6b6155]">0{i + 1}</span>
             </h3>
-            <p className="mt-[0.85rem] text-[0.9875rem] leading-[1.75rem] text-[#3c352d]">{fr(v.text)}</p>
+            <p className="mt-[0.85rem] text-[0.9875rem] leading-[1.75rem] text-[#3c352d]">
+              <Prose recipe={recipe} text={v.text} />
+            </p>
           </article>
         ))}
       </div>
@@ -224,6 +234,8 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
     { label: "Sel", value: `${salt.toLocaleString("fr-FR")} g`, pct: salt / RI.salt },
   ];
   const wine = wineDishes.find((d) => d.slug === recipe.slug);
+  // No page of its own: the family its text names has one. Never on a snack, which children make too.
+  const kin = wine || recipe.category === "Goûter" ? undefined : familiesIn(recipe.pairing ?? "")[0];
   const info: Array<{ title: string; text: string; drink?: boolean }> = [
     { title: "Conservation", text: recipe.storage },
     ...(recipe.pairing ? [{ title: "À boire avec", text: recipe.pairing, drink: true }] : []),
@@ -240,10 +252,17 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
             data-print={it.title === "Conservation" ? undefined : "hide"}
           >
             <h2 className="text-eyebrow text-ink">{it.title}</h2>
-            <p className="mt-2 text-[1.0625rem] leading-relaxed text-fg-2">{fr(it.text)}</p>
+            <p className="mt-2 text-[1.0625rem] leading-relaxed text-fg-2">
+              <Prose recipe={recipe} text={it.text} />
+            </p>
             {it.drink && wine && (
               <Link href={dishPathOf(wine.slug)} className="link-arrow mt-3" data-print="hide">
                 Comprendre cet accord, et que servir sans alcool <ArrowRight size={18} />
+              </Link>
+            )}
+            {it.drink && kin && (
+              <Link href={familyPathOf(kin)} className="link-arrow mt-3" data-print="hide">
+                Comprendre {family(kin).phrase}, et que servir sans alcool <ArrowRight size={18} />
               </Link>
             )}
             {it.drink && namesAlcohol(it.text) && <p className="mt-3 text-[0.875rem] text-fg-2">{HEALTH_NOTICE}</p>}
@@ -291,7 +310,7 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
 /* -------------------------------------------------------------------------- */
 
 export function Faq({ recipe }: { recipe: Recipe }) {
-  return <FaqSection faq={recipe.faq} />;
+  return <FaqSection faq={recipe.faq} answer={(a) => <Prose recipe={recipe} text={a} />} />;
 }
 
 /* -------------------------------------------------------------------------- */

@@ -62,7 +62,7 @@ describe("collections", () => {
     }
   });
   it("publie seulement les collections assez fournies", () => {
-    for (const c of publishedCollections()) expect(recipesInCollection(c).length).toBeGreaterThanOrEqual(3);
+    for (const c of publishedCollections()) expect(recipesInCollection(c).length).toBeGreaterThanOrEqual(c.min ?? 3);
   });
 
   it("le rétroplanning ne cite que des recettes de la collection", () => {

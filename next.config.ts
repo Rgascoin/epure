@@ -54,6 +54,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The page of quick mains no longer waits for September.
+      { source: "/collections/rentree", destination: "/collections/plats-rapides", permanent: true },
       { source: "/categories", destination: "/recettes", permanent: true },
       // The old Vercel address points to the domain (the bare domain → www
       // redirect is configured in Vercel, not here, to avoid a loop).

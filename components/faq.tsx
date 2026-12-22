@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { fr } from "@/lib/format";
 import { Plus } from "./icons";
 
@@ -6,10 +7,13 @@ export function FaqSection({
   faq,
   eyebrow = "Questions fréquentes",
   heading = "Les doutes classiques.",
+  answer = fr,
 }: {
   faq: Array<{ q: string; a: string }>;
   eyebrow?: string;
   heading?: string;
+  /** How an answer is shown: a recipe turns the dishes it names into links. */
+  answer?: (text: string) => ReactNode;
 }) {
   return (
     <section aria-labelledby="faq-title" className="container-page grid gap-10 md:grid-cols-12">
@@ -30,7 +34,7 @@ export function FaqSection({
                 <Plus size={16} strokeWidth={2.2} />
               </span>
             </summary>
-            <p className="max-w-[44rem] pr-12 pb-7 text-[1.0625rem] leading-relaxed text-fg-2">{fr(f.a)}</p>
+            <p className="max-w-[44rem] pr-12 pb-7 text-[1.0625rem] leading-relaxed text-fg-2">{answer(f.a)}</p>
           </details>
         ))}
       </div>

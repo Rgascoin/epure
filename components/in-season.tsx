@@ -4,9 +4,10 @@ import { cacheLife } from "next/cache";
 import {
   activeCollections,
   collectionPath,
-  MIN_RECIPES_FOR_PAGE,
+  hasPage,
   monthName,
   parisToday,
+  publishedCollections,
   recipesInCollection,
   type Collection,
 } from "@/lib/collections";
@@ -22,8 +23,6 @@ import { ArrowRight } from "./icons";
  */
 
 const picks = (c: Collection, count: number): Recipe[] => recipesInCollection(c).slice(0, count);
-
-const hasPage = (c: Collection) => recipesInCollection(c).length >= MIN_RECIPES_FOR_PAGE;
 
 /** Link to a collection page, or straight to the recipe when the collection is still too small. */
 function hrefOf(c: Collection): Route {
@@ -86,7 +85,9 @@ export async function InSeason() {
 export async function InSeasonLinks() {
   "use cache";
   cacheLife("hours");
-  const active = activeCollections(parisToday(new Date()));
+  const season = activeCollections(parisToday(new Date()));
+  // The pages people want all year stay at hand, after the ones of the moment.
+  const active = [...season, ...publishedCollections().filter((c) => c.permanent && !season.includes(c))];
   if (!active.length) return null;
   return (
     <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.9375rem]">

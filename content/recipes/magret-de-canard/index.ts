@@ -126,7 +126,7 @@ export default defineRecipe({
   tips: [
     "Un magret vient d’un canard engraissé pour le foie gras. Un filet de canard est plus petit et plus maigre : il cuit plus vite et rend beaucoup moins de graisse.",
     "Le thermomètre sonde évite de deviner : 47 °C à la sortie de la poêle pour un magret saignant, 50–52 °C pour rosé, 57 °C pour à point.",
-    "Filtrez la graisse encore tiède au-dessus d’un bocal et gardez-la au réfrigérateur pour des pommes de terre sarladaises, recette sur /recettes/pommes-de-terre-sarladaises.",
+    "Filtrez la graisse encore tiède au-dessus d’un bocal et gardez-la au réfrigérateur pour des pommes de terre sarladaises.",
     "Si les magrets ne tiennent pas tous à plat dans la poêle, cuisez-les en deux fois ou dans deux poêles : serrés, ils rendent de l’eau et la peau ne croustille pas.",
     "Sortez les assiettes et passez-les quelques minutes au four tiède pendant le repos : les tranches de magret refroidissent vite.",
   ],
