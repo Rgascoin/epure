@@ -25,6 +25,10 @@ Timers are one site-wide store (`components/timers/store.ts`, pure logic in `lib
 « Labo des sauces » (`/outils/sauces`) has no data of its own: it lists every sauce that declares a `lab` block and resolves the visitor's choice with `lib/sauce-lab.ts` (pure, and free of the recipes list so that the browser does not download every recipe; the page passes `labSauces()` down). A new sauce with a `lab` block appears there by itself.
 `pnpm test` checks the tools' metadata lengths, sitemap entries, recipe links and fish geometry (`tests/tools.test.ts`, `tests/timers.test.ts`), and the lab's logic and the pairings (`tests/sauces.test.ts`).
 
+## Films
+
+A recipe can have a film (3D, silent, one chapter per step): `content/recipes/<slug>/film.ts` is its script, a small data file; `docs/films-3d.md` is all you need to write one (`pnpm film:new`, `film:check`, `film:sheet`, `film:export`), without opening the engine in `lib/film/`. The export leaves the videos in `public/films/<slug>/` and `film.json` beside the script: that is what the site reads (`components/film/`). A film with `draft: true` stays off the site. Recipe titles of steps are the link between a recipe and its film: renaming a step means updating `film.ts` and exporting again (a test says so). three.js is only loaded by the workbench `/experiences/film/<slug>`, a 404 in production.
+
 ## Images
 
 Recipe photos are imported in the code and shown with `next/image`. They are not resized on the fly: `pnpm build` runs `scripts/image-variants.mjs` before `next build`, which writes one WebP copy per width of `lib/photo-widths.json` to `public/photos/<slug>/` (not committed), and `lib/image-loader.ts` points `next/image` at them (`lib/define-recipe.ts` tags each photo with its recipe for that). A bare `next build` leaves the site without photos: always build with `pnpm build`. Do not switch back to the default loader: Vercel's image service has a monthly quota on this plan and answers « 402 Payment Required » once it is used up (it took most photos down in December 2026). Adding a width adds a file per photo to every deployment.
