@@ -7,6 +7,8 @@ const SOFTWARE = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-
 export const [slug, ...rest] = process.argv.slice(2);
 export const option = (name, value) => (rest.includes(`--${name}`) ? rest[rest.indexOf(`--${name}`) + 1] : value);
 export const flag = (name) => rest.includes(`--${name}`);
+/** The videos of a film. Their content makes its version (film.json). */
+export const VIDEOS = ["wide.mp4", "tall.mp4", "wide.av1.mp4", "tall.av1.mp4"];
 export const base = option("url", "http://localhost:3000");
 
 /** Playwright comes with the machine (it is not a dependency of the site). GPU=1 uses the graphics card. */

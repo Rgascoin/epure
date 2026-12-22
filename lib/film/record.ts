@@ -9,6 +9,8 @@ export interface FilmRecord {
   /** Changes with each export: part of the address of the files. */
   version: string;
   exported: string;
+  /** Its files are in Cloudflare R2 (`pnpm film:publish`); otherwise in public/films. */
+  hosted?: true;
   duration: number;
   chapters: Array<
     Omit<FilmChapter, "notes"> & {
@@ -34,24 +36,29 @@ export const SHAPES: Record<Shape, { width: number; height: number }> = {
 export const TRACK_RATE = 6;
 export const NIGHT_RATE = 2;
 
-/** Files of a film. Elsewhere than on the site one day: only this address changes. */
-const HOME = process.env.NEXT_PUBLIC_FILMS_URL ?? "/films";
-export const filmFile = (slug: string, version: string, file: string) => `${HOME}/${slug}/${file}?v=${version}`;
-export const videoFile = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) =>
-  filmFile(slug, r.version, `${shape}.mp4`);
+/** Where the films published in Cloudflare R2 are read. */
+export const FILMS_URL = "https://films.epure-cuisine.fr";
+/**
+ * Address of a file of a film. In R2 the version is a folder: a new export never
+ * replaces the files that the site online is still showing.
+ */
+export const filmFile = (slug: string, r: Pick<FilmRecord, "version" | "hosted">, file: string) =>
+  r.hosted ? `${FILMS_URL}/${slug}/${r.version}/${file}` : `/films/${slug}/${file}?v=${r.version}`;
+export const videoFile = (slug: string, r: Pick<FilmRecord, "version" | "hosted">, shape: Shape) =>
+  filmFile(slug, r, `${shape}.mp4`);
 /**
  * The same video in the order the browser should try it: AV1, about a third lighter,
  * then H.264, which every device reads (an iPhone before the 15 Pro has no AV1).
  * Profile Main, level 4.0, 10 bits: what scripts/film-export.mjs makes.
  */
-export const videoSources = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) => [
-  { src: filmFile(slug, r.version, `${shape}.av1.mp4`), type: 'video/mp4; codecs="av01.0.08M.10"' },
+export const videoSources = (slug: string, r: Pick<FilmRecord, "version" | "hosted">, shape: Shape) => [
+  { src: filmFile(slug, r, `${shape}.av1.mp4`), type: 'video/mp4; codecs="av01.0.08M.10"' },
   { src: videoFile(slug, r, shape), type: "video/mp4" },
 ];
-export const stillFile = (slug: string, r: Pick<FilmRecord, "version">, chapter: number) =>
-  filmFile(slug, r.version, `etape-${chapter}.webp`);
-export const posterFile = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) =>
-  filmFile(slug, r.version, `${shape}.webp`);
+export const stillFile = (slug: string, r: Pick<FilmRecord, "version" | "hosted">, chapter: number) =>
+  filmFile(slug, r, `etape-${chapter}.webp`);
+export const posterFile = (slug: string, r: Pick<FilmRecord, "version" | "hosted">, shape: Shape) =>
+  filmFile(slug, r, `${shape}.webp`);
 
 /** Reads a track at an instant, between two of its points. */
 export function trackAt(track: number[], seconds: number): [number, number] {

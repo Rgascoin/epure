@@ -31,7 +31,7 @@ Timers are one site-wide store (`components/timers/store.ts`, pure logic in `lib
 
 ## Films
 
-A recipe can have a film (3D, silent, one chapter per step): `content/recipes/<slug>/film.ts` is its script, a small data file; `docs/films-3d.md` is all you need to write one (`pnpm film:new`, `film:check`, `film:sheet`, `film:export`), without opening the engine in `lib/film/`. The export leaves the videos in `public/films/<slug>/` and `film.json` beside the script: that is what the site reads (`components/film/`). A film with `draft: true` stays off the site. Recipe titles of steps are the link between a recipe and its film: renaming a step means updating `film.ts` and exporting again (a test says so). three.js is only loaded by the workbench `/experiences/film/<slug>`, a 404 in production.
+A recipe can have a film (3D, silent, one chapter per step): `content/recipes/<slug>/film.ts` is its script, a small data file; `docs/films-3d.md` is all you need to write one (`pnpm film:new`, `film:check`, `film:sheet`, `film:export`, `film:publish`), without opening the engine in `lib/film/`. The export leaves the videos in `public/films/<slug>/` and `film.json` beside the script: that is what the site reads (`components/film/`). `film:publish` then moves the videos to Cloudflare R2: never commit those of a new film, only its `film.json`. A film with `draft: true` stays off the site. Recipe titles of steps are the link between a recipe and its film: renaming a step means updating `film.ts` and exporting again (a test says so). three.js is only loaded by the workbench `/experiences/film/<slug>`, a 404 in production.
 
 ## Images
 

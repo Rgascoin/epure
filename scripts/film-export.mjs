@@ -10,7 +10,8 @@
  * For the site: public/films/<slug>/ gets two silent videos without words (wide
  * and tall), each in AV1 and in H.264, their posters and one picture per chapter; content/recipes/<slug>/
  * film.json gets the chapters and where the notes point. The page lays the words
- * over the video itself (components/film/words.tsx).
+ * over the video itself (components/film/words.tsx). `pnpm film:publish` then sends
+ * the files to Cloudflare R2: they are not committed.
  *
  * The page is asked for each instant, so the video is exact whatever the speed
  * of the machine. Frames already made (.cache/films) are kept: an export that
@@ -21,7 +22,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
-import { flag, open, option, slug } from "./film-lib.mjs";
+import { VIDEOS, flag, open, option, slug } from "./film-lib.mjs";
 
 if (!slug) {
   console.error("Usage : pnpm film:export <recette> [--social 9x16]");
@@ -176,7 +177,6 @@ const night = Array.from({ length: Math.ceil(duration * NIGHT_RATE) }, (_, k) =>
   Math.round(100 * (shots.wide.night[k * (fps / NIGHT_RATE)] ?? 0)),
 );
 const round = (n) => Math.round(n * 1000) / 1000;
-const VIDEOS = ["wide.mp4", "tall.mp4", "wide.av1.mp4", "tall.av1.mp4"];
 const record = {
   version: VIDEOS.reduce((h, f) => h.update(readFileSync(join(out, f))), createHash("sha1"))
     .digest("hex")

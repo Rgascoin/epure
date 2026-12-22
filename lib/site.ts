@@ -49,7 +49,9 @@ export const site = {
   indexable: process.env.VERCEL_ENV ? process.env.VERCEL_ENV === "production" : true,
 } as const;
 
-export const absoluteUrl = (path = "/") => `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
+/** Full address of a page or a file of the site. One that is already full (a film in R2) is left as it is. */
+export const absoluteUrl = (path = "/") =>
+  /^https?:/.test(path) ? path : `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 
 /** What the root layout adds after a page title (its `title.template`). */
 export const TITLE_SUFFIX = " · Épure";

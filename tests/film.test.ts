@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { filmRecords, filmScripts } from "@/content/recipes/films";
 import { FOODS, type Food, isFood } from "@/lib/film/foods";
 import { fall, noise, seeded } from "@/lib/film/math";
-import { trackAt } from "@/lib/film/record";
+import { FILMS_URL, filmFile, trackAt } from "@/lib/film/record";
+import { absoluteUrl } from "@/lib/site";
 import { type Beat, chaptersOf, isVessel, piecesOf, type Pieces } from "@/lib/film/script";
 import { getRecipe } from "@/lib/recipes";
 
@@ -85,7 +86,8 @@ describe.each(slugs)("film de %s", (slug) => {
   it("a des vidéos à jour si le site la montre", () => {
     const record = filmRecords[slug];
     if (!record) return;
-    for (const f of [
+    // A film in R2 has no file here: `pnpm film:publish` checked them online.
+    const local = [
       "wide.mp4",
       "tall.mp4",
       "wide.av1.mp4",
@@ -94,7 +96,8 @@ describe.each(slugs)("film de %s", (slug) => {
       "tall.webp",
       "video.jpg",
       "etape-0.webp",
-    ])
+    ];
+    for (const f of record.hosted ? [] : local)
       expect(existsSync(`public/films/${slug}/${f}`), `public/films/${slug}/${f} manque : pnpm film:export`).toBe(true);
     for (const c of record.chapters)
       if (c.step) expect(titles, "la recette a changé : pnpm film:export").toContain(c.step);
@@ -103,6 +106,15 @@ describe.each(slugs)("film de %s", (slug) => {
         for (const shape of ["wide", "tall"] as const)
           expect(record.tracks[shape][`${i}-${n.id}`]?.length, `${n.text} (${shape})`).toBeGreaterThan(2);
     });
+  });
+});
+
+describe("adresses des films", () => {
+  it("lit un film sur le site, ou dans R2 une fois publié", () => {
+    expect(filmFile("tartiflette", { version: "abc" }, "wide.mp4")).toBe("/films/tartiflette/wide.mp4?v=abc");
+    const hosted = filmFile("tartiflette", { version: "abc", hosted: true }, "wide.mp4");
+    expect(hosted).toBe(`${FILMS_URL}/tartiflette/abc/wide.mp4`);
+    expect(absoluteUrl(hosted)).toBe(hosted);
   });
 });
 
