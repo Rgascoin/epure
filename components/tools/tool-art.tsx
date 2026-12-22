@@ -1,8 +1,11 @@
+import type { GestureDrawing } from "@/lib/cuts";
 import type { PlateName, SpeciesSlug } from "@/lib/fish/guide";
 import { fishPlate, type FishPlate, type PlateCuts } from "@/lib/fish/plate";
 import { bar } from "@/lib/fish/species/bar";
 import { cabillaud } from "@/lib/fish/species/cabillaud";
 import { saumon } from "@/lib/fish/species/saumon";
+import type { PoultryPlateName } from "@/lib/poultry/guide";
+import { poultryPlate } from "@/lib/poultry/plate";
 import type { Tool } from "@/lib/tools";
 
 /*
@@ -73,6 +76,59 @@ export function FishArt({
         <path key={d} d={d} stroke={accent} strokeWidth="9" strokeDasharray="22 18" />
       ))}
     </svg>
+  );
+}
+
+const poultryPlates: PoultryPlateName[] = ["poulet-cru", "volaille-rotie", "magret"];
+
+/**
+ * The bird of a guide on its back, seen from the side, or a magret from above.
+ * `cover` is the colour behind the drawing: the leg and the wing hide the body with it.
+ */
+export function BirdArt({
+  className,
+  ink = "currentColor",
+  accent = "var(--accent)",
+  paper = "none",
+  width,
+  height,
+  plate = "poulet-cru",
+  cover = paper === "none" ? "var(--bg)" : paper,
+}: ArtProps & { plate?: PoultryPlateName; cover?: string }) {
+  const { viewBox, shapes, marks, cuts } = poultryPlate(plate);
+  return (
+    <svg
+      viewBox={viewBox}
+      className={className}
+      width={width}
+      height={height}
+      fill="none"
+      stroke={ink}
+      strokeWidth="7"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {shapes.map((d, i) => (
+        <path key={d} d={d} fill={i ? cover : paper} strokeWidth={i ? 5.5 : 7} />
+      ))}
+      {marks.map((d) => (
+        <path key={d} d={d} strokeWidth="4" opacity="0.6" />
+      ))}
+      {cuts.map((d) => (
+        <path key={d} d={d} stroke={accent} strokeWidth="9" strokeDasharray="22 18" />
+      ))}
+    </svg>
+  );
+}
+
+/** The drawing of a gesture, whatever its category. */
+export function GestureArt({ of, cover, ...props }: ArtProps & { of: GestureDrawing; cover?: string }) {
+  const plate = poultryPlates.find((p) => p === of.plate);
+  return plate ? (
+    <BirdArt {...props} cover={cover} plate={plate} />
+  ) : (
+    <FishArt {...props} of={{ species: of.species as SpeciesSlug, plate: of.plate as PlateName }} />
   );
 }
 

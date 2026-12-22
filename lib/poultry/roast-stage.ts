@@ -1,5 +1,5 @@
 import { Group, Vector3 } from "three";
-import { type Grip, type StepScene, clamp, easeInOut, phase } from "../plate/plate-stage";
+import { type Grip, type StepScene, clamp, easeInOut, phase, type Vec3 } from "../plate/plate-stage";
 import type { SolidPiece } from "../plate/solid";
 import { BirdStage, WINGS, type BirdPose, type BirdStageOptions, type SideName } from "./bird-stage";
 import { SLICES, SLICE_LEAN } from "./bird";
@@ -15,12 +15,14 @@ export interface RoastStageOptions extends BirdStageOptions {
 }
 
 export class RoastStage extends BirdStage {
-  private readonly slices: Record<SideName, Group[]> = { a: [], b: [] };
+  private readonly slices: Record<SideName, Array<{ group: Group; cuts: { visible: boolean } }>> = { a: [], b: [] };
 
   constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: RoastStageOptions) {
     super(canvas, host, options, "roast");
     WINGS.forEach((side, i) => {
-      for (const s of options.slices) this.slices[side].push(this.addSlice(`breast_${side}`, s[i]));
+      const onCut = ([x, y]: Vec3) =>
+        SLICES.slice(0, -1).some((s) => Math.abs(x - s.x - (y - 0.27) * SLICE_LEAN) < 0.002);
+      for (const s of options.slices) this.slices[side].push(this.addSlice(`breast_${side}`, s[i], onCut));
     });
     this.asides();
     this.tally({ breast: -0.6, thigh: 0.06, drum: 0.44, wing: 0.8 }, [0.45, 0.07]);
@@ -28,18 +30,24 @@ export class RoastStage extends BirdStage {
     this.start();
   }
 
-  /** The blade across the breast set aside, on the line of one slice. */
+  /** The blade across the breast set aside, in the plane of one slice: `k` runs from the skin to the board. */
   private slicing(i: number, far: boolean): (k: number) => Grip {
     const { x } = SLICES[Math.min(i, SLICES.length - 2)];
     const s = far ? -1 : 1;
+    const { at, turn } = this.rigs.get("breast_a")!.frames[2];
+    const back = turn.clone().invert();
+    /** Where the plane of the slice passes, for a height and a depth on the board. */
+    const on = (y: number, z: number) => {
+      const p = new Vector3(0, y, z).sub(at).applyQuaternion(back);
+      return new Vector3(x + (p.y - 0.27) * SLICE_LEAN + at.x, y, z);
+    };
     return (k) => {
-      const y = 0.4 - 0.13 * k;
-      const p = this.at("breast_a", 2, [x + (y - 0.27) * SLICE_LEAN, y, 0.03]);
-      return {
-        tip: new Vector3(p.x, p.y, p.z * s - 0.09 + 0.05 * k),
-        handle: new Vector3(0, 0.16, 1).normalize(),
-        edge: new Vector3(-SLICE_LEAN, -1, 0).normalize(),
-      };
+      const y = 0.25 - 0.235 * k;
+      const tip = on(y, 0.34 + 0.05 * k);
+      const handle = on(y + 0.03, 0.64 + 0.05 * k).sub(tip);
+      const edge = on(y - 0.2, 0.34 + 0.05 * k).sub(tip);
+      for (const v of [tip, handle, edge]) v.z *= s;
+      return { tip, handle: handle.normalize(), edge: edge.normalize() };
     };
   }
 
@@ -54,10 +62,11 @@ export class RoastStage extends BirdStage {
       rig.hull.visible &&= !cut;
       if (cut) for (const e of rig.edges) e.lines.visible = false;
       this.slices[side].forEach((slice, i) => {
-        slice.visible = cut;
+        slice.group.visible = cut;
+        slice.cuts.visible = done > i - 0.99;
         let open = 0;
         for (let j = i; j < SLICES.length - 1; j++) open += easeInOut(clamp(done - j, 0, 1));
-        slice.position.set(0.016 * open, 0, 0);
+        slice.group.position.set(0.016 * open, 0, 0);
       });
     }
   }
@@ -75,10 +84,20 @@ export class RoastStage extends BirdStage {
 
     return [
       // 1. Laisser reposer
-      { start: { ...base, azimuth: 0.28, polar: 0.88, target: new Vector3(0.02, 0.13, 0.12), width: 1.2, height: 0.82 } },
+      {
+        start: { ...base, azimuth: 0.28, polar: 0.88, target: new Vector3(0.02, 0.13, 0.12), width: 1.2, height: 0.82 },
+      },
       // 2. Détacher les cuisses
       {
-        start: { ...base, ...this.onLeg()(0), ...wide, azimuth: 0.2, target: new Vector3(0.1, 0.05, 0.06), width: 1.75, height: 1.2 },
+        start: {
+          ...base,
+          ...this.onLeg()(0),
+          ...wide,
+          azimuth: 0.2,
+          target: new Vector3(0.1, 0.05, 0.06),
+          width: 1.75,
+          height: 1.2,
+        },
         gesture: {
           duration: 8200,
           linear: true,
@@ -128,11 +147,11 @@ export class RoastStage extends BirdStage {
           ...base,
           ...split,
           ...this.onWing()(0),
-          target: new Vector3(-0.16, 0.06, 0.08),
+          target: new Vector3(-0.14, 0.03, 0.13),
           azimuth: -0.25,
           polar: 0.72,
-          width: 1.5,
-          height: 1.12,
+          width: 1.6,
+          height: 1.24,
         },
         gesture: {
           duration: 6000,
@@ -183,6 +202,7 @@ export class RoastStage extends BirdStage {
         start: {
           ...base,
           ...boned,
+          away: 1,
           ...this.slicing(0, false)(0),
           target: new Vector3(0.05, 0.04, 0.4),
           azimuth: 0.35,
@@ -200,17 +220,26 @@ export class RoastStage extends BirdStage {
             pose.slices_a = (i + phase(local, 0.55, 1)) / count;
             pose.slices_b = phase(t, 0.86, 1);
             const grip = this.slicing(i, false);
-            this.strokesOf(pose, local, [
-              [0, 0.55, grip],
-              [0.98, 1, i < count - 1 ? () => this.slicing(i + 1, false)(0) : () => grip(0)],
-            ], 0.03);
-            if (t > 0.86) this.strokesOf(pose, t, [[0.85, 0.86, () => grip(0)], [0.98, 1, rest]]);
+            this.strokesOf(
+              pose,
+              local,
+              [
+                [0, 0.55, grip],
+                [0.98, 1, i < count - 1 ? () => this.slicing(i + 1, false)(0) : () => grip(0)],
+              ],
+              0.03,
+            );
+            if (t > 0.86)
+              this.strokesOf(pose, t, [
+                [0.85, 0.86, () => grip(0)],
+                [0.98, 1, rest],
+              ]);
           },
         },
       },
       // 7. Servir, selon la volaille
       {
-        start: { ...base, ...boned, slices_a: 1, slices_b: 1, ...wide, polar: 0.56, width: 2.1 },
+        start: { ...base, ...boned, away: 1, slices_a: 1, slices_b: 1, ...wide, polar: 0.56, width: 2.1 },
         gesture: {
           duration: 2600,
           linear: true,

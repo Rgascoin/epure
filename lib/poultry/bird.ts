@@ -64,7 +64,11 @@ const trunk = melt(
   ellipsoid([0.16, 0.1, 0], [0.19, 0.095, 0.13]),
 );
 /** Le croupion, and the stump of the neck under its flap of skin. */
-const tail = melt(0.05, ellipsoid([0.355, 0.085, 0], [0.055, 0.032, 0.04]), ellipsoid([0.4, 0.105, 0], [0.028, 0.02, 0.024]));
+const tail = melt(
+  0.05,
+  ellipsoid([0.355, 0.085, 0], [0.055, 0.032, 0.04]),
+  ellipsoid([0.4, 0.105, 0], [0.028, 0.02, 0.024]),
+);
 const neck = limb([-0.29, 0.155, 0], [-0.345, 0.165, 0], 0.07, 0.056);
 
 /** Haut de cuisse and pilon, plump near the hip and near the knee. */
@@ -133,7 +137,11 @@ const ribcage = melt(
   ellipsoid([-0.06, 0.15, 0], [0.265, 0.105, 0.118]),
   ellipsoid([0.05, 0.19, 0], [0.21, 0.075, 0.078]),
 );
-const pelvis = melt(0.05, ellipsoid([0.17, 0.085, 0], [0.19, 0.066, 0.085]), limb([-0.2, 0.05, 0], [0.33, 0.06, 0], 0.045, 0.036));
+const pelvis = melt(
+  0.05,
+  ellipsoid([0.17, 0.085, 0], [0.19, 0.066, 0.085]),
+  limb([-0.2, 0.05, 0], [0.33, 0.06, 0], 0.045, 0.036),
+);
 const socket = ellipsoid(hip, [0.024, 0.024, 0.024]);
 const bareCarcass = melt(0.02, melt(0.045, ribcage, pelvis), grow(keel, 0.004));
 /** What a knife that follows the bones leaves: ribs, keel, back, pelvis, hollowed where the oyster sits. */
@@ -182,7 +190,13 @@ export const PIECES: Record<PieceName, { faces: Face[]; box: [Vec3, Vec3] }> = {
     ],
   },
   drum: {
-    faces: [...body, face(aroundLeg, KIND.flesh), toTheBone, face(outside(atKnee), KIND.flesh), face(atHock, KIND.flesh)],
+    faces: [
+      ...body,
+      face(aroundLeg, KIND.flesh),
+      toTheBone,
+      face(outside(atKnee), KIND.flesh),
+      face(atHock, KIND.flesh),
+    ],
     box: [
       [-0.16, 0.08, 0.03],
       [0.34, 0.38, 0.33],
@@ -237,15 +251,12 @@ export const breastRegion = both(alongKeel, underBreast);
 export const CARCASS: { faces: Face[]; box: [Vec3, Vec3] } = {
   faces: [
     ...body,
-    face(
-      (x, y, z) => {
-        const c = carcass(x, y, z);
-        const a = Math.abs(z);
-        const taken = Math.min(aroundLeg(x, y, a), aroundWing(x, y, a), breastRegion(x, y, a));
-        return Math.min(c, -taken);
-      },
-      KIND.bared,
-    ),
+    face((x, y, z) => {
+      const c = carcass(x, y, z);
+      const a = Math.abs(z);
+      const taken = Math.min(aroundLeg(x, y, a), aroundWing(x, y, a), breastRegion(x, y, a));
+      return Math.min(c, -taken);
+    }, KIND.bared),
   ],
   box: [
     [-0.44, -0.01, -0.3],
@@ -292,7 +303,12 @@ const tibia = melt(
   ellipsoid(mix3(knee, hock, 1.01), [0.0175, 0.019, 0.0175]),
 );
 const offset = (p: Vec3, by: Vec3): Vec3 => [p[0] + by[0], p[1] + by[1], p[2] + by[2]];
-const fibula = limb(offset(mix3(knee, hock, 0.08), [0.006, -0.02, 0.014]), offset(mix3(knee, hock, 0.68), [0, -0.012, 0.004]), 0.0055, 0.002);
+const fibula = limb(
+  offset(mix3(knee, hock, 0.08), [0.006, -0.02, 0.014]),
+  offset(mix3(knee, hock, 0.68), [0, -0.012, 0.004]),
+  0.0055,
+  0.002,
+);
 const [ulnaA, ulnaB] = [offset(elbow, [0, 0.008, 0.006]), offset(wrist, [0.012, 0.006, 0.004])];
 const wingBones = melt(
   0.003,
@@ -310,7 +326,11 @@ const rib = (i: number): { field: Field; box: [Vec3, Vec3] } => {
     const t = k / 8;
     const a = (-0.42 + 0.86 * t) * Math.PI;
     const wide = 0.121 - 0.0035 * Math.abs(i - 1.5);
-    return [-0.17 + i * 0.044 + 0.05 * t + 0.03 * Math.sin(t * Math.PI), 0.148 + 0.098 * Math.sin(a), wide * Math.cos(a)];
+    return [
+      -0.17 + i * 0.044 + 0.05 * t + 0.03 * Math.sin(t * Math.PI),
+      0.148 + 0.098 * Math.sin(a),
+      wide * Math.cos(a),
+    ];
   });
   const spans = points.slice(1).map((p, k) => limb(points[k], p, 0.0056));
   const at = (pick: (...n: number[]) => number, by: number) =>
@@ -342,10 +362,7 @@ const pelvicBone = melt(
     ellipsoid([0.2, 0.085, 0.075], [0.09, 0.034, 0.0095]),
   ),
   limb([0.15, 0.08, 0.09], [0.31, 0.13, 0.062], 0.0055, 0.0045),
-  both(
-    ellipsoid(hip, [0.032, 0.032, 0.03]),
-    outside(ellipsoid(offset(hip, [0, 0, 0.012]), [0.02, 0.02, 0.025])),
-  ),
+  both(ellipsoid(hip, [0.032, 0.032, 0.03]), outside(ellipsoid(offset(hip, [0, 0, 0.012]), [0.02, 0.02, 0.025]))),
 );
 /** The breastbone: a shallow boat under the keel. */
 const sternum = melt(

@@ -28,10 +28,20 @@ export class RawChickenStage extends BirdStage {
 
     return [
       // 1. Prendre ses repères
-      { start: { ...base, azimuth: 0.28, polar: 0.88, target: new Vector3(0.02, 0.13, 0.12), width: 1.2, height: 0.82 } },
+      {
+        start: { ...base, azimuth: 0.28, polar: 0.88, target: new Vector3(0.02, 0.13, 0.12), width: 1.2, height: 0.82 },
+      },
       // 2. Inciser la peau de la cuisse
       {
-        start: { ...base, ...this.onLeg()(0), azimuth: 0.3, polar: 0.78, target: new Vector3(0.06, 0.18, 0.06), width: 1.06, height: 0.78 },
+        start: {
+          ...base,
+          ...this.onLeg()(0),
+          azimuth: 0.3,
+          polar: 0.78,
+          target: new Vector3(0.06, 0.18, 0.06),
+          width: 1.06,
+          height: 0.78,
+        },
         gesture: {
           duration: 2600,
           apply: (pose, t) => {
@@ -42,7 +52,16 @@ export class RawChickenStage extends BirdStage {
       },
       // 3. Déboîter la hanche: bare hands
       {
-        start: { ...base, cutLeg: 1, tool: 0.5, azimuth: 0.42, polar: 0.82, target: new Vector3(0.06, 0.12, 0.12), width: 1.12, height: 0.82 },
+        start: {
+          ...base,
+          cutLeg: 1,
+          tool: 0.5,
+          azimuth: 0.42,
+          polar: 0.82,
+          target: new Vector3(0.06, 0.12, 0.12),
+          width: 1.12,
+          height: 0.82,
+        },
         gesture: { duration: 1800, apply: (pose, t) => this.legs(pose, "a", t) },
       },
       // 4. Lever la cuisse, le sot-l'y-laisse avec
@@ -92,7 +111,16 @@ export class RawChickenStage extends BirdStage {
       },
       // 6. Détacher les ailes
       {
-        start: { ...base, ...split, ...this.onWing()(0), target: new Vector3(-0.16, 0.06, 0.08), azimuth: -0.25, polar: 0.72, width: 1.5, height: 1.12 },
+        start: {
+          ...base,
+          ...split,
+          ...this.onWing()(0),
+          target: new Vector3(-0.14, 0.03, 0.13),
+          azimuth: -0.25,
+          polar: 0.72,
+          width: 1.6,
+          height: 1.24,
+        },
         gesture: {
           duration: 6000,
           linear: true,
@@ -110,7 +138,16 @@ export class RawChickenStage extends BirdStage {
       },
       // 7. Lever les blancs
       {
-        start: { ...base, ...winged, ...this.onKeel()(0), ...wide, azimuth: 0.1, target: new Vector3(0, 0.05, 0.06), width: 1.78, height: 1.3 },
+        start: {
+          ...base,
+          ...winged,
+          ...this.onKeel()(0),
+          ...wide,
+          azimuth: 0.1,
+          target: new Vector3(0, 0.05, 0.06),
+          width: 1.78,
+          height: 1.3,
+        },
         gesture: {
           duration: 8600,
           linear: true,
@@ -130,7 +167,17 @@ export class RawChickenStage extends BirdStage {
       },
       // 8. Ranger les morceaux, garder la carcasse
       {
-        start: { ...base, ...winged, cutBreast: 1, breast_a: 2, breast_b: 2, ...wide, azimuth: 0, polar: 0.56, width: 2.08 },
+        start: {
+          ...base,
+          ...winged,
+          cutBreast: 1,
+          breast_a: 2,
+          breast_b: 2,
+          ...wide,
+          azimuth: 0,
+          polar: 0.56,
+          width: 2.08,
+        },
         gesture: {
           duration: 2600,
           linear: true,

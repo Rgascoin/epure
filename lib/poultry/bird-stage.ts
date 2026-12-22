@@ -1,6 +1,6 @@
 import {
   Box3,
-  CanvasTexture,
+  type CanvasTexture,
   Group,
   type Mesh,
   MeshBasicMaterial,
@@ -12,6 +12,7 @@ import type { Line2 } from "three/addons/lines/Line2.js";
 import type { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import type { Anchor } from "../gestures/guide";
 import { outlineMaterial } from "../plate/outline";
+import { blotTexture } from "../plate/shadow";
 import {
   type BasePose,
   type Board,
@@ -26,17 +27,7 @@ import {
   phase,
 } from "../plate/plate-stage";
 import { project, surfaceLine, type Field, type SolidPiece } from "../plate/solid";
-import {
-  JOINTS,
-  alongKeel,
-  aroundLeg,
-  aroundWing,
-  breastRegion,
-  mix3,
-  skin,
-  surfaceOf,
-  type PieceName,
-} from "./bird";
+import { JOINTS, alongKeel, aroundLeg, aroundWing, breastRegion, mix3, skin, surfaceOf, type PieceName } from "./bird";
 import { boneMaterial, poultryMaterial, poultryPalette, type PoultryPalette } from "./materials";
 import type { BirdModel } from "./model";
 
@@ -111,7 +102,13 @@ export const mirror = (f: Frame): Frame => ({
 /** A turn about a point, then a shift. */
 export function about(pivot: Vec3, turn: Quaternion, shift: Vec3 = [0, 0, 0]): Frame {
   const p = new Vector3(...pivot);
-  return { turn, at: p.clone().sub(p.clone().applyQuaternion(turn)).add(new Vector3(...shift)) };
+  return {
+    turn,
+    at: p
+      .clone()
+      .sub(p.clone().applyQuaternion(turn))
+      .add(new Vector3(...shift)),
+  };
 }
 
 export const BIRD_BOARD: Board = { size: [0.96, 0.68, 0.05], at: [0.02, -0.004, 0.02] };
@@ -130,8 +127,8 @@ function neighbour([x, y, z]: Vec3): PieceKey | null {
 }
 
 export abstract class BirdStage extends PlateStage<BirdPose> {
-  protected declare readonly palette: PoultryPalette;
-  protected declare readonly options: BirdStageOptions;
+  declare protected readonly palette: PoultryPalette;
+  declare protected readonly options: BirdStageOptions;
   protected readonly rigs = new Map<string, PieceRig>();
   private readonly whole = new Part();
   private readonly cuts: Record<"leg" | "knee" | "wing" | "breast", Line2>;
@@ -149,7 +146,7 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
     super(canvas, host, options, poultryPalette(options.palette, look), board, "boning");
     this.knifeSize = 1.15;
     const { model } = options;
-    this.blot = this.shadowTexture();
+    this.blot = this.keep(blotTexture(this.palette.shadow));
 
     this.addWhole(model.whole);
     this.addPiece("carcass", model.carcass, model.bones.carcass);
@@ -177,7 +174,10 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
     const outline = part.add(this.keep(outlineMaterial(palette, 1.5, 0.0001)), 0.5);
     this.outlines.push(outline);
     return {
-      flesh: part.add(this.keep(poultryMaterial(palette, { meat, grain, roast: this.look === "roast" })), palette.ghost),
+      flesh: part.add(
+        this.keep(poultryMaterial(palette, { meat, grain, roast: this.look === "roast" })),
+        palette.ghost,
+      ),
       outline,
     };
   }
@@ -222,7 +222,12 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
     const box = piece.geometry.boundingBox!;
     const size = box.getSize(new Vector3());
     const shadowInk = this.keep(new MeshBasicMaterial({ map: this.blot, transparent: true, depthWrite: false }));
-    const shadow = this.mesh(new PlaneGeometry(size.x * 1.5 + 0.06, Math.min(size.z, 0.55) * 1.5 + 0.06), shadowInk, this.scene, -3);
+    const shadow = this.mesh(
+      new PlaneGeometry(size.x * 1.5 + 0.06, Math.min(size.z, 0.55) * 1.5 + 0.06),
+      shadowInk,
+      this.scene,
+      -3,
+    );
     shadow.rotation.x = -Math.PI / 2;
     this.scene.add(part.group);
     this.rigs.set(key, {
@@ -239,31 +244,27 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
   }
 
   /** A slice cut out of a piece: it moves with it, then on its own. */
-  protected addSlice(key: PieceKey, piece: SolidPiece): Group {
+  protected addSlice(key: PieceKey, piece: SolidPiece, onCut: (p: Vec3) => boolean) {
     const { part } = this.rigs.get(key)!;
     const k = this.materials(part, "white", [0.45, 0.2, 1]);
     const group = new Group();
     this.mesh(piece.geometry.clone(), k.flesh, group);
     this.mesh(piece.hull.clone(), k.outline, group, 1);
-    this.strokes(piece.edges, part.add(this.ink(1.35), 0.45), group);
+    const ink = part.add(this.ink(1.35), 0.45);
+    this.strokes(
+      piece.edges.filter((l) => !onCut(l[0])),
+      ink,
+      group,
+    );
+    // The lines of its two cuts wait until the blade has passed.
+    const cuts = this.strokes(
+      piece.edges.filter((l) => onCut(l[0])),
+      ink,
+      group,
+    );
     group.visible = false;
     part.group.add(group);
-    return group;
-  }
-
-  private shadowTexture() {
-    const blot = document.createElement("canvas");
-    blot.width = blot.height = 128;
-    const ctx = blot.getContext("2d");
-    if (ctx) {
-      const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 64);
-      g.addColorStop(0, `rgba(20,15,11,${this.palette.shadow})`);
-      g.addColorStop(0.55, `rgba(20,15,11,${this.palette.shadow * 0.5})`);
-      g.addColorStop(1, "rgba(20,15,11,0)");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 128, 128);
-    }
-    return this.keep(new CanvasTexture(blot));
+    return { group, cuts };
   }
 
   /** A piece (or two that hold together) laid on the board: turned, centred on (x, z), touching the wood. */
@@ -378,8 +379,7 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
       0,
     );
   /** Round the shoulder. */
-  protected onWing = (far = false) =>
-    this.cutting(this.paths.wing, [-0.72, 0.6, 0.34], [-0.45, -0.75, 0.2], far, 0.01);
+  protected onWing = (far = false) => this.cutting(this.paths.wing, [-0.72, 0.6, 0.34], [-0.45, -0.75, 0.2], far, 0.01);
   /** Along the keel, then down the ribs. */
   protected onKeel = (far = false) => this.cutting(this.paths.breast, [0.62, 0.76, 0.1], [0.7, -0.62, 0], far, 0.02);
   protected onRibs = (far = false) =>
@@ -411,7 +411,10 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
   /** The legs set aside, flesh up and the oyster in view, then cut in two; `drop` is where the wings and breasts wait. */
   protected asides() {
     const leg = this.laid(["thigh_a", "drum_a"], turnY(-1.25).multiply(turnX(HALF)), 0.62, 0.4);
-    const apart = (dx: number, dz: number): Frame => ({ at: leg.at.clone().add(new Vector3(dx, 0, dz)), turn: leg.turn });
+    const apart = (dx: number, dz: number): Frame => ({
+      at: leg.at.clone().add(new Vector3(dx, 0, dz)),
+      turn: leg.turn,
+    });
     this.frames(["thigh", "drum"], 2, leg);
     this.frames(["thigh"], 3, apart(-0.09, -0.05));
     this.frames(["drum"], 3, apart(0.03, 0.09));
@@ -430,7 +433,12 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
       // On the far row, the slice of the knee faces away from the cook too.
       const round = near ? 0 : Math.PI;
       const set = (name: PieceName, index: number, turn: Quaternion) =>
-        (this.rigs.get(`${name}_${side}`)!.frames[index] = this.laid([`${name}_${side}`], turn, x[name], rows[near ? 0 : 1]));
+        (this.rigs.get(`${name}_${side}`)!.frames[index] = this.laid(
+          [`${name}_${side}`],
+          turn,
+          x[name],
+          rows[near ? 0 : 1],
+        ));
       set("breast", 3, up(0.5));
       set("thigh", 4, up(HALF, round));
       set("drum", 4, up(HALF, round));
@@ -441,7 +449,9 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
 
   /** Everything goes to its place on the board; `t` runs from 0 to 1. */
   protected gather(pose: BirdPose, t: number) {
-    pose.away = phase(t, 0, 0.45);
+    pose.away = Math.max(pose.away, phase(t, 0, 0.45));
+    // The knife leaves the board: it goes to the sink.
+    pose.tool = 0.5 * phase(t, 0, 0.35);
     for (const s of WINGS) {
       this.legs(pose, s, 3 + phase(t, 0.2, 0.9));
       pose[`wing_${s}`] = 2 + phase(t, 0.3, 1);
@@ -498,7 +508,11 @@ export abstract class BirdStage extends PlateStage<BirdPose> {
     const s = far ? -1 : 1;
     const points = path.map((p) => new Vector3(p[0], p[1] - deep, p[2] * s));
     const [h, e] = [new Vector3(handle[0], handle[1], handle[2] * s), new Vector3(edge[0], edge[1], edge[2] * s)];
-    return (k) => ({ tip: along(points, k, new Vector3()), handle: h.clone().normalize(), edge: e.clone().normalize() });
+    return (k) => ({
+      tip: along(points, k, new Vector3()),
+      handle: h.clone().normalize(),
+      edge: e.clone().normalize(),
+    });
   }
 
   /** The knife laid down in front of the cook. */

@@ -63,7 +63,10 @@ export function poultryPalette(
 const VIEW_LIGHT = new Vector3(-0.45, 0.75, 0.5).normalize();
 
 /** Skin, flesh and inside of a piece: the `kind` of each face says which. */
-export function poultryMaterial(palette: PoultryPalette, o: { meat: "white" | "dark"; roast: boolean; grain: [number, number, number] }) {
+export function poultryMaterial(
+  palette: PoultryPalette,
+  o: { meat: "white" | "dark"; roast: boolean; grain: [number, number, number] },
+) {
   return new ShaderMaterial({
     side: DoubleSide,
     // Seen through, the far side of a piece is drawn before the near one.

@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
-import { fishGuidePath, fishGuides, gesturesForRecipe } from "@/lib/fish/guide";
+import { fishGuides, gesturesForRecipe } from "@/lib/fish/guide";
+import { allGuides, guidePath } from "@/lib/gestures";
 import { fishPlate } from "@/lib/fish/plate";
 import { createBody } from "@/lib/fish/body";
 import { filletPiece, filletPinBones, filletShape, filletSkin, slanted } from "@/lib/fish/fillet";
@@ -27,7 +28,7 @@ const seoPages = [
   { name: "hub", seoTitle: hub.seoTitle, description: hub.description },
   ...tools.map((t) => ({ name: t.slug, seoTitle: t.seoTitle, description: t.description })),
   ...cutCategories.map((c) => ({ name: c.slug, seoTitle: c.seoTitle, description: c.description })),
-  ...fishGuides.map((g) => ({ name: g.slug, seoTitle: g.seoTitle, description: g.description })),
+  ...allGuides.map((g) => ({ name: g.slug, seoTitle: g.seoTitle, description: g.description })),
 ];
 
 describe.each(seoPages.map((p) => [p.name, p] as const))("métadonnées de %s", (_, page) => {
@@ -66,14 +67,14 @@ describe("les outils", () => {
       hub.path,
       ...tools.map((t) => t.path),
       ...cutCategories.map((c) => c.path),
-      ...fishGuides.map(fishGuidePath),
+      ...allGuides.map(guidePath),
     ])
       expect(urls.has(absoluteUrl(path)), path).toBe(true);
     expect(urls.size).toBe(sitemap().length);
   });
 });
 
-describe.each(fishGuides.map((g) => [g.slug, g] as const))("geste %s", (_, guide) => {
+describe.each(allGuides.map((g) => [g.slug, g] as const))("geste %s", (_, guide) => {
   it("a un slug d’adresse, des étapes et des questions", () => {
     expect(guide.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     expect(guide.steps.length).toBeGreaterThanOrEqual(3);
@@ -163,14 +164,14 @@ describe("les arêtes laissées dans le filet", () => {
 });
 
 describe("chaque guide", () => {
-  it("nomme son poisson comme la fiche de l’espèce", () => {
+  it("de poisson nomme son espèce comme la fiche de l’espèce", () => {
     for (const g of fishGuides) {
       expect(species[g.species.slug].latin).toBe(g.species.latin);
       expect(species[g.species.slug].name).toBe(g.species.name);
     }
   });
   it("a des notes distinctes à chaque étape", () => {
-    for (const g of fishGuides)
+    for (const g of allGuides)
       for (const s of g.steps) expect(new Set(s.notes.map((n) => n.id)).size, s.title).toBe(s.notes.length);
   });
 });

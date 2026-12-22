@@ -22,17 +22,37 @@ const species: Record<SpeciesSlug, () => Promise<Species>> = {
   cabillaud: () => import("../fish/species/cabillaud").then((m) => m.cabillaud),
 };
 
-const poultryPlates: Record<PoultryPlateName, () => Promise<StageClass<StageOptions>>> = {
-  "poulet-cru": () => import("../poultry/raw-stage").then((m) => m.RawChickenStage),
-  "volaille-rotie": () => import("../poultry/roast-stage").then((m) => m.RoastStage),
-  magret: () => import("../poultry/magret-stage").then((m) => m.MagretStage),
+/** The birds are meshed in the browser too, once per visit, before their plate is set up. */
+const poultryPlates: Record<PoultryPlateName, () => Promise<CreateStage>> = {
+  "poulet-cru": async () => {
+    const [{ RawChickenStage }, { loadBird }] = await Promise.all([
+      import("../poultry/raw-stage"),
+      import("../poultry/model"),
+    ]);
+    const model = await loadBird();
+    return (canvas, host, options) => new RawChickenStage(canvas, host, { ...options, model });
+  },
+  "volaille-rotie": async () => {
+    const [{ RoastStage }, { loadBird, loadSlices }] = await Promise.all([
+      import("../poultry/roast-stage"),
+      import("../poultry/model"),
+    ]);
+    const model = await loadBird();
+    const slices = await loadSlices();
+    return (canvas, host, options) => new RoastStage(canvas, host, { ...options, model, slices });
+  },
+  magret: async () => {
+    const [{ MagretStage }, { loadMagret }] = await Promise.all([
+      import("../poultry/magret-stage"),
+      import("../poultry/magret"),
+    ]);
+    const model = await loadMagret();
+    return (canvas, host, options) => new MagretStage(canvas, host, { ...options, model });
+  },
 };
 
 export async function loadPlate(guide: Pick<AnyGuide, "category" | "plate" | "species">): Promise<CreateStage> {
-  if (guide.category === "volaille") {
-    const Plate = await poultryPlates[guide.plate as PoultryPlateName]();
-    return (canvas, host, options) => new Plate(canvas, host, options);
-  }
+  if (guide.category === "volaille") return poultryPlates[guide.plate as PoultryPlateName]();
   const [Plate, fish] = await Promise.all([
     fishPlates[guide.plate as FishPlateName](),
     species[guide.species.slug as SpeciesSlug](),

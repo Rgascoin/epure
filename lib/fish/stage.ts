@@ -28,7 +28,20 @@ import {
 import type { Anchor } from "../gestures/guide";
 import { outlineMaterial } from "../plate/outline";
 import { fleshMaterial, skinMaterial } from "./materials";
-import { type BasePose, type Fadable, type Grip, Part, SIDES, along, carry, clamp, dir, easeInOut, phase, v3 } from "../plate/plate-stage";
+import {
+  type BasePose,
+  type Fadable,
+  type Grip,
+  Part,
+  SIDES,
+  along,
+  carry,
+  clamp,
+  dir,
+  easeInOut,
+  phase,
+  v3,
+} from "../plate/plate-stage";
 import { FishPlateStage, type FishStageOptions } from "./fish-plate";
 
 /**

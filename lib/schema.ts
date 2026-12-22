@@ -16,7 +16,7 @@ import type {
 } from "schema-dts";
 import { absoluteUrl, site } from "./site";
 import type { Recipe } from "./types";
-import type { GestureGuide } from "./fish/guide";
+import type { GestureGuide } from "./gestures/guide";
 import { ingredientPhrase, isoDuration } from "./format";
 
 /**

@@ -12,8 +12,8 @@ export interface FishStageOptions extends StageOptions {
 /** What the fish plates share: the body of the species, its colours, and how its head, fins and bones are drawn. */
 export abstract class FishPlateStage<P extends BasePose> extends PlateStage<P> {
   protected readonly body: Body;
-  protected declare readonly palette: Palette;
-  protected declare readonly options: FishStageOptions;
+  declare protected readonly palette: Palette;
+  declare protected readonly options: FishStageOptions;
 
   constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions, board: Board) {
     super(canvas, host, options, createPalette(options.palette, options.species.look), board);

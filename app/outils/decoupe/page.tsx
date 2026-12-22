@@ -83,7 +83,7 @@ export default function CutToolPage() {
         </h1>
         <p className="intro-fade mt-6 max-w-2xl text-lede text-fg-2" style={{ "--d": "380ms" } as CSSProperties}>
           {fr(
-            "Chaque geste est montré en trois dimensions, sur une planche que l’on tourne du doigt : le couteau indique où passer, et chaque étape a son texte et ses repères. On commence par le poisson.",
+            "Chaque geste est montré en trois dimensions, sur une planche que l’on tourne du doigt : le couteau indique où passer, et chaque étape a son texte et ses repères.",
           )}
         </p>
 
