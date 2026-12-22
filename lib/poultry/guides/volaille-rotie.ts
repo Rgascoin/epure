@@ -1,0 +1,211 @@
+import type { PoultryGestureGuide } from "../guide";
+
+export const decouperUneVolailleRotie: PoultryGestureGuide = {
+  category: "volaille",
+  slug: "decouper-une-volaille-rotie",
+  title: "Découper une volaille rôtie",
+  gesture: "Découper",
+  tagline: "Le repos d’abord, les cuisses ensuite, les blancs à la fin.",
+  seoTitle: "Découper un poulet rôti, un chapon, une dinde en 3D",
+  description:
+    "Découper un poulet rôti, un chapon, une pintade ou une dinde : cuisses, ailes, puis blancs levés le long du bréchet et tranchés. Le geste en 3D, en 7 étapes.",
+  summary:
+    "Pour découper une volaille rôtie, laissez-la reposer 10 à 30 minutes, puis incisez la peau entre la cuisse et le blanc et écartez la cuisse : l’articulation cède seule. Séparez le pilon du haut de cuisse, détachez les ailes, levez chaque blanc le long du bréchet et tranchez-le en travers. La méthode est la même pour un poulet, une pintade, un chapon ou une dinde ; seule l’épaisseur des tranches change.",
+  keywords: [
+    "découper un poulet rôti",
+    "découper une volaille",
+    "découper un chapon",
+    "découper une dinde",
+    "découper une pintade",
+    "trancher un blanc de poulet",
+    "découpe de la dinde de Noël",
+  ],
+  species: { slug: "poulet", name: "Volaille rôtie", latin: "Gallus gallus domesticus" },
+  plate: "volaille-rotie",
+  supply: "1 volaille rôtie, reposée",
+  level: "Facile",
+  minutes: 10,
+  tools: ["Couteau à désosser", "Planche à rigole", "Fourchette à découper"],
+  steps: [
+    {
+      title: "Laisser reposer",
+      text: "Sortez la volaille quand la sonde affiche 74 °C au plus épais de la cuisse, sans toucher l’os. Posez-la sur le dos, sur une planche propre, couvrez-la d’aluminium sans serrer et attendez : 10 minutes pour une pintade, 15 pour un poulet, 30 pour un chapon ou une dinde. Retirez ensuite la ficelle, et la farce s’il y en a une.",
+      tip: "Ne reprenez pas la planche ni le couteau qui ont servi à la volaille crue sans les avoir lavés à l’eau chaude et au savon.",
+      notes: [
+        { id: "sonde", text: "74 °C, au plus épais de la cuisse", anchor: { on: "bird", at: [0.05, 0.14, 0.27] }, dx: 20, dy: 128 },
+        { id: "brechet", text: "le bréchet, sous la peau", anchor: { on: "bird", at: [0.06, 0.37, 0] }, dx: 60, dy: -60 },
+        { id: "aile", text: "aile", anchor: { on: "bird", at: [-0.2, 0.09, 0.3] }, dx: -40, dy: 74 },
+      ],
+    },
+    {
+      title: "Détacher les cuisses",
+      text: "Maintenez la volaille avec la fourchette, sans la piquer dans le blanc. Incisez la peau entre la cuisse et le blanc, puis écartez la cuisse avec le plat de la lame : l’articulation cède presque seule. Coupez au ras de la carcasse, côté dos, pour emporter le sot-l’y-laisse. Faites de même de l’autre côté.",
+      tip: "Si l’articulation reste rosée ou si le jus coule rouge, remettez la volaille au four et mesurez de nouveau : 74 °C à cœur.",
+      notes: [
+        {
+          id: "sot",
+          text: "le sot-l’y-laisse",
+          anchor: { on: "bird", at: [0.09, 0.04, 0.03], piece: "thigh_a" },
+          dx: -110,
+          dy: -70,
+          after: true,
+        },
+        {
+          id: "hanche",
+          text: "la hanche",
+          anchor: { on: "bird", at: [0.13, 0.095, 0.125], piece: "carcass", inside: true },
+          dx: -100,
+          dy: 100,
+          after: true,
+        },
+      ],
+    },
+    {
+      title: "Séparer le pilon du haut de cuisse",
+      text: "Retournez la cuisse, peau contre la planche. Pliez-la pour voir où elle s’articule et coupez au milieu du genou, d’une seule pression. La lame passe entre les deux os sans les toucher.",
+      tip: "Sur un chapon ou une dinde, le haut de cuisse nourrit plusieurs convives : longez l’os des deux côtés, retirez-le et taillez la chair en tranches.",
+      notes: [
+        {
+          id: "haut",
+          text: "haut de cuisse",
+          anchor: { on: "bird", at: [0.08, 0.1, 0.1], piece: "thigh_a" },
+          dx: 100,
+          dy: -20,
+          after: true,
+        },
+        {
+          id: "pilon",
+          text: "pilon",
+          anchor: { on: "bird", at: [0.18, 0.28, 0.13], piece: "drum_a" },
+          dx: 100,
+          dy: 30,
+          after: true,
+        },
+      ],
+    },
+    {
+      title: "Détacher les ailes",
+      text: "Écartez l’aile du corps pour ouvrir l’épaule et passez la lame dans l’articulation. Elle se détache avec très peu d’effort.",
+      tip: "Sur une pintade, laissez l’aile attachée au blanc : vous obtenez six morceaux, un par convive.",
+      notes: [
+        {
+          id: "epaule",
+          text: "l’épaule",
+          anchor: { on: "bird", at: [-0.215, 0.17, 0.13], piece: "carcass", inside: true },
+          dx: -110,
+          dy: 50,
+          after: true,
+        },
+        {
+          id: "aile",
+          text: "aile",
+          anchor: { on: "bird", at: [-0.2, 0.08, 0.3], piece: "wing_a" },
+          dx: 110,
+          dy: -20,
+          after: true,
+        },
+      ],
+    },
+    {
+      title: "Lever les blancs",
+      text: "Entaillez d’un bout à l’autre le long du bréchet, la lame contre l’os. Descendez ensuite le long des côtes en écartant le blanc avec la fourchette, jusqu’à ce qu’il se détache d’une pièce, avec sa peau. Passez au second.",
+      tip: "Le blanc levé entier garde son jus. Tranché sur la carcasse, il sèche avant d’arriver dans l’assiette.",
+      notes: [
+        {
+          id: "brechet",
+          text: "le bréchet",
+          anchor: { on: "bird", at: [0.02, 0.33, 0.004], piece: "carcass" },
+          dx: 50,
+          dy: -112,
+          after: true,
+        },
+        {
+          id: "blanc",
+          text: "le blanc, d’une pièce",
+          anchor: { on: "bird", at: [0.0, 0.34, 0.13], piece: "breast_a" },
+          dx: 70,
+          dy: -60,
+          after: true,
+        },
+      ],
+    },
+    {
+      title: "Trancher les blancs",
+      text: "Posez le blanc peau dessus et tranchez-le en travers, la lame un peu inclinée, par de longs gestes. Coupez perpendiculairement aux fibres : chaque bouchée est plus tendre. Comptez 1 cm d’épaisseur pour une dinde, un peu plus pour un chapon.",
+      tip: "Pour garder la peau en place, faites aller et venir la lame sans appuyer. Si elle se décolle, le couteau ne coupe plus assez.",
+      notes: [
+        { id: "travers", text: "en travers des fibres", anchor: { on: "bird", at: [0.03, 0.37, 0.05], piece: "breast_a" }, dx: 60, dy: -90 },
+        {
+          id: "peau",
+          text: "un peu de peau sur chaque tranche",
+          anchor: { on: "bird", at: [-0.13, 0.32, 0.18], piece: "breast_a" },
+          dx: -40,
+          dy: 110,
+          after: true,
+        },
+      ],
+    },
+    {
+      title: "Servir, selon la volaille",
+      text: "Un poulet donne huit morceaux pour quatre, de quoi offrir à chacun du blanc et de la cuisse. Une pintade se sert en six morceaux. Un chapon ou une dinde se tranchent : les blancs, puis la chair des cuisses. Dressez sur un plat chaud, versez dessus le jus resté sur la planche, et servez aussitôt.",
+      tip: "La carcasse rôtie fait un bouillon plus ambré qu’une carcasse crue. Mettez-la au réfrigérateur dans les deux heures.",
+      notes: [
+        {
+          id: "carcasse",
+          text: "la carcasse, pour un bouillon",
+          anchor: { on: "bird", at: [0.3, 0.12, 0.1], piece: "carcass" },
+          dx: 70,
+          dy: -36,
+          after: true,
+        },
+        {
+          id: "blancs",
+          text: "les blancs, tranchés",
+          anchor: { on: "bird", at: [-0.1, 0.3, 0.19], piece: "breast_a" },
+          dx: -10,
+          dy: 96,
+          after: true,
+        },
+        {
+          id: "cuisses",
+          text: "hauts et pilons",
+          anchor: { on: "bird", at: [0.12, 0.25, 0.23], piece: "drum_a" },
+          dx: -20,
+          dy: 96,
+          after: true,
+        },
+      ],
+    },
+  ],
+  faq: [
+    {
+      q: "Combien de temps laisser reposer une volaille avant de la découper ?",
+      a: "10 minutes pour une pintade, 15 pour un poulet de 1,7 kg, 30 pour un chapon ou une dinde. Couvrez-la d’aluminium sans serrer. La chair se détend et perd moins de jus sur la planche, et la volaille reste chaude à cœur.",
+    },
+    {
+      q: "Qu’est-ce qui change pour une dinde ou un chapon ?",
+      a: "Les articulations sont aux mêmes endroits, mais tout est plus gros. Levez chaque blanc entier, puis taillez-le en travers, en tranches de 1 cm. Désossez le haut de cuisse et tranchez-le aussi. Si la volaille est farcie, sortez la farce à la cuillère avant de commencer.",
+    },
+    {
+      q: "Comment découper une pintade rôtie ?",
+      a: "En six morceaux : deux pilons, deux hauts de cuisse et deux blancs avec leur aile. Détachez les cuisses et coupez-les en deux, puis levez chaque blanc le long du bréchet sans séparer l’aile.",
+    },
+    {
+      q: "Comment savoir si la volaille est cuite avant de la découper ?",
+      a: "À la sonde : 74 °C au plus épais de la cuisse, sans toucher l’os, et 74 °C au centre de la farce s’il y en a une. Un jus clair est un bon indice, mais seul le thermomètre le confirme.",
+    },
+    {
+      q: "Comment garder la volaille découpée au chaud ?",
+      a: "Sur un plat chauffé, les morceaux serrés, couverts d’aluminium, avec un peu de jus au fond. Tranchez les blancs au dernier moment, ils sèchent les premiers. Mettez les restes au réfrigérateur dans les deux heures.",
+    },
+  ],
+  recipes: [
+    { slug: "poulet-roti", step: 2, gesture: "Découper le poulet rôti", at: "Découper le poulet" },
+    { slug: "chapon-roti", step: 2, gesture: "Découper le chapon", at: "Découper" },
+    { slug: "dinde-farcie", step: 2, gesture: "Découper la dinde", at: "Découper et servir" },
+    { slug: "pintade-aux-marrons", step: 2, gesture: "Découper la pintade", at: "Découper en six morceaux" },
+  ],
+  recipesNote: "Du poulet du dimanche à la dinde de Noël : la même découpe, dans le même ordre.",
+  datePublished: "2026-12-22",
+  dateModified: "2026-12-22",
+};

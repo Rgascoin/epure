@@ -21,23 +21,11 @@ import {
   type FilletShape,
   type PieceOptions,
 } from "./fillet";
-import type { Anchor } from "./guide";
-import { filletMaterial, outlineMaterial, skinMaterial } from "./materials";
-import {
-  type BasePose,
-  type Grip,
-  Part,
-  PlateStage,
-  SIDES,
-  type StageOptions,
-  type StepScene,
-  carry,
-  clamp,
-  dir,
-  easeInOut,
-  phase,
-  v3,
-} from "./plate-stage";
+import type { Anchor } from "../gestures/guide";
+import { outlineMaterial } from "../plate/outline";
+import { filletMaterial, skinMaterial } from "./materials";
+import { type BasePose, type Grip, Part, SIDES, type StepScene, carry, clamp, dir, easeInOut, phase, v3 } from "../plate/plate-stage";
+import { FishPlateStage, type FishStageOptions } from "./fish-plate";
 
 /**
  * What the plates of a fillet share: the whole fish of the first step, with
@@ -68,7 +56,7 @@ export const FILLET_BOARD = { size: [0.64, 0.44, 0.045], at: [0, -0.003, -0.05] 
   at: [number, number, number];
 };
 
-export abstract class FilletStage<P extends FilletPose> extends PlateStage<P> {
+export abstract class FilletStage<P extends FilletPose> extends FishPlateStage<P> {
   protected readonly shape: FilletShape;
   protected readonly whole = new Part();
   private readonly fins = new Part();
@@ -81,7 +69,7 @@ export abstract class FilletStage<P extends FilletPose> extends PlateStage<P> {
   protected readonly pins: ReturnType<typeof filletPinBones>;
   private readonly wholeCuts: LineMaterial;
 
-  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions, board = FILLET_BOARD) {
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions, board = FILLET_BOARD) {
     super(canvas, host, options, board);
     this.knifeSize = 0.8;
     this.shape = filletShape(this.body);

@@ -5,18 +5,8 @@ import type { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import type { Vec3 } from "./body";
 import { filletLine, type Across } from "./fillet";
 import { FilletStage, type FilletPart, type FilletPose } from "./fillet-stage";
-import {
-  type Grip,
-  Part,
-  type StageOptions,
-  type StepScene,
-  along,
-  carry,
-  clamp,
-  easeInOut,
-  phase,
-  v3,
-} from "./plate-stage";
+import { type Grip, Part, type StepScene, along, carry, clamp, easeInOut, phase, v3 } from "../plate/plate-stage";
+import { type FishStageOptions } from "./fish-plate";
 
 /**
  * « Préparer un filet de cabillaud »: the black membrane of the belly comes
@@ -74,7 +64,7 @@ export class CodStage extends FilletStage<CodPose> {
   private readonly flakes: FilletPart[] = [];
   private readonly loose: Group;
 
-  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions) {
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions) {
     super(canvas, host, options);
     const { shape } = this;
     const end = shape.tail;

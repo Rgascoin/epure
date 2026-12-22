@@ -25,24 +25,11 @@ import {
   skinPatch,
   trimPath,
 } from "./build";
-import type { Anchor } from "./guide";
-import { fleshMaterial, outlineMaterial, skinMaterial } from "./materials";
-import {
-  type BasePose,
-  type Fadable,
-  type Grip,
-  Part,
-  PlateStage,
-  SIDES,
-  type StageOptions,
-  along,
-  carry,
-  clamp,
-  dir,
-  easeInOut,
-  phase,
-  v3,
-} from "./plate-stage";
+import type { Anchor } from "../gestures/guide";
+import { outlineMaterial } from "../plate/outline";
+import { fleshMaterial, skinMaterial } from "./materials";
+import { type BasePose, type Fadable, type Grip, Part, SIDES, along, carry, clamp, dir, easeInOut, phase, v3 } from "../plate/plate-stage";
+import { FishPlateStage, type FishStageOptions } from "./fish-plate";
 
 /**
  * The plate of « Lever les filets »: a whole fish laid on a board, and one
@@ -109,7 +96,7 @@ interface Fillet {
   trimLine: Line2;
 }
 
-export class FishStage extends PlateStage<Pose> {
+export class FishStage extends FishPlateStage<Pose> {
   private readonly carcass = new Part();
   private readonly fins = new Part();
   private readonly first: Fillet;
@@ -122,7 +109,7 @@ export class FishStage extends PlateStage<Pose> {
   /** Where the flesh of a fillet starts and ends along the fish, for the blade that lifts the skin. */
   private readonly span: [number, number];
 
-  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions) {
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions) {
     super(canvas, host, options, { size: [0.9, 0.56, 0.05], at: [0, BOARD_Y, -0.08] });
     const { body, palette } = this;
     const sp = options.species;

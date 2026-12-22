@@ -2,7 +2,8 @@ import { CircleGeometry, Group, Vector3 } from "three";
 import type { Vec3 } from "./body";
 import { slanted } from "./fillet";
 import { FilletStage, type FilletPart, type FilletPose } from "./fillet-stage";
-import { type Grip, type StageOptions, type StepScene, Part, carry, clamp, easeInOut, phase } from "./plate-stage";
+import { type Grip, type StepScene, Part, carry, clamp, easeInOut, phase } from "../plate/plate-stage";
+import { type FishStageOptions } from "./fish-plate";
 
 /**
  * « Trancher un saumon gravlax »: a cured piece, dill side up, its tail end
@@ -37,7 +38,7 @@ export class GravlaxStage extends FilletStage<GravlaxPose> {
   private readonly slices: FilletPart[] = [];
   private readonly dish = new Part();
 
-  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions) {
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions) {
     super(canvas, host, options, { size: [0.62, 0.4, 0.045], at: [-0.07, -0.003, 0] });
     this.knifeSize = 1;
     const { shape } = this;

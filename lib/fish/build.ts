@@ -117,15 +117,6 @@ export function edgeFace(
 /*  Lines                                                                      */
 /* -------------------------------------------------------------------------- */
 
-/** Polylines flattened into the segment pairs LineSegmentsGeometry expects. */
-export function segments(lines: Vec3[][]): number[] {
-  const out: number[] = [];
-  for (const line of lines) {
-    for (let i = 0; i < line.length - 1; i++) out.push(...line[i], ...line[i + 1]);
-  }
-  return out;
-}
-
 /** A smooth line through (u, y) points, laid on the skin of one flank. */
 export function skinLine(body: Body, knots: Knots, side: Side, samples = 24, lift = 0.0018): Vec3[] {
   const us = curve(knots.map((k, i) => [i, k[0]] as const));
