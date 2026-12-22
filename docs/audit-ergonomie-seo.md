@@ -8,7 +8,7 @@ _22 décembre 2026_
 - **Un défaut fait rater des plats.** Quand on change les portions, les étapes gardent les anciennes doses. J’ai repéré 54 recettes touchées sur 188.
 - **La recherche passe à côté.** « Sans gluten » ne trouve rien, alors que 50 recettes portent l’étiquette. « Poire » donne d’abord des poireaux. Une faute de frappe donne une page vide.
 - **Le mode cuisine déborde sur téléphone.** Le bouton du minuteur est hors de l’écran dans 59 étapes sur 63, et le film ne laisse que trois lignes de texte. À corriger avant de faire d’autres films.
-- **L’accordeur de vins a sa place dans « Outils ».** Trois corrections sont à faire avant de le publier. L’une touche des pages déjà en ligne : neuf goûters proposent de l’alcool.
+- **L’accordeur de vins a sa place dans « Outils ».** Il vient d’être mis en ligne, avec trois défauts à corriger vite, dont neuf goûters qui proposent de l’alcool.
 - **Deux dates pressent.** La page Noël promet un rétroplanning qui n’existe pas, et le 2 janvier l’accueil mettra en avant une collection de galettes à deux recettes, sans page.
 - **Le site n’a pas de mémoire.** Aucun favori, aucun historique : une recette vue la semaine dernière est à rechercher de zéro.
 - **L’impression et le partage sont à reprendre.** Une recette s’imprime en 12 pages, et la moitié des images d’aperçu dépassent la taille admise par WhatsApp.
@@ -295,21 +295,21 @@ Six desserts et goûters sans viande ni gélatine ne sont pas marqués végétar
 
 ## L’accordeur de vins
 
-L’outil est bien pensé : il part de ce que la recette conseille déjà, et il explique. Je recommande de le publier avec ses 20 plats, après les trois corrections marquées en priorité haute, puis d’attendre des chiffres avant d’en ajouter. Il ne change pas l’ordre des cinq actions.
+L’outil est bien pensé : il part de ce que la recette conseille déjà, et il explique. Il a été mis en ligne pendant cet audit. Trois défauts sont à corriger tout de suite, marqués en priorité haute : chacun demande peu de travail. Ensuite, en rester à 20 plats et attendre des chiffres. L’ordre des cinq actions ne change pas.
 
-**À garder.** La boisson sans alcool sur chaque plat, le message sanitaire partout, et la recette visible dès le premier écran d’une page « Quel vin avec… ». Aucun défaut d’accessibilité détecté sur les six pages testées.
+**À garder.** La boisson sans alcool sur chaque plat, le message sanitaire partout, et la recette visible dès le premier écran d’une page « Quel vin avec… ». Un lien partagé ouvre le bon plat. Aucun défaut d’accessibilité détecté sur les pages testées.
 
 ### Des goûters proposent de l’alcool
 
 Priorité haute · effort petit · constaté
 
-Neuf fiches de goûter en citent dans « À boire avec » : crêpes, gaufres, beignets, bugnes, brownies, cannelés, kouign-amann, pain d’épices, sablés de Noël. C’est déjà en ligne. La branche y ajoute le message sanitaire, et deux pages de familles renvoient vers les cannelés et les brownies.
+Neuf fiches de goûter en citent dans « À boire avec » : crêpes, gaufres, beignets, bugnes, brownies, cannelés, kouign-amann, pain d’épices, sablés de Noël. Depuis la mise en ligne de l’outil, ces pages portent aussi le message sanitaire sur l’alcool, et deux pages de familles renvoient vers les cannelés et les brownies.
 
 **À faire.** Remplacer ces conseils par des boissons sans alcool, et ajouter un test qui interdit l’alcool dans cette catégorie. Le site tient sa propre règle sur les pages que lisent des enfants.
 
-![La fiche des crêpes, aujourd’hui en ligne.](audit-ergonomie-seo/vin-crepes.jpg)
+![La fiche des crêpes, en ligne le 22 décembre.](audit-ergonomie-seo/vin-crepes.jpg)
 
-_La fiche des crêpes, aujourd’hui en ligne._
+_La fiche des crêpes, en ligne le 22 décembre._
 
 ### Sur téléphone, la réponse est hors de l’écran
 
@@ -413,6 +413,6 @@ Effort moyen. Le mode cuisine lit l’étape à voix haute, et toucher n’impor
 
 ## Méthode
 
-Site en ligne parcouru le 22 décembre 2026 (version `3e49d8e`), sur téléphone et ordinateur, en clair et en sombre. L’accordeur de vins a été construit et testé à part, au commit `70bf190` de sa branche : il n’était pas encore en ligne. Mesures par script sur les 229 pages du plan du site et les 188 recettes. J’ai bloqué la mesure d’audience pendant mes visites, sauf la toute première.
+Site en ligne parcouru le 22 décembre 2026 (version `3e49d8e`), sur téléphone et ordinateur, en clair et en sombre. L’accordeur de vins est arrivé pendant l’audit : ses 31 pages, qui répondent toutes, ont été testées à part puis revérifiées en ligne (version `203da20`). Mesures par script sur les 229 pages du plan du site et les 188 recettes. J’ai bloqué la mesure d’audience pendant mes visites, sauf la toute première.
 
 Sources extérieures : [WhatsApp, aperçus de liens](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/), [Safari et les données effacées après sept jours](https://www.theregister.com/2020/03/26/apple_relax_were_not_totally/), [Éditions de l’Épure](https://www.mollat.com/dossiers/une-exception-dans-l-edition-culinaire-l-epure).
