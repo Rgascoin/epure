@@ -2,7 +2,7 @@ import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
 import { collectionPath, publishedCollections, recipesInCollection } from "@/lib/collections";
 import { absoluteUrl, site } from "@/lib/site";
 import { formatDuration } from "@/lib/format";
-import { fishGuidePath, fishGuides } from "@/lib/fish/guide";
+import { allGuides, guidePath } from "@/lib/gestures";
 import { cutCategories, hub, tools } from "@/lib/tools";
 
 /**
@@ -35,9 +35,9 @@ export function GET() {
     `- [${hub.name}](${absoluteUrl(hub.path)}): ${hub.description}`,
     ...tools.map((t) => `- [${t.name}](${absoluteUrl(t.path)}): ${t.description}`),
     ...cutCategories.map((c) => `- [${c.title}](${absoluteUrl(c.path)}): ${c.description}`),
-    ...fishGuides.map(
+    ...allGuides.map(
       (g) =>
-        `- [${g.title}](${absoluteUrl(fishGuidePath(g))}): ${g.steps.length} étapes, ${formatDuration(g.minutes)}, ${g.level.toLowerCase()}. ${g.summary}`,
+        `- [${g.title}](${absoluteUrl(guidePath(g))}): ${g.steps.length} étapes, ${formatDuration(g.minutes)}, ${g.level.toLowerCase()}. ${g.summary}`,
     ),
     "",
     "## Pages",

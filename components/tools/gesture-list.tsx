@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Route } from "next";
 import type { CutGesture } from "@/lib/cuts";
 import { ArrowRight } from "../icons";
-import { FishArt } from "./tool-art";
+import { GestureArt } from "./tool-art";
 
 /**
  * The gestures of a « Découpe » category: those on the plate as links, those
@@ -28,8 +28,9 @@ export function GestureList({
               {String(i + 1).padStart(2, "0")}
             </span>
             <span className="col-span-2 rounded-[14px] bg-fill px-5 py-4 text-fg md:col-span-1">
-              <FishArt
+              <GestureArt
                 of={g.art}
+                cover="var(--fill)"
                 className="h-auto w-full max-w-[22rem] transition-transform duration-700 ease-[var(--ease-out)] group-hover:-translate-x-1"
               />
             </span>

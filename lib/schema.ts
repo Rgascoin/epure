@@ -17,7 +17,7 @@ import type {
 } from "schema-dts";
 import { absoluteUrl, site } from "./site";
 import type { Recipe } from "./types";
-import type { GestureGuide } from "./fish/guide";
+import type { GestureGuide } from "./gestures/guide";
 import type { FilmRecord } from "./film/record";
 import { filmFile, videoFile } from "./film/record";
 import { ingredientPhrase, isoDuration } from "./format";

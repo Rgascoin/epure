@@ -1,5 +1,6 @@
 import type { Look } from "./body";
-import { BackSide, Color, DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from "three";
+import { Color, DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 } from "three";
+import { platePalette, type PlatePalette } from "../plate/palette";
 
 /**
  * The look of the plate: a fish in flat, clean colours (those of its species,
@@ -7,12 +8,7 @@ import { BackSide, Color, DoubleSide, ShaderMaterial, Vector2, Vector3, Vector4 
  * a thin ink contour. The plate itself follows the site's light or dark theme.
  */
 
-export interface Palette {
-  /** Background of the plate. */
-  paper: string;
-  /** Contours and details. */
-  ink: string;
-  accent: string;
+export interface Palette extends PlatePalette {
   flesh: string;
   /** Lines between the leaves of flesh, and the darker muscle that runs under the skin. */
   seam: string;
@@ -28,22 +24,14 @@ export interface Palette {
   iris: string;
   lateral: string | undefined;
   marks: Look["marks"];
-  board: string;
-  boardRim: string;
-  steel: string;
-  grip: string;
-  rivet: string;
-  /** Opacity of the shadow under the fish. */
-  shadow: number;
   /** How far the flesh fades when the bones are shown: less on a dark plate, where it would turn muddy. */
   ghost: number;
 }
 
 export function createPalette(base: { paper: string; accent: string; dark: boolean }, look: Look): Palette {
-  const shared = {
-    paper: base.paper,
-    accent: base.accent,
-    ink: "#1b1712",
+  return {
+    ...platePalette(base),
+    ...(base.dark ? look.dark : look.light),
     belly: look.belly,
     inner: look.inner,
     iris: look.iris,
@@ -51,28 +39,8 @@ export function createPalette(base: { paper: string; accent: string; dark: boole
     darkFlesh: look.darkFlesh,
     lateral: look.lateral,
     marks: look.marks,
-    steel: "#e9eef0",
-    rivet: "#e2bd77",
+    ghost: base.dark ? 0.34 : 0.72,
   };
-  return base.dark
-    ? {
-        ...shared,
-        ...look.dark,
-        board: "#3f3229",
-        boardRim: "#63503f",
-        grip: "#8a4f33",
-        shadow: 0.5,
-        ghost: 0.34,
-      }
-    : {
-        ...shared,
-        ...look.light,
-        board: "#ecd9b8",
-        boardRim: "#cfb489",
-        grip: "#7a432b",
-        shadow: 0.3,
-        ghost: 0.72,
-      };
 }
 
 const VIEW_LIGHT = new Vector3(-0.45, 0.75, 0.5).normalize();
@@ -385,39 +353,6 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
         #endif
 
         gl_FragColor = vec4(color, uOpacity);
-        #include <colorspace_fragment>
-      }
-    `,
-  });
-}
-
-/** Ink outline: the back faces, pushed out by a constant width on screen. */
-export function outlineMaterial(palette: Palette, thickness: number) {
-  return new ShaderMaterial({
-    side: BackSide,
-    uniforms: {
-      uInk: { value: new Color(palette.ink) },
-      uThickness: { value: thickness },
-      uResolution: { value: new Vector2(1, 1) },
-      uOpacity: { value: 1 },
-    },
-    vertexShader: /* glsl */ `
-      uniform float uThickness;
-      uniform vec2 uResolution;
-      void main() {
-        vec4 clip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        vec4 n = projectionMatrix * vec4(normalize(normalMatrix * normal), 0.0);
-        vec2 dir = n.xy * uResolution;
-        dir /= max(length(dir), 0.0001);
-        clip.xy += dir * uThickness * 2.0 / uResolution * clip.w;
-        gl_Position = clip;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform vec3 uInk;
-      uniform float uOpacity;
-      void main() {
-        gl_FragColor = vec4(uInk, uOpacity);
         #include <colorspace_fragment>
       }
     `,

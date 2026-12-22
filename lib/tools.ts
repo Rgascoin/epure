@@ -13,6 +13,7 @@ export const TOOLS_PATH = "/outils";
 export const TIMER_PATH = "/outils/minuteur";
 export const CUT_PATH = "/outils/decoupe";
 export const FISH_PATH = "/outils/decoupe/poisson";
+export const POULTRY_PATH = "/outils/decoupe/volaille";
 export const SAUCE_LAB_PATH = "/outils/sauces";
 
 export interface Tool {
@@ -57,11 +58,18 @@ export const tools: Tool[] = [
     name: "Découpe",
     hook: "Le geste en 3D, étape par étape.",
     pitch:
-      "Les gestes de découpe montrés en trois dimensions, à commencer par le poisson : lever les filets d’un bar, préparer un filet de saumon ou de cabillaud, trancher un gravlax.",
-    seoTitle: "Gestes de découpe en 3D : le poisson, pas à pas",
+      "Les gestes de découpe montrés en trois dimensions : lever les filets d’un bar, trancher un gravlax, découper un poulet cru ou une volaille rôtie, quadriller un magret.",
+    seoTitle: "Gestes de découpe en 3D : poisson et volaille",
     description:
-      "Les gestes de découpe en 3D, étape par étape, sur un bar, un saumon et un cabillaud : lever des filets, désarêter, lever la peau, trancher. Gratuit, sans publicité.",
-    keywords: ["gestes de découpe", "découper un poisson", "lever des filets de poisson", "techniques de découpe"],
+      "Les gestes de découpe en 3D, étape par étape : lever les filets d’un poisson, découper un poulet cru ou rôti, quadriller un magret. Gratuit, sans publicité.",
+    keywords: [
+      "gestes de découpe",
+      "découper un poisson",
+      "lever des filets de poisson",
+      "découper un poulet",
+      "découper une volaille",
+      "techniques de découpe",
+    ],
     cta: "Voir les gestes",
     datePublished: "2026-12-09",
     dateModified: "2026-12-22",
@@ -116,16 +124,18 @@ export const getTool = (slug: Tool["slug"]) => tools.find((t) => t.slug === slug
 
 /**
  * What « Découpe » covers, one page each under /outils/decoupe/<slug>. The
- * gestures of a category are declared with its 3D data (lib/fish/guide.ts for
- * the fish) and listed by lib/cuts.ts.
+ * gestures of a category are declared with its 3D data (lib/fish/guides,
+ * lib/poultry/guides) and listed by lib/cuts.ts.
  */
 export interface CutCategory {
-  slug: "poisson";
-  path: typeof FISH_PATH;
+  slug: "poisson" | "volaille";
+  path: typeof FISH_PATH | typeof POULTRY_PATH;
   /** Short name, for breadcrumbs and lists: « Poisson ». */
   name: string;
   /** Full name, where the category stands alone: « Découpe du poisson ». */
   title: string;
+  /** The button that shows what lies under the skin, and its name in the address (?aretes=1). */
+  bones: { label: string; param: string };
   /** One line under the name. */
   hook: string;
   seoTitle: string;
@@ -141,6 +151,7 @@ export const cutCategories: CutCategory[] = [
     path: FISH_PATH,
     name: "Poisson",
     title: "Découpe du poisson",
+    bones: { label: "Voir les arêtes", param: "aretes" },
     hook: "Les gestes du poissonnier.",
     seoTitle: "Découper un poisson : les gestes en 3D, pas à pas",
     description:
@@ -156,6 +167,29 @@ export const cutCategories: CutCategory[] = [
       "enlever les arêtes du cabillaud",
     ],
     datePublished: "2026-12-09",
+    dateModified: "2026-12-22",
+  },
+  {
+    slug: "volaille",
+    path: POULTRY_PATH,
+    name: "Volaille",
+    title: "Découpe de la volaille",
+    bones: { label: "Voir les os", param: "os" },
+    hook: "Les gestes du volailler.",
+    seoTitle: "Découper une volaille : les gestes en 3D, pas à pas",
+    description:
+      "Poulet cru en 8 morceaux, poulet rôti, chapon, dinde, pintade, magret : où passe le couteau, où cède l’articulation. Les gestes en 3D, étape par étape.",
+    keywords: [
+      "découper une volaille",
+      "découper un poulet cru",
+      "découper un poulet rôti",
+      "découper un poulet en 8 morceaux",
+      "découper une dinde",
+      "découper un chapon",
+      "sot-l’y-laisse",
+      "quadriller un magret",
+    ],
+    datePublished: "2026-12-22",
     dateModified: "2026-12-22",
   },
 ];

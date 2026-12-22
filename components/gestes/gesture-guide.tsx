@@ -3,10 +3,12 @@
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import clsx from "clsx";
-import type { GestureGuide, Note } from "@/lib/fish/guide";
-import { loadPlate } from "@/lib/fish/load";
-import type { NotePoint, Stage } from "@/lib/fish/plate-stage";
+import type { AnyGuide } from "@/lib/gestures";
+import type { Note } from "@/lib/gestures/guide";
+import { loadPlate } from "@/lib/gestures/load";
+import type { NotePoint, Stage } from "@/lib/plate/plate-stage";
 import { fr } from "@/lib/format";
+import { getCutCategory } from "@/lib/tools";
 import { ArrowLeft, ArrowRight, Play, Reset } from "../icons";
 
 type Status = "loading" | "ready" | "unsupported";
@@ -25,12 +27,13 @@ const AFTER = "transition-opacity duration-500 group-data-playing/plate:opacity-
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /**
- * A « geste » told on a 3D plate: the fish, the knife and the cut of each
+ * A « geste » told on a 3D plate: the fish or the bird, the knife and the cut of each
  * step, with the handwritten notes pinned on them. The steps stay plain text
  * beside it; three.js and the model are fetched after the page is shown.
- * The step and the bones view are shareable: ?etape=3&aretes=1.
+ * The step and the bones view are shareable: ?etape=3&aretes=1 (`os` for a bird).
  */
-export function FishGuide({ guide, number }: { guide: GestureGuide; number: number }) {
+export function GestureGuidePlate({ guide, number }: { guide: AnyGuide; number: number }) {
+  const bonesView = getCutCategory(guide.category).bones;
   const total = guide.steps.length;
   const [step, setStep] = useState(0);
   const [bones, setBones] = useState(false);
@@ -130,7 +133,7 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const wanted = Number(query.get("etape"));
-    if (query.get("aretes") === "1" && !guide.boneless) setBones(true);
+    if (query.get(bonesView.param) === "1" && !guide.boneless) setBones(true);
     if (!Number.isInteger(wanted) || wanted < 2 || wanted > total) return;
     arrival.current = wanted - 1;
     setStep(wanted - 1);
@@ -153,21 +156,20 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
     }, 100);
     for (const type of ["wheel", "touchstart", "keydown"]) window.addEventListener(type, stop, { passive: true });
     return stop;
-  }, [total, guide.boneless]);
+  }, [total, guide.boneless, bonesView.param]);
 
-  // The stage: three.js and the fish are loaded here, never on the server.
+  // The stage: three.js and the model are loaded here, never on the server.
   useEffect(() => {
     let cancelled = false;
     let instance: Stage | null = null;
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
     const onScheme = () => setScheme((n) => n + 1);
     dark.addEventListener("change", onScheme);
-    loadPlate(guide.plate, guide.species.slug)
-      .then(([Plate, species]) => {
+    loadPlate(guide)
+      .then((createStage) => {
         if (cancelled || !host.current || !canvas.current) return;
         const css = getComputedStyle(host.current);
-        instance = new Plate(canvas.current, host.current, {
-          species,
+        instance = createStage(canvas.current, host.current, {
           palette: {
             paper: css.getPropertyValue("--plate").trim() || "#fffdf8",
             accent: css.getPropertyValue("--accent").trim() || "#c6462b",
@@ -211,10 +213,10 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
     const url = new URL(window.location.href);
     if (step > 0) url.searchParams.set("etape", String(step + 1));
     else url.searchParams.delete("etape");
-    if (bones) url.searchParams.set("aretes", "1");
-    else url.searchParams.delete("aretes");
+    if (bones) url.searchParams.set(bonesView.param, "1");
+    else url.searchParams.delete(bonesView.param);
     if (url.href !== window.location.href) window.history.replaceState(null, "", url);
-  }, [step, bones]);
+  }, [step, bones, bonesView.param]);
 
   // The notes are rendered by React: once they exist, ask the stage where they go.
   useEffect(() => {
@@ -306,7 +308,7 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
                     bones ? "border-fg bg-fg text-bg" : "border-line-strong text-fg hover:border-fg",
                   )}
                 >
-                  Voir les arêtes
+                  {bonesView.label}
                 </button>
               )}
               <button
