@@ -168,6 +168,7 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [x] `coulis-de-fruits-rouges` · **Coulis de fruits rouges** · ete · panna cotta, cheesecake
 - [ ] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
 - [x] `aioli` · **Aïoli** · ete · le vrai, monté sur l’ail
+- [ ] `chimichurri` · **Chimichurri** · barbecue, ete · côte de bœuf, brochettes ; au couteau
 
 ## Catégories à créer
 
