@@ -34,10 +34,14 @@ export async function generateMetadata({ params }: PageProps<"/outils/vins/avec/
   if (!d) return {};
   const c = cardOf(d);
   const f = family(c.pick);
+  const title = titleOf(c.phrase);
+  const description = `Avec ${c.phrase}, ${f.phrase}${c.named.length ? ` (${list(c.named)})` : ""}. Pourquoi, quoi éviter, et que servir sans alcool.`;
   return {
-    title: metaTitle(titleOf(c.phrase)),
-    description: `Avec ${c.phrase}, ${f.phrase}${c.named.length ? ` (${list(c.named)})` : ""}. Pourquoi, quoi éviter, et que servir sans alcool.`,
+    title: metaTitle(title),
+    description,
     alternates: { canonical: dishPathOf(c.slug) },
+    openGraph: { type: "article", title, description, url: dishPathOf(c.slug) },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -70,10 +74,15 @@ export default async function DishWinePage({ params }: PageProps<"/outils/vins/a
       reason: touched?.text ?? "Le plat change un peu, l’accord ne bouge pas.",
     };
   });
-  const siblings = allDishWines()
-    .filter((x) => x.dish.slug !== c.slug)
-    .sort((a, b) => Number(b.pick === c.pick) - Number(a.pick === c.pick))
-    .slice(0, 6);
+  // The three that follow this one in the list, so that every page is linked, then those of the same family.
+  const all = allDishWines();
+  const at = all.findIndex((x) => x.dish.slug === c.slug);
+  const after = [...all.slice(at + 1), ...all.slice(0, at)];
+  const next = after.slice(0, 3);
+  const siblings = [
+    ...next,
+    ...after.slice(3).sort((a, b) => Number(b.pick === c.pick) - Number(a.pick === c.pick)),
+  ].slice(0, 6);
 
   return (
     <PageTransition>

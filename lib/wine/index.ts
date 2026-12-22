@@ -90,7 +90,7 @@ export function cardOf(d: DishWines): CardData {
   };
 }
 
-/** The recipes of the whole site that name a wine or a family: read, not written. */
+/** The recipes that name a wine or a family: read, not written. The snacks, which children make too, stay out. */
 export interface Mention {
   slug: string;
   title: string;
@@ -99,6 +99,7 @@ export interface Mention {
 }
 export const mentions = (): Mention[] =>
   recipes
+    .filter((r) => r.category !== "Goûter")
     .map((r) => ({
       slug: r.slug,
       title: r.title,

@@ -24,7 +24,14 @@ export const generateStaticParams = () => families.map((f) => ({ famille: f.slug
 export async function generateMetadata({ params }: PageProps<"/outils/vins/familles/[famille]">): Promise<Metadata> {
   const f = familyBySlug((await params).famille);
   if (!f) return {};
-  return { title: metaTitle(f.seoTitle), description: f.description, alternates: { canonical: familyPathOf(f.slug) } };
+  const { seoTitle: title, description } = f;
+  return {
+    title: metaTitle(title),
+    description,
+    alternates: { canonical: familyPathOf(f.slug) },
+    openGraph: { type: "article", title, description, url: familyPathOf(f.slug) },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function FamilyPage({ params }: PageProps<"/outils/vins/familles/[famille]">) {
