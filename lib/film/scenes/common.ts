@@ -117,7 +117,7 @@ export const roundsInPan = (o: Pile) =>
     o.parent,
     [1, 2, 3, 4].map((s) => roundGeometry(s)),
     potatoFleshMaterial(o.kit),
-    panBits(o, 4, PAN.radius - 0.32, 0.21, 0.12, 0.24, 1),
+    panBits(o, 4, PAN.radius - 0.48, 0.23, 0.12, 0.2, 1),
   );
 
 /** The ring, the pan on it, and the spatula that goes round: `at(turns)` places it, `lift` takes it out. */
