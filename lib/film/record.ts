@@ -39,6 +39,15 @@ const HOME = process.env.NEXT_PUBLIC_FILMS_URL ?? "/films";
 export const filmFile = (slug: string, version: string, file: string) => `${HOME}/${slug}/${file}?v=${version}`;
 export const videoFile = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) =>
   filmFile(slug, r.version, `${shape}.mp4`);
+/**
+ * The same video in the order the browser should try it: AV1, about 40 % lighter,
+ * then H.264, which every device reads (an iPhone before the 15 Pro has no AV1).
+ * Profile Main, level 4.0, 10 bits: what scripts/film-export.mjs makes.
+ */
+export const videoSources = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) => [
+  { src: filmFile(slug, r.version, `${shape}.av1.mp4`), type: 'video/mp4; codecs="av01.0.08M.10"' },
+  { src: videoFile(slug, r, shape), type: "video/mp4" },
+];
 export const stillFile = (slug: string, r: Pick<FilmRecord, "version">, chapter: number) =>
   filmFile(slug, r.version, `etape-${chapter}.webp`);
 export const posterFile = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) =>

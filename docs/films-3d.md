@@ -61,4 +61,6 @@ Regarder la planche avant tout export : le geste est-il juste, lisible, appétis
 
 Un film est une fonction du temps : `FilmStage.draw(t)` peint l’instant `t`, sans simulation ni hasard. L’atelier `/experiences/film/<slug>` le joue en direct (développement seulement, 404 en production) et l’exporteur le photographie. Le site ne charge jamais three.js pour un film : il lit une vidéo muette et sans texte (`public/films/<slug>/`), et `components/film/words.tsx` pose les mots par-dessus, en HTML, d’après `film.json`.
 
+Chaque vidéo existe en deux fichiers : AV1 (`wide.av1.mp4`), environ 40 % plus léger, que le navigateur prend s’il sait le lire, et H.264 (`wide.mp4`), en secours pour tous les autres et pour les moteurs de recherche. L’export fait les deux ; son `ffmpeg` doit avoir `libx264` et `libsvtav1`.
+
 Les vidéos pèsent quelques mégaoctets par recette. Quand le dépôt deviendra trop lourd, les héberger ailleurs et donner l’adresse dans `NEXT_PUBLIC_FILMS_URL` : rien d’autre à changer.

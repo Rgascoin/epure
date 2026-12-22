@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { posterFile, videoFile, type FilmRecord } from "@/lib/film/record";
+import { posterFile, videoSources, type FilmRecord } from "@/lib/film/record";
 import { Expand, Play } from "../icons";
 import { FilmControls, clockText, followChip } from "./controls";
 import { useFilmVideo } from "./use-film-video";
@@ -106,7 +106,6 @@ export function FilmSection({
           ref={video}
           // The address changes with the shape: the player then starts from a clean state.
           key={shape}
-          src={started ? videoFile(slug, film, shape) : undefined}
           preload="none"
           muted
           playsInline
@@ -115,7 +114,9 @@ export function FilmSection({
           aria-label={`Film de la recette : ${title}`}
           onClick={() => (playing ? video.current?.pause() : start(video.current?.currentTime ?? 0))}
           className="absolute inset-0 size-full cursor-pointer object-cover"
-        />
+        >
+          {started && videoSources(slug, film, shape).map((s) => <source key={s.src} {...s} />)}
+        </video>
         {/* The words exist only once the film has started: before, the poster speaks for itself. */}
         {started && <FilmWords chapters={film.chapters} steps={steps} register={register} />}
         {!started && (
