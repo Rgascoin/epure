@@ -78,9 +78,9 @@ En place : `WebPage`, `BreadcrumbList`, `WebApplication` et `ItemList` pour l’
 
 ## 4. Alcool : la règle d’écriture
 
-Ce n’est pas un avis juridique. Légifrance refusait les accès automatiques : les articles ont été lus à travers des commentaires juridiques, pas dans le texte officiel.
+Ce n’est pas un avis juridique.
 
-- **Le cadre.** L’article L3323-3-1 du code de la santé publique sort de la publicité les contenus sur un terroir, une appellation, un savoir-faire ou le patrimoine gastronomique, pour les boissons sous signe d’origine. L’article L3323-4 limite la publicité à des indications objectives : origine, composition, couleur, caractéristiques olfactives et gustatives, mode de consommation. Le site n’est pas une publicité (aucune marque, aucun vendeur, aucun partenaire), mais on écrit comme si la seconde liste s’appliquait.
+- **Le cadre** (texte lu le 22 décembre 2026 dans une [copie publique des données de la DILA](https://github.com/LeMyst/Codes), faute d’accès automatique à Légifrance). L’article L3323-3-1 du code de la santé publique ne considère pas comme une publicité « les contenus, images, représentations, descriptions, commentaires ou références relatifs à une région de production, […] à un terroir, […] au savoir-faire, à l’histoire ou au patrimoine culturel, gastronomique ou paysager liés à une boisson alcoolique disposant d’une identification de la qualité ou de l’origine ». L’article L3323-4 limite la publicité à l’origine, la dénomination, la composition, le mode d’élaboration et de consommation, et à « des références objectives relatives à la couleur et aux caractéristiques olfactives et gustatives du produit », avec le message sanitaire. Le site n’est pas une publicité (aucune marque, aucun vendeur, aucun partenaire), mais on écrit comme si la seconde liste s’appliquait.
 - **On écrit** : l’origine, le cépage, la couleur, les arômes, le goût, la température, pourquoi deux goûts s’accordent.
 - **On n’écrit pas** : la fête, la convivialité, la séduction, le plaisir de boire, une quantité présentée comme suffisante, un superlatif, un bienfait, une marque, un domaine, un prix, un lien marchand.
 - **Toujours** : le message « L’abus d’alcool est dangereux pour la santé, à consommer avec modération », et une boisson sans alcool par plat. `tests/wine.test.ts` vérifie les deux, ainsi que les mots à éviter.
