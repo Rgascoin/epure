@@ -192,6 +192,11 @@ export default function AboutPage() {
                 "Pas de publicité, pas de cookie, pas de traceur publicitaire. Les animations se coupent si votre appareil demande à réduire les mouvements.",
               )}
             </p>
+            <p>
+              {fr(
+                "Pour savoir quelles pages servent le plus, l’hébergeur du site, Vercel, compte les visites : la page vue, le site d’où l’on vient, le pays et la ville approximative, le type d’appareil et de navigateur, la vitesse d’affichage. Rien ne permet de vous reconnaître ni de vous suivre ailleurs, et les mots que vous cherchez ici ne lui sont pas envoyés avec ces mesures.",
+              )}
+            </p>
           </div>
         </div>
       </section>

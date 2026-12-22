@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Caveat, Fraunces, IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Audience } from "@/components/audience";
 import { SiteHeader } from "@/components/site-header";
 import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
 import { SiteFooter } from "@/components/site-footer";
@@ -130,8 +129,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="contenu">{children}</main>
           <SiteFooter />
         </Providers>
-        <Analytics />
-        <SpeedInsights />
+        <Audience />
       </body>
     </html>
   );
