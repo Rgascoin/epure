@@ -1,9 +1,8 @@
 import { defineFilm } from "@/lib/film/script";
 
-const contents = { cover: "gateau", colour: "#f8e6ae" } as const;
+const contents = { cover: "gateau", colour: "#f8e6ae", height: 0.85, dusted: true } as const;
 
 export default defineFilm({
-  draft: true,
   scenes: [
     {
       set: "table",
@@ -56,7 +55,11 @@ export default defineFilm({
       contents,
       chapters: [
         { step: "Démouler le gâteau", line: "Dix minutes dans le moule, puis une lame fine sur le pourtour." },
-        { title: "À table", line: "Tiède ou froid, en huit parts." },
+        {
+          step: "Laisser refroidir",
+          line: "Une demi-heure sur la grille, le sucre glace, puis huit parts.",
+          seconds: 9.8,
+        },
       ],
     },
   ],

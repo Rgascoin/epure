@@ -118,6 +118,14 @@ export interface Contents {
   cheese?: false;
   /** Colour of a cake or of a sauce. */
   colour?: string;
+  /** Colour of the crust of a cake, when it is not the usual gold: its crumb then keeps the colour of the batter. */
+  crust?: string;
+  /** Height of a round cake, against the usual one (1): a fondant stays low. */
+  height?: number;
+  /** Icing sugar on a round cake, before the first slice. */
+  dusted?: true;
+  /** How much higher the sauce of a gratin comes, in units of 10 cm. */
+  brimming?: number;
 }
 
 export interface DishScene {

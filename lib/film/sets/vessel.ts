@@ -133,7 +133,7 @@ export const vessel =
     const heats = [...cooking, ...each("reduce")];
     const lit = stove ? (heats[0]?.from ?? 0.7) : Infinity;
     /** Off the heat, until something cooks again. */
-    const offs = each("off").map((c) => ({ from: c.from, to: heats.find((h) => h.from > c.from)?.from ?? Infinity }));
+    const offs = each("off").map((c) => ({ from: c.from, to: heats.find((h) => h.from > c.from)?.from ?? 1e6 }));
     const hot = (t: number) =>
       stove
         ? smooth(span(t, lit, lit + 0.9)) *

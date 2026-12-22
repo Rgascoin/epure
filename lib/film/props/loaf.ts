@@ -2,6 +2,7 @@ import { Color, Group } from "three";
 import { grid, soften, swept, type P3 } from "../geometry";
 import type { Kit } from "../kit";
 import { clamp, fbm, lerp, noise, smooth } from "../math";
+import type { CakeLook } from "./cake";
 
 /** A loaf tin of 26 × 11 cm, and what rises in it. Lengths run along x. */
 export const LOAF = { hw: 1.3, hd: 0.55, h: 0.75, floor: 0.05 };
@@ -72,17 +73,18 @@ const crown = (x: number, z: number, level: number, rise: number) => {
 const [c1, c2] = [new Color(), new Color()];
 const CRUST = new Color("#7d4a2b");
 const DEEP = new Color("#472614");
-const crust = (x: number, z: number, batter: Color, brown: number) => {
+const crust = (x: number, z: number, batter: Color, brown: number, own = CRUST, deep = DEEP) => {
   const k = smooth(clamp(brown * 1.5 - 0.5 * fbm(x * 4, z * 4)));
   return c1
     .copy(batter)
-    .lerp(CRUST, k)
-    .lerp(DEEP, clamp(k * brown * smooth(clamp((fbm(x * 6 + 8, z * 6) - 0.42) * 3.4)) * 0.65));
+    .lerp(own, k)
+    .lerp(deep, clamp(k * brown * smooth(clamp((fbm(x * 6 + 8, z * 6) - 0.42) * 3.4)) * 0.65));
 };
 const crustMaterial = (kit: Kit) => kit.food("loaf", { painted: true, rough: 0.42, wet: 0.45, relief: 1, cells: 26 });
 
 /** The batter in its tin. `level`: how full; `rise` and `brown`: what the oven does. */
-export function risingLoaf(kit: Kit, parent: Group, colour: string) {
+export function risingLoaf(kit: Kit, parent: Group, colour: string, { crust: own }: CakeLook = {}) {
+  const [brownest, deep] = own ? [new Color(own), new Color(own).multiplyScalar(0.6)] : [CRUST, DEEP];
   const batter = new Color(colour);
   const at =
     (level: number, rise: number, t: number) =>
@@ -93,7 +95,7 @@ export function risingLoaf(kit: Kit, parent: Group, colour: string) {
       const [x, z] = [a * (LOAF.hw + 0.005) * (0.97 + 0.03 * room), b * (LOAF.hd + 0.005) * room];
       return [x, y0 + 0.006 * (1 - rise) * Math.sin(x * 12 - t * 5), z];
     };
-  const paint = (brown: number) => (_u: number, _v: number, p: P3) => crust(p[0], p[2], batter, brown);
+  const paint = (brown: number) => (_u: number, _v: number, p: P3) => crust(p[0], p[2], batter, brown, brownest, deep);
   const geometry = grid(90, 44, at(0, 0, 0), { flat: true, paint: paint(0) });
   const mesh = kit.mesh(geometry, crustMaterial(kit), parent);
   return (level: number, rise: number, brown: number, t = 0) => {
@@ -103,9 +105,11 @@ export function risingLoaf(kit: Kit, parent: Group, colour: string) {
 }
 
 /** The baked loaf from `a` to `b` (from −1 to 1 along its length): crust all round, crumb where it was cut. */
-export function loafPiece(kit: Kit, a: number, b: number, colour: string) {
+export function loafPiece(kit: Kit, a: number, b: number, colour: string, { crust: own }: CakeLook = {}) {
+  const [brownest, deep] = own ? [new Color(own), new Color(own).multiplyScalar(0.6)] : [CRUST, DEEP];
   const g = new Group();
-  const crumb = new Color(colour).lerp(new Color("#cfa474"), 0.4);
+  const crumb = new Color(colour);
+  if (!own) crumb.lerp(new Color("#cfa474"), 0.4);
   const [x0, x1] = [a * LOAF.hw, b * LOAF.hw];
   // The outline of a cut: up one side, over the top, down the other, and back under.
   const outline = (x: number, w: number): [number, number] => {
@@ -134,7 +138,9 @@ export function loafPiece(kit: Kit, a: number, b: number, colour: string) {
         flat: true,
         paint: (_u, v, p) => {
           const side = v < 0.2 || v > 0.65;
-          return side ? c2.copy(crust(p[0], p[1] * 1.7 + 4, crumb, 1)).lerp(CRUST, 0.35) : crust(p[0], p[2], crumb, 1);
+          return side
+            ? c2.copy(crust(p[0], p[1] * 1.7 + 4, crumb, 1, brownest, deep)).lerp(brownest, 0.35)
+            : crust(p[0], p[2], crumb, 1, brownest, deep);
         },
       },
     ),
@@ -157,9 +163,9 @@ export function loafPiece(kit: Kit, a: number, b: number, colour: string) {
         },
         {
           paint: (s, v, p) => {
-            if (end) return c2.copy(crust(p[2] + 7, p[1] * 1.5, crumb, 1)).lerp(CRUST, 0.4);
+            if (end) return c2.copy(crust(p[2] + 7, p[1] * 1.5, crumb, 1, brownest, deep)).lerp(brownest, 0.4);
             const hole = noise(p[2] * 24 + x * 9, p[1] * 24);
-            c2.copy(crumb).lerp(CRUST, smooth(clamp((s - 0.93) / 0.06)) * 0.85 + 0.1 * fbm(p[2] * 5, p[1] * 5));
+            c2.copy(crumb).lerp(brownest, smooth(clamp((s - 0.93) / 0.06)) * 0.85 + 0.1 * fbm(p[2] * 5, p[1] * 5));
             return c2.multiplyScalar(hole > 0.74 ? 0.78 : 1);
           },
         },
