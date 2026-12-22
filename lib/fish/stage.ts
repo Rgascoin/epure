@@ -35,7 +35,6 @@ import {
   PlateStage,
   SIDES,
   type StageOptions,
-  type StepScene,
   along,
   carry,
   clamp,
@@ -644,6 +643,7 @@ export class FishStage extends PlateStage<Pose> {
     this.place(p);
 
     // Presence of each piece, and « Voir les arêtes ».
+    this.paleBones = x * (1 - clamp(Math.max(p.fillet, p.second) * 3, 0, 1));
     this.carcass.apply(p.carcass, x);
     this.fins.apply(p.carcass * p.fins, x);
     this.first.part.apply(p.first, x);

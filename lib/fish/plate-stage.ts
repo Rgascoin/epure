@@ -50,7 +50,8 @@ export interface StageOptions {
   /** Notes of each step, pinned on the fish. */
   notes: Note[][];
   reducedMotion: boolean;
-  onNotes: (points: NotePoint[]) => void;
+  /** Where the notes go; `playing` while the gesture of the step is not finished. */
+  onNotes: (points: NotePoint[], playing: boolean) => void;
 }
 
 /** What the page needs from a plate. */
@@ -179,6 +180,8 @@ export abstract class PlateStage<P extends BasePose> {
   protected readonly outlines: ShaderMaterial[] = [];
   /** Inks that show through the flesh when « Voir les arêtes » is on. */
   protected readonly boneInks: LineMaterial[] = [];
+  /** Bones seen through a whole fish turn pale on the dark plate, where ink would be lost. */
+  protected paleBones = 0;
   protected readonly boardFill: MeshBasicMaterial;
   private readonly boardInk: LineMaterial;
   protected readonly boardGroup = new Group();
@@ -429,7 +432,7 @@ export abstract class PlateStage<P extends BasePose> {
       const out = v3(body.normal(sp.head.eye.u, th));
       const disc = (radius: number, color: string, off: number, du = 0, dy = 0) => {
         const centre = v3(body.onSkin(sp.head.eye.u + du, sp.head.eye.y + dy, side, off));
-        const m = this.mesh(new CircleGeometry(radius, 24), part.add(this.fill(color)), fish);
+        const m = this.mesh(new CircleGeometry(radius, 24), part.add(this.fill(color)), fish, 3);
         m.position.copy(centre);
         m.lookAt(centre.clone().add(out));
       };
@@ -619,7 +622,10 @@ export abstract class PlateStage<P extends BasePose> {
     const p = this.pose;
     this.arrange(p, this.xray);
     const through = this.xray > 0.5;
-    for (const material of this.boneInks) material.depthTest = !through;
+    for (const material of this.boneInks) {
+      material.depthTest = !through;
+      material.color.set(this.palette.ink).lerp(PALE, this.options.palette.dark ? this.paleBones : 0);
+    }
     this.boardGroup.visible = p.board > 0.01;
     this.boardFill.opacity = p.board;
     this.boardInk.opacity = p.board;
@@ -672,7 +678,7 @@ export abstract class PlateStage<P extends BasePose> {
       v.project(this.camera);
       points.push({ id: note.id, x: (v.x * 0.5 + 0.5) * this.size.x, y: (-v.y * 0.5 + 0.5) * this.size.y });
     }
-    this.options.onNotes(points);
+    this.options.onNotes(points, this.motion !== null && Boolean(this.steps[this.step].gesture));
   }
 
   private fit() {
@@ -735,6 +741,7 @@ export abstract class PlateStage<P extends BasePose> {
   };
 }
 
+const PALE = new Color("#efe6d4");
 const TMP_A = new Vector3();
 const TMP_B = new Vector3();
 const TMP_M = new Matrix4();

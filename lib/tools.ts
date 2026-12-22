@@ -60,7 +60,7 @@ export const tools: Tool[] = [
       "Les gestes de découpe montrés en trois dimensions, à commencer par le poisson : lever les filets d’un bar, préparer un filet de saumon ou de cabillaud, trancher un gravlax.",
     seoTitle: "Gestes de découpe en 3D : le poisson, pas à pas",
     description:
-      "Les gestes de découpe montrés en 3D, étape par étape, sur un bar, un saumon et un cabillaud : lever des filets, parer, désarêter, lever la peau, trancher. Gratuit et sans publicité.",
+      "Les gestes de découpe en 3D, étape par étape, sur un bar, un saumon et un cabillaud : lever des filets, désarêter, lever la peau, trancher. Gratuit, sans publicité.",
     keywords: ["gestes de découpe", "découper un poisson", "lever des filets de poisson", "techniques de découpe"],
     cta: "Voir les gestes",
     datePublished: "2026-12-09",

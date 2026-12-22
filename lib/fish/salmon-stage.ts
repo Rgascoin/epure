@@ -382,6 +382,7 @@ export class SalmonStage extends FilletStage<SalmonPose> {
   private moveDice(d: number) {
     const [nx, nz] = this.grid;
     const pile = easeInOut(clamp(d - 2, 0, 1));
+    this.diceFlesh.uniforms.uGrid.value.set(clamp(d * 4, 0, 1), clamp(d * 2 - 3.6, 0, 1), clamp(d * 4 - 4, 0, 1));
     this.cells.forEach((c, n) => {
       // A gap opens behind the blade, slice after slice, then stick after stick.
       const slices = clamp(clamp(d, 0, 1) * nx - c.i, 0, 1);

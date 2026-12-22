@@ -173,6 +173,7 @@ export abstract class FilletStage<P extends FilletPose> extends PlateStage<P> {
   }
 
   protected placeWhole(p: P, xray: number) {
+    this.paleBones = p.whole * xray;
     this.whole.apply(p.whole, xray);
     this.fins.apply(p.whole, xray);
     this.wholeCuts.opacity = p.whole * (1 - 0.4 * xray);

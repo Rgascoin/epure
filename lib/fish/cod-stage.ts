@@ -118,7 +118,7 @@ export class CodStage extends FilletStage<CodPose> {
     const close = filletLine(shape, [VEE_END, veeBack(1)], [VEE_END, veeBelly(1)], 1, 6);
     this.groove = this.strokes([...vee, close], this.fillet.add(this.ink(1.5), 0.2), this.main);
     this.cutLines = CUTS.map((u, i) =>
-      this.cut(filletLine(shape, [u, 0], [u, i ? veeBack(1) : 1], 1, 24), this.accent, this.fillet.group),
+      this.cut(filletLine(shape, [u, 0], [u, i ? veeBack(1) : 1], 1, 24), this.accent, this.main),
     );
 
     /* ----------------------- the membrane, once off ----------------------- */

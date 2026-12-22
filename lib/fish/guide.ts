@@ -41,6 +41,8 @@ export interface Note {
   /** Offset of the note from its anchor, in pixels on a 720 px wide stage. */
   dx: number;
   dy: number;
+  /** Describes the result: shown once the gesture has been played, not while it is. */
+  after?: boolean;
 }
 
 export interface GestureStep {
@@ -177,21 +179,37 @@ export const leverLesFiletsDuBar: GestureGuide = {
       text: "Soulevez le filet de la main libre. Franchissez l’arête centrale, puis faites passer la lame par-dessus les côtes, toujours à plat, jusqu’au ventre. Détachez le filet au pédoncule caudal et retournez-le, côté chair vers vous.",
       tip: "Les arêtes intramusculaires restent dans le filet : une rangée de pointes sur sa première moitié, à retirer à la pince à désarêter.",
       notes: [
-        { id: "arete", text: "l’arête centrale", anchor: { on: "median", u: 0.74, y: 0.01 }, dx: 80, dy: 88 },
+        {
+          id: "arete",
+          text: "l’arête centrale",
+          anchor: { on: "median", u: 0.74, y: 0.01 },
+          dx: 80,
+          dy: 88,
+          after: true,
+        },
         {
           id: "cotes",
           text: "les côtes, restées sur la carcasse",
           anchor: { on: "median", u: 0.4, y: -0.05 },
           dx: -150,
           dy: 104,
+          after: true,
         },
-        { id: "chair", text: "le filet, côté chair", anchor: { on: "fillet", u: 0.75, y: -0.02 }, dx: 90, dy: -52 },
+        {
+          id: "chair",
+          text: "le filet, côté chair",
+          anchor: { on: "fillet", u: 0.75, y: -0.02 },
+          dx: 90,
+          dy: -52,
+          after: true,
+        },
         {
           id: "pince",
           text: "arêtes à retirer à la pince",
           anchor: { on: "fillet", u: 0.4, y: 0.03 },
           dx: -150,
           dy: -16,
+          after: true,
         },
       ],
     },
@@ -221,6 +239,7 @@ export const leverLesFiletsDuBar: GestureGuide = {
           anchor: { on: "fillet", u: 0.4, y: 0.06, second: true },
           dx: 110,
           dy: -40,
+          after: true,
         },
       ],
     },
@@ -235,6 +254,7 @@ export const leverLesFiletsDuBar: GestureGuide = {
           anchor: { on: "fillet", u: 0.72, y: -0.07, second: true, part: "strip" },
           dx: -70,
           dy: 78,
+          after: true,
         },
         {
           id: "net",
@@ -242,6 +262,7 @@ export const leverLesFiletsDuBar: GestureGuide = {
           anchor: { on: "fillet", u: 0.6, y: 0.03, second: true },
           dx: -60,
           dy: -84,
+          after: true,
         },
       ],
     },
@@ -278,6 +299,7 @@ export const leverLesFiletsDuBar: GestureGuide = {
           anchor: { on: "fillet", u: 0.75, y: -0.02, second: true, part: "skin" },
           dx: -70,
           dy: 90,
+          after: true,
         },
         {
           id: "pret",
@@ -285,6 +307,7 @@ export const leverLesFiletsDuBar: GestureGuide = {
           anchor: { on: "fillet", u: 0.6, y: 0.03, second: true, part: "meat" },
           dx: -60,
           dy: -78,
+          after: true,
         },
       ],
     },

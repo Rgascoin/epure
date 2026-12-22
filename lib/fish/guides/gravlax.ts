@@ -59,6 +59,7 @@ export const trancherUnGravlax: GestureGuide = {
           anchor: { on: "filet", u: 0.65, b: 0.55, h: 0.8, piece: "entame" },
           dx: 96,
           dy: 10,
+          after: true,
         },
         { id: "biais", text: "lame presque couchée", anchor: { on: "knife", t: 0.9 }, dx: 10, dy: 62 },
       ],
@@ -74,6 +75,7 @@ export const trancherUnGravlax: GestureGuide = {
           anchor: { on: "filet", u: 0.57, b: 0.3, h: 0.6, piece: "tranche-6" },
           dx: 30,
           dy: 96,
+          after: true,
         },
         {
           id: "peau",
@@ -81,6 +83,7 @@ export const trancherUnGravlax: GestureGuide = {
           anchor: { on: "filet", u: 0.675, b: 0.5, h: 0, piece: "peau" },
           dx: 40,
           dy: 70,
+          after: true,
         },
       ],
     },

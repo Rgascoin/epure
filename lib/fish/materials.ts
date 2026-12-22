@@ -267,6 +267,8 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
       // Raw (0) to poached (1), and dill pressed on the flesh side (gravlax).
       uCooked: { value: 0 },
       uHerbs: { value: 0 },
+      // Dice only: how far the cuts are made along each axis.
+      uGrid: { value: new Vector3(0, 0, 0) },
     },
     vertexShader: /* glsl */ `
       #ifdef DICE
@@ -274,6 +276,7 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
         attribute vec3 rest;
         attribute vec2 restUv;
         varying vec3 vCube;
+        varying vec3 vFace;
         const float height = 0.5;
       #else
         attribute float height;
@@ -293,6 +296,7 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
         vUv = uv;
         #ifdef DICE
           vCube = position;
+          vFace = abs(normal);
           vLocal = rest + position;
           vUv = restUv;
         #endif
@@ -321,6 +325,8 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
       varying float vHeight;
       #ifdef DICE
         varying vec3 vCube;
+        varying vec3 vFace;
+        uniform vec3 uGrid;
       #endif
 
       vec2 hash(vec2 p) {
@@ -373,9 +379,9 @@ export function filletMaterial(palette: Palette, o: { leaves: number; cavityTo: 
         color = mix(color, uDill, herb * uHerbs * step(0.985, vHeight));
 
         #ifdef DICE
-          // The edges of the cube, in ink.
-          vec3 e = step(vec3(0.0029), abs(vCube));
-          color = mix(color, uInk, step(1.5, e.x + e.y + e.z) * 0.5);
+          // The edges of the cube, in ink, once the cuts in that direction are made.
+          vec3 e = step(vec3(0.0029), abs(vCube)) * (1.0 - vFace) * uGrid;
+          color = mix(color, uInk, max(e.x, max(e.y, e.z)) * 0.5);
         #endif
 
         gl_FragColor = vec4(color, uOpacity);

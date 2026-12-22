@@ -19,6 +19,9 @@ interface NoteElements {
   dot?: SVGCircleElement | null;
 }
 
+/** A note about the result of a gesture waits until the gesture is over. */
+const AFTER = "transition-opacity duration-500 group-data-playing/plate:opacity-0 group-data-playing/plate:duration-0";
+
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /**
@@ -51,9 +54,10 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
   };
 
   // The stage says where each anchor is on screen; the notes are laid out here, in HTML.
-  const place = useCallback((points: NotePoint[]) => {
+  const place = useCallback((points: NotePoint[], playing: boolean) => {
     const el = host.current;
     if (!el) return;
+    el.toggleAttribute("data-playing", playing);
     const w = el.clientWidth;
     const h = el.clientHeight;
     const k = clamp(w / 720, 0.5, 1.1);
@@ -324,7 +328,7 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
             </div>
           </figcaption>
 
-          <div ref={host} className="relative aspect-[5/4] select-none sm:aspect-[4/3]">
+          <div ref={host} className="group/plate relative aspect-[5/4] select-none sm:aspect-[4/3]">
             <canvas
               ref={canvas}
               role="img"
@@ -335,30 +339,32 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
               <>
                 <svg aria-hidden className="pointer-events-none absolute inset-0 size-full overflow-visible text-ink">
                   {active.notes.map((n) => (
-                    <g key={`${step}-${n.id}`} className="intro-fade" style={{ "--d": "700ms" } as CSSProperties}>
-                      <path
-                        ref={register(n.id, "halo")}
-                        fill="none"
-                        stroke="var(--plate)"
-                        strokeOpacity="0.75"
-                        strokeWidth="4"
-                        strokeLinecap="round"
-                      />
-                      <path
-                        ref={register(n.id, "path")}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        ref={register(n.id, "dot")}
-                        r="3.6"
-                        fill="currentColor"
-                        stroke="var(--plate)"
-                        strokeWidth="1.6"
-                        paintOrder="stroke"
-                      />
+                    <g key={`${step}-${n.id}`} className={clsx(n.after && AFTER)}>
+                      <g className="intro-fade" style={{ "--d": "700ms" } as CSSProperties}>
+                        <path
+                          ref={register(n.id, "halo")}
+                          fill="none"
+                          stroke="var(--plate)"
+                          strokeOpacity="0.75"
+                          strokeWidth="4"
+                          strokeLinecap="round"
+                        />
+                        <path
+                          ref={register(n.id, "path")}
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          ref={register(n.id, "dot")}
+                          r="3.6"
+                          fill="currentColor"
+                          stroke="var(--plate)"
+                          strokeWidth="1.6"
+                          paintOrder="stroke"
+                        />
+                      </g>
                     </g>
                   ))}
                 </svg>
@@ -367,7 +373,10 @@ export function FishGuide({ guide, number }: { guide: GestureGuide; number: numb
                     key={`${step}-${n.id}`}
                     ref={register(n.id, "box")}
                     aria-hidden
-                    className="pointer-events-none absolute top-0 left-0 w-max max-w-[46%] will-change-transform"
+                    className={clsx(
+                      "pointer-events-none absolute top-0 left-0 w-max max-w-[46%] will-change-transform",
+                      n.after && AFTER,
+                    )}
                   >
                     <p
                       className="intro-fade hand text-[clamp(1.05rem,2.6vw,1.45rem)] text-ink [text-shadow:0_0_4px_var(--plate),0_0_4px_var(--plate),0_0_2px_var(--plate)]"
