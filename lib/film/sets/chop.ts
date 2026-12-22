@@ -13,13 +13,15 @@ import { ROOM, follow, room } from "./common";
 
 const [COLS, LINES] = [7, 4];
 
-/** A bar of chocolate goes under the knife from right to left, and turns into small pieces. */
+/** A bar of chocolate, or a heap of herbs, goes under the knife from right to left, and turns into small pieces. */
 export const chop =
   (script: BoardScene): SceneBuilder =>
   (kit, marks) => {
     const group = new Group();
     const end = marks[marks.length - 1];
     const f = food(script.food);
+    const leafy = f.piece === "feuille";
+    const sprig = seeded(27);
     const cloth = linen(kit, 2.3, 1.7);
     cloth.position.set(2.6, 0, -1.2);
     cloth.rotation.y = -0.4;
@@ -32,13 +34,25 @@ export const chop =
     bar.position.set(-0.45, BOARD, 0.02);
     const columns = Array.from({ length: COLS }, (_, i) => {
       const g = new Group();
+      g.position.x = (i - (COLS - 1) / 2) * w;
+      bar.add(g);
+      if (leafy) {
+        // Whole leaves, gathered in a tight heap.
+        for (let j = 0; j < 13; j++) {
+          const m = kit.mesh(pieceGeometry(script.food, 1 + (j % 4)), pieceMaterial(kit, script.food), g);
+          const z = (sprig() - 0.5) * d * LINES * 0.9;
+          const high = 1 - Math.pow(z / (d * LINES * 0.5), 2);
+          m.position.set((sprig() - 0.5) * w, 0.05 + 0.34 * high * sprig(), z);
+          m.rotation.set((sprig() - 0.5) * 1.1, sprig() * 6.3, (sprig() - 0.5) * 1.1);
+          m.scale.setScalar(0.72 + 0.25 * sprig());
+        }
+        return g;
+      }
       kit.mesh(new RoundedBoxGeometry(w, 0.09, d * LINES + 0.04, 3, 0.02), material, g).position.y = 0.05;
       for (let j = 0; j < LINES; j++)
         kit
           .mesh(new RoundedBoxGeometry(w * 0.88, 0.1, d * 0.88, 3, 0.035), material, g)
           .position.set(0, 0.1, (j - (LINES - 1) / 2) * d);
-      g.position.x = (i - (COLS - 1) / 2) * w;
-      bar.add(g);
       return g;
     });
     kit.cast(bar, group, 0.2);
@@ -53,7 +67,7 @@ export const chop =
       for (let k = 0; k < 40; k++) {
         const x = bar.position.x + columns[i].position.x + (rand() - 0.5) * w;
         const z = (rand() - 0.5) * d * LINES;
-        const small = 0.3 + 0.42 * rand() * rand();
+        const small = leafy ? 0.2 + 0.2 * rand() : 0.3 + 0.42 * rand() * rand();
         bits.push({
           shape: k % 4,
           home: new Vector3(x, BOARD + 0.08, z),

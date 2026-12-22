@@ -105,13 +105,15 @@ const dishBits = (
 export function filling(kit: Kit, parent: Object3D, contents: Contents, drop: [number, number] = [-9, -8]) {
   const [a, b] = drop;
   const pressed = contents.cover === "reblochon";
+  // Roasted: everything lies on the bottom, side by side, and goes from raw to golden.
+  const bare = contents.cover === "nu";
   const piles = (contents.under ?? []).map((p, i) => {
     const { food: name, n } = piecesOf(p);
     const f = food(name);
-    const bed = i === 0;
+    const bed = bare || i === 0;
     const bits = dishBits(n, [5, 8, 9, 10, 11][i % 5], {
-      margin: bed ? 0.24 : i === 1 ? 0.16 : 0.3,
-      layers: bed ? 3 : 2,
+      margin: bare ? 0.24 + 0.2 * Math.max(0, (f.size ?? 1) - 0.9) : bed ? 0.24 : i === 1 ? 0.16 : 0.3,
+      layers: bare ? 1 : bed ? 3 : 2,
       y0: bed ? 0.15 : 0.32,
       step: bed ? 0.1 : 0.12,
       lean: bed ? 0.34 : 0.5,
@@ -138,7 +140,7 @@ export function filling(kit: Kit, parent: Object3D, contents: Contents, drop: [n
       swarm.draw((bit, look) => {
         dropBit(bit, look, t);
         if (move) look.s *= move(bit, look.p, look.q);
-        tint(look.c, bed ? 0.2 + 0.6 * brown : 0.88 + 0.3 * brown, bit.luck);
+        tint(look.c, bare ? 0.95 * brown : bed ? 0.2 + 0.6 * brown : 0.88 + 0.3 * brown, bit.luck);
       });
   };
 }

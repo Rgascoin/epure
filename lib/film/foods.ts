@@ -29,7 +29,13 @@ export type PieceShape =
   | "penne"
   | "escalope" // boneless breast
   | "aiguillette" // slice of a roasted breast
-  | "cuisse"; // leg of duck
+  | "cuisse" // leg of duck
+  | "spaghetti" // a long strand, cooked
+  | "moule" // mussel in its shell
+  | "fuseau" // chicory, tenderloin: long, thinner at its ends
+  | "demi" // half a sprout, on its flat side
+  | "oeuf plat" // egg broken in a sauce
+  | "flan"; // turned out of its mould
 
 /** What stands on the table before the recipe starts. */
 export type WholeShape =
@@ -60,7 +66,7 @@ export interface Food {
   brown?: string;
   /** Second colour: fat of a lardon, rim of a round, skin of a wedge, vein of a leaf. */
   inner?: string;
-  /** A cube keeps its skin on one side, of the second colour (aubergine, courgette). */
+  /** A cube keeps its skin on one side, of the second colour (aubergine, courgette). A mussel is open. */
   skin?: true;
   size?: number;
   whole?: WholeShape;
@@ -71,6 +77,142 @@ export interface Food {
 }
 
 export const FOODS = {
+  spaghetti: { piece: "spaghetti", raw: "#f2d488", inner: "#e9c26a", cooked: "#f6dfa0", whole: "bol" },
+  "spaghetti au pesto": { piece: "spaghetti", raw: "#b5c062", inner: "#8fa544", whole: "bol" },
+  vermicelles: { piece: "spaghetti", raw: "#f2d488", inner: "#e9c26a", cooked: "#f8e6b0", size: 0.4, whole: "bol" },
+  semoule: { piece: "bille", raw: "#f3da9c", inner: "#e2be6c", size: 0.25, whole: "bol" },
+  boulgour: { piece: "bille", raw: "#d8b07a", inner: "#b48a4e", size: 0.3, whole: "bol" },
+  pignons: {
+    piece: "grain",
+    raw: "#f4e4b8",
+    inner: "#e2c486",
+    cooked: "#e8b86c",
+    brown: "#c98a40",
+    size: 0.95,
+    whole: "bol",
+  },
+  origan: { piece: "feuille", raw: "#7f874f", inner: "#a3a970", size: 0.26, whole: "bol" },
+  estragon: { piece: "feuille", raw: "#5f9a3e", inner: "#8cbd60", size: 0.36, whole: "bol" },
+  coriandre: { piece: "feuille", raw: "#58a03e", inner: "#8fc864", size: 0.4, whole: "bol" },
+  "piment rouge": { piece: "de", raw: "#d2301e", inner: "#b0241a", size: 0.4, whole: "bol" },
+  "oignons caramélisés": {
+    piece: "lamelle",
+    raw: "#d9a35a",
+    cooked: "#8f5423",
+    brown: "#6e3b16",
+    whole: "bol",
+    shrink: 0.14,
+  },
+  "oignon rouge": { piece: "lamelle", raw: "#c884aa", cooked: "#a5607c", brown: "#7f3f52", size: 1.05, whole: "bol" },
+  betterave: {
+    piece: "de",
+    raw: "#8f2544",
+    inner: "#6c1832",
+    cooked: "#7a1c38",
+    brown: "#4f1224",
+    size: 1.05,
+    whole: "bol",
+  },
+  "choux de Bruxelles": {
+    piece: "demi",
+    raw: "#7fae4a",
+    inner: "#e6e7a4",
+    cooked: "#8c7a2e",
+    brown: "#5e3c16",
+    size: 1.1,
+    whole: "bol",
+  },
+  "bâtonnets de panais": {
+    piece: "baton",
+    raw: "#f5ebcc",
+    inner: "#ead9ac",
+    cooked: "#e8b968",
+    brown: "#b8782f",
+    size: 1.6,
+    whole: "bol",
+  },
+  endive: {
+    piece: "fuseau",
+    raw: "#f8f4dc",
+    inner: "#dbe08c",
+    cooked: "#e8b878",
+    brown: "#b46c2a",
+    size: 1,
+    whole: "bol",
+  },
+  "filet mignon": {
+    piece: "fuseau",
+    raw: "#e6a595",
+    inner: "#f0c4b4",
+    cooked: "#b9743c",
+    brown: "#8f5228",
+    size: 1.35,
+    whole: "bol",
+  },
+  "filet mignon doré": {
+    piece: "fuseau",
+    raw: "#b9743c",
+    inner: "#cf9258",
+    cooked: "#a5622f",
+    brown: "#8a4e24",
+    size: 1.6,
+    whole: "bol",
+  },
+  "tomate entière": { piece: "bille", raw: "#d83a22", inner: "#b52a18", size: 2.3, whole: "bol" },
+  "filet mignon tranché": { piece: "rondelle", raw: "#f3cdb8", inner: "#a5683a", size: 1.05, whole: "bol" },
+  cerises: { piece: "bille", raw: "#7a1530", inner: "#4c0a1c", cooked: "#5f1024", size: 1.2, whole: "bol" },
+  olives: { piece: "bille", raw: "#93993f", inner: "#6d752e", size: 0.85, whole: "bol" },
+  "citron confit": { piece: "baton", raw: "#e6bf3a", inner: "#f3da78", size: 0.8, whole: "boule" },
+  zeste: { piece: "copeau", raw: "#f2cf3c", size: 0.6, whole: "bol" },
+  "ailes de poulet": { piece: "cuisse", raw: "#f3d2b8", inner: "#f7ead6", cooked: "#ead0a4", size: 0.85, whole: "bol" },
+  agneau: {
+    piece: "de",
+    raw: "#c4574d",
+    inner: "#e8b8a4",
+    cooked: "#9c4c38",
+    brown: "#6e3526",
+    size: 1.35,
+    whole: "bol",
+    shrink: 0.12,
+  },
+  jarret: {
+    piece: "rondelle",
+    raw: "#dd9484",
+    inner: "#f3dccb",
+    cooked: "#b8663c",
+    brown: "#94502a",
+    size: 1.5,
+    whole: "bol",
+  },
+  saucisse: {
+    piece: "rondelle",
+    raw: "#c98068",
+    inner: "#8f4632",
+    cooked: "#b0664a",
+    brown: "#7f3f28",
+    size: 0.85,
+    whole: "bol",
+  },
+  baguette: {
+    piece: "rondelle",
+    raw: "#fcf1d8",
+    inner: "#cf9350",
+    cooked: "#ecc888",
+    brown: "#c98d48",
+    size: 1.3,
+    whole: "bol",
+  },
+  moules: { piece: "moule", raw: "#2b2f45", inner: "#ea9440", whole: "bol" },
+  "moules ouvertes": { piece: "moule", raw: "#2b2f45", inner: "#ea9440", skin: true, size: 1.1, whole: "bol" },
+  "œuf cassé": { piece: "oeuf plat", raw: "#fbf6e6", inner: "#f6a823", size: 1.05, whole: "oeuf" },
+  omelette: { piece: "baton", raw: "#f6cf5a", inner: "#f0bd3e", size: 0.95, whole: "bol" },
+  feta: { piece: "de", raw: "#fffaf0", inner: "#f0e8d6", size: 0.6, whole: "bol" },
+  gélatine: { piece: "tranche", raw: "#f6f0d6", inner: "#ece2b8", size: 1.5, whole: "bol" },
+  "panna cotta": { piece: "flan", raw: "#fdf7e8", inner: "#f3e8cc", size: 1.5, whole: "pot" },
+  brownie: { piece: "de", raw: "#55301d", inner: "#3a1d10", size: 2.2, whole: "bol" },
+  "sauce moutarde": { raw: "#e2b33c", whole: "pot", liquid: { colour: "#e2b33c", opacity: 1, from: "bol" } },
+  pesto: { raw: "#6b973a", whole: "pot", liquid: { colour: "#6b973a", opacity: 1, from: "bol" } },
+  "sauce soja": { raw: "#3f2012", whole: "bouteille", liquid: { colour: "#4a2614", opacity: 0.75, from: "bouteille" } },
   /* vegetables */
   "pomme de terre": {
     piece: "rondelle",

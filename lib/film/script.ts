@@ -124,7 +124,7 @@ export interface Contents {
   /** Pieces, from the bottom up. */
   under?: readonly Pieces[];
   /** What covers them, and melts, sets or rises in the oven. */
-  cover: "reblochon" | "gratin" | "gateau" | "cake";
+  cover: "reblochon" | "gratin" | "gateau" | "cake" | "nu"; // nu: nothing, the pieces roast
   /** A gratin has grated cheese on it, unless this is false. */
   cheese?: false;
   /** Colour of a cake or of a sauce. */
