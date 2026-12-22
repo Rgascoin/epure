@@ -7,8 +7,8 @@ _22 décembre 2026_
 - **La base est saine.** Les 229 pages du plan du site répondent, aucune n’est orpheline, et l’audit d’accessibilité ne trouve aucun défaut sur 16 pages types. Il n’y a rien à refondre.
 - **Un défaut fait rater des plats.** Quand on change les portions, les étapes gardent les anciennes doses. J’ai repéré 54 recettes touchées sur 188.
 - **La recherche passe à côté.** « Sans gluten » ne trouve rien, alors que 50 recettes portent l’étiquette. « Poire » donne d’abord des poireaux. Une faute de frappe donne une page vide.
-- **Le mode cuisine déborde sur téléphone.** Le bouton du minuteur est hors de l’écran dans 59 étapes sur 63, et rouvrir le mode ramène à l’étape 1.
-- **Les films aggravent ce point.** Il reste moins de trois lignes de texte à l’écran. À corriger avant d’en faire d’autres.
+- **Le mode cuisine déborde sur téléphone.** Le bouton du minuteur est hors de l’écran dans 59 étapes sur 63, et le film ne laisse que trois lignes de texte. À corriger avant de faire d’autres films.
+- **L’accordeur de vins a sa place dans « Outils ».** Trois corrections sont à faire avant de le publier. L’une touche des pages déjà en ligne : neuf goûters proposent de l’alcool.
 - **Deux dates pressent.** La page Noël promet un rétroplanning qui n’existe pas, et le 2 janvier l’accueil mettra en avant une collection de galettes à deux recettes, sans page.
 - **Le site n’a pas de mémoire.** Aucun favori, aucun historique : une recette vue la semaine dernière est à rechercher de zéro.
 - **L’impression et le partage sont à reprendre.** Une recette s’imprime en 12 pages, et la moitié des images d’aperçu dépassent la taille admise par WhatsApp.
@@ -151,7 +151,7 @@ Un ingrédient barré, donc déjà au placard, reste dans la liste de courses co
 
 ### Outils
 
-**À garder.** Les gestes et les sauces liés depuis les recettes sont le bon chemin : on les découvre au moment utile. 14 recettes mènent à un geste, 65 à une sauce.
+**À garder.** Les gestes et les sauces liés depuis les recettes sont le bon chemin : on les découvre au moment utile. 14 recettes mènent à un geste, 65 à une sauce. L’accordeur de vins a [sa propre partie](#laccordeur-de-vins).
 
 #### Les films pèsent lourd
 
@@ -160,14 +160,6 @@ Priorité moyenne · effort gros · calculé
 Celui de la tartiflette fait 14 Mo dans le dépôt. Au même poids, 188 recettes feraient environ 2,6 Go.
 
 **À faire.** Corriger le mode cuisine, puis équiper une dizaine de recettes choisies parmi les plus vues. Continuer seulement si les gens regardent. L’effort va où il est vu.
-
-#### La place de l’accordeur de vins
-
-Priorité basse · effort petit · proposé
-
-Il arrivera comme quatrième outil. L’en-tête d’un téléphone est déjà plein avec trois liens.
-
-**À faire.** L’ajouter à la page Outils et surtout à l’endroit où la recette dit « À boire avec ». Pas de lien dans l’en-tête. On le trouve en choisissant son plat.
 
 ### Accueil et collections
 
@@ -301,6 +293,92 @@ Six desserts et goûters sans viande ni gélatine ne sont pas marqués végétar
 
 **À faire.** Relire ces 22 fiches avant d’ouvrir un filtre « Sans gluten », et rappeler de vérifier les produits du commerce. Un filtre auquel on peut se fier.
 
+## L’accordeur de vins
+
+L’outil est bien pensé : il part de ce que la recette conseille déjà, et il explique. Je recommande de le publier avec ses 20 plats, après les trois corrections marquées en priorité haute, puis d’attendre des chiffres avant d’en ajouter. Il ne change pas l’ordre des cinq actions.
+
+**À garder.** La boisson sans alcool sur chaque plat, le message sanitaire partout, et la recette visible dès le premier écran d’une page « Quel vin avec… ». Aucun défaut d’accessibilité détecté sur les six pages testées.
+
+### Des goûters proposent de l’alcool
+
+Priorité haute · effort petit · constaté
+
+Neuf fiches de goûter en citent dans « À boire avec » : crêpes, gaufres, beignets, bugnes, brownies, cannelés, kouign-amann, pain d’épices, sablés de Noël. C’est déjà en ligne. La branche y ajoute le message sanitaire, et deux pages de familles renvoient vers les cannelés et les brownies.
+
+**À faire.** Remplacer ces conseils par des boissons sans alcool, et ajouter un test qui interdit l’alcool dans cette catégorie. Le site tient sa propre règle sur les pages que lisent des enfants.
+
+![La fiche des crêpes, aujourd’hui en ligne.](audit-ergonomie-seo/vin-crepes.jpg)
+
+_La fiche des crêpes, aujourd’hui en ligne._
+
+### Sur téléphone, la réponse est hors de l’écran
+
+Priorité haute · effort petit · constaté
+
+Quand on touche un plat, l’accord commence à 1 119 pixels du haut, pour un écran de 664. Rien ne semble bouger.
+
+**À faire.** Placer la carte de l’accord juste sous les plats, avant « Dans le verre » et « Et si on changeait l’assiette ». Un geste, une réponse.
+
+![« Raclette » vient d’être touché : la réponse est plus bas, invisible.](audit-ergonomie-seo/vin-outil.jpg)
+
+_« Raclette » vient d’être touché : la réponse est plus bas, invisible._
+
+### Un lien partagé annonce l’accueil
+
+Priorité haute · effort petit · constaté
+
+Les 31 pages n’ont ni titre ni adresse de partage à elles ; seule l’image est la bonne. « Quel vin avec une tartiflette ? » s’envoie avec le titre du site et l’adresse de l’accueil.
+
+**À faire.** Reprendre le même bloc que les autres outils. L’aperçu dit la bonne chose et mène à la bonne page.
+
+### Dans la recette : un lien, là où il est
+
+Priorité moyenne · effort petit · proposé
+
+« À boire avec » arrive 7 écrans après la dernière étape. Pour un vin, cette discrétion est juste. En revanche, seules 20 recettes ont un lien, alors que 102 nomment un vin.
+
+**À faire.** Garder un simple lien, sans verre dessiné ni encart en haut de page. Pour les recettes sans page dédiée, mener à la page de la famille, déjà écrite. Exclure les goûters. Le passage recette, vin, recette marche partout sans écrire de nouvelles pages.
+
+### Chercher un plat absent
+
+Priorité moyenne · effort moyen · constaté
+
+L’outil invite à chercher « un plat du carnet », mais il en connaît 20. « Fondue » et « coq au vin » répondent « n’y est pas encore », alors que leurs recettes conseillent un vin.
+
+**À faire.** Afficher le conseil de la recette et sa famille quand la fiche complète n’existe pas. La recherche répond pour toutes les recettes qui nomment un vin.
+
+### Vingt plats, puis on regarde
+
+Priorité moyenne · effort moyen · calculé
+
+Une page fait environ 430 mots, et 38 % de ses suites de mots n’apparaissent sur aucune autre. Tartiflette et raclette ont 61 % de texte commun. À cent pages, l’ensemble ressemblerait à une série.
+
+**À faire.** Attendre quelques semaines de Search Console. Ajouter un lot seulement si ces pages apparaissent dans les résultats, et seulement pour des plats dont l’explication change vraiment. On évite des pages en série, que Google sanctionne.
+
+### Peu de concurrence avec les recettes
+
+Priorité basse · effort petit · calculé
+
+Sur cinq plats comparés, la page vin reprend 8 à 12 % du texte de la recette, surtout la citation. L’intention est différente.
+
+**À faire.** Garder le partage : le vin de cuisson reste dans la recette, le vin servi à table va dans l’outil. Ne pas viser « quel vin » dans les titres de recettes. Chaque page répond à une seule question.
+
+### Des pages voisines oubliées
+
+Priorité moyenne · effort petit · constaté
+
+« Et avec un autre plat » cite toujours les mêmes. Tartiflette, raclette et choucroute reçoivent 19 liens ; blanquette, chèvre chaud, tian et mousse au chocolat n’en reçoivent aucun.
+
+**À faire.** Faire tourner la liste. Toutes les pages se découvrent.
+
+### Menu, accueil et autres outils
+
+Priorité moyenne · effort petit · proposé
+
+L’outil est quatrième dans le menu, la page Outils et la bande de l’accueil. L’en-tête d’un téléphone est déjà plein avec trois liens.
+
+**À faire.** Le garder en dernier dans le menu et la page Outils. Le retirer de l’accueil, où les recettes passent d’abord. Ne rien ajouter en mode cuisine ni dans les films : le geste et le minuteur vivent dans l’étape, la sauce après la méthode, le vin tout à la fin. Chaque outil arrive à son moment, et l’alcool n’est jamais mis en avant.
+
 ## À retirer ou simplifier
 
 - **Le numéro sur les cartes** (« N° 112 »). C’est un rang alphabétique : il change à chaque ajout. Mettre le temps de travail à la place.
@@ -330,10 +408,11 @@ Effort moyen. Le mode cuisine lit l’étape à voix haute, et toucher n’impor
 - **La vitesse réelle.** Vercel, onglet Speed Insights. Mes mesures sont des simulations.
 - **Un vrai iPhone et un lecteur d’écran.** J’ai utilisé Chrome réglé aux dimensions d’un iPhone 14. L’écran qui reste allumé, Safari et l’aperçu WhatsApp sont à essayer à la main.
 - **La redirection de `epure-cuisine.fr` vers `www`.** Cette adresse était bloquée depuis mon environnement.
-- **La justesse culinaire.** J’ai contrôlé la cohérence des fiches, pas cuisiné les plats.
+- **La conformité à la loi Évin.** J’ai suivi la règle d’écriture du projet, ce n’est pas un avis juridique.
+- **La justesse culinaire.** J’ai contrôlé la cohérence des fiches, pas cuisiné les plats ni goûté les accords.
 
 ## Méthode
 
-Site en ligne parcouru le 22 décembre 2026 (version `3e49d8e`), sur téléphone et ordinateur, en clair et en sombre. Mesures par script sur les 229 pages du plan du site et les 188 recettes. J’ai bloqué la mesure d’audience pendant mes visites, sauf la toute première.
+Site en ligne parcouru le 22 décembre 2026 (version `3e49d8e`), sur téléphone et ordinateur, en clair et en sombre. L’accordeur de vins a été construit et testé à part, au commit `70bf190` de sa branche : il n’était pas encore en ligne. Mesures par script sur les 229 pages du plan du site et les 188 recettes. J’ai bloqué la mesure d’audience pendant mes visites, sauf la toute première.
 
 Sources extérieures : [WhatsApp, aperçus de liens](https://developers.facebook.com/documentation/business-messaging/whatsapp/link-previews/), [Safari et les données effacées après sept jours](https://www.theregister.com/2020/03/26/apple_relax_were_not_totally/), [Éditions de l’Épure](https://www.mollat.com/dossiers/une-exception-dans-l-edition-culinaire-l-epure).
