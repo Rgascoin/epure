@@ -106,7 +106,8 @@ export function ladle(kit: Kit) {
 }
 
 /** White wine of Savoie. The origin is the mouth of the bottle, its body goes down along −y. */
-export function bottle(kit: Kit) {
+export function bottle(kit: Kit, red = false) {
+  const glass0 = red ? "#3f5a34" : "#8fa05a";
   const g = new Group();
   const outline = soften(
     [
@@ -119,20 +120,26 @@ export function bottle(kit: Kit) {
     0.32,
     10,
   );
-  const glass = kit.mesh(new LatheGeometry(lathe2(outline), 56), kit.glass("#8fa05a", 0.42), g);
+  const glass = kit.mesh(new LatheGeometry(lathe2(outline), 56), kit.glass(glass0, red ? 0.62 : 0.42), g);
   glass.renderOrder = 4;
   const wine = kit.mesh(
     new LatheGeometry(
       lathe2(outline.filter(([, y]) => y < -0.8).map(([r, y]) => [Math.max(0, r - 0.035), y + 0.03])),
       40,
     ),
-    kit.mat("wine in glass", () => ({ color: "#d9c265", roughness: 0.2, transparent: true, opacity: 0.75, side: 2 })),
+    kit.mat(red ? "red wine in glass" : "wine in glass", () => ({
+      color: red ? "#4a1220" : "#d9c265",
+      roughness: 0.2,
+      transparent: true,
+      opacity: red ? 0.92 : 0.75,
+      side: 2,
+    })),
     g,
   );
   wine.renderOrder = 3;
   const label = kit.mesh(
     new CylinderGeometry(0.378, 0.378, 0.86, 48, 1, true, -1.25, 2.5),
-    kit.mat("wine label", () => ({
+    kit.mat(red ? "red wine label" : "wine label", () => ({
       roughness: 0.85,
       map: kit.painted(720, 512, (c, w, h) => {
         c.fillStyle = "#f6efdf";
@@ -156,16 +163,16 @@ export function bottle(kit: Kit) {
         c.fillStyle = "#1b1712";
         c.textAlign = "center";
         c.font = "italic 78px Georgia, serif";
-        c.fillText("vin de Savoie", w / 2, 392);
+        c.fillText(red ? "Bourgogne" : "vin de Savoie", w / 2, 392);
         c.font = "30px Georgia, serif";
-        c.fillText("BLANC SEC", w / 2, 446);
+        c.fillText(red ? "PINOT NOIR" : "BLANC SEC", w / 2, 446);
       }),
     })),
     g,
   );
   label.position.y = -2.05;
   label.renderOrder = 5;
-  const collar = kit.mesh(new CylinderGeometry(0.135, 0.135, 0.1, 32, 1, true), kit.glass("#8fa05a", 0.6), g);
+  const collar = kit.mesh(new CylinderGeometry(0.135, 0.135, 0.1, 32, 1, true), kit.glass(glass0, red ? 0.75 : 0.6), g);
   collar.position.y = -0.1;
   return g;
 }
