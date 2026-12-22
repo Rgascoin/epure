@@ -163,7 +163,7 @@ export default defineRecipe({
   ],
   storage:
     "Les crêpes cuites se gardent 2 jours au réfrigérateur, filmées, et 2 mois au congélateur, séparées par du papier sulfurisé. Réchauffez-les 30 secondes par face à la poêle. La pâte crue se garde 24 heures au réfrigérateur, jamais plus de 2 heures à température ambiante.",
-  pairing: "Un cidre brut bien frais pour les grands, un chocolat chaud ou un verre de lait pour les autres.",
+  pairing: "Un jus de pomme trouble bien frais, un chocolat chaud ou un verre de lait.",
   faq: [
     {
       q: "Faut-il laisser reposer la pâte à crêpes ?",

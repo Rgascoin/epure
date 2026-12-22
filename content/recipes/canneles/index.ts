@@ -163,7 +163,7 @@ export default defineRecipe({
   storage:
     "Ils sont meilleurs le jour même : la croûte ramollit ensuite, à mesure que l’humidité du cœur la gagne. Gardez-les à température ambiante, à découvert ou sous une cloche, jamais au réfrigérateur. Le lendemain, 5 minutes dans un four à 200 °C leur rendent du croustillant. Cuits et refroidis, ils se congèlent 2 mois. La pâte crue se garde 48 h au réfrigérateur, pas plus.",
   pairing:
-    "Un café serré ou un thé noir au goûter. Au dessert, à côté d’une glace à la vanille ou de quelques poires rôties, et pour les grands, un petit verre de vin blanc liquoreux.",
+    "Un café serré ou un thé noir au goûter. Au dessert, à côté d’une glace à la vanille ou de quelques poires rôties.",
   faq: [
     {
       q: "Combien de temps doit reposer la pâte à cannelés ?",
