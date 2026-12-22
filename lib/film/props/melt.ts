@@ -98,7 +98,9 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
       const [x, z] = inDish(Math.pow(s, 0.85), v, 0.075);
       const f = flow(x, z, m);
       const boil = 0.02 * m * (noise(x * 7, z * 7, t * 1.8) - 0.5);
-      const calm = halves.length ? bed(x, z) + 0.035 : 0.34 + 0.1 * m * (bed(x, z) - 0.33) * 5;
+      const calm = halves.length
+        ? bed(x, z) + 0.035
+        : 0.34 + (contents.brimming ?? 0) + 0.1 * m * (bed(x, z) - 0.33) * 5;
       const y = lerp(halves.length ? bed(x, z) - 0.2 : 0.02, calm + 0.05 * m, f * full) + boil * f;
       // The wall of the dish leans outwards: lower down, there is less room.
       const room = 1 - 0.13 * clamp((0.44 - y) / 0.32);

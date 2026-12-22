@@ -318,7 +318,7 @@ export const bake =
     const under = cake ? null : filling(kit, plat, contents);
     const cheese = cake ? null : meltingCheese(kit, plat, contents);
     const snow = contents.cover === "gratin" && contents.cheese !== false ? grated(kit, plat, [-9, -8]) : null;
-    const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6") : null;
+    const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6", contents) : null;
     const rand = seeded(31);
     const spots = Array.from({ length: 46 }, () => {
       const v = rand();
@@ -480,7 +480,7 @@ export const serve =
       kit.food("melted rind", { painted: true }),
       plat,
     );
-    const threads = strands(kit, plat, 11);
+    const threads = contents.cheese === false ? null : strands(kit, plat, 11);
     const [dig, up, over, down] = [table + 0.55, table + 1.25, table + 2.85, table + 3.85];
     const plateAt = new Vector3(3.05 - 0.28, 0.05, 0.95 + 0.18);
     const moves = new Vector3();
@@ -534,7 +534,7 @@ export const serve =
           return 1;
         });
         cheese(1, 1, 0, scoop);
-        threads(
+        threads?.(
           new Vector3(scoop.x, bed(scoop.x, scoop.z) + 0.02, scoop.z),
           new Vector3(cap.position.x, cap.position.y + 0.02, cap.position.z),
           scoop.r,

@@ -1,5 +1,5 @@
 import { Group, Vector3 } from "three";
-import { steam, stream } from "../fx";
+import { grains, steam, stream } from "../fx";
 import { grid } from "../geometry";
 import { TAU, clamp, easeIn, easeInOut, easeOut, hold, lerp, phase, smooth, span } from "../math";
 import { TIN, rising, tin, wedge } from "../props/cake";
@@ -29,7 +29,7 @@ export const fillTin =
     const loaf = script.contents.cover === "cake";
     mould.add(loaf ? loafTin(kit) : tin(kit));
     kit.cast(mould, group, 0.12);
-    const batter = loaf ? risingLoaf(kit, mould, colour) : rising(kit, mould, colour);
+    const batter = loaf ? risingLoaf(kit, mould, colour, script.contents) : rising(kit, mould, colour, script.contents);
     const paper = loaf ? lining(kit, mould) : null;
     if (script.empty)
       return {
@@ -103,11 +103,29 @@ export const serveCake =
     const [from, wide] = [-0.95, 0.72];
     const cake = new Group();
     cake.position.y = 0.1;
-    const rest = wedge(kit, from + wide, from + TAU, colour);
-    const slice = wedge(kit, from, from + wide, colour);
+    const rest = wedge(kit, from + wide, from + TAU, colour, script.contents);
+    const slice = wedge(kit, from, from + wide, colour, script.contents);
     // Whole until the server reaches it: no line where it will be cut.
-    const whole = wedge(kit, 0, TAU, colour);
-    cake.add(whole, rest, slice);
+    const whole = wedge(kit, 0, TAU, colour, script.contents);
+    cake.add(whole.group, rest.group, slice.group);
+    const { dusted } = script.contents;
+    // Seen through a sieve held above: the sugar snows, and the crust turns white.
+    const snow = dusted
+      ? grains(
+          kit,
+          group,
+          kit.mat("icing sugar", () => ({ color: "#fffdf8", roughness: 1 })),
+          420,
+          {
+            from: new Vector3(0, 1.75, 0),
+            spread: TIN.r * 0.93,
+            floor: 0.45,
+            t0: table + 0.1,
+            t1: table + 1.5,
+            size: 0.011,
+          },
+        )
+      : null;
     kit.cast(cake, group, 0.15);
     const plate = new Group();
     plate.position.set(2.95, 0, 0.95);
@@ -141,9 +159,10 @@ export const serveCake =
     );
     const middle = from + wide / 2;
     server.rotation.y = middle;
-    kit.cast(server, group, table + 0.2);
+    kit.cast(server, group, table + (script.contents.dusted ? 2 : 0.2));
 
-    const [dig, up, over, down] = [table + 0.5, table + 1.2, table + 2.3, table + 3.4];
+    const cut = table + (dusted ? 1.9 : 0);
+    const [dig, up, over, down] = [cut + 0.5, cut + 1.2, cut + 2.3, cut + 3.4];
     const home = new Vector3(0, 0.1, 0);
     // On the plate, the slice lies with its middle on the middle of the plate.
     const centre = new Vector3(Math.cos(middle) * TIN.r * 0.62, 0, -Math.sin(middle) * TIN.r * 0.62);
@@ -156,20 +175,25 @@ export const serveCake =
         const across = easeInOut(span(t, over - 0.3, down - 0.15));
         const lower = smooth(span(t, down - 0.45, down));
         const pull = smooth(span(t, up, up + 0.8)) * 0.5;
-        slice.position.set(
+        if (snow) {
+          snow(t);
+          const k = smooth(span(t, table + 0.4, table + 1.9));
+          for (const part of [whole, rest, slice]) part.dust(k);
+        }
+        slice.group.position.set(
           lerp(Math.cos(middle) * pull, goal.x, across),
           lerp(0.75 * rise, goal.y - home.y, lower),
           lerp(-Math.sin(middle) * pull, goal.z, across),
         );
-        whole.visible = t < up;
-        rest.visible = slice.visible = t >= up;
+        whole.group.visible = t < up;
+        rest.group.visible = slice.group.visible = t >= up;
         const enter = easeOut(span(t, dig, up - 0.05));
         const leave = smooth(span(t, down + 0.1, down + 0.8));
         const gap = (1 - enter) * 1.5 + leave * 1.6;
         server.position.set(
-          slice.position.x + Math.cos(middle) * gap,
-          cake.position.y + slice.position.y + 0.005 + (1 - enter) * 0.05 + leave * 0.3,
-          slice.position.z - Math.sin(middle) * gap,
+          slice.group.position.x + Math.cos(middle) * gap,
+          cake.position.y + slice.group.position.y + 0.005 + (1 - enter) * 0.05 + leave * 0.3,
+          slice.group.position.z - Math.sin(middle) * gap,
         );
         server.visible = leave < 0.99;
         warm(t, lerp(0.7, 0.2, clamp(t / Math.max(1, table + 2))) * smooth(span(t, 0.4, 1.2)));
@@ -208,14 +232,14 @@ const serveLoaf =
     const cuts = [0.72, 0.56, 0.4, 0.24];
     const loaf = new Group();
     loaf.rotation.y = 0.22;
-    const whole = loafPiece(kit, -1, 1, colour);
-    const rest = loafPiece(kit, -1, cuts[3], colour);
+    const whole = loafPiece(kit, -1, 1, colour, script.contents);
+    const rest = loafPiece(kit, -1, cuts[3], colour, script.contents);
     const slices = cuts.map((c, i) => {
       const x = c * LOAF.hw;
       // Each one tips over on its lower right edge.
       const x1 = (i === 0 ? 1 : cuts[i - 1]) * LOAF.hw;
       const hinge = new Group();
-      const piece = loafPiece(kit, c, i === 0 ? 1 : cuts[i - 1], colour);
+      const piece = loafPiece(kit, c, i === 0 ? 1 : cuts[i - 1], colour, script.contents);
       hinge.position.x = x1;
       piece.position.x = -x1;
       hinge.add(piece);
