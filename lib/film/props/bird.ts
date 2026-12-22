@@ -208,7 +208,8 @@ export function cover(kit: Kit, parent: Object3D, foil: boolean, hw: number, hd:
   const rows: number[][] = [];
   for (let i = 0; i <= n; i++) {
     rows.push([]);
-    for (let j = 0; j <= n; j++) rows[i].push(crest((i / n - 0.5) * 2 * hw - 0.03, (j / n - 0.5) * 2 * hd, 0.008));
+    for (let j = 0; j <= n; j++)
+      rows[i].push(crest((i / n - 0.5) * 2 * hw - 0.03, (j / n - 0.5) * 2 * hd, foil ? 0.022 : 0.012));
   }
   // It spans the hollows: each pass lifts a point to the mean of its neighbours.
   for (let pass = 0; pass < (foil ? 26 : 9); pass++) {
@@ -235,8 +236,8 @@ export function cover(kit: Kit, parent: Object3D, foil: boolean, hw: number, hd:
         ? 0.013 * (Math.abs(noise(x * 24 + 5, z * 24) - 0.5) + Math.abs(noise(x * 11, z * 13 + 7) - 0.5) - 0.5)
         : 0.005 * (fbm(x * 16, z * 16) - 0.5);
       const flat = 0.4 + 0.02 * Math.sin(x * 7 + z * 4);
-      // The edges come in as they fall.
-      const tuck = 1 - 0.1 * k * clamp((0.4 - h) / 0.4);
+      // The edges come in a little where they reach the board.
+      const tuck = 1 - 0.07 * k * smooth(clamp((0.05 - h) / 0.05));
       return [(x - 0.03) * tuck, lerp(flat, h + 0.006, k) + crease, z * tuck];
     };
   const sheet = grid(n * 2, n * 2, at(0), { flat: true });
@@ -274,9 +275,24 @@ export function trussing(kit: Kit, parent: Object3D) {
     }
     return new Vector3(x, Math.max(0.004, y0 + Math.sin(a) * (r + 0.004)), Math.cos(a) * (r + 0.004));
   };
-  const loop = Array.from({ length: 97 }, (_, i) =>
-    onSkin(-0.13 + 0.012 * Math.sin((i / 96) * TAU), -Math.PI / 2 + (i / 96) * TAU),
-  );
+  // The string is taut: it goes straight from one bump to the next.
+  const bumps = Array.from({ length: 180 }, (_, i) => onSkin(-0.13, -Math.PI / 2 + (i / 180) * TAU));
+  const taut: Vector3[] = [];
+  const turn = (a: Vector3, b: Vector3, c: Vector3) => (b.z - a.z) * (c.y - a.y) - (b.y - a.y) * (c.z - a.z);
+  let at = bumps.reduce((m, p) => (p.y < m.y - 1e-6 || (Math.abs(p.y - m.y) < 1e-6 && p.z < m.z) ? p : m));
+  const first = at;
+  do {
+    taut.push(at);
+    let next = bumps[0] === at ? bumps[1] : bumps[0];
+    for (const p of bumps) if (p !== at && turn(at, next, p) < 0) next = p;
+    at = next;
+  } while (at !== first && taut.length < 180);
+  taut.push(first.clone());
+  const loop = taut.slice(0, -1).flatMap((p, i) => {
+    const steps = Math.max(1, Math.round(p.distanceTo(taut[i + 1]) / 0.012));
+    return Array.from({ length: steps }, (_, k) => p.clone().lerp(taut[i + 1], k / steps));
+  });
+  loop.push(first.clone());
   // Two turns in a figure of eight, just before the end of each leg.
   const legs = Array.from({ length: 161 }, (_, i) => {
     const a = (i / 160) * TAU * 2 + Math.PI / 2;
@@ -292,7 +308,7 @@ export function trussing(kit: Kit, parent: Object3D) {
   const strand = (path: Vector3[]) => {
     const n = path.length - 1;
     const [t, side, up, q] = [new Vector3(), new Vector3(), new Vector3(), new Vector3()];
-    const at =
+    const along =
       (k: number) =>
       (u: number, v: number): P3 => {
         const f = Math.min(n - 0.001, u * k * n);
@@ -306,11 +322,11 @@ export function trussing(kit: Kit, parent: Object3D) {
         const [c, s] = [Math.cos(v * TAU) * 0.0062, Math.sin(v * TAU) * 0.0062];
         return [q.x + side.x * c + up.x * s, q.y + side.y * c + up.y * s, q.z + side.z * c + up.z * s];
       };
-    const tube = grid(220, 8, at(1), { wrap: true });
+    const tube = grid(220, 8, along(1), { wrap: true });
     const mesh = kit.mesh(tube, twine, parent);
     return (k: number) => {
       mesh.visible = k > 0.01;
-      if (mesh.visible) tube.reshape(at(Math.min(1, k)));
+      if (mesh.visible) tube.reshape(along(Math.min(1, k)));
     };
   };
   const [round, eight] = [strand(loop), strand(legs)];

@@ -1,7 +1,8 @@
-import { Group, Matrix4, type Object3D, Quaternion, Vector3 } from "three";
+import { Color, Group, Matrix4, type Object3D, Quaternion, Vector3 } from "three";
 import { SLICES, SLICE_LEAN, JOINTS, alongKeel, aroundLeg, skin } from "@/lib/poultry/bird";
 import { type Field, surfaceLine } from "@/lib/plate/solid";
 import type { Vec3 } from "@/lib/plate/plate-stage";
+import { food } from "../foods";
 import { type Bit, Swarm, grains, steam, stream, tilt } from "../fx";
 import type { Kit } from "../kit";
 import { TAU, clamp, easeIn, easeInOut, lerp, seeded, smooth, span } from "../math";
@@ -28,7 +29,7 @@ import { dollop } from "../props/blini";
 import { BOARD, board } from "../props/cookware";
 import { crystal, garlicBulb, leafGeometry, leafMaterial, onion, pepperMaterial } from "../props/ingredients";
 import { OVEN, oven } from "../props/oven";
-import { pieceGeometry, pieceMaterial } from "../props/pieces";
+import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { knife, ladle } from "../props/tools";
 import { type BirdAct, type BirdScene, OVEN_ACTS } from "../script";
 import { mixMood } from "../stage";
@@ -84,7 +85,7 @@ function stuff(kit: Kit, parent: Object3D, farce: boolean, scale: number, a: num
     for (let i = 0; i < 4; i++) add(garlicBulb(kit), 0.42);
     const thyme = () => kit.mesh(pieceGeometry("thym", 1 + (items.length % 4)), pieceMaterial(kit, "thym"));
     for (let i = 0; i < 4; i++) add(thyme(), 1.25);
-    for (let i = 0; i < 2; i++) add(kit.mesh(leafGeometry(i + 2, "#7f9a4e", "#c3cf92"), leafMaterial(kit)), 0.8);
+    for (let i = 0; i < 2; i++) add(kit.mesh(leafGeometry(i + 2, "#7f9a4e", "#c3cf92"), leafMaterial(kit)), 0.34);
   }
   const each = (b - a) / items.length;
   const [from, mouth, deep] = [new Vector3(0.72, 0.46, 0.16), new Vector3(0.4, 0.21, 0), new Vector3(0.1, 0.16, 0)];
@@ -92,27 +93,42 @@ function stuff(kit: Kit, parent: Object3D, farce: boolean, scale: number, a: num
   const path = (k: number, seed: number) => {
     const k1 = clamp(k / 0.62);
     p.copy(from).lerp(mouth, smooth(k1));
-    p.y += 0.06 * Math.sin(k1 * Math.PI) + (farce ? 0.02 : 0);
+    p.y += 0.06 * Math.sin(k1 * Math.PI);
     p.z += 0.1 * Math.sin(seed * 2.4) * (1 - k1);
     return p.lerp(deep, easeIn(clamp((k - 0.58) / 0.42)));
   };
+  /** Where the spoon is, for its share of the time: in as far as the opening, then back for more. */
+  const swing = (k: number, out: Vector3) => {
+    const go = smooth(k < 0.55 ? k / 0.55 : 1 - (k - 0.55) / 0.45);
+    out.copy(from).lerp(mouth, go);
+    out.y += 0.06 * Math.sin(go * Math.PI) - 0.012;
+    return out;
+  };
   return (t) => {
-    items.forEach(({ object, seed }) => {
-      const k = clamp((t - a - each * seed) / Math.max(each * 1.25, 0.95));
-      object.visible = k > 0 && k < 1;
-      object.position.copy(path(k, seed));
-      object.scale.setScalar(smooth(clamp(k / 0.14)));
-      if (!farce) object.rotation.set(k * 3 + seed, seed * 1.3, k * 2);
-    });
+    if (farce)
+      items.forEach(({ object, seed }) => {
+        const k = (t - a) / each - seed;
+        object.visible = k > 0 && k < 1.05;
+        swing(clamp(k, 0, 0.52), object.position);
+        object.position.y += 0.012;
+        object.position.lerp(deep, easeInOut(span(k, 0.5, 1)));
+        object.scale.setScalar(smooth(clamp(k / 0.14)));
+      });
+    else
+      items.forEach(({ object, seed }) => {
+        const k = clamp((t - a - each * seed) / Math.max(each * 1.25, 0.95));
+        object.visible = k > 0 && k < 1;
+        object.position.copy(path(k, seed));
+        object.scale.setScalar(smooth(clamp(k / 0.14)));
+        object.rotation.set(k * 3 + seed, seed * 1.3, k * 2);
+      });
     if (farce) {
       const f = clamp((t - a) / each, 0, items.length - 0.001);
       const i = Math.floor(f);
       const k = f - i;
       spoon.visible = t > a - 0.25 && t < b + 0.35;
       // It goes in as far as the opening, tips, and comes back for more.
-      const go = k < 0.55 ? k / 0.55 : 1 - (k - 0.55) / 0.45;
-      spoon.position.copy(from).lerp(mouth, smooth(go));
-      spoon.position.y += 0.06 * Math.sin(go * Math.PI) - 0.012;
+      swing(k, spoon.position);
       spoon.rotation.x = 0.9 * smooth(span(k, 0.45, 0.62)) * (1 - smooth(span(k, 0.72, 0.95)));
       spoon.scale.setScalar(Math.max(0.001, smooth(span(t, a - 0.25, a + 0.1)) * (1 - smooth(span(t, b, b + 0.35)))));
     }
@@ -120,7 +136,7 @@ function stuff(kit: Kit, parent: Object3D, farce: boolean, scale: number, a: num
 }
 
 /** A spoonful of stuffing: minced meat, bread, chestnuts and parsley. */
-function scoop(kit: Kit, seed: number, n = 13, spread = 0.14) {
+function scoop(kit: Kit, seed: number, n = 13, spread = 0.14, done = 0) {
   const g = new Group();
   const rand = seeded(seed * 7 + 3);
   const pile = (name: "chair à saucisse" | "marron" | "pain" | "persil", count: number, size: number, lift: number) => {
@@ -136,13 +152,19 @@ function scoop(kit: Kit, seed: number, n = 13, spread = 0.14) {
         luck: rand(),
       };
     });
+    // Out of the oven, everything has browned a little, the parsley more than the rest.
+    const cooked = cookTint(food(name));
+    const tint = (c: Color, k: number, luck: number) => {
+      cooked(c, k, luck);
+      if (k > 0) c.multiply(new Color(name === "persil" ? "#8f8b5a" : "#f0cfa4"));
+    };
     new Swarm(
       kit,
       g,
       [1, 2, 3].map((k) => pieceGeometry(name, k)),
       pieceMaterial(kit, name),
       bits,
-    ).draw(() => {});
+    ).draw((bit, look) => tint(look.c, done, bit.luck));
   };
   pile("chair à saucisse", n, 0.7, 0);
   pile("marron", Math.round(n * 0.3), 0.6, 0.03);
@@ -223,6 +245,13 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
     shots.push([fill[1] - 0.2, shot(k, [0.45, 0.7, 0], 58, 26, 3.1, 2.1)]);
   }
 
+  if (cooked > 0 && script.stuffing === "farce") {
+    const plug = scoop(kit, 9, 26, 0.17, 0.9);
+    plug.scale.setScalar(1 / S);
+    plug.position.set(0.31, 0.155, 0);
+    place.add(plug);
+  }
+
   // The string: drawn when it is tied, there from then on.
   if (tie || cooked > 0 || (fill && !script.chapters.some((c) => c.act === "brider") && butter)) {
     const string = trussing(kit, place);
@@ -230,7 +259,7 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
     parts.push((t) =>
       string(
         smooth(span(t, a + (tie ? 0.6 : 0), lerp(a, b, 0.6))),
-        tie || cooked ? smooth(span(t, lerp(a, b, 0.5), b - 0.4)) : 0,
+        (tie || cooked) && script.bird === "dinde" ? smooth(span(t, lerp(a, b, 0.5), b - 0.4)) : 0,
       ),
     );
     if (tie) {
@@ -244,14 +273,14 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
     const rand = seeded(6);
     const pats = Array.from({ length: 9 }, (_, i): Bit => {
       const [x, z] = [
-        -0.26 + 0.42 * ((i % 3) / 2) + (rand() - 0.5) * 0.05,
-        (Math.floor(i / 3) - 1) * 0.105 + (rand() - 0.5) * 0.03,
+        -0.26 + 0.42 * ((i % 3) / 2) + (rand() - 0.5) * 0.13,
+        (Math.floor(i / 3) - 1) * 0.1 + (rand() - 0.5) * 0.08,
       ];
       return {
         shape: i % 3,
         at: new Vector3(x, crest(x, z) - 0.004, z),
         turn: turnX(clamp(z * 5, -0.7, 0.7)).multiply(turnY(rand() * TAU)),
-        size: 1,
+        size: 0.5 + rand() * 0.28,
         t0: a + 0.17 * i,
         from: 0.4,
         luck: rand(),
@@ -261,7 +290,7 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
       kit,
       place,
       [1, 2, 3].map((s) => dollop(s).scale(1 / S, 1 / S, 1 / S)),
-      kit.food("soft butter", { color: "#f9dc78", rough: 0.3, wet: 0.6, relief: 0.1 }),
+      kit.food("soft butter", { color: "#f8e4a2", rough: 0.3, wet: 0.6, relief: 0.1 }),
       pats,
     );
     const season = [crystal(kit), pepperMaterial(kit)].map((m, i) =>
@@ -279,7 +308,7 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
       soft.draw((bit, look) => {
         const h = clamp((t - bit.t0) / 0.35);
         look.p.y += 0.35 * (1 - h * h) - 0.022 * melt;
-        look.s *= smooth(clamp(h * 4)) * (1 + 0.5 * melt) * (melt > 0.98 ? 0 : 1);
+        look.s *= smooth(clamp(h * 4)) * (1 + 0.6 * melt) * (melt > 0.98 ? 0 : 1);
       });
       bird.paint(cooked, melt);
       for (const s of season) s(t);
@@ -293,9 +322,10 @@ function onBoard(script: BirdScene, kit: Kit, group: Group, marks: number[], sho
   if (check) {
     const gauge = probe(kit, ["58 °C", "64 °C", "68 °C", "71 °C", "73 °C", "74 °C"]);
     // In the thickest part of the thigh, beside the bone.
-    const spot = new Vector3(0.02, 0.17, 0.245);
-    const axis = new Vector3(0.16, 0.62, 0.62).normalize();
+    const spot = new Vector3(-0.01, 0.2, 0.225);
+    const axis = new Vector3(0.3, 0.86, 0.42).normalize();
     gauge.group.quaternion.setFromUnitVectors(Y, axis);
+    gauge.head.scale.setScalar(0.72);
     gauge.head.quaternion.copy(gauge.group.quaternion).invert().multiply(turnY(0.16)).multiply(turnX(-0.42));
     group.add(gauge.group);
     const at = spot
@@ -504,7 +534,7 @@ function carve(kit: Kit, group: Group, S: number, shots: Shots, a: number, end: 
       let open = 0;
       for (let j = i; j < n; j++) open += easeInOut(clamp(done - j));
       // They lean back on one another, like a hand of cards.
-      mesh.position.x = 0.026 * open - 0.03 * smooth(clamp(done / n)) * 2;
+      mesh.position.x = 0.02 * open - 0.022 * smooth(clamp(done / n)) * 2;
     });
 
     let i = strokes.findIndex(([, to]) => t < to);
@@ -532,7 +562,7 @@ function carve(kit: Kit, group: Group, S: number, shots: Shots, a: number, end: 
 /** How roasted the bird is when each act ends. */
 const DONE: Partial<Record<BirdAct, number>> = { couvert: 0.36, flanc: 0.3, "autre flanc": 0.52, dos: 0.74, dorer: 1 };
 /** Which way it lies. */
-const LIES: Partial<Record<BirdAct, number>> = { flanc: 1, "autre flanc": -0.95 };
+const LIES: Partial<Record<BirdAct, number>> = { flanc: 0.78, "autre flanc": -0.78 };
 
 function inOven(script: BirdScene, kit: Kit, group: Group, marks: number[], shots: Shots): Part[] {
   const S = SCALE[script.bird];
@@ -628,7 +658,8 @@ function inOven(script: BirdScene, kit: Kit, group: Group, marks: number[], shot
     spin.rotation.x = angle;
     const [low, high] = [footing(bird, Math.floor(angle / 0.06) * 0.06), footing(bird, Math.ceil(angle / 0.06) * 0.06)];
     const f = angle / 0.06 - Math.floor(angle / 0.06);
-    spin.position.y = ROASTER.floor + S * lerp(low, high, f) + 0.12 * hop;
+    // The wing folds under its weight.
+    spin.position.y = ROASTER.floor + S * (lerp(low, high, f) - 0.05 * Math.min(1, Math.abs(angle) / 0.7)) + 0.12 * hop;
     juice(t, 0.35 + 0.65 * roast, smooth(roast));
 
     if (sheet) {
@@ -657,7 +688,7 @@ function inOven(script: BirdScene, kit: Kit, group: Group, marks: number[], shot
   const y = OVEN.rack + 0.24 * S;
   shots.push([0, { target: [0, 1.75, 0.6], azimuth: -24, elevation: 15, width: 8.6, height: 5.3 }]);
   shots.push([into - 0.2, { target: [0, 1.65, 0.4], azimuth: -8, elevation: 14, width: 6.4, height: 4.1 }]);
-  shots.push([into + 1, { target: [0, y, 0], azimuth: -7, elevation: 20, width: 4.4, height: 2.6 }]);
+  shots.push([into + 1, { target: [0, y + 0.1, 0], azimuth: -7, elevation: 20, width: 4.4, height: 2.6 }]);
   acts.slice(1).forEach((x, i) => {
     const s = i % 2 ? -1 : 1;
     shots.push([x.start + 0.5, { target: [0, y, 0], azimuth: 7 * s, elevation: 21, width: 4.2, height: 2.5 }]);

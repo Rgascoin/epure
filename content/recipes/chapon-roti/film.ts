@@ -8,7 +8,7 @@ export default defineFilm({
       items: [
         { food: "volaille", label: "un chapon", at: [-0.2, -0.75], note: [-0.27, -0.16], tall: [-0.02, -0.27] },
         { food: "beurre", label: "60 g de beurre", at: [-1.55, 0.95], note: [-0.08, 0.18] },
-        { food: "ail", label: "4 gousses d’ail", at: [-0.5, 1.05], note: [-0.03, 0.22] },
+        { food: "ail", label: "4 gousses d’ail", at: [-0.5, 1.05], note: [-0.03, 0.22], tall: [0.02, 0.26] },
         { food: "thym", label: "thym et laurier", at: [0.65, 0.95], size: 0.8, note: [0.03, 0.2] },
         { food: "oignon", label: "un oignon", at: [1.65, 0.85], note: [0.12, 0.15] },
         { food: "bouillon", label: "40 cl de bouillon", at: [1.9, -0.9], note: [0.16, -0.24], tall: [-0.02, -0.3] },

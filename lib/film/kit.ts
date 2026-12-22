@@ -23,6 +23,7 @@ import { clamp, easeIn, fbm, seeded, spring } from "./math";
 
 interface Actor {
   wrap: Group;
+  prop: Object3D;
   enter: number;
   exit: number;
 }
@@ -236,7 +237,7 @@ export class Kit {
     const wrap = new Group();
     wrap.add(prop);
     parent.add(wrap);
-    this.actors.push({ wrap, enter, exit });
+    this.actors.push({ wrap, prop, enter, exit });
     return prop;
   }
 
@@ -245,12 +246,14 @@ export class Kit {
     const cast = this.actors;
     this.actors = [];
     return (t: number, end: number) => {
-      for (const { wrap, enter, exit } of cast) {
+      for (const { wrap, prop, enter, exit } of cast) {
         const leave = Math.min(exit, end - 0.42);
         const k = spring((t - enter) / 0.62) * (1 - easeIn(clamp((t - leave) / 0.36)));
         wrap.visible = k > 0.002;
         wrap.scale.setScalar(Math.max(k, 0.002));
-        wrap.position.y = (1 - Math.min(1, k)) * 0.35;
+        // It grows and shrinks where it stands, not towards the middle of the scene.
+        wrap.position.copy(prop.position).multiplyScalar(1 - wrap.scale.x);
+        wrap.position.y += (1 - Math.min(1, k)) * 0.35;
       }
     };
   }

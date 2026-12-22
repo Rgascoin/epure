@@ -165,13 +165,14 @@ export class FilmStage {
     this.composer.addPass(this.grade);
   }
 
-  /** Steam and flames have no body: they must not darken what is behind them. */
+  /** Steam, flames and glass have no body: they must not darken what is behind them. */
   private hideOverlays(pass: GTAOPass) {
     const render = pass.render.bind(pass);
     pass.render = (...args: Parameters<GTAOPass["render"]>) => {
       const hidden: Object3D[] = [];
       this.world.traverse((o) => {
-        if (o.visible && o.userData.overlay) hidden.push(o);
+        const glass = o instanceof Mesh && !Array.isArray(o.material) && !o.material.depthWrite;
+        if (o.visible && (glass || o.userData.overlay)) hidden.push(o);
       });
       for (const o of hidden) o.visible = false;
       render(...args);
