@@ -54,6 +54,28 @@ export const MANNERS: Record<PieceShape, Manner> = {
     margin: 0.48,
     volume: 0.02,
   },
+  haricot: {
+    rough: 0.32,
+    wet: 0.6,
+    relief: 0.15,
+    cells: 14,
+    lift: 0.07,
+    step: 0.07,
+    lean: 0.5,
+    margin: 0.3,
+    volume: 0.004,
+  },
+  crevette: {
+    rough: 0.3,
+    wet: 0.65,
+    relief: 0.2,
+    cells: 14,
+    lift: 0.1,
+    step: 0.09,
+    lean: 0.3,
+    margin: 0.42,
+    volume: 0.008,
+  },
   de: { rough: 0.45, wet: 0.4, relief: 0.7, cells: 16, lift: 0.09, step: 0.11, lean: 0.5, margin: 0.34, volume: 0.008 },
   gousse: { rough: 0.5, wet: 0.5, relief: 1, cells: 24, lift: 0.05, step: 0.05, lean: 0.1, margin: 0.6, volume: 0.004 },
   grain: {
@@ -313,6 +335,36 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
         },
         { wrap: true, paint: (_u, _v, p) => speck(p) },
       );
+    case "haricot":
+      // A kidney: longer than wide, bent round its middle.
+      return grid(
+        18,
+        16,
+        (u, v) => {
+          const a = (u - 0.5) * 2.1;
+          const r = 0.072 * Math.pow(Math.sin(Math.PI * clamp(0.02 + u * 0.96)), 0.5);
+          const d = 0.115 + Math.sin(v * TAU) * r;
+          return [Math.sin(a) * d * 1.15, Math.cos(v * TAU) * r * 0.9, Math.cos(a) * d - 0.08];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.6) },
+      );
+    case "crevette":
+      // A plump C in rings, that thins to its tail, and the tail opens like a fan.
+      return grid(
+        44,
+        16,
+        (u, v) => {
+          const a = -1.7 + 3.3 * u;
+          const body = 0.098 * Math.pow(clamp(u / 0.12), 0.5) * lerp(1, 0.34, smooth(clamp((u - 0.25) / 0.6)));
+          const rings = 1 - 0.09 * Math.pow(Math.abs(Math.sin(u * 19)), 8);
+          const fan = smooth(clamp((u - 0.86) / 0.13));
+          const close = u > 0.995 ? 0.02 : 1;
+          const [x, y] = [Math.cos(v * TAU), Math.sin(v * TAU)];
+          const d = 0.2 + x * lerp(body * rings, 0.1, fan) * close;
+          return [Math.cos(a) * d - 0.08, y * lerp(body * rings, 0.014, fan) * close, Math.sin(a) * d];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.6) },
+      );
     case "petale": {
       // A thin chip, curled along its length, blistered, with a ragged edge.
       const w = 0.15 + 0.05 * noise(seed * 4.1);
@@ -530,7 +582,9 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
         { wrap: true, paint: (s, _v, p) => mix(speck(p, 0.3), inner, smooth(clamp((s - 0.86) / 0.12))) },
       );
     default:
-      return lump(seed, 0.12, 0.105, 0.115, (p) => speck(p, 0.4));
+      return lump(seed, 0.12, 0.105, 0.115, (p) =>
+        f.skin ? mix(raw.clone(), inner, smooth(clamp((p[1] - 0.062) / 0.018))) : speck(p, 0.4),
+      );
   }
 }
 
