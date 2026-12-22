@@ -27,7 +27,7 @@ export const filledJar =
 
     const outline = jarOutline();
     const jar = new Group();
-    jar.position.set(-0.75, BOARD + 0.03, 0.15);
+    jar.position.set(-0.75, BOARD + 0.045, 0.15);
     jar.scale.setScalar(SIZE);
     const glass = kit.mesh(new LatheGeometry(lathe2(outline), 56), kit.glass("#eef3ee", 0.14), jar);
     glass.renderOrder = 6;
@@ -108,13 +108,13 @@ export const filledJar =
             return [Math.cos(v * Math.PI * 2) * r, y, -Math.sin(v * Math.PI * 2) * r];
           });
         const pouring = hold(t, pour + 0.2, pour + 0.5, stop - 0.2, stop);
-        surface(t, 0.03 + level, 0.05 + 0.3 * pouring, level > 0.01, wall(0.03 + level));
+        surface(t, 0.03 + level, 0.04 + 0.07 * pouring, level > 0.01, wall(0.03 + level));
         lip.set(vessel.position.x - POT.radius, vessel.position.y + POT.height + 0.01, 0.15);
         thread(
           t,
           lip,
           new Vector3(-0.75 - lip.x, 0, 0),
-          BOARD + 0.03 + SIZE * (0.04 + level),
+          BOARD + 0.045 + SIZE * (0.04 + level),
           span(t, pour, pour + 0.3),
           span(t, stop - 0.15, stop + 0.1),
         );
