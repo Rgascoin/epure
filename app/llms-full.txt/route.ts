@@ -1,4 +1,5 @@
-import { fishGuidePath, fishGuides, type GestureGuide } from "@/lib/fish/guide";
+import { allGuides, guidePath } from "@/lib/gestures";
+import type { GestureGuide } from "@/lib/gestures/guide";
 import { recipes } from "@/lib/recipes";
 import { recipeToMarkdown } from "@/lib/markdown";
 import { absoluteUrl, site } from "@/lib/site";
@@ -10,7 +11,7 @@ function guideToMarkdown(g: GestureGuide): string {
     "",
     `> ${g.summary}`,
     "",
-    `- Adresse : ${absoluteUrl(fishGuidePath(g))}`,
+    `- Adresse : ${absoluteUrl(guidePath(g))}`,
     `- Pour : ${g.supply}`,
     `- Durée : ${g.minutes} min · Niveau : ${g.level.toLowerCase()}`,
     `- Outils : ${g.tools.join(", ").toLowerCase()}`,
@@ -33,7 +34,7 @@ export function GET() {
     `> ${site.description}`,
     "",
     ...recipes.map((r) => recipeToMarkdown(r)),
-    ...fishGuides.map(guideToMarkdown),
+    ...allGuides.map(guideToMarkdown),
   ].join("\n\n");
 
   return new Response(body, {

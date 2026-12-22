@@ -14,7 +14,8 @@ import type { Vec3 } from "./body";
 import { filletLine } from "./fillet";
 import { FilletStage, type FilletPart, type FilletPose } from "./fillet-stage";
 import { filletMaterial } from "./materials";
-import { Part, type StageOptions, type StepScene, along, carry, clamp, easeInOut, phase, v3 } from "./plate-stage";
+import { Part, type StepScene, along, carry, clamp, easeInOut, phase, v3 } from "../plate/plate-stage";
+import { type FishStageOptions } from "./fish-plate";
 
 /**
  * « Préparer un filet de saumon »: the fillet is trimmed, boned, cut into
@@ -67,7 +68,7 @@ export class SalmonStage extends FilletStage<SalmonPose> {
   private readonly cells: Array<{ i: number; j: number; k: number; rest: Vector3; heap: Vector3; turn: Quaternion }>;
   private readonly grid: [number, number, number];
 
-  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: StageOptions) {
+  constructor(canvas: HTMLCanvasElement, host: HTMLElement, options: FishStageOptions) {
     super(canvas, host, options);
     const { shape } = this;
     const end = shape.tail;

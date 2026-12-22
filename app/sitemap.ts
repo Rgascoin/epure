@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { categories, categoryPath, recipes, recipesIn } from "@/lib/recipes";
 import { collectionPath, publishedCollections, recipesInCollection } from "@/lib/collections";
+import { filmRecords } from "@/content/recipes/films";
 import { cutSections } from "@/lib/cuts";
+import { filmFile, videoFile } from "@/lib/film/record";
 import { absoluteUrl } from "@/lib/site";
 import { hub, tools } from "@/lib/tools";
 
@@ -52,6 +54,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
       images: r.seoImages.map((p) => absoluteUrl(p)),
+      ...(filmRecords[r.slug] && {
+        videos: [
+          {
+            title: `${r.title} : la recette en film`,
+            thumbnail_loc: absoluteUrl(filmFile(r.slug, filmRecords[r.slug].version, "video.jpg")),
+            description: r.description,
+            content_loc: absoluteUrl(videoFile(r.slug, filmRecords[r.slug], "wide")),
+            duration: Math.round(filmRecords[r.slug].duration),
+          },
+        ],
+      }),
     })),
     {
       url: absoluteUrl(hub.path),

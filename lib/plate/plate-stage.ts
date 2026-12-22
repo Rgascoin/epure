@@ -23,10 +23,8 @@ import { LineGeometry } from "three/addons/lines/LineGeometry.js";
 import { LineMaterial } from "three/addons/lines/LineMaterial.js";
 import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
-import { createBody, type Body, type Species, type Vec3 } from "./body";
-import { caudalFin, medianFin, pairedFin, segments, skeleton, skinCircle, skinLine, type Fin } from "./build";
-import type { Anchor, Note } from "./guide";
-import { createPalette, type Palette } from "./materials";
+import type { Anchor, Note } from "../gestures/guide";
+import type { PlatePalette } from "./palette";
 
 /**
  * What every 3D plate shares, whatever lies on the board: the camera and the
@@ -37,6 +35,17 @@ import { createPalette, type Palette } from "./materials";
  * `start`.
  */
 
+export type Vec3 = [number, number, number];
+
+/** Polylines flattened into the segment pairs LineSegmentsGeometry expects. */
+export function segments(lines: Vec3[][]): number[] {
+  const out: number[] = [];
+  for (const line of lines) {
+    for (let i = 0; i < line.length - 1; i++) out.push(...line[i], ...line[i + 1]);
+  }
+  return out;
+}
+
 export interface NotePoint {
   id: string;
   x: number;
@@ -44,10 +53,9 @@ export interface NotePoint {
 }
 
 export interface StageOptions {
-  species: Species;
   /** Background of the plate, the site's accent, and whether the plate is the dark one. */
   palette: { paper: string; accent: string; dark: boolean };
-  /** Notes of each step, pinned on the fish. */
+  /** Notes of each step, pinned on what is being cut. */
   notes: Note[][];
   reducedMotion: boolean;
   /** Where the notes go; `playing` while the gesture of the step is not finished. */
@@ -56,6 +64,15 @@ export interface StageOptions {
 
 /** What the page needs from a plate. */
 export type Stage = Pick<PlateStage<BasePose>, "setStep" | "replay" | "setXray" | "refresh" | "recenter" | "dispose">;
+
+/** Half width, half depth and corner radius of the board, then where its centre lies. */
+export interface Board {
+  size: [number, number, number];
+  at: [number, number, number];
+}
+
+/** The profile of each knife: from the tip (the origin) to the heel, then back along the cutting edge. */
+export type KnifeName = "sole" | "boning";
 
 /** How a tool is held: where its tip is, where its handle points, where its cutting edge faces. */
 export interface Grip {
@@ -94,6 +111,43 @@ interface Motion<P> {
 
 export const BLADE = 0.42;
 export const PLIERS = 0.26;
+const KNIVES: Record<KnifeName, { blade: Array<[number, number]>; bevel: Array<[number, number]> }> = {
+  // Couteau filet de sole: long, thin, supple.
+  sole: {
+    blade: [
+      [0, 0],
+      [0.1, 0.0125],
+      [BLADE, 0.017],
+      [BLADE, -0.014],
+      [0.26, -0.0125],
+      [0.09, -0.007],
+    ],
+    bevel: [
+      [0.05, -0.0015],
+      [0.26, -0.0065],
+      [BLADE, -0.008],
+    ],
+  },
+  // Couteau à désosser: stiffer and deeper at the heel, its edge rising to a narrow tip.
+  boning: {
+    blade: [
+      [0, 0],
+      [0.12, 0.011],
+      [BLADE, 0.017],
+      [BLADE, -0.03],
+      [0.3, -0.029],
+      [0.2, -0.0235],
+      [0.1, -0.014],
+      [0.04, -0.0065],
+    ],
+    bevel: [
+      [0.05, -0.003],
+      [0.14, -0.0125],
+      [0.24, -0.02],
+      [BLADE, -0.0225],
+    ],
+  },
+};
 export const SIDES = [1, -1] as const;
 
 export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -167,11 +221,9 @@ export abstract class PlateStage<P extends BasePose> {
   private readonly renderer: WebGLRenderer;
   protected readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(24, 1, 0.05, 30);
-  protected readonly body: Body;
-  protected readonly palette: Palette;
   protected readonly knife = new Group();
   protected readonly pliers = new Group();
-  /** Size of the knife: a fillet lies closer to the eye than a whole fish. */
+  /** Size of the knife, against what lies on the board. */
   protected knifeSize = 1;
   private readonly pulled: LineSegments2;
   private readonly resize: ResizeObserver;
@@ -204,14 +256,12 @@ export abstract class PlateStage<P extends BasePose> {
     private readonly canvas: HTMLCanvasElement,
     private readonly host: HTMLElement,
     protected readonly options: StageOptions,
-    /** Half width, half depth and corner radius of the board, then where its centre lies. */
-    board: { size: [number, number, number]; at: [number, number, number] },
+    protected readonly palette: PlatePalette,
+    board: Board,
+    knife: KnifeName = "sole",
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "low-power" });
     this.renderer.setClearColor(0x000000, 0);
-    this.body = createBody(options.species);
-    this.palette = createPalette(options.palette, options.species.look);
-    const palette = this.palette;
     const ink = this.ink.bind(this);
     const fill = this.fill.bind(this);
     const mesh = this.mesh.bind(this);
@@ -239,15 +289,8 @@ export abstract class PlateStage<P extends BasePose> {
     this.scene.add(this.boardGroup);
 
     /* -------------------------------- knife ------------------------------- */
-    // Couteau filet de sole: the origin is the tip, +x runs to the handle, −y is the cutting edge.
-    const blade: Array<[number, number]> = [
-      [0, 0],
-      [0.1, 0.0125],
-      [BLADE, 0.017],
-      [BLADE, -0.014],
-      [0.26, -0.0125],
-      [0.09, -0.007],
-    ];
+    // The origin is the tip, +x runs to the handle, −y is the cutting edge.
+    const { blade, bevel } = KNIVES[knife];
     // A little thickness, so that the blade still reads when it is seen from its back.
     const thick = 0.0036;
     const toolInk = ink(1.5);
@@ -260,11 +303,7 @@ export abstract class PlateStage<P extends BasePose> {
     strokes(
       [thick / 2 + 0.0004, -thick / 2 - 0.0004].flatMap((z): Vec3[][] => [
         [...blade, blade[0]].map((p): Vec3 => [p[0], p[1], z]),
-        [
-          [0.05, -0.0015, z],
-          [0.26, -0.0065, z],
-          [BLADE, -0.008, z],
-        ],
+        bevel.map((p): Vec3 => [p[0], p[1], z]),
       ]),
       toolInk,
       this.knife,
@@ -413,71 +452,6 @@ export abstract class PlateStage<P extends BasePose> {
     const total = line.geometry.attributes.instanceStart.count;
     line.geometry.instanceCount = Math.round(total * clamp(progress, 0, 1));
     line.visible = progress > 0.001 && gone < 0.3;
-  }
-
-  /** The marks of the head: gill cover, mouth, eyes, and the barbel of the fish that have one. */
-  protected drawHead(part: Part, fine: LineMaterial) {
-    const { body, palette } = this;
-    const sp = this.options.species;
-    const fish = part.group;
-    const skinInk = part.add(this.ink(1.5), 0.55);
-    const head: Vec3[][] = [];
-    const thin: Vec3[][] = [];
-    for (const side of SIDES) {
-      head.push(skinLine(body, sp.head.opercle, side), skinLine(body, sp.head.mouth, side, 12));
-      head.push(skinCircle(body, sp.head.eye.u, sp.head.eye.y, sp.head.eye.r, side));
-      thin.push(skinLine(body, sp.head.preopercle, side, 14));
-      // The eye: a golden iris, the pupil and a glint, as small discs laid on the skin.
-      const th = body.theta(side, body.sAt(sp.head.eye.u, sp.head.eye.y));
-      const out = v3(body.normal(sp.head.eye.u, th));
-      const disc = (radius: number, color: string, off: number, du = 0, dy = 0) => {
-        const centre = v3(body.onSkin(sp.head.eye.u + du, sp.head.eye.y + dy, side, off));
-        const m = this.mesh(new CircleGeometry(radius, 24), part.add(this.fill(color)), fish, 3);
-        m.position.copy(centre);
-        m.lookAt(centre.clone().add(out));
-      };
-      const r = sp.head.eye.r;
-      disc(r, palette.iris, 0.002);
-      disc(r * 0.55, palette.ink, 0.003, -0.002);
-      disc(r * 0.17, "#ffffff", 0.004, -0.006, r * 0.3);
-    }
-    if (sp.head.barbel) head.push(sp.head.barbel.map(([u, y]): Vec3 => [body.x(u), y, 0]));
-    this.strokes(head, skinInk, fish);
-    this.strokes(thin, fine, fish);
-  }
-
-  /** The fins: the ones a cook trims (ébarber) in `trimmed`, the tail fin with the fish itself. */
-  protected drawFins(part: Part, trimmed: Part) {
-    const { body, palette } = this;
-    const { fins } = this.options.species;
-    const finRay = `#${new Color(palette.fin).lerp(new Color(palette.ink), 0.62).getHexString()}`;
-    const addFin = (fin: Fin, to: Part, fillMaterial: MeshBasicMaterial, inkMaterial: LineMaterial) => {
-      this.mesh(fin.geometry, fillMaterial, to.group, 1);
-      this.strokes([fin.outline, ...fin.rays], inkMaterial, to.group);
-    };
-    const finFill = trimmed.add(this.fill(palette.fin, 0.9), 0.7, 0.9);
-    const finInk = trimmed.add(this.ink(1, finRay), 0.45);
-    for (const fin of [...fins.dorsal, ...fins.anal]) addFin(medianFin(body, fin), trimmed, finFill, finInk);
-    for (const side of SIDES) {
-      addFin(pairedFin(body, fins.pectoral, side), trimmed, finFill, finInk);
-      addFin(pairedFin(body, fins.pelvic, side), trimmed, finFill, finInk);
-    }
-    part.group.add(trimmed.group);
-    addFin(caudalFin(body), part, part.add(this.fill(palette.fin, 0.9), 0.7, 0.9), part.add(this.ink(1, finRay)));
-  }
-
-  protected drawBones(part: Part) {
-    const bones = skeleton(this.body);
-    const boneThick = part.add(this.ink(3.4));
-    const boneThin = part.add(this.ink(1.5));
-    this.boneInks.push(boneThick, boneThin);
-    // Drawn on both sides of the median plane: the carcass is looked at from each flank in turn.
-    for (const side of SIDES) {
-      const flank = (lines: Vec3[][]) => lines.map((l) => l.map((q): Vec3 => [q[0], q[1], -side * q[2]]));
-      this.strokes(flank(bones.spine), boneThick, part.group, 6);
-      this.strokes(flank([...bones.bones, bones.cavity]), boneThin, part.group, 6);
-    }
-    return bones;
   }
 
   /* ------------------------------ public API ------------------------------ */

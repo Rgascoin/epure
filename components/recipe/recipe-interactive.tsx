@@ -20,6 +20,7 @@ import { Check, ChefHat, Copy, Minus, Plus, Reset } from "../icons";
 import { CookingMode, type FlatStep } from "./cooking-mode";
 import { TimerButton } from "../timers/timers";
 import { GestureChip, type StepGesture } from "../tools/gesture-chip";
+import { StepClip, partOf, type RecipeFilmData } from "../film/step-clip";
 
 interface Props {
   slug: string;
@@ -33,6 +34,8 @@ interface Props {
   heroAlt: string;
   /** Links to a 3D guide, each shown in the step that calls for the gesture. */
   gestures?: StepGesture[];
+  /** The film of the recipe: each step shows its part of it. */
+  film?: RecipeFilmData;
 }
 
 type Version = "maison" | "facile";
@@ -109,6 +112,7 @@ export function RecipeInteractive({
         slug={isEasy ? `${props.slug}-facile` : props.slug}
         ingredients={isEasy ? easy!.ingredients : props.ingredients}
         method={isEasy ? easy!.method : props.method}
+        film={isEasy ? undefined : props.film}
       />
     </div>
   );
@@ -213,6 +217,7 @@ function RecipeInteractiveInner({
   hero,
   heroAlt,
   gestures,
+  film,
 }: Props) {
   const [servings, setServings] = useState(baseServings);
   const [checked, updateChecked] = usePersistentSet(`epure:${slug}:ingredients`);
@@ -487,6 +492,7 @@ function RecipeInteractiveInner({
             method={method}
             slug={slug}
             gestures={gestures}
+            film={film}
             done={done}
             onToggle={(id) => updateDone((s) => (s.has(id) ? s.delete(id) : s.add(id)))}
             onCookFrom={(n) => openCooking(n - 1)}
@@ -528,6 +534,7 @@ function RecipeInteractiveInner({
         hero={hero}
         heroAlt={heroAlt}
         slug={slug}
+        film={film}
         startAt={startAt}
       />
     </>
@@ -538,6 +545,7 @@ function MethodList({
   method,
   slug,
   gestures,
+  film,
   done,
   onToggle,
   onCookFrom,
@@ -545,6 +553,7 @@ function MethodList({
   method: MethodSection[];
   slug: string;
   gestures?: StepGesture[];
+  film?: RecipeFilmData;
   done: Set<string>;
   onToggle: (id: string) => void;
   onCookFrom: (n: number) => void;
@@ -569,6 +578,7 @@ function MethodList({
               const id = `step-${num}`;
               const isDone = done.has(id);
               const gesture = gestures?.find((g) => g.at === step.title);
+              const clip = partOf(film, step.title) !== undefined;
               return (
                 <li
                   key={id}
@@ -608,30 +618,46 @@ function MethodList({
                       />
                     </svg>
                   </button>
-                  <div className={clsx("min-w-0 transition-opacity duration-500", isDone && "opacity-50")}>
-                    <StepHeading className="text-[1.25rem] leading-tight font-semibold tracking-[-0.01em]">
-                      {step.title}
-                    </StepHeading>
-                    <p className="mt-2 text-body text-fg-2">{fr(step.text)}</p>
-                    {step.tip && (
-                      <p className="mt-4 border-l-2 border-accent pl-4 text-[1rem] leading-relaxed text-fg-2">
-                        <span className="mr-1.5 hand text-[1.35rem] text-ink">psst.</span>
-                        {fr(step.tip)}
-                      </p>
+                  <div
+                    className={clsx(
+                      "min-w-0 transition-opacity duration-500",
+                      isDone && "opacity-50",
+                      clip &&
+                        "sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:gap-x-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,17rem)]",
                     )}
-                    <div className="mt-5 flex flex-wrap items-center gap-2" data-print="hide">
-                      {step.timer && (
-                        <TimerButton id={`${slug}-step-${num}`} label={step.timer.label} minutes={step.timer.minutes} />
+                  >
+                    <div className="min-w-0">
+                      <StepHeading className="text-[1.25rem] leading-tight font-semibold tracking-[-0.01em]">
+                        {step.title}
+                      </StepHeading>
+                      <p className="mt-2 text-body text-fg-2">{fr(step.text)}</p>
+                      {step.tip && (
+                        <p className="mt-4 border-l-2 border-accent pl-4 text-[1rem] leading-relaxed text-fg-2">
+                          <span className="mr-1.5 hand text-[1.35rem] text-ink">psst.</span>
+                          {fr(step.tip)}
+                        </p>
                       )}
-                      {gesture && <GestureChip gesture={gesture} />}
-                      <button
-                        type="button"
-                        onClick={() => onCookFrom(num)}
-                        className="h-10 px-2 text-[0.875rem] text-fg-3 underline decoration-line-strong underline-offset-4 transition-[color,opacity] duration-300 hover:text-fg focus-visible:opacity-100 lg:opacity-0 lg:group-hover/step:opacity-100"
-                      >
-                        Reprendre ici en mode cuisine
-                      </button>
+                      <div className="mt-5 flex flex-wrap items-center gap-2" data-print="hide">
+                        {step.timer && (
+                          <TimerButton
+                            id={`${slug}-step-${num}`}
+                            label={step.timer.label}
+                            minutes={step.timer.minutes}
+                          />
+                        )}
+                        {gesture && <GestureChip gesture={gesture} />}
+                        <button
+                          type="button"
+                          onClick={() => onCookFrom(num)}
+                          className="h-10 px-2 text-[0.875rem] text-fg-3 underline decoration-line-strong underline-offset-4 transition-[color,opacity] duration-300 hover:text-fg focus-visible:opacity-100 lg:opacity-0 lg:group-hover/step:opacity-100"
+                        >
+                          Reprendre ici en mode cuisine
+                        </button>
+                      </div>
                     </div>
+                    {clip && film && (
+                      <StepClip film={film} step={step.title} className="mt-6 max-w-[22rem] self-start sm:mt-1" />
+                    )}
                   </div>
                 </li>
               );

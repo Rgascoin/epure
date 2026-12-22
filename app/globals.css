@@ -147,6 +147,12 @@
 /*  Typography                                                                 */
 /* -------------------------------------------------------------------------- */
 
+/* The recipe film (components/film): its words follow the shape of its picture, not of the window. */
+[data-film] {
+  container: film / size;
+}
+@custom-variant tall (@container film (max-aspect-ratio: 1/1));
+
 @utility font-display-tuned {
   font-family: var(--font-display);
   font-optical-sizing: auto;

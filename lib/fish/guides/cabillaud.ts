@@ -1,6 +1,7 @@
-import type { GestureGuide } from "../guide";
+import type { FishGestureGuide } from "../guide";
 
-export const preparerUnFiletDeCabillaud: GestureGuide = {
+export const preparerUnFiletDeCabillaud: FishGestureGuide = {
+  category: "poisson",
   slug: "preparer-un-filet-de-cabillaud",
   title: "Préparer un filet de cabillaud",
   gesture: "Préparer un filet",
