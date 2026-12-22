@@ -154,6 +154,7 @@ export default defineRecipe({
     "La sauce au poivre se garde 2 jours au réfrigérateur, dans une boîte fermée. Réchauffez-la doucement, sans la faire bouillir fort, avec une cuillerée d’eau ou de fond pour la détendre. Elle supporte mal la congélation : la crème se sépare.",
   pairings: [
     { slug: "magret-de-canard", role: "with", why: "à la place de la sauce au miel, pour un magret façon bistrot" },
+    { slug: "cote-de-boeuf", role: "with", why: "en saucière, pour napper les tranches à table" },
     { slug: "frites-maison", role: "with", why: "pour y tremper les frites d’un steak frites" },
     { slug: "burger-maison", role: "with", why: "nappée sur le steak, avec quelques champignons poêlés" },
     { slug: "roti-de-porc", role: "with", why: "en saucière, pour les tranches servies chaudes" },
