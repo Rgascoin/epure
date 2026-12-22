@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { FILMS_URL } from "./lib/film/record";
 import photoWidths from "./lib/photo-widths.json";
 
 const securityHeaders = [
@@ -57,6 +58,12 @@ const nextConfig: NextConfig = {
       // The page of quick mains no longer waits for September.
       { source: "/collections/rentree", destination: "/collections/plats-rapides", permanent: true },
       { source: "/categories", destination: "/recettes", permanent: true },
+      // The first film was on the site before Cloudflare R2: search engines know its old address.
+      {
+        source: "/films/tartiflette/:file",
+        destination: `${FILMS_URL}/tartiflette/765947a1/:file`,
+        permanent: true,
+      },
       // The old Vercel address points to the domain (the bare domain → www
       // redirect is configured in Vercel, not here, to avoid a loop).
       {

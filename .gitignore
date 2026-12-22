@@ -48,7 +48,7 @@ next-env.d.ts
 # resized photos, written by `pnpm build` (scripts/image-variants.mjs)
 /public/photos/
 
-# films: sent to Cloudflare R2 by `pnpm film:publish` (the tartiflette was committed before that)
+# films: sent to Cloudflare R2 by `pnpm film:publish`
 /public/films/
 
 # photo searches (pnpm recipes:photos)
