@@ -20,6 +20,7 @@ import type { Kit } from "../kit";
 import { TAU, clamp, easeInOut, fbm, hold, lerp, noise, phase, scatter, seeded, smooth, span } from "../math";
 import { CUP, PAN, POT, RING, bowl, burner, cup, linen, pan, pot } from "../props/cookware";
 import { pepperMaterial } from "../props/ingredients";
+import { LIES } from "../props/shapes";
 import { MANNERS, cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { flask } from "../props/wholes";
 import { bottle, jug, knife, mill, mixer, spatula, whisk } from "../props/tools";
@@ -65,6 +66,8 @@ const listOf = (p: Pieces | Pieces[] | undefined) => (p ? (Array.isArray(p) ? p 
 
 const blendTone = new Color();
 const coatTone = new Color();
+const tossed = new Quaternion();
+const across = new Vector3(0, 0, 1);
 
 /** What falls as powder rather than in pieces. */
 const isPowder = (f: Food) => !f.piece && f.whole === "poudre";
@@ -342,26 +345,44 @@ export const vessel =
       const spots = deepWater
         ? [...scatter(low, reach - 0.05, rand), ...scatter(n - low, reach, rand)]
         : scatter(n, reach, rand);
+      const alone = n === 1 && (f.piece in LIES || f.piece === "flan");
+      // Piled up: the large ones in the middle, one on the other; the small ones strewn on them.
+      if (script.stack || alone)
+        spots.splice(
+          0,
+          n,
+          ...(m.volume >= 0.02 && f.piece in LIES
+            ? spots.map((): [number, number] => [(rand() - 0.5) * 0.05, (rand() - 0.5) * 0.05])
+            : scatter(n, 0.34 * zoom, rand)),
+        );
+      const piled = script.stack && f.piece in LIES;
+      const stackAt = heap;
       const bits: Bit[] = spots.map(([x, z], i) => ({
         shape: i % 4,
         at: new Vector3(
           x,
-          floats
-            ? top(to + 0.5) + 0.03
-            : deepWater
-              ? i < low
-                ? V.floor + m.lift * size
-                : top(0) - (script.chunky ? 0.03 : 0.2) * size
-              : lie + m.step * size * Math.floor(i / layers),
+          script.fry
+            ? top(0) + 0.02 * size
+            : script.stack
+              ? V.floor + stackAt + m.lift * size + (piled ? m.step * size * i : m.step * size * Math.floor(i / 6))
+              : floats
+                ? top(to + 0.5) + 0.03
+                : deepWater
+                  ? i < low
+                    ? V.floor + m.lift * size
+                    : top(0) - (script.chunky ? 0.03 : 0.2) * size
+                  : lie + m.step * size * Math.floor(i / layers),
           z,
         ),
-        turn: tilt(rand, m.lean),
+        turn:
+          alone && !script.stack ? new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), 0.25) : tilt(rand, m.lean),
         size: size * (f.piece === "patate" ? 0.72 + rand() * 0.1 : 0.88 + rand() * 0.24),
         t0: from < 0 ? -9 : lerp(from, to, i / n),
         from: 3 * (0.9 + rand() * 0.25),
         luck: rand(),
       }));
-      if (!deepWater) heap += (n * m.volume * size * size * size) / area / 2;
+      if (script.stack) heap += piled ? m.step * size * n : m.step * size * Math.ceil(n / 6) * 0.6;
+      else if (!deepWater) heap += (n * m.volume * size * size * size) / area / 2;
       piles.push({
         name,
         food: f,
@@ -423,6 +444,7 @@ export const vessel =
         });
 
     /* --------------------------------- batter ------------------------------- */
+    const flips = each("flip");
     const blends = each("blend");
     const coats = each("coat").map((c) => ({ c, colour: new Color(c.coat) }));
     const batter =
@@ -633,7 +655,13 @@ export const vessel =
             dropBit(bit, look, t);
             if (script.chunky && !inBowl && !plated && p.rides(i))
               look.p.y += Math.max(0, top(t) + (p.food.piece === "oeuf plat" ? 0.05 : -0.03) * bit.size - bit.at.y);
-            look.s *= 1 - (p.food.shrink ?? 0) * cook;
+            look.s *= (1 - (p.food.shrink ?? 0) * cook) * (1 + (p.food.puff ?? 0) * smooth(clamp(cook * 1.25)));
+            for (const c of flips)
+              if (c.from > bit.t0) {
+                const k = clamp((t - c.from - 0.12 * bit.luck) / 0.85);
+                look.p.y += 1.5 * k * (1 - k) * 1.6;
+                look.q.premultiply(tossed.setFromAxisAngle(across, easeInOut(k) * Math.PI));
+              }
             // In a hot pan, butter is soon gone; in a hot sauce, it melts as it is stirred.
             if ((p.name === "beurre" || p.name === "chocolat") && !inBowl)
               look.s *=

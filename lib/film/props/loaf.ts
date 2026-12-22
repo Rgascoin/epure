@@ -70,6 +70,8 @@ const crown = (x: number, z: number, level: number, rise: number) => {
   return LOAF.floor + 0.4 * level + rise * (0.2 + dome - split + bumps);
 };
 
+/** What is left of the dome of a cake, for a terrine. */
+const LOW = 0.22;
 const [c1, c2] = [new Color(), new Color()];
 const CRUST = new Color("#7d4a2b");
 const DEEP = new Color("#472614");
@@ -83,14 +85,14 @@ const crust = (x: number, z: number, batter: Color, brown: number, own = CRUST, 
 const crustMaterial = (kit: Kit) => kit.food("loaf", { painted: true, rough: 0.42, wet: 0.45, relief: 1, cells: 26 });
 
 /** The batter in its tin. `level`: how full; `rise` and `brown`: what the oven does. */
-export function risingLoaf(kit: Kit, parent: Group, colour: string, { crust: own }: CakeLook = {}) {
+export function risingLoaf(kit: Kit, parent: Group, colour: string, { crust: own, flat }: CakeLook = {}) {
   const [brownest, deep] = own ? [new Color(own), new Color(own).multiplyScalar(0.6)] : [CRUST, DEEP];
   const batter = new Color(colour);
   const at =
     (level: number, rise: number, t: number) =>
     (u: number, v: number): P3 => {
       const [a, b] = [(u - 0.5) * 2, (v - 0.5) * 2];
-      const y0 = crown(a * LOAF.hw, b * LOAF.hd, level, rise);
+      const y0 = crown(a * LOAF.hw, b * LOAF.hd, level, rise * (flat ? LOW : 1));
       const room = 1 - 0.09 * clamp((LOAF.h - y0) / LOAF.h);
       const [x, z] = [a * (LOAF.hw + 0.005) * (0.97 + 0.03 * room), b * (LOAF.hd + 0.005) * room];
       return [x, y0 + 0.006 * (1 - rise) * Math.sin(x * 12 - t * 5), z];
@@ -145,8 +147,16 @@ export function icing(kit: Kit, parent: Group, a: number, b: number, colour: str
 }
 
 /** The baked loaf from `a` to `b` (from −1 to 1 along its length): crust all round, crumb where it was cut. */
-export function loafPiece(kit: Kit, a: number, b: number, colour: string, { crust: own }: CakeLook = {}) {
+export function loafPiece(
+  kit: Kit,
+  a: number,
+  b: number,
+  colour: string,
+  { crust: own, marbled, flat }: CakeLook = {},
+) {
   const [brownest, deep] = own ? [new Color(own), new Color(own).multiplyScalar(0.6)] : [CRUST, DEEP];
+  const second = marbled ? new Color(marbled) : null;
+  const full = flat ? LOW : 1;
   const g = new Group();
   const crumb = new Color(colour);
   if (!own) crumb.lerp(new Color("#cfa474"), 0.4);
@@ -157,12 +167,12 @@ export function loafPiece(kit: Kit, a: number, b: number, colour: string, { crus
     const end = 1 - 0.035 * Math.pow(Math.abs(x) / LOAF.hw, 12);
     const low = LOAF.hd * 0.88 * end;
     const high = LOAF.hd * 0.985 * end;
-    const wall = crown(x, LOAF.hd * 0.97, 1, 1) - LOAF.floor;
+    const wall = crown(x, LOAF.hd * 0.97, 1, full) - LOAF.floor;
     if (v > 1) return [lerp(-low, low, (w - 0.86) / 0.14), 0];
     if (v < 0.24) return [lerp(low, high, v / 0.24), (v / 0.24) * wall];
     if (v > 0.76) return [-lerp(high, low, (v - 0.76) / 0.24), (1 - (v - 0.76) / 0.24) * wall];
     const z = lerp(high, -high, (v - 0.24) / 0.52);
-    return [z, Math.max(wall, crown(x, z, 1, 1) - LOAF.floor)];
+    return [z, Math.max(wall, crown(x, z, 1, full) - LOAF.floor)];
   };
   const steps = Math.max(4, Math.round((b - a) * 42));
   kit.mesh(
@@ -205,7 +215,12 @@ export function loafPiece(kit: Kit, a: number, b: number, colour: string, { crus
           paint: (s, v, p) => {
             if (end) return c2.copy(crust(p[2] + 7, p[1] * 1.5, crumb, 1, brownest, deep)).lerp(brownest, 0.4);
             const hole = noise(p[2] * 24 + x * 9, p[1] * 24);
-            c2.copy(crumb).lerp(brownest, smooth(clamp((s - 0.93) / 0.06)) * 0.85 + 0.1 * fbm(p[2] * 5, p[1] * 5));
+            c2.copy(crumb);
+            if (second) {
+              const swirl = Math.sin(p[2] * 7 + p[1] * 5 + 5 * fbm(p[2] * 2.2 + x, p[1] * 2.2 + 3));
+              c2.lerp(second, smooth(clamp(swirl * 5 + 0.5)));
+            }
+            c2.lerp(brownest, smooth(clamp((s - 0.93) / 0.06)) * 0.85 + 0.1 * fbm(p[2] * 5, p[1] * 5));
             return c2.multiplyScalar(hole > 0.74 ? 0.78 : 1);
           },
         },

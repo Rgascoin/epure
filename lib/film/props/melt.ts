@@ -39,6 +39,7 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const sauce = new Color(contents.colour ?? "#fdf1d8");
   // A chocolate batter does not turn golden: it dries on top into a thin, paler, crackled crust.
   const dark = isDark(contents);
+  const powder = contents.powder ? new Color(contents.powder) : null;
   const crust = sauce.clone().lerp(new Color("#a8754e"), 0.42);
   const crack = sauce.clone().multiplyScalar(0.55);
   const material = kit.food("melted paste", { painted: true, rough: 0.26, wet: 0.85, relief: 0.35, cells: 10 });
@@ -129,6 +130,7 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const fieldPaint =
     (m: number, brown: number) =>
     (_s: number, _v: number, p: P3): Color => {
+      if (powder) return c2.copy(sauce).lerp(powder, brown * clamp(0.97 + 0.16 * (fbm(p[0] * 4, p[2] * 4 + 3) - 0.5)));
       if (dark) {
         const dry = brown * (0.75 + 0.25 * fbm(p[0] * 4 + 3, p[2] * 4));
         const line = Math.abs(fbm(p[0] * 2.6 + 21, p[2] * 2.6 + 5) - 0.5);

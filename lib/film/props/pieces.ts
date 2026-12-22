@@ -1,9 +1,10 @@
 import { Color } from "three";
-import { type Food, type FoodName, type PieceShape, food } from "../foods";
+import { type Food, type FoodName, type ModelledShape, type PieceShape, food } from "../foods";
 import { grid, type Grid, type P3 } from "../geometry";
 import type { Kit } from "../kit";
 import { TAU, clamp, fbm, lerp, noise, smooth } from "../math";
 import { leafGeometry, lardonGeometry, onionSliver, potatoGeometry, roundGeometry } from "./ingredients";
+import { LIES, isModelled, modelled } from "./shapes";
 
 /** How a shape behaves: its gloss, and how it lies in a heap. */
 interface Manner {
@@ -20,7 +21,7 @@ interface Manner {
   volume: number;
 }
 
-export const MANNERS: Record<PieceShape, Manner> = {
+const BASIC: Record<Exclude<PieceShape, ModelledShape>, Manner> = {
   spaghetti: {
     rough: 0.35,
     wet: 0.5,
@@ -283,6 +284,17 @@ export const MANNERS: Record<PieceShape, Manner> = {
   patate: { rough: 0.72, wet: 0, relief: 1.6, cells: 22, lift: 0.35, step: 0.44, lean: 0.3, margin: 0.45, volume: 0.2 },
 };
 
+/** The modelled ones say how they lie; the rest is common to them. */
+export const MANNERS = {
+  ...BASIC,
+  ...Object.fromEntries(
+    Object.entries(LIES).map(([k, o]) => [
+      k,
+      { rough: 0.55, wet: 0.3, relief: 0.7, cells: 22, lean: 0.03, volume: 0.02, ...o } satisfies Manner,
+    ]),
+  ),
+} as Record<PieceShape, Manner>;
+
 const mix = (a: Color, b: Color, t: number) => a.clone().lerp(b, clamp(t));
 
 /** A cube with worn edges; `long` stretches it. */
@@ -360,6 +372,7 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
   const f = food(name);
   const [raw, inner] = [new Color(f.raw), new Color(f.inner ?? f.raw)];
   const speck = (p: P3, k = 0.25) => mix(raw, inner, fbm(p[0] * 9 + seed * 3, p[1] * 9, p[2] * 9) * k);
+  if (f.piece && isModelled(f.piece)) return modelled(f.piece, f, seed);
   switch (f.piece) {
     case "spaghetti":
       // A long strand, softly coiled.
@@ -480,7 +493,10 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
           const y = u < 0.5 ? side * 0.26 : 0.26 + 0.05 * Math.sin((edge * Math.PI) / 2);
           return [Math.cos(a) * r, y, Math.sin(a) * r];
         },
-        { wrap: true, paint: (_u, _v, p) => speck(p, 0.15) },
+        {
+          wrap: true,
+          paint: (u, _v, p) => (f.skin ? mix(raw, inner, smooth(clamp((u - 0.46) / 0.05))) : speck(p, 0.15)),
+        },
       );
     case "baton":
       return lardonGeometry(seed, f.raw, f.inner);
