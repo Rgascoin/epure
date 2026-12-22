@@ -24,6 +24,7 @@ export type PieceShape =
 /** What stands on the table before the recipe starts. */
 export type WholeShape =
   | "patate"
+  | "tranches" // sandwich bread
   | "bulbe" // onion, shallot
   | "ail"
   | "racine" // carrot, leek, courgette: long and turned
@@ -147,6 +148,7 @@ export const FOODS = {
     whole: "bol",
     shrink: 0.12,
   },
+  jambon: { piece: "tranche", raw: "#f0aca0", inner: "#f8d6cb", size: 1.5, whole: "bol" },
   poulet: {
     piece: "de",
     raw: "#f3c9b4",
@@ -196,8 +198,10 @@ export const FOODS = {
   épices: { raw: "#a8693a", whole: "poudre", size: 0.6 },
   "levure de boulanger": { raw: "#c39c68", whole: "poudre", size: 0.6 },
   fécule: { raw: "#fdfbf4", whole: "poudre", size: 0.6 },
+  muscade: { raw: "#9a6a40", whole: "poudre", size: 0.5 },
   "gros sel": { raw: "#fbfaf6", whole: "poudre" },
   pain: { piece: "de", raw: "#f5e6c6", inner: "#e3c08a", cooked: "#efd6a4", size: 1.25, whole: "bol" },
+  "pain de mie": { raw: "#f7e8cb", inner: "#c98a48", whole: "tranches" },
   "corn flakes": { piece: "petale", raw: "#f0b452", inner: "#d98a34", whole: "bol" },
   moutarde: { piece: "noix", raw: "#e3b740", inner: "#cf9f30", whole: "pot" },
   miel: { raw: "#e0a032", whole: "pot", liquid: { colour: "#dd9a2c", opacity: 0.86, from: "pichet" } },
@@ -211,6 +215,7 @@ export const FOODS = {
   sel: { raw: "#ffffff", whole: "poudre", size: 0.6 },
   poivre: { raw: "#3a2c22", whole: "poudre", size: 0.5 },
   eau: { raw: "#a9cfd0", liquid: { colour: "#a9cfd0", opacity: 0.42, from: "pichet" } },
+  sirop: { raw: "#f4eedc", liquid: { colour: "#efe6cc", opacity: 0.5, from: "pichet" } },
   bouillon: { raw: "#e0b45c", whole: "pot", liquid: { colour: "#dfae52", opacity: 0.55, from: "pichet" } },
   "vin blanc": { raw: "#f7e29a", whole: "bouteille", liquid: { colour: "#f7e29a", opacity: 0.6, from: "bouteille" } },
   "vin rouge": { raw: "#6d1a28", whole: "bouteille", liquid: { colour: "#6d1a28", opacity: 0.85, from: "bouteille" } },

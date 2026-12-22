@@ -133,10 +133,9 @@ export function rose(seed: number) {
 export const roseMaterial = (kit: Kit) =>
   kit.food("rose", { painted: true, rough: 0.34, wet: 0.65, relief: 0.6, cells: 18 });
 
-/** A preserving jar and its lid, filled up to `level` with something thick. */
-export function jar(kit: Kit, colour: string) {
-  const g = new Group();
-  const outline = soften(
+/** The outline of a preserving jar: [radius, height]. */
+export const jarOutline = () =>
+  soften(
     [
       [0, 0],
       [0.5, 0],
@@ -147,6 +146,11 @@ export function jar(kit: Kit, colour: string) {
     0.14,
     8,
   );
+
+/** A preserving jar and its lid, filled up to `level` with something thick. */
+export function jar(kit: Kit, colour: string) {
+  const g = new Group();
+  const outline = jarOutline();
   const inner = outline
     .filter(([, y]) => y < 0.86)
     .map(([r, y]): [number, number] => [Math.max(0, r - 0.04), y + 0.03]);

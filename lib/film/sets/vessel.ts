@@ -132,7 +132,17 @@ export const vessel =
     const boil = smooth(span(Math.max(0, ...cooking.map((c) => c.cook!), each("reduce").length ? 1 : 0), 0.4, 0.6));
     const heats = [...cooking, ...each("reduce")];
     const lit = stove ? (heats[0]?.from ?? 0.7) : Infinity;
-    const hot = (t: number) => (stove ? smooth(span(t, lit, lit + 0.9)) : 0);
+    /** Off the heat, until something cooks again. */
+    const offs = each("off").map((c) => ({ from: c.from, to: heats.find((h) => h.from > c.from)?.from ?? Infinity }));
+    const hot = (t: number) =>
+      stove
+        ? smooth(span(t, lit, lit + 0.9)) *
+          offs.reduce((k, o) => k * (1 - hold(t, o.from, o.from + 0.6, o.to, o.to + 0.7)), 1)
+        : 0;
+    /** Cream on boiling sugar: it rises at once, then falls back. */
+    const foams = each("foam");
+    const foam = (t: number) =>
+      foams.reduce((m, c) => Math.max(m, hold(t, c.from + 1, c.from + 1.5, c.to - 0.6, c.to + 0.5)), 0);
 
     /* -------------------------------- liquids ------------------------------- */
     const held = (script.holds ?? []).flatMap((h) => ("pour" in h ? [h] : []));
@@ -147,7 +157,7 @@ export const vessel =
       return l;
     };
     const juice = first ? food(first).liquid : undefined;
-    const top = (t: number) => V.floor + 0.02 + V.brim * level(t);
+    const top = (t: number) => V.floor + 0.02 + V.brim * (level(t) + 0.17 * foam(t));
     const liquidMaterial =
       juice &&
       kit.mat(`liquid ${first}`, () => ({
@@ -254,6 +264,8 @@ export const vessel =
       const rand = seeded(s);
       const size = (f.size ?? 1) * zoom;
       const deepWater = kind === "casserole" && held.length > 0;
+      // Butter floats on what is in the pot when it falls.
+      const floats = deepWater && name === "beurre";
       const reach = Math.max(0.25, radius(V.floor + heap + 0.1) - (m.margin - 0.12) * Math.min(1.1, size));
       const lie = V.floor + m.lift * size + heap;
       const layers = Math.max(1, n / 2.2);
@@ -265,11 +277,13 @@ export const vessel =
         shape: i % 4,
         at: new Vector3(
           x,
-          deepWater
-            ? i < low
-              ? V.floor + m.lift * size
-              : top(0) - 0.2 * size
-            : lie + m.step * size * Math.floor(i / layers),
+          floats
+            ? top(to + 0.5) + 0.03
+            : deepWater
+              ? i < low
+                ? V.floor + m.lift * size
+                : top(0) - 0.2 * size
+              : lie + m.step * size * Math.floor(i / layers),
           z,
         ),
         turn: tilt(rand, m.lean),
@@ -302,6 +316,39 @@ export const vessel =
     for (const c of cues) for (const p of listOf(c.add)) pile(p, c.from, c.to - 0.05, 0);
     for (const c of cues) if (c.sprinkle === "persil") pile("persil*26", c.from, c.to, 0);
 
+    /** In a pot, a powder stands in a heap until it is mixed or dissolved. */
+    const heaps = inBowl
+      ? []
+      : powders.map((p) => {
+          const r = p.r * 1.25;
+          const mesh = kit.mesh(
+            grid(
+              14,
+              40,
+              (u, v) => {
+                const [x, z] = [Math.cos(v * TAU) * u * r, -Math.sin(v * TAU) * u * r];
+                return [x, p.h * 1.5 * Math.exp(-u * u * 3.2) * (1 + 0.16 * (fbm(x * 6 + 2, z * 6) - 0.5)) - 0.03, z];
+              },
+              { wrap: true, flat: true },
+            ),
+            kit.food(`heap #${p.colour.getHexString()}`, {
+              color: `#${p.colour.getHexString()}`,
+              rough: 0.95,
+              relief: 0.8,
+              cells: 40,
+            }),
+            body,
+          );
+          const melt = cues.find((c) => (c.blend || c.cook !== undefined) && c.to > p.from + 1);
+          return (t: number, y: number) => {
+            const k = smooth(span(t, p.from + 0.25, p.from + 1)) * (melt ? 1 - phase(t, melt.from, melt.to - 0.5) : 1);
+            mesh.visible = k > 0.01;
+            mesh.position.set(p.x * 0.4, V.floor, p.z * 0.4);
+            // It stands on the bottom and comes out of the liquid.
+            mesh.scale.set(0.7 + 0.3 * k, Math.max(0.01, k * (1 + (y - V.floor) * 1.6)), 0.7 + 0.3 * k);
+          };
+        });
+
     /* --------------------------------- batter ------------------------------- */
     const blends = each("blend");
     const coats = each("coat").map((c) => ({ c, colour: new Color(c.coat) }));
@@ -323,7 +370,7 @@ export const vessel =
 
     /* ---------------------------------- hands ------------------------------- */
     const stirs = cues.filter((c) => c.stir || c.coat || (c.blend && inBowl));
-    const whisking = inBowl && script.tool !== "spatule";
+    const whisking = inBowl ? script.tool !== "spatule" : script.tool === "fouet";
     const tool = whisking ? whisk(kit) : spatula(kit);
     const holder = new Group();
     holder.add(tool);
@@ -489,7 +536,8 @@ export const vessel =
           share > 0.03,
           radius(y) - (wet ? 0 : 0.05),
         );
-        boilings?.(t, heat * boil * clamp(share * 1.6), y + 0.01);
+        boilings?.(t, Math.max(heat * boil * clamp(Math.max(share * 1.6, 0.35)), foam(t)), y + 0.01);
+        for (const h of heaps) h(t, y);
 
         for (const p of piles) {
           const cook = doneness(p.from, p.done, t);
@@ -497,8 +545,14 @@ export const vessel =
           p.swarm.draw((bit, look) => {
             dropBit(bit, look, t);
             look.s *= 1 - (p.food.shrink ?? 0) * cook;
-            // In a hot pan, butter is soon gone.
-            if (p.name === "beurre" && !inBowl) look.s *= 1 - smooth(clamp(cook / 0.22));
+            // In a hot pan, butter is soon gone; in a hot sauce, it melts as it is stirred.
+            if (p.name === "beurre" && !inBowl)
+              look.s *=
+                1 -
+                Math.max(
+                  smooth(clamp(cook / 0.22)),
+                  ...blends.map((b) => (b.from > p.from ? smooth(span(t, b.from + 0.2, b.to - 0.7)) : 0)),
+                );
             p.tint(look.c, cook, bit.luck);
             for (const k of coats)
               if (k.c.to > bit.t0)
@@ -607,7 +661,7 @@ export const vessel =
           kind === "sauteuse"
             ? pours.reduce((m, c) => Math.max(m, hold(t, c.from + 1.05, c.from + 1.65, c.to + 1.1, c.to + 3.1)), 0)
             : 0;
-        mist?.(t, (wet ? 0.95 : 0.42) * heat + 1.05 * burst);
+        mist?.(t, (wet ? 0.95 : 0.42) * heat + 1.05 * burst + 1.3 * foam(t));
       },
       camera: follow(shots),
       mood: () =>

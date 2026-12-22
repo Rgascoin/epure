@@ -10,6 +10,7 @@ import { wholeBird } from "./bird";
 import { cheeseHalf, garlicBulb, onion, pastille, potatoGeometry } from "./ingredients";
 import { pieceGeometry, pieceMaterial } from "./pieces";
 import { CHEESE } from "./reblochon";
+import { WHOLE, slice } from "./croque";
 import { salmonPiece } from "./salmon";
 import { bottle } from "./tools";
 
@@ -276,6 +277,18 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
       bird.scale.setScalar(2.9 * size);
       put(bird, 0, BOARD, 0);
       return { object: g, w: 3.2, tip: [0, 1.15, 0.2] };
+    }
+    case "tranches": {
+      // Eight slices: a leaning row on a small board.
+      put(board(kit, 0.95, 0.72), 0, 0, 0);
+      for (let i = 0; i < 8; i++) {
+        const s = new Group();
+        slice(kit, s, WHOLE, i + 1);
+        s.scale.setScalar(0.92);
+        s.rotation.z = Math.PI / 2 - 0.14;
+        put(s, -0.4 + i * 0.145, BOARD + 0.47, 0);
+      }
+      return { object: g, w: 1.9, tip: [0.2, 1.1, 0.2] };
     }
     case "filet": {
       put(board(kit, 1.65, 0.72), 0, 0, 0);

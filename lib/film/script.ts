@@ -39,6 +39,10 @@ export interface Beat {
   firm?: number;
   /** In a bowl: the dough rises, up to `level`, and its surface fills with bubbles. */
   rise?: true;
+  /** Off the heat: the flame goes out, until the next `cook`. */
+  off?: true;
+  /** What is poured makes the pot rise and spit (cream on caramel). */
+  foam?: true;
   /** The point of a knife checks a piece. */
   poke?: true;
   /** Length, in seconds. Each verb has a good default. */
@@ -62,7 +66,7 @@ export interface Chapter {
 export interface VesselScene {
   set: "sauteuse" | "casserole" | "saladier" | "bain-marie";
   room?: Room;
-  /** What stirs in a bowl: a whisk unless it says otherwise. */
+  /** What stirs: in a bowl a whisk, in a pan or a pot a spatula, unless it says otherwise. */
   tool?: "fouet" | "spatule";
   /** Size of the pieces, when there is very little in the bowl (one yolk). */
   scale?: number;
@@ -207,8 +211,23 @@ export interface FishScene {
   chapters: Array<Chapter & { act: "aretes" | "refermer" | "rincer" | "trancher" }>;
 }
 
+/** Croque-monsieurs: buttered, filled, browned on both sides, then cut in two. « griller » is a scene of its own. */
+export interface CroqueScene {
+  set: "croque";
+  room?: Room;
+  chapters: Array<Chapter & { act: "beurrer" | "monter" | "griller" | "couper" }>;
+}
+
+/** A sauce that goes from the pot to its jar. */
+export interface JarScene {
+  set: "bocal";
+  room?: Room;
+  colour: string;
+  chapters: [Chapter & { act: "empoter" }];
+}
+
 /** The sets whose chapters each play one act. */
-export type StagedScene = TrayScene | FridgeScene | BliniScene | BirdScene | FishScene;
+export type StagedScene = TrayScene | FridgeScene | BliniScene | BirdScene | FishScene | CroqueScene | JarScene;
 
 export type SceneScript = VesselScene | TableScene | BoardScene | DishScene | OvenScene | ServeScene | StagedScene;
 
@@ -235,6 +254,7 @@ export const itemsOf = (s: TableScene): TableItem[] => s.items.map((i) => (typeo
 /** Room each kind of thing takes on the table, in units of 10 cm. */
 const ROOM_FOR: Record<WholeShape, number> = {
   patate: 3.1,
+  tranches: 1.7,
   bulbe: 0.85,
   ail: 0.65,
   racine: 2,
@@ -328,6 +348,7 @@ function lengthOf(b: Beat): number {
     b.blend ? 2.6 : 0,
     b.coat ? 3.4 : 0,
     b.rise ? 3.4 : 0,
+    b.off ? 0.8 : 0,
     b.poke ? 2.4 : 0,
   );
 }
@@ -382,8 +403,12 @@ const ACTS: Record<string, { seconds: number; clock?: [number, number] }> = {
   refermer: { seconds: 11 },
   rincer: { seconds: 7 },
   trancher: { seconds: 11 },
+  monter: { seconds: 11 },
+  griller: { seconds: 13, clock: [4.2, 11.8] },
+  couper: { seconds: 8 },
+  empoter: { seconds: 9, clock: [0.7, 2.6] },
 };
-const STAGED: readonly string[] = ["plaque", "frigo", "blinis", "volaille", "saumon"];
+const STAGED: readonly string[] = ["plaque", "frigo", "blinis", "volaille", "saumon", "croque", "bocal"];
 export const isStaged = (s: SceneScript): s is StagedScene => STAGED.includes(s.set);
 export const actOf = (c: Chapter): string => ("act" in c ? String(c.act) : "frigo");
 
