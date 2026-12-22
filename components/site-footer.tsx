@@ -103,6 +103,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/mon-carnet" className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
+                  Mon carnet
+                </Link>
+              </li>
+              <li>
                 <a href="/feed.xml" className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
                   Flux RSS
                 </a>

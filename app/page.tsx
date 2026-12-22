@@ -9,6 +9,7 @@ import { PageTransition } from "@/components/page-transition";
 import { Hero } from "@/components/home/hero";
 import { Carnet } from "@/components/home/carnet";
 import { RecipeIndex } from "@/components/home/recipe-index";
+import { RecentRecipes } from "@/components/notebook/shelf";
 import { RecipeCard } from "@/components/recipe-card";
 import { InSeason } from "@/components/in-season";
 import { ToolsBand } from "@/components/tools/tools-band";
@@ -48,6 +49,8 @@ export default function HomePage() {
       />
 
       <InSeason />
+
+      <RecentRecipes className="container-page pb-[clamp(3rem,8vh,5rem)]" />
 
       <section id="recettes" className="container-page pb-[clamp(4rem,10vh,7rem)]" aria-labelledby="index-title">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">

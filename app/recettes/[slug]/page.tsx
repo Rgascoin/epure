@@ -4,13 +4,15 @@ import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { categoryOf, categoryPath, getNeighbours, getRecipe, recipes, relatedRecipes } from "@/lib/recipes";
 import { collectionPath, collectionsOf } from "@/lib/collections";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, PRODUCTION_URL } from "@/lib/site";
 import { formatDuration, plural } from "@/lib/format";
 import { breadcrumb, faqSchema, graph, organization, recipeSchema, videoSchema, webPage, website } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { Polaroid, RecipeHeroArch } from "@/components/recipe/recipe-hero";
 import { EasyVersionLink, RecipeInteractive } from "@/components/recipe/recipe-interactive";
+import { BookmarkButton } from "@/components/notebook/bookmark";
+import { RememberVisit } from "@/components/notebook/shelf";
 import { ShareActions } from "@/components/recipe/share-actions";
 import {
   Byline,
@@ -121,13 +123,14 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
   return (
     <PageTransition>
       <JsonLd data={data} />
+      <RememberVisit slug={recipe.slug} />
 
       {/*
         Dish colours are scoped to the page (not :root): Next.js keeps recently
         visited pages mounted in the background, so global styles would leak.
       */}
       <article
-        className="recipe-theme pb-28 lg:pb-0"
+        className="recipe-theme pb-28 lg:pb-0 print:pb-0"
         style={
           {
             "--accent": t.accent,
@@ -141,9 +144,14 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
         {/* ---------------------------------------------------------------- */}
         {/* Header: text on the left, arched photo on the right              */}
         {/* ---------------------------------------------------------------- */}
-        <header className="container-page grid gap-12 pt-[calc(var(--header-h)+clamp(1.5rem,5vh,3.5rem))] lg:grid-cols-12 lg:gap-x-16 lg:gap-y-12">
+        <header className="container-page grid gap-12 pt-[calc(var(--header-h)+clamp(1.5rem,5vh,3.5rem))] lg:grid-cols-12 lg:gap-x-16 lg:gap-y-12 print:pt-0!">
           <div className="flex flex-col lg:col-span-6 lg:row-start-1 lg:pt-6">
-            <nav aria-label="Fil d’Ariane" className="intro-fade" style={{ "--d": "0ms" } as CSSProperties}>
+            <nav
+              aria-label="Fil d’Ariane"
+              data-print="hide"
+              className="intro-fade"
+              style={{ "--d": "0ms" } as CSSProperties}
+            >
               <ol className="flex flex-wrap items-center gap-2 font-mono text-[0.8125rem] text-fg-3">
                 {crumbs.map((c, i) => (
                   <li key={c.path} className="inline-flex items-center gap-2">
@@ -166,7 +174,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
               </ol>
             </nav>
 
-            <p className="intro-fade mt-10 text-eyebrow text-ink" style={{ "--d": "60ms" } as CSSProperties}>
+            <p className="intro-fade mt-10 text-eyebrow text-ink print:mt-0" style={{ "--d": "60ms" } as CSSProperties}>
               {recipe.category} · cuisine {recipe.cuisine.toLowerCase()}
               {recipe.diet
                 ?.filter((d) => !(d === "vegetarian" && recipe.diet?.includes("vegan")))
@@ -192,7 +200,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
             </p>
 
             <dl
-              className="intro-fade mt-9 grid max-w-md grid-cols-3 border-y-2 border-dotted border-line-strong py-3"
+              className="intro-fade mt-9 grid max-w-md grid-cols-3 border-y-2 border-dotted border-line-strong py-3 print:mt-4"
               style={{ "--d": "480ms" } as CSSProperties}
             >
               {[
@@ -221,6 +229,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
                   minutes={recipe.easy.times.prep + recipe.easy.times.cook + (recipe.easy.times.rest ?? 0)}
                 />
               )}
+              <BookmarkButton slug={recipe.slug} title={recipe.title} />
               <ShareActions
                 title={recipe.seoTitle}
                 text={recipe.description}
@@ -236,6 +245,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           <div
             className="intro-fade relative lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1"
             style={{ "--d": "120ms" } as CSSProperties}
+            data-print="hide"
           >
             <RecipeHeroArch
               slug={recipe.slug}
@@ -262,6 +272,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           <div
             className="intro-fade mt-2 lg:col-span-6 lg:row-start-2 lg:self-end"
             style={{ "--d": "700ms" } as CSSProperties}
+            data-print="hide"
           >
             <Essentials recipe={recipe} />
           </div>
@@ -270,11 +281,12 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
         {/* ---------------------------------------------------------------- */}
         {/* Facts + intro                                                     */}
         {/* ---------------------------------------------------------------- */}
-        <div className="container-page mt-[clamp(4rem,10vh,7rem)]">
+        {/* On paper: the title, the ingredients, the steps, how to keep it. The rest stays on the screen. */}
+        <div className="container-page mt-[clamp(4rem,10vh,7rem)]" data-print="hide">
           <KeyFacts recipe={recipe} />
         </div>
 
-        <div className="mt-[clamp(4rem,10vh,7rem)]">
+        <div className="mt-[clamp(4rem,10vh,7rem)]" data-print="hide">
           <Intro recipe={recipe} />
         </div>
 
@@ -301,7 +313,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
         {/* ---------------------------------------------------------------- */}
         {/* The recipe                                                       */}
         {/* ---------------------------------------------------------------- */}
-        <div className="mt-[clamp(4rem,12vh,8rem)] scroll-mt-[calc(var(--header-h)+1rem)]">
+        <div className="mt-[clamp(4rem,12vh,8rem)] scroll-mt-[calc(var(--header-h)+1rem)] print:mt-6">
           <RecipeInteractive
             easy={recipe.easy}
             totalMinutes={recipe.totalMinutes}
@@ -338,11 +350,14 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           )
         )}
 
-        <div className="mt-[clamp(4rem,12vh,8rem)]">
+        <div className="mt-[clamp(4rem,12vh,8rem)]" data-print="hide">
           <Science recipe={recipe} />
         </div>
 
-        <div className="container-page mt-[clamp(4rem,12vh,8rem)] grid gap-16 md:grid-cols-12 md:items-start">
+        <div
+          className="container-page mt-[clamp(4rem,12vh,8rem)] grid gap-16 md:grid-cols-12 md:items-start"
+          data-print="hide"
+        >
           <div className="md:sticky md:top-[calc(var(--header-h)+3rem)] md:col-span-5" data-print="hide">
             <Polaroid image={recipe.detail} alt={recipe.images.detailAlt} caption={recipe.annotations.detail} />
           </div>
@@ -351,11 +366,17 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
           </div>
         </div>
 
-        <div className="mt-[clamp(4rem,12vh,8rem)] space-y-[clamp(4rem,12vh,8rem)]">
-          <Variations recipe={recipe} />
+        <div className="mt-[clamp(4rem,12vh,8rem)] space-y-[clamp(4rem,12vh,8rem)] print:mt-4 print:space-y-0">
+          <div data-print="hide">
+            <Variations recipe={recipe} />
+          </div>
           <Pantry recipe={recipe} />
-          <Faq recipe={recipe} />
-          <Byline recipe={recipe} />
+          <div data-print="hide">
+            <Faq recipe={recipe} />
+          </div>
+          <div data-print="hide">
+            <Byline recipe={recipe} />
+          </div>
           <NextRecipe next={next} />
           <RelatedRecipes
             recipes={related}
@@ -363,7 +384,11 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
             collections={collectionsOf(recipe).map((c) => ({ title: c.title, href: collectionPath(c) }))}
           />
         </div>
-        <div className="h-[clamp(4rem,12vh,8rem)]" />
+        <p className="container-page hidden text-[0.875rem] print:block">
+          {PRODUCTION_URL.replace("https://www.", "")}
+          {path}
+        </p>
+        <div className="h-[clamp(4rem,12vh,8rem)] print:hidden" />
       </article>
     </PageTransition>
   );

@@ -10,7 +10,7 @@ import clsx from "clsx";
 import { hub, inTools, tools } from "@/lib/tools";
 import { LogoMark, Wordmark } from "./logo";
 import { SEARCH_EVENT, SEARCH_PATH } from "@/lib/search-link";
-import { ArrowRight, ChevronDown, Search } from "./icons";
+import { ArrowRight, Bookmark, ChevronDown, Search } from "./icons";
 
 export interface NavCategory {
   label: string;
@@ -176,9 +176,20 @@ export function SiteHeader({ categories, total }: { categories: NavCategory[]; t
                   e.preventDefault();
                   window.dispatchEvent(new Event(SEARCH_EVENT));
                 }}
-                className="grid size-11 place-items-center rounded-full text-fg-2 transition-colors hover:bg-fill hover:text-fg"
+                className="grid size-11 place-items-center rounded-full text-fg-2 transition-colors hover:bg-fill hover:text-fg max-[359px]:w-10"
               >
                 <Search size={20} />
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/mon-carnet"
+                aria-label="Mon carnet"
+                title="Mon carnet"
+                aria-current={pathname === "/mon-carnet" ? "page" : undefined}
+                className="-mr-3 grid size-11 place-items-center rounded-full text-fg-2 transition-colors hover:bg-fill hover:text-fg aria-[current=page]:text-accent max-[359px]:w-10 sm:mr-0"
+              >
+                <Bookmark size={20} />
               </Link>
             </li>
           </ul>

@@ -2,6 +2,7 @@
 
 import { LazyMotion, MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
+import { Offline } from "./offline";
 import { TimerTray } from "./timers/timers";
 
 const loadFeatures = () => import("./motion-features").then((mod) => mod.default);
@@ -19,6 +20,7 @@ export function Providers({ children }: { children: ReactNode }) {
       <MotionConfig reducedMotion="user">
         {children}
         <TimerTray />
+        <Offline />
       </MotionConfig>
     </LazyMotion>
   );

@@ -717,7 +717,15 @@ details.faq summary {
 /*  Print — a clean, ink-friendly recipe card                                  */
 /* -------------------------------------------------------------------------- */
 
+@page {
+  margin: 13mm 14mm;
+}
+
 @media print {
+  /* A recipe holds on two sheets: everything is sized in rem, so it all shrinks together. */
+  html {
+    font-size: 12px;
+  }
   :root {
     --bg: #fff;
     --fg: #000;
@@ -727,7 +735,7 @@ details.faq summary {
   }
   body {
     background-image: none;
-    font-size: 11pt;
+    min-height: 0;
   }
   header[data-site-header],
   footer[data-site-footer],
@@ -750,8 +758,27 @@ details.faq summary {
     text-decoration: none;
     color: inherit;
   }
-  section,
+  /* Not whole sections: a method longer than a page would leave a blank one. */
   li {
     break-inside: avoid;
+  }
+  /* Printed while the page is still coming in: everything in place. */
+  .intro-fade,
+  .intro-word,
+  .reveal-on-scroll {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .text-headline {
+    font-size: 2rem;
+  }
+  .text-display {
+    font-size: 3rem;
   }
 }

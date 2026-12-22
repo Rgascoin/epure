@@ -6,6 +6,8 @@ const LINES: Array<[string, string]> = [
   ["Minuteurs dans les étapes", "oui"],
   ["Mode cuisine plein écran", "oui"],
   ["Écran qui reste allumé", "oui"],
+  ["Carnet de favoris, sans compte", "oui"],
+  ["Lisible sans réseau", "oui"],
   ["Version imprimable", "oui"],
 ];
 const NOPE: Array<[string, string]> = [

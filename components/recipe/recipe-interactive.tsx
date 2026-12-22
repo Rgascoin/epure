@@ -339,7 +339,7 @@ function RecipeInteractiveInner({
 
   return (
     <>
-      <div className="container-page grid gap-x-20 gap-y-16 lg:grid-cols-12">
+      <div className="container-page grid gap-x-20 gap-y-16 lg:grid-cols-12 print:block">
         {/* ---------------------------------------------------------------- */}
         {/* Ingredients, set like a bistro menu                              */}
         {/* ---------------------------------------------------------------- */}
@@ -401,7 +401,7 @@ function RecipeInteractiveInner({
               </p>
             )}
 
-            <div className="mt-8 space-y-8">
+            <div className="mt-8 space-y-8 print:mt-3 print:columns-2 print:gap-10 print:space-y-3">
               {ingredients.map((group, gi) => (
                 <div key={gi}>
                   {group.title && <h3 className="mb-1 text-eyebrow text-ink">{group.title}</h3>}
@@ -418,7 +418,7 @@ function RecipeInteractiveInner({
                             role="checkbox"
                             aria-checked={isChecked}
                             onClick={() => updateChecked((s) => (s.has(id) ? s.delete(id) : s.add(id)))}
-                            className="group block w-full py-2.5 text-left"
+                            className="group block w-full py-2.5 text-left print:py-[0.2rem]"
                           >
                             <span className="relative flex items-baseline">
                               <span
@@ -514,9 +514,11 @@ function RecipeInteractiveInner({
             </div>
 
             {equipment.length > 0 && (
-              <div className="mt-10">
+              <div className="mt-10 print:mt-3">
                 <h3 className="text-eyebrow text-fg-3">Ustensiles</h3>
-                <p className="mt-3 text-[1rem] leading-relaxed text-fg-2">{capitalize(equipment.join(", "))}.</p>
+                <p className="mt-3 text-[1rem] leading-relaxed text-fg-2 print:mt-1">
+                  {capitalize(equipment.join(", "))}.
+                </p>
               </div>
             )}
 
@@ -534,7 +536,7 @@ function RecipeInteractiveInner({
         {/* ---------------------------------------------------------------- */}
         {/* Method                                                           */}
         {/* ---------------------------------------------------------------- */}
-        <section className="lg:col-span-7 xl:col-span-8" aria-labelledby="method-title">
+        <section className="lg:col-span-7 xl:col-span-8 print:mt-5" aria-labelledby="method-title">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 id="method-title" className="text-headline">
               La recette
@@ -652,16 +654,16 @@ function MethodList({
   const offsets = method.map((_, i) => method.slice(0, i).reduce((sum, sec) => sum + sec.steps.length, 0));
 
   return (
-    <div className="mt-10">
+    <div className="mt-10 print:mt-2">
       {method.map((section, si) => (
         <div key={section.title}>
           {method.length > 1 && (
-            <h3 className="mb-2 flex items-center gap-4 pt-4">
+            <h3 className="mb-2 flex items-center gap-4 pt-4 print:mb-0 print:break-after-avoid print:pt-2">
               <span className="text-eyebrow text-ink">{section.title}</span>
               <span className="h-px flex-1 bg-line-strong" />
             </h3>
           )}
-          <ol className="pb-6">
+          <ol className="pb-6 print:pb-1">
             {section.steps.map((step, idx) => {
               const num = offsets[si] + idx + 1;
               const id = `step-${num}`;
@@ -672,7 +674,7 @@ function MethodList({
                 <li
                   key={id}
                   id={`etape-${num}`}
-                  className="group/step grid grid-cols-[3.25rem_1fr] gap-3 border-b border-line py-8 md:grid-cols-[5rem_1fr] md:gap-6"
+                  className="group/step grid grid-cols-[3.25rem_1fr] gap-3 border-b border-line py-8 md:grid-cols-[5rem_1fr] md:gap-6 print:grid-cols-[2.25rem_1fr] print:gap-2 print:py-2"
                 >
                   <button
                     type="button"
@@ -683,7 +685,7 @@ function MethodList({
                   >
                     <span
                       className={clsx(
-                        "block serif-accent text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[0.85] transition-colors duration-300",
+                        "block serif-accent text-[clamp(2.5rem,4.5vw,3.75rem)] leading-[0.85] transition-colors duration-300 print:text-[1.6rem]",
                         isDone ? "text-fg-3" : "text-ink",
                       )}
                     >
@@ -719,9 +721,11 @@ function MethodList({
                       <StepHeading className="text-[1.25rem] leading-tight font-semibold tracking-[-0.01em]">
                         {step.title}
                       </StepHeading>
-                      <p className="mt-2 text-body text-fg-2">{fr(scaleDoses(step.textDoses ?? step.text, factor))}</p>
+                      <p className="mt-2 text-body text-fg-2 print:mt-0.5 print:leading-[1.4]">
+                        {fr(scaleDoses(step.textDoses ?? step.text, factor))}
+                      </p>
                       {step.tip && (
-                        <p className="mt-4 border-l-2 border-accent pl-4 text-[1rem] leading-relaxed text-fg-2">
+                        <p className="mt-4 border-l-2 border-accent pl-4 text-[1rem] leading-relaxed text-fg-2 print:mt-1 print:pl-2 print:leading-[1.35]">
                           <span className="mr-1.5 hand text-[1.35rem] text-ink">psst.</span>
                           {fr(scaleDoses(step.tipDoses ?? step.tip, factor))}
                         </p>
