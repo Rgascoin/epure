@@ -220,7 +220,7 @@ export default defineRecipe({
       detail: { photographer: "Ali Dashti", url: "https://www.pexels.com/photo/20586637/" },
     },
   },
-  datePublished: "2026-11-08",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

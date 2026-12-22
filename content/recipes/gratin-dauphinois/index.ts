@@ -196,7 +196,7 @@ export default defineRecipe({
       detail: { photographer: "Golboo Maghooli", url: "https://www.pexels.com/photo/34985385/", source: "Pexels" },
     },
   },
-  datePublished: "2026-11-03",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

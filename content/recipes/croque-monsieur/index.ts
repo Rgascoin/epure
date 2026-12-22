@@ -266,7 +266,7 @@ export default defineRecipe({
       detail: { photographer: "Mel Audelo", url: "https://www.pexels.com/photo/26936288/" },
     },
   },
-  datePublished: "2026-11-06",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

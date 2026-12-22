@@ -234,7 +234,7 @@ export default defineRecipe({
       detail: { photographer: "G N", url: "https://www.pexels.com/photo/13897888/", source: "Pexels" },
     },
   },
-  datePublished: "2026-11-02",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,
