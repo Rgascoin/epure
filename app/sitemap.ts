@@ -61,7 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         videos: [
           {
             title: `${r.title} : la recette en film`,
-            thumbnail_loc: absoluteUrl(filmFile(r.slug, filmRecords[r.slug].version, "video.jpg")),
+            thumbnail_loc: absoluteUrl(filmFile(r.slug, filmRecords[r.slug], "video.jpg")),
             description: r.description,
             content_loc: absoluteUrl(videoFile(r.slug, filmRecords[r.slug], "wide")),
             duration: Math.round(filmRecords[r.slug].duration),

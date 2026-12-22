@@ -25,7 +25,8 @@
     "film:new": "node scripts/film-new.mjs",
     "film:check": "pnpm recipes:index && vitest run tests/film.test.ts -t",
     "film:sheet": "node scripts/film-sheet.mjs",
-    "film:export": "node scripts/film-export.mjs"
+    "film:export": "node scripts/film-export.mjs",
+    "film:publish": "node scripts/film-publish.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

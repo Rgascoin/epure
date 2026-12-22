@@ -118,7 +118,7 @@ export function videoSchema(r: Recipe, film: FilmRecord): VideoObject {
     "@id": `${url}#video`,
     name: `${r.title} : la recette en film`,
     description: `${r.title}, étape par étape, en images 3D et sans son. ${r.description}`,
-    thumbnailUrl: [absoluteUrl(filmFile(r.slug, film.version, "video.jpg"))],
+    thumbnailUrl: [absoluteUrl(filmFile(r.slug, film, "video.jpg"))],
     uploadDate: `${film.exported}T08:00:00+01:00`,
     duration: `PT${Math.floor(film.duration / 60)}M${Math.round(film.duration % 60)}S`,
     contentUrl: absoluteUrl(videoFile(r.slug, film, "wide")),

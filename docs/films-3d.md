@@ -13,6 +13,7 @@ pnpm film:check gratin-dauphinois    # dit exactement quoi corriger
 pnpm dev                             # dans un autre terminal
 pnpm film:sheet gratin-dauphinois    # UNE image à regarder : .cache/films/<slug>.jpg (15 secondes)
 pnpm film:export gratin-dauphinois   # vidéos, vignettes et film.json (≈ 25 min de calcul, aucune intervention)
+pnpm film:publish gratin-dauphinois  # envoi des fichiers à Cloudflare R2, vérification, puis bascule du site
 ```
 
 Retirer `draft: true` avant l’export définitif : c’est ce qui met le film sur le site. Changer `film.ts` ensuite demande un nouvel export.
@@ -63,4 +64,6 @@ Un film est une fonction du temps : `FilmStage.draw(t)` peint l’instant `t`, s
 
 Chaque vidéo existe en deux fichiers : AV1 (`wide.av1.mp4`), environ un tiers plus léger, que le navigateur prend s’il sait le lire, et H.264 (`wide.mp4`), en secours pour tous les autres et pour les moteurs de recherche. L’export fait les deux ; son `ffmpeg` doit avoir `libx264` et `libsvtav1`.
 
-Les vidéos pèsent quelques mégaoctets par recette. Quand le dépôt deviendra trop lourd, les héberger ailleurs et donner l’adresse dans `NEXT_PUBLIC_FILMS_URL` : rien d’autre à changer.
+Un film pèse environ 23 Mo : ses fichiers vont dans Cloudflare R2 (espace `epure-films`), **jamais dans le dépôt**. `film:export` les écrit dans `public/films/<slug>/`, pour les regarder sur sa machine ; `film:publish` les envoie dans `<slug>/<version>/`, relit chacun à l’adresse publique, puis écrit `hosted: true` dans `film.json` et efface la copie locale. Seul `film.json` se committe. Un nouvel export a une nouvelle version, donc un nouveau dossier : le site en ligne garde l’ancien jusqu’à la fusion. L’adresse publique est `FILMS_URL`, dans `lib/film/record.ts`.
+
+La clé Cloudflare n’est ni dans le dépôt ni dans une variable : l’environnement Claude « epure » l’ajoute aux requêtes. Ailleurs, la donner dans `CLOUDFLARE_API_TOKEN`. `--upload-only` envoie les fichiers sans rien changer au site.
