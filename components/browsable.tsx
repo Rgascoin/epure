@@ -1,5 +1,5 @@
 import { categoryOf } from "@/lib/recipes";
-import { recipeHaystack } from "@/lib/search";
+import { dietsOf, recipeIndex } from "@/lib/search";
 import type { Recipe } from "@/lib/types";
 import type { BrowsableRecipe } from "./recipe-browser";
 import { RecipeCard } from "./recipe-card";
@@ -10,9 +10,9 @@ export function browsable(r: Recipe, group = categoryOf(r).slug): BrowsableRecip
     slug: r.slug,
     title: r.title,
     category: group,
-    haystack: recipeHaystack(r, categoryOf(r).label),
-    vegetarian: Boolean(r.diet?.includes("vegetarian") || r.diet?.includes("vegan")),
-    quick: r.totalMinutes < 60,
+    index: recipeIndex(r, categoryOf(r).label),
+    minutes: r.totalMinutes,
+    diets: dietsOf(r),
     easy: r.difficulty === "Facile",
     shortcut: Boolean(r.easy),
     node: <RecipeCard recipe={r} />,

@@ -54,7 +54,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Outils" className="lg:col-span-2">
+          <nav aria-label="Outils" className="lg:col-span-3">
             <h2 className="text-eyebrow text-paper/60">Outils</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               {tools.map((t) => (
@@ -65,10 +65,7 @@ export function SiteFooter() {
                 </li>
               ))}
               {cutSections
-                .flatMap(({ category, gestures }) => [
-                  { key: category.slug, label: category.title, path: category.path as string },
-                  ...gestures.map((g) => ({ key: g.slug, label: g.title, path: g.path })),
-                ])
+                .map(({ category }) => ({ key: category.slug, label: category.title, path: category.path as string }))
                 .map((item) => (
                   <li key={item.key}>
                     <Link
@@ -87,7 +84,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Le site" className="lg:col-span-2">
+          <nav aria-label="Le site" className="lg:col-span-3">
             <h2 className="text-eyebrow text-paper/60">Le site</h2>
             <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
               <li>
@@ -108,22 +105,6 @@ export function SiteFooter() {
               <li>
                 <a href="/feed.xml" className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
                   Flux RSS
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Pour les robots" className="lg:col-span-2">
-            <h2 className="text-eyebrow text-paper/60">Pour les robots</h2>
-            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
-              <li>
-                <a href="/llms.txt" className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
-                  llms.txt
-                </a>
-              </li>
-              <li>
-                <a href="/sitemap.xml" className="text-paper/80 underline-offset-4 hover:text-paper hover:underline">
-                  Plan du site
                 </a>
               </li>
             </ul>

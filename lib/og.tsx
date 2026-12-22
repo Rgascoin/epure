@@ -1,5 +1,8 @@
+import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { ReactElement } from "react";
+import sharp from "sharp";
 
 import { recipes } from "./recipes";
 
@@ -42,6 +45,22 @@ export const ogPhotos = Object.fromEntries(
 ) as Record<string, { landscape: string; square: string }>;
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+/**
+ * A drawing saved as a JPEG, for the share images that carry photos: WhatsApp
+ * drops a preview over 600 KB, and ImageResponse only writes PNG. Call it from
+ * a function marked "use cache": the image is then made once, at build time.
+ */
+export async function drawJpeg(element: ReactElement) {
+  const png = await new ImageResponse(element, { ...OG_SIZE, fonts: ogFonts }).arrayBuffer();
+  return new Uint8Array(await sharp(Buffer.from(png)).jpeg({ quality: 82, mozjpeg: true }).toBuffer());
+}
+
+/** Every release draws the images again: no need to refresh them in between. */
+export const UNTIL_NEXT_BUILD = { revalidate: 31_536_000, expire: 63_072_000 };
+
+export const jpegResponse = (bytes: Uint8Array<ArrayBuffer>) =>
+  new Response(bytes, { headers: { "Content-Type": "image/jpeg" } });
 
 /** The Épure mark, drawn with plain divs (Satori-friendly). */
 export function OgMark({ size = 44, dark = false }: { size?: number; dark?: boolean }) {

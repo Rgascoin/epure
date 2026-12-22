@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { recipes } from "@/lib/recipes";
+import { featuredRecipes, recipes } from "@/lib/recipes";
 import { fr } from "@/lib/format";
 import { breadcrumb, graph, organization, webPage, website } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
+import { Manifesto } from "@/components/home/manifesto";
+import { Marquee } from "@/components/home/marquee";
+import { Ticket } from "@/components/home/ticket";
 import { JsonLd } from "@/components/json-ld";
 import { LicenceName } from "@/components/licence-name";
 import { PageTransition } from "@/components/page-transition";
@@ -113,6 +116,33 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Marquee
+        rows={[
+          [
+            "guanciale",
+            "pecorino romano",
+            "pinot noir",
+            "paleron",
+            "courgettes",
+            "thym frais",
+            "reinettes",
+            "chocolat noir",
+          ],
+          [
+            "poivre concassé",
+            "oignons grelots",
+            "huile d’olive",
+            "compote maison",
+            "blancs en neige",
+            "bouquet garni",
+            "beurre doux",
+          ],
+        ]}
+        thumbs={featuredRecipes.map((r) => ({ image: r.hero, focus: r.theme.focus }))}
+      />
+
+      <Manifesto />
+
       <section className="container-page pb-[clamp(4rem,12vh,8rem)]" aria-labelledby="method-title">
         <h2 id="method-title" className="text-headline">
           Comment on écrit une recette.
@@ -129,6 +159,8 @@ export default function AboutPage() {
           ))}
         </ol>
       </section>
+
+      <Ticket count={recipes.length} />
 
       <section className="grain bg-charcoal py-[clamp(5rem,14vh,9rem)] text-paper" aria-labelledby="machines-title">
         <div className="container-page grid gap-10 md:grid-cols-12">

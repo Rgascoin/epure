@@ -26,6 +26,7 @@ import {
   Variations,
 } from "@/components/recipe/sections";
 import { DishesForSauce, SaucesForDish } from "@/components/recipe/sauce-sections";
+import { LogoMark } from "@/components/logo";
 import { Stamp } from "@/components/stamp";
 import { GestureLinks } from "@/components/tools/gesture-links";
 import { gesturesForRecipe } from "@/lib/fish/guide";
@@ -81,7 +82,6 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
   const { next } = getNeighbours(recipe.slug);
   const related = relatedRecipes(recipe.slug, 3);
   const category = categoryOf(recipe);
-  const number = String(recipes.findIndex((r) => r.slug === recipe.slug) + 1).padStart(2, "0");
   const path = `/recettes/${recipe.slug}`;
   const t = recipe.theme;
 
@@ -245,10 +245,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
               focus={t.focus}
               stamp={
                 <Stamp text={`prêt en ${formatDuration(recipe.totalMinutes)} · ${recipe.difficulty} · `}>
-                  <span className="flex flex-col items-center leading-none">
-                    <span className="font-mono text-[0.625rem] tracking-widest">N°</span>
-                    <span className="serif-accent text-[2rem]">{number}</span>
-                  </span>
+                  <LogoMark className="size-11 text-on-accent [--bg:var(--accent)]" />
                 </Stamp>
               }
               note={

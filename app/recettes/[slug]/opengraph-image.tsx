@@ -1,23 +1,23 @@
-import { ImageResponse } from "next/og";
+import { cacheLife } from "next/cache";
 import { getRecipe, recipes } from "@/lib/recipes";
 import { formatDuration, plural } from "@/lib/format";
-import { OG_COLORS, OG_SIZE, OgMark, ogFonts, ogPhotos } from "@/lib/og";
+import { drawJpeg, jpegResponse, OG_COLORS, OG_SIZE, OgMark, ogPhotos, UNTIL_NEXT_BUILD } from "@/lib/og";
 
 export const size = OG_SIZE;
-export const contentType = "image/png";
+export const contentType = "image/jpeg";
 export const alt = "Recette Épure";
 
 export function generateStaticParams() {
   return recipes.map((r) => ({ slug: r.slug }));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+async function draw(slug: string) {
+  "use cache";
+  cacheLife(UNTIL_NEXT_BUILD);
   const r = getRecipe(slug);
-  if (!r) return new Response("Not found", { status: 404 });
-  const n = recipes.findIndex((x) => x.slug === r.slug) + 1;
+  if (!r) return null;
 
-  return new ImageResponse(
+  return drawJpeg(
     <div
       style={{
         width: "100%",
@@ -37,7 +37,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 18, letterSpacing: 2, color: r.theme.ink }}>
-            {`N° ${String(n).padStart(2, "0")} · ${r.category.toUpperCase()} · CUISINE ${r.cuisine.toUpperCase()}`}
+            {`${r.category.toUpperCase()} · CUISINE ${r.cuisine.toUpperCase()}`}
           </div>
           <div style={{ fontFamily: "Fraunces", fontSize: 76, lineHeight: 1, letterSpacing: -2.5, marginTop: 16 }}>
             {r.title}
@@ -70,6 +70,10 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         style={{ width: 420, height: 534, objectFit: "cover", borderRadius: "210px 210px 18px 18px" }}
       />
     </div>,
-    { ...size, fonts: ogFonts },
   );
+}
+
+export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+  const image = await draw((await params).slug);
+  return image ? jpegResponse(image) : new Response("Not found", { status: 404 });
 }

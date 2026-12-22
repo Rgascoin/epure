@@ -1,19 +1,15 @@
 import { ImageResponse } from "next/og";
 import type { ReactNode } from "react";
-import { OG_COLORS, OG_SIZE, OgMark, ogFonts } from "./og";
+import { drawJpeg, OG_COLORS, OG_SIZE, OgMark, ogFonts, ogPhotos } from "./og";
 
 /**
  * Open Graph image of a page of the « Outils » section: the title on the
  * left, a drawing on a plate on the right. Same paper, ink and type as the
  * recipe images.
  */
-export function toolOgImage({
-  eyebrow,
-  title,
-  accent,
-  facts,
-  art,
-}: {
+export const toolOgImage = (card: OgCard) => new ImageResponse(toolOgCard(card), { ...OG_SIZE, fonts: ogFonts });
+
+interface OgCard {
   eyebrow: string;
   /** The title, minus its last words… */
   title: string;
@@ -21,8 +17,10 @@ export function toolOgImage({
   accent: string;
   facts: string[];
   art: ReactNode;
-}) {
-  return new ImageResponse(
+}
+
+function toolOgCard({ eyebrow, title, accent, facts, art }: OgCard) {
+  return (
     <div
       style={{
         width: "100%",
@@ -85,9 +83,37 @@ export function toolOgImage({
       >
         {art}
       </div>
-    </div>,
-    { ...OG_SIZE, fonts: ogFonts },
+    </div>
   );
 }
 
 export const TOOL_OG_ART = { ink: OG_COLORS.ink, accent: OG_COLORS.tomato, paper: "#FFFDF8" };
+
+/** The same card for a page of the site itself: three dishes in place of the drawing. A JPEG, to cache. */
+export function pageOgImage({ photos, ...text }: Omit<OgCard, "art"> & { photos: [string, string, string] }) {
+  return drawJpeg(
+    toolOgCard({
+      ...text,
+      art: (
+        <div style={{ display: "flex", alignItems: "flex-end", gap: 14 }}>
+          {photos.map((slug, i) => (
+            // eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img>
+            <img
+              key={slug}
+              src={ogPhotos[slug].square}
+              alt=""
+              width={122}
+              height={i === 1 ? 250 : 200}
+              style={{
+                width: 122,
+                height: i === 1 ? 250 : 200,
+                objectFit: "cover",
+                borderRadius: "61px 61px 12px 12px",
+              }}
+            />
+          ))}
+        </div>
+      ),
+    }),
+  );
+}
