@@ -3,13 +3,25 @@
 import Image, { type StaticImageData } from "next/image";
 import { AnimatePresence, type PanInfo } from "motion/react";
 import * as m from "motion/react-m";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type MouseEvent,
+} from "react";
 import clsx from "clsx";
 import type { IngredientGroup, Step } from "@/lib/types";
 import { displayQty, fr, ingredientName, scaleQty } from "@/lib/format";
 import { scaleDoses } from "@/lib/doses";
-import { ArrowLeft, ArrowRight, Close, List } from "../icons";
-import { TimerButton, TimerTray } from "../timers/timers";
+import { stillFile } from "@/lib/film/record";
+import { spoken } from "@/lib/speech";
+import { dosesByStep } from "@/lib/step-doses";
+import { ArrowLeft, ArrowRight, Close, List, Play, Speaker } from "../icons";
+import { TimerButton, TimerSaid, TimerSlots } from "../timers/timers";
 import { GestureChip, type StepGesture } from "../tools/gesture-chip";
 import { StepClip, partOf, type RecipeFilmData } from "../film/step-clip";
 
@@ -20,11 +32,26 @@ export interface FlatStep extends Step {
   gesture?: StepGesture;
 }
 
+const never = () => () => {};
+const canSpeak = () => "speechSynthesis" in window;
+const WIDE = "(min-width: 64rem)";
+const onWide = (listener: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
+};
+
+/** Sizes of the step, in rem: the largest one that needs no scrolling is used. */
+const SIZES = [3.4, 3, 2.6, 2.25, 2, 1.75, 1.55, 1.4, 1.25, 1.125];
+
 /**
  * Full-screen, one-step-at-a-time cooking mode.
  * - Native <dialog>: focus trap, Esc to close, background made inert.
  * - Screen Wake Lock keeps the display on while you cook.
- * - Swipe, arrow keys or buttons to move between steps.
+ * - Swipe, arrow keys, buttons or a touch on the right half of the screen
+ *   (an elbow will do) to move between steps.
+ * - The text takes the largest size that fits: nothing to scroll with greasy
+ *   fingers, and the timer sits in the bar at the bottom.
  */
 export function CookingMode({
   open,
@@ -39,6 +66,8 @@ export function CookingMode({
   slug,
   film,
   startAt = 0,
+  onStep,
+  onPass,
 }: {
   open: boolean;
   onClose: () => void;
@@ -52,11 +81,26 @@ export function CookingMode({
   slug: string;
   film?: RecipeFilmData;
   startAt?: number;
+  /** The step on screen, to come back to it later. `null` once the recipe is finished. */
+  onStep: (index: number | null) => void;
+  /** The cook leaves this step for the next one: it is done. */
+  onPass: (index: number) => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(startAt);
   const [direction, setDirection] = useState(1);
   const [showIngredients, setShowIngredients] = useState(false);
+  const [clipOpen, setClipOpen] = useState(false);
+  const [aloud, setAloud] = useState(false);
+  const speaks = useSyncExternalStore(never, canSpeak, () => false);
+  const wide = useSyncExternalStore(
+    onWide,
+    () => window.matchMedia(WIDE).matches,
+    () => false,
+  );
+  const doses = useMemo(() => dosesByStep(steps, ingredients), [steps, ingredients]);
+  const stage = useRef<HTMLElement>(null);
+  const dragged = useRef(false);
   const total = steps.length;
   const finished = index >= total;
 
@@ -93,12 +137,22 @@ export function CookingMode({
     };
   }, [open]);
 
+  const show = useCallback(
+    (to: number) => {
+      const next = Math.min(total, Math.max(0, to));
+      setDirection(next >= index ? 1 : -1);
+      setIndex(next);
+      setClipOpen(false);
+      onStep(next < total ? next : null);
+    },
+    [index, total, onStep],
+  );
   const go = useCallback(
     (delta: number) => {
-      setDirection(delta);
-      setIndex((i) => Math.min(total, Math.max(0, i + delta)));
+      if (delta > 0 && index < total) onPass(index);
+      show(index + delta);
     },
-    [total],
+    [index, total, onPass, show],
   );
 
   useEffect(() => {
@@ -111,13 +165,56 @@ export function CookingMode({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, go]);
 
+  // The text of the step, as large as the screen allows.
+  useLayoutEffect(() => {
+    const el = stage.current;
+    if (!open || finished || !el) return;
+    const fit = () => {
+      for (const size of SIZES) {
+        // Phones start lower: a sentence there is a dozen lines at most.
+        if (size > (el.clientWidth < 640 ? 1.75 : 3.4)) continue;
+        el.style.setProperty("--step", `${size}rem`);
+        if (el.scrollHeight <= el.clientHeight + 1) break;
+      }
+    };
+    fit();
+    const watch = new ResizeObserver(fit);
+    watch.observe(el);
+    return () => watch.disconnect();
+  }, [open, index, finished, clipOpen, factor]);
+
+  // Read aloud, on demand: hands in the dough, eyes on the pan.
+  const said = finished
+    ? "C’est fini. Bon appétit."
+    : `Étape ${steps[index].n}. ${steps[index].title}. ${scaleDoses(steps[index].textDoses ?? steps[index].text, factor)}`;
+  useEffect(() => {
+    if (!open || !aloud) return;
+    const voice = new SpeechSynthesisUtterance(spoken(said));
+    voice.lang = "fr-FR";
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(voice);
+    return () => window.speechSynthesis.cancel();
+  }, [open, aloud, said]);
+
+  // A touch on the right moves on, on the left goes back. Not on a control, not after a swipe or a selection.
+  const onTouch = (e: MouseEvent<HTMLElement>) => {
+    if (dragged.current || (e.target as HTMLElement).closest("button, a, video")) return;
+    if (window.getSelection()?.toString()) return;
+    const { left, width } = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - left) / width;
+    if (x > 0.6) go(1);
+    else if (x < 0.2 && index > 0) go(-1);
+  };
+
   const onDragEnd = (_: unknown, info: PanInfo) => {
+    window.setTimeout(() => (dragged.current = false), 50);
     if (info.offset.x < -70 || info.velocity.x < -400) go(1);
     else if (info.offset.x > 70 || info.velocity.x > 400) go(-1);
   };
 
   const step = steps[Math.min(index, total - 1)];
-  const clip = partOf(film, step.title) !== undefined;
+  const part = partOf(film, step.title);
+  const timerId = `${slug}-step-${step.n}`;
 
   return (
     <dialog
@@ -132,36 +229,26 @@ export function CookingMode({
       {open && (
         <div className="grain relative flex h-full flex-col">
           {/* Top bar */}
-          <div className="relative flex items-start justify-between gap-4 px-5 pt-[max(1rem,env(safe-area-inset-top))] md:px-10 md:pt-8">
+          <div className="relative flex items-center justify-between gap-4 px-5 pt-[max(0.75rem,env(safe-area-inset-top))] md:px-10 md:pt-8">
             <div className="min-w-0">
               <p className="truncate font-mono text-[0.75rem] tracking-wider text-[#f2ede4]/65 uppercase">{title}</p>
-              <ol className="mt-3 flex flex-wrap gap-1.5" aria-label="Étapes">
-                {steps.map((s, i) => (
-                  <li key={s.n}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setDirection(i > index ? 1 : -1);
-                        setIndex(i);
-                      }}
-                      aria-label={`Aller à l’étape ${s.n}`}
-                      aria-current={i === index ? "step" : undefined}
-                      className={clsx(
-                        "grid size-9 place-items-center rounded-full font-mono text-[0.8125rem] transition-colors duration-300",
-                        i === index && !finished
-                          ? "bg-accent text-on-accent"
-                          : i < index || finished
-                            ? "bg-[#f2ede4]/15 text-[#f2ede4]/70 line-through"
-                            : "border border-[#f2ede4]/25 text-[#f2ede4]/70",
-                      )}
-                    >
-                      {s.n}
-                    </button>
-                  </li>
-                ))}
-              </ol>
+              <p className="mt-0.5 text-[0.9375rem] font-semibold tabular" aria-live="polite">
+                {finished ? "Terminé" : `Étape ${step.n} sur ${total}`}
+              </p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
+              {speaks && (
+                <button
+                  type="button"
+                  onClick={() => setAloud((v) => !v)}
+                  aria-pressed={aloud}
+                  aria-label="Lire les étapes à voix haute"
+                  title="Lire à voix haute"
+                  className="grid size-11 place-items-center rounded-[12px] border-[1.5px] border-[#f2ede4]/30 transition-colors hover:border-[#f2ede4] aria-pressed:border-[#f2ede4] aria-pressed:bg-[#f2ede4] aria-pressed:text-[#15120f]"
+                >
+                  <Speaker size={19} />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setShowIngredients((v) => !v)}
@@ -187,6 +274,28 @@ export function CookingMode({
               </button>
             </div>
           </div>
+
+          {/* Progress: a line in as many parts as there are steps, each one a way to jump. */}
+          <ol className="relative flex px-[1.125rem] md:px-[2.375rem]" aria-label="Étapes">
+            {steps.map((s, i) => (
+              <li key={s.n} className="min-w-0 flex-1">
+                <button
+                  type="button"
+                  onClick={() => show(i)}
+                  aria-label={`Aller à l’étape ${s.n} : ${s.title}`}
+                  aria-current={i === index ? "step" : undefined}
+                  className="group/seg grid h-7 w-full items-center px-0.5"
+                >
+                  <span
+                    className={clsx(
+                      "h-1 rounded-full transition-colors duration-300 group-hover/seg:bg-[#f2ede4]",
+                      i === index ? "bg-accent-bright" : i < index ? "bg-[#f2ede4]/70" : "bg-[#f2ede4]/20",
+                    )}
+                  />
+                </button>
+              </li>
+            ))}
+          </ol>
 
           {/* Step stage */}
           <div className="relative flex min-h-0 flex-1 overflow-hidden">
@@ -214,6 +323,7 @@ export function CookingMode({
                 </m.div>
               ) : (
                 <m.article
+                  ref={stage}
                   key={`${slug}-${index}`}
                   custom={direction}
                   variants={{
@@ -228,67 +338,100 @@ export function CookingMode({
                   drag="x"
                   dragConstraints={{ left: 0, right: 0 }}
                   dragElastic={0.18}
+                  onDragStart={() => (dragged.current = true)}
+                  onClick={onTouch}
                   onDragEnd={onDragEnd}
-                  className="no-scrollbar flex w-full cursor-grab touch-pan-y flex-col overflow-y-auto px-6 py-6 active:cursor-grabbing md:px-[8vw]"
-                  aria-live="polite"
+                  className="no-scrollbar flex w-full cursor-grab touch-pan-y flex-col overflow-y-auto px-5 py-3 active:cursor-grabbing md:px-[8vw] md:py-6"
                 >
                   <div
                     className={clsx(
                       "my-auto",
-                      clip &&
-                        "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,min(30vw,54vh))] lg:items-center lg:gap-x-[5vw]",
+                      part &&
+                        wide &&
+                        "grid grid-cols-[minmax(0,1fr)_minmax(0,min(30vw,54vh))] items-center gap-x-[5vw]",
                     )}
                   >
-                    {/* The gesture plays by itself: in cooking mode, hands are busy. */}
-                    {clip && film && (
-                      <StepClip
-                        film={film}
-                        step={step.title}
-                        auto
-                        className="mb-6 w-[min(62vw,31vh)] ring-0 lg:order-last lg:mb-0 lg:w-full"
-                      />
-                    )}
                     <div className="min-w-0">
-                      <p className="text-eyebrow text-[#f2ede4]/65">
-                        Étape {step.n} sur {total} · {step.section}
-                      </p>
-                      <div className="mt-4 flex items-baseline gap-4">
-                        <span className="serif-accent text-[clamp(3.5rem,9vw,7rem)] leading-[0.8] text-accent-bright">
-                          {step.n}.
-                        </span>
-                        <h2 className="text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold">{step.title}</h2>
-                      </div>
-                      <p
-                        className={clsx(
-                          "mt-6 max-w-[38ch] font-display leading-[1.18] [font-weight:calc(380+var(--dw))] text-balance [font-variation-settings:'SOFT'_80]",
-                          step.text.length > 240
-                            ? "text-[clamp(1.5rem,3.4vw,2.75rem)]"
-                            : "text-[clamp(1.75rem,4.2vw,3.4rem)]",
-                        )}
-                      >
-                        {fr(scaleDoses(step.textDoses ?? step.text, factor))}
-                      </p>
-                      {step.tip && (
-                        <p className="mt-7 max-w-[56ch] border-l-2 border-accent pl-4 text-[clamp(1rem,1.5vw,1.1875rem)] leading-relaxed text-[#f2ede4]/70">
-                          <span className="mr-2 hand text-[1.5rem] text-accent-bright">psst.</span>
-                          {fr(scaleDoses(step.tipDoses ?? step.tip, factor))}
-                        </p>
-                      )}
-                      {(step.timer || step.gesture) && (
-                        <div className="mt-9 flex flex-wrap items-center gap-3">
-                          {step.timer && (
-                            <TimerButton
-                              id={`${slug}-step-${step.n}`}
-                              label={step.timer.label}
-                              minutes={step.timer.minutes}
-                              tone="dark"
-                              size="lg"
-                            />
+                      <div className="flex items-start gap-4">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-eyebrow text-[#f2ede4]/65">{step.section}</p>
+                          <h2 className="mt-1.5 text-[clamp(1.25rem,2.4vw,1.75rem)] leading-tight font-semibold text-accent-bright">
+                            {step.title}
+                          </h2>
+                          {doses[index].length > 0 && (
+                            <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Doses de l’étape">
+                              {doses[index].map((ing) => {
+                                const q = scaleQty(ing, factor)!;
+                                const { num, unit } = displayQty(ing, q);
+                                return (
+                                  <li
+                                    key={ing.name}
+                                    className="rounded-[8px] bg-white/10 px-2 py-1 text-[0.875rem] leading-tight md:text-[1rem]"
+                                  >
+                                    <span className="font-semibold tabular">
+                                      {num}
+                                      {unit && ` ${unit}`}
+                                    </span>{" "}
+                                    {ingredientName(ing, q)}
+                                  </li>
+                                );
+                              })}
+                            </ul>
                           )}
-                          {step.gesture && <GestureChip gesture={step.gesture} tone="dark" />}
                         </div>
+                        {/* On a phone, the gesture is a thumbnail: the text comes first. */}
+                        {part && film && !wide && !clipOpen && (
+                          <button
+                            type="button"
+                            onClick={() => setClipOpen(true)}
+                            aria-label={`Voir le geste : ${step.title}`}
+                            className="relative size-20 shrink-0 overflow-hidden rounded-[14px] sm:size-28"
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element -- already sized, and served as is */}
+                            <img
+                              src={stillFile(film.slug, film.record, part.still)}
+                              alt=""
+                              className="absolute inset-0 size-full object-cover"
+                            />
+                            <span className="absolute right-1.5 bottom-1.5 grid size-7 place-items-center rounded-full bg-charcoal/90 text-paper">
+                              <Play size={12} />
+                            </span>
+                          </button>
+                        )}
+                      </div>
+                      {part && film && !wide && clipOpen ? (
+                        <div className="relative mx-auto mt-4 w-[min(100%,46vh)]">
+                          <StepClip film={film} step={step.title} auto className="ring-0" />
+                          <button
+                            type="button"
+                            onClick={() => setClipOpen(false)}
+                            aria-label="Réduire le geste et revenir au texte"
+                            className="absolute top-2 right-2 grid size-11 place-items-center rounded-full bg-charcoal/90 text-paper"
+                          >
+                            <Close size={18} />
+                          </button>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="mt-4 max-w-[38ch] font-display text-[length:var(--step,1.5rem)] leading-[1.2] [font-weight:calc(380+var(--dw))] text-pretty [font-variation-settings:'SOFT'_80] md:mt-6">
+                            {fr(scaleDoses(step.textDoses ?? step.text, factor))}
+                          </p>
+                          {step.tip && (
+                            <p className="mt-4 max-w-[56ch] border-l-2 border-accent pl-3 text-[clamp(0.9375rem,1.5vw,1.1875rem)] leading-snug text-[#f2ede4]/75 md:mt-7 md:pl-4">
+                              <span className="mr-2 hand text-[1.3em] text-accent-bright">psst.</span>
+                              {fr(scaleDoses(step.tipDoses ?? step.tip, factor))}
+                            </p>
+                          )}
+                          {step.gesture && (
+                            <div className="mt-4 md:mt-7">
+                              <GestureChip gesture={step.gesture} tone="dark" />
+                            </div>
+                          )}
+                        </>
                       )}
                     </div>
+                    {/* With room to spare, the gesture plays by itself beside the text. */}
+                    {part && film && wide && <StepClip film={film} step={step.title} auto className="w-full ring-0" />}
                   </div>
                 </m.article>
               )}
@@ -342,33 +485,50 @@ export function CookingMode({
             </AnimatePresence>
           </div>
 
-          {/* Running timers stay visible here: the dialog sits above the page's own tray. */}
-          <div className="relative px-5 md:px-10">
-            <div className="mx-auto max-w-md">
-              <TimerTray variant="inline" />
-            </div>
-          </div>
+          {/* Timers of the other steps: the one of this step is in the bar. */}
+          <TimerSaid />
+          <TimerSlots except={finished ? undefined : timerId} className="relative shrink-0 px-5 pt-2 md:px-10" />
 
           {/* Bottom controls */}
-          <div className="relative flex items-center justify-between gap-3 px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:px-10 md:pb-8">
+          <div className="relative flex items-center justify-between gap-2 px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:gap-3 md:px-10 md:pb-8">
             <button
               type="button"
               onClick={() => go(-1)}
               disabled={index === 0}
-              className="inline-flex h-14 items-center gap-2 rounded-[14px] border-[1.5px] border-[#f2ede4]/30 px-5 text-[1rem] font-medium transition-[border-color,opacity] hover:border-[#f2ede4] disabled:opacity-30"
+              className="inline-flex h-14 shrink-0 items-center gap-2 rounded-[14px] border-[1.5px] border-[#f2ede4]/30 px-5 text-[1rem] font-medium transition-[border-color,opacity] hover:border-[#f2ede4] disabled:opacity-30"
             >
-              <ArrowLeft size={20} /> <span className="sr-only sm:not-sr-only">Étape précédente</span>
+              <ArrowLeft size={20} /> <span className="sr-only lg:not-sr-only">Étape précédente</span>
             </button>
-            <p className="hidden font-mono text-[0.75rem] text-[#f2ede4]/65 md:block">
-              flèches ← → pour tourner les pages · Échap pour sortir
-            </p>
+            {!finished && step.timer ? (
+              <TimerButton
+                key={timerId}
+                id={timerId}
+                label={step.timer.label}
+                minutes={step.timer.minutes}
+                tone="dark"
+                size="lg"
+                className="min-w-0 flex-1 justify-center rounded-[14px] px-2 whitespace-nowrap sm:max-w-sm"
+              />
+            ) : (
+              <p className="hidden font-mono text-[0.75rem] text-[#f2ede4]/65 lg:block">
+                flèches ← → pour tourner les pages · Échap pour sortir
+              </p>
+            )}
             {!finished && (
               <button
                 type="button"
                 onClick={() => go(1)}
-                className="inline-flex h-14 items-center gap-2 rounded-[14px] bg-[#f2ede4] px-6 text-[1rem] font-semibold text-[#15120f] shadow-[3px_3px_0_var(--accent)] transition-transform active:translate-x-[2px] active:translate-y-[2px]"
+                className="inline-flex h-14 shrink-0 items-center gap-2 rounded-[14px] bg-[#f2ede4] px-4 text-[1rem] font-semibold text-[#15120f] shadow-[3px_3px_0_var(--accent)] transition-transform active:translate-x-[2px] active:translate-y-[2px] sm:px-6"
               >
-                {index === total - 1 ? "J’ai fini" : "Étape suivante"} <ArrowRight size={20} />
+                {index === total - 1 ? (
+                  "J’ai fini"
+                ) : (
+                  <span>
+                    <span className={clsx(step.timer && "max-sm:sr-only")}>Étape </span>
+                    <span className={clsx(step.timer && "max-sm:capitalize")}>suivante</span>
+                  </span>
+                )}{" "}
+                <ArrowRight size={20} />
               </button>
             )}
           </div>

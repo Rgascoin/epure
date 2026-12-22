@@ -31,12 +31,14 @@ export function TimerButton({
   minutes,
   tone = "light",
   size = "md",
+  className,
 }: {
   id: string;
   label: string;
   minutes: number;
   tone?: "light" | "dark";
   size?: "md" | "lg";
+  className?: string;
 }) {
   const { get, start, toggle, remaining } = useTimers();
   const pathname = usePathname();
@@ -58,6 +60,7 @@ export function TimerButton({
           : t?.done
             ? "border-accent bg-accent text-on-accent"
             : clsx("bg-tint text-ink", t ? "border-ink/50" : "border-dashed border-ink/40 hover:border-solid"),
+        className,
       )}
     >
       {t && !t.done && (
@@ -90,25 +93,91 @@ export function TimerButton({
 /* -------------------------------------------------------------------------- */
 
 /**
- * "floating": fixed at the bottom of every page (mounted once, in the root
- * layout), so a timer follows you around the site. Hidden on the timer tool,
- * which shows the same timers in full.
- * "inline": rendered inside the cooking-mode dialog (the top layer would
- * otherwise hide the floating tray).
+ * Timers lodged in a bar at the bottom of a phone (recipe page, cooking mode):
+ * one slim line each, so that they never hide the text above. `except`: the
+ * timer that already has its own button in the bar.
  */
-export function TimerTray({ variant }: { variant: "floating" | "inline" }) {
-  const { timers, remaining, toggle, remove, muted, said, sound } = useTimers();
+export function TimerSlots({ except, className }: { except?: string; className?: string }) {
+  const { timers, remaining, toggle, remove, muted, sound } = useTimers();
+  const list = timers.filter((t) => t.id !== except);
+  if (!list.length && !muted) return null;
+  return (
+    <div className={clsx("no-scrollbar flex snap-x gap-2 overflow-x-auto", className)}>
+      {muted && (
+        <button
+          type="button"
+          onClick={sound}
+          className="h-11 shrink-0 snap-start rounded-[11px] border-[1.5px] border-accent px-3 text-[0.875rem] font-semibold"
+        >
+          Réactiver la sonnerie
+        </button>
+      )}
+      {list.map((t) => (
+        <div
+          key={t.id}
+          className={clsx(
+            "flex h-11 min-w-0 flex-1 snap-start items-center gap-1 rounded-[11px] pl-3",
+            t.done ? "bg-accent text-on-accent" : "bg-white/10 text-[#F2EDE4]",
+            list.length > 1 && "min-w-[13.5rem]",
+          )}
+        >
+          <p className="min-w-0 flex-1">
+            <span className="block text-[0.9375rem] leading-none font-semibold tabular">
+              {t.done ? "C’est prêt !" : formatClock(remaining(t))}
+            </span>
+            <span className="mt-1 block truncate text-[0.75rem] leading-none opacity-80">{t.label}</span>
+          </p>
+          {!t.done && (
+            <button
+              type="button"
+              onClick={() => toggle(t.id)}
+              className="grid size-10 shrink-0 place-items-center"
+              aria-label={isPaused(t) ? `Reprendre ${t.label}` : `Mettre en pause ${t.label}`}
+            >
+              {isPaused(t) ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => remove(t.id)}
+            className="grid size-10 shrink-0 place-items-center"
+            aria-label={t.done ? `Arrêter l’alarme ${t.label}` : `Supprimer le minuteur ${t.label}`}
+          >
+            <Close size={15} />
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Said aloud: a timer starting or ending, never the countdown itself. */
+export function TimerSaid() {
+  const { said } = useTimers();
+  return (
+    <p className="sr-only" role="status">
+      {said}
+    </p>
+  );
+}
+
+/**
+ * Fixed at the bottom of every page (mounted once, in the root layout), so a
+ * timer follows you around the site. Hidden on the timer tool, which shows the
+ * same timers in full, and on a recipe read on a phone: its bar holds them.
+ */
+export function TimerTray() {
+  const { timers, remaining, toggle, remove, muted, sound } = useTimers();
   const pathname = usePathname();
-  const floating = variant === "floating";
 
   useEffect(() => {
-    if (floating) hydrateTimers();
-  }, [floating]);
+    hydrateTimers();
+  }, []);
 
   // Blink the tab title when a timer is done (handy when the tab is in the background).
   const finished = timers.find((t) => t.done)?.label ?? null;
   useEffect(() => {
-    if (!floating || finished === null) return;
+    if (finished === null) return;
     const alarm = `⏰ ${finished} : c’est prêt`;
     let base = document.title;
     const id = window.setInterval(() => {
@@ -120,110 +189,109 @@ export function TimerTray({ variant }: { variant: "floating" | "inline" }) {
       window.clearInterval(id);
       if (document.title === alarm) document.title = base;
     };
-  }, [floating, finished]);
+  }, [finished]);
 
-  if (floating && pathname === TIMER_PATH) return null;
+  if (pathname === TIMER_PATH) return null;
 
   return (
-    <div
-      data-print="hide"
-      className={clsx(
-        "pointer-events-none flex flex-col gap-2",
-        floating
-          ? clsx(
-              "fixed inset-x-0 z-[60] items-center px-4 lg:bottom-6",
-              // Recipe pages have a bar at the bottom of the screen on phones.
-              pathname.startsWith("/recettes/")
-                ? "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"
-                : "bottom-[calc(1rem+env(safe-area-inset-bottom))]",
-            )
-          : "items-stretch",
-      )}
-    >
-      {/* Said aloud: a timer starting or ending, never the countdown itself. */}
-      <p className="sr-only" role="status">
-        {said}
-      </p>
-      {muted && <SoundNotice onClick={sound} className="pointer-events-auto" />}
-      <AnimatePresence initial={false}>
-        {timers.map((t) => {
-          const left = remaining(t);
-          const p = t.totalMs ? 1 - left / t.totalMs : 1;
-          const elsewhere = floating && t.href && t.href !== pathname;
-          return (
-            <m.div
-              key={t.id}
-              layout
-              initial={{ opacity: 0, y: 20, rotate: -2 }}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              transition={{ type: "spring", stiffness: 420, damping: 32 }}
-              className={clsx(
-                "pointer-events-auto flex items-center gap-3 rounded-[12px] py-1.5 pr-1.5 pl-2",
-                t.done
-                  ? "bg-accent text-on-accent shadow-[3px_3px_0_#1B1712]"
-                  : "bg-[#1B1712] text-[#F2EDE4] shadow-[3px_3px_0_var(--accent)]",
-                t.done && "animate-[ticket-shake_0.9s_ease-in-out_infinite]",
-              )}
-            >
-              <svg viewBox="0 0 36 36" className="size-9 shrink-0 -rotate-90" aria-hidden>
-                <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
-                <circle
-                  cx="18"
-                  cy="18"
-                  r="15"
-                  fill="none"
-                  stroke={t.done ? "currentColor" : "var(--accent)"}
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeDasharray={2 * Math.PI * 15}
-                  strokeDashoffset={2 * Math.PI * 15 * (1 - p)}
-                  style={{ transition: "stroke-dashoffset 1s linear" }}
-                />
-              </svg>
-              <div className="min-w-0 flex-1 pr-1">
-                <p className="text-[1.0625rem] leading-none font-semibold tabular">
-                  {t.done ? "C’est prêt !" : formatClock(left)}
-                  {isPaused(t) && <span className="ml-2 text-[0.75rem] font-normal">en pause</span>}
-                </p>
-                {elsewhere ? (
-                  <Link
-                    href={t.href as Route}
-                    className="mt-1 block max-w-[13rem] truncate text-[0.75rem] underline decoration-current/40 underline-offset-2 opacity-85 hover:opacity-100"
-                  >
-                    {t.label}
-                    <span className="sr-only">
-                      {" "}
-                      : {t.href === TIMER_PATH ? "ouvrir le minuteur" : "retourner à la recette"}
-                    </span>
-                  </Link>
-                ) : (
-                  <p className="mt-1 max-w-[13rem] truncate text-[0.75rem] opacity-75">{t.label}</p>
+    <>
+      <TimerSaid />
+      <div
+        data-print="hide"
+        className={clsx(
+          "pointer-events-none fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-[60] flex flex-col items-center gap-2 px-4 lg:bottom-6",
+          pathname.startsWith("/recettes/") && "max-lg:hidden",
+        )}
+      >
+        {muted && <SoundNotice onClick={sound} className="pointer-events-auto" />}
+        <AnimatePresence initial={false}>
+          {timers.map((t) => {
+            const left = remaining(t);
+            const p = t.totalMs ? 1 - left / t.totalMs : 1;
+            const elsewhere = t.href && t.href !== pathname;
+            return (
+              <m.div
+                key={t.id}
+                layout
+                initial={{ opacity: 0, y: 20, rotate: -2 }}
+                animate={{ opacity: 1, y: 0, rotate: 0 }}
+                exit={{ opacity: 0, y: 12 }}
+                transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                className={clsx(
+                  "pointer-events-auto flex items-center gap-3 rounded-[12px] py-1.5 pr-1.5 pl-2",
+                  t.done
+                    ? "bg-accent text-on-accent shadow-[3px_3px_0_#1B1712]"
+                    : "bg-[#1B1712] text-[#F2EDE4] shadow-[3px_3px_0_var(--accent)]",
+                  t.done && "animate-[ticket-shake_0.9s_ease-in-out_infinite]",
                 )}
-              </div>
-              {!t.done && (
+              >
+                <svg viewBox="0 0 36 36" className="size-9 shrink-0 -rotate-90" aria-hidden>
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeOpacity="0.2"
+                    strokeWidth="3"
+                  />
+                  <circle
+                    cx="18"
+                    cy="18"
+                    r="15"
+                    fill="none"
+                    stroke={t.done ? "currentColor" : "var(--accent)"}
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeDasharray={2 * Math.PI * 15}
+                    strokeDashoffset={2 * Math.PI * 15 * (1 - p)}
+                    style={{ transition: "stroke-dashoffset 1s linear" }}
+                  />
+                </svg>
+                <div className="min-w-0 flex-1 pr-1">
+                  <p className="text-[1.0625rem] leading-none font-semibold tabular">
+                    {t.done ? "C’est prêt !" : formatClock(left)}
+                    {isPaused(t) && <span className="ml-2 text-[0.75rem] font-normal">en pause</span>}
+                  </p>
+                  {elsewhere ? (
+                    <Link
+                      href={t.href as Route}
+                      className="mt-1 block max-w-[13rem] truncate text-[0.75rem] underline decoration-current/40 underline-offset-2 opacity-85 hover:opacity-100"
+                    >
+                      {t.label}
+                      <span className="sr-only">
+                        {" "}
+                        : {t.href === TIMER_PATH ? "ouvrir le minuteur" : "retourner à la recette"}
+                      </span>
+                    </Link>
+                  ) : (
+                    <p className="mt-1 max-w-[13rem] truncate text-[0.75rem] opacity-75">{t.label}</p>
+                  )}
+                </div>
+                {!t.done && (
+                  <button
+                    type="button"
+                    onClick={() => toggle(t.id)}
+                    className="grid size-9 place-items-center rounded-[9px] bg-white/10 transition-colors hover:bg-white/20"
+                    aria-label={isPaused(t) ? `Reprendre ${t.label}` : `Mettre en pause ${t.label}`}
+                  >
+                    {isPaused(t) ? <Play size={14} /> : <Pause size={14} />}
+                  </button>
+                )}
                 <button
                   type="button"
-                  onClick={() => toggle(t.id)}
+                  onClick={() => remove(t.id)}
                   className="grid size-9 place-items-center rounded-[9px] bg-white/10 transition-colors hover:bg-white/20"
-                  aria-label={isPaused(t) ? `Reprendre ${t.label}` : `Mettre en pause ${t.label}`}
+                  aria-label={t.done ? `Arrêter l’alarme ${t.label}` : `Supprimer le minuteur ${t.label}`}
                 >
-                  {isPaused(t) ? <Play size={14} /> : <Pause size={14} />}
+                  <Close size={15} />
                 </button>
-              )}
-              <button
-                type="button"
-                onClick={() => remove(t.id)}
-                className="grid size-9 place-items-center rounded-[9px] bg-white/10 transition-colors hover:bg-white/20"
-                aria-label={t.done ? `Arrêter l’alarme ${t.label}` : `Supprimer le minuteur ${t.label}`}
-              >
-                <Close size={15} />
-              </button>
-            </m.div>
-          );
-        })}
-      </AnimatePresence>
-    </div>
+              </m.div>
+            );
+          })}
+        </AnimatePresence>
+      </div>
+    </>
   );
 }
 

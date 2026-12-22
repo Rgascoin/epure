@@ -17,9 +17,10 @@ import {
   scaleQty,
 } from "@/lib/format";
 import { scaleDoses } from "@/lib/doses";
-import { Check, ChefHat, Copy, Minus, Plus, Reset } from "../icons";
+import { Check, ChefHat, Copy, List, Minus, Plus, Reset } from "../icons";
 import { CookingMode, type FlatStep } from "./cooking-mode";
-import { TimerButton } from "../timers/timers";
+import { TimerButton, TimerSlots } from "../timers/timers";
+import { useTimers } from "../timers/store";
 import { GestureChip, type StepGesture } from "../tools/gesture-chip";
 import { StepClip, partOf, type RecipeFilmData } from "../film/step-clip";
 
@@ -70,6 +71,24 @@ function usePersistentSet(key: string) {
     [key],
   );
   return [set, update] as const;
+}
+
+/** A number kept in the browser: the step in progress, the portions chosen. */
+function recall(key: string): number | null {
+  try {
+    const raw = window.localStorage.getItem(key);
+    return raw === null || !Number.isFinite(Number(raw)) ? null : Number(raw);
+  } catch {
+    return null;
+  }
+}
+function remember(key: string, value: number | null) {
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, String(value));
+  } catch {
+    /* storage unavailable: it lasts as long as the page */
+  }
 }
 
 /**
@@ -241,30 +260,59 @@ function RecipeInteractiveInner({
     );
   }, [method, gestures]);
 
-  const openCooking = (at = 0) => {
-    setStartAt(at);
-    setCooking(true);
+  const stepKey = `epure:${slug}:etape`;
+  const servingsKey = `epure:${slug}:portions`;
+  const total = flatSteps.length;
+
+  /** Without a step, cooking goes on where it stopped. */
+  const openCooking = useCallback(
+    (at?: number) => {
+      const kept = recall(stepKey) ?? 0;
+      setStartAt(at ?? (kept > 0 && kept < total ? kept : 0));
+      setCooking(true);
+      // A reload (or a phone that drops the page) comes back to the same place.
+      if (window.location.hash !== "#cuisiner") window.history.replaceState(null, "", "#cuisiner");
+    },
+    [stepKey, total],
+  );
+  const keepStep = useCallback((index: number | null) => remember(stepKey, index), [stepKey]);
+  const passStep = useCallback((index: number) => updateDone((s) => s.add(`step-${index + 1}`)), [updateDone]);
+
+  // The portions chosen last time.
+  useEffect(() => {
+    const kept = recall(servingsKey);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot hydration from storage
+    if (kept && kept >= 1) setServings(Math.round(kept));
+  }, [servingsKey]);
+  const chooseServings = (value: number) => {
+    setServings(value);
+    remember(servingsKey, value === baseServings ? null : value);
   };
 
   // Deep link: /recettes/x#cuisiner opens cooking mode.
   useEffect(() => {
-    const onHash = () => window.location.hash === "#cuisiner" && openCooking(0);
+    const onHash = () => window.location.hash === "#cuisiner" && openCooking();
     onHash();
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
-  }, []);
+  }, [openCooking]);
 
   const copyList = async () => {
     const lines = [
       `${title} (${servingsText.toLowerCase()})`,
       "",
-      ...ingredients.flatMap((g) => [
-        ...(g.title ? [`${g.title}`] : []),
-        ...g.items.map(
-          (i) => `• ${ingredientPhrase(i, factor)}${i.note ? ` (${scaleDoses(i.noteDoses ?? i.note, factor)})` : ""}`,
-        ),
-        "",
-      ]),
+      // What is struck out is in the cupboard already: only the rest is to buy.
+      ...ingredients.flatMap((g, gi) => {
+        const left = g.items.filter((_, ii) => !checked.has(`${gi}-${ii}`));
+        if (!left.length) return [];
+        return [
+          ...(g.title ? [`${g.title}`] : []),
+          ...left.map(
+            (i) => `• ${ingredientPhrase(i, factor)}${i.note ? ` (${scaleDoses(i.noteDoses ?? i.note, factor)})` : ""}`,
+          ),
+          "",
+        ];
+      }),
       window.location.href.split("#")[0],
     ];
     try {
@@ -316,7 +364,7 @@ function RecipeInteractiveInner({
               <span className="inline-flex items-center rounded-[12px] border-[1.5px] border-fg" data-print="hide">
                 <button
                   type="button"
-                  onClick={() => setServings((s) => Math.max(minServings, s - 1))}
+                  onClick={() => chooseServings(Math.max(minServings, servings - 1))}
                   disabled={servings <= minServings}
                   className="grid size-10 place-items-center transition-opacity active:scale-90 disabled:opacity-30"
                   aria-label="Retirer une portion"
@@ -328,7 +376,7 @@ function RecipeInteractiveInner({
                 </output>
                 <button
                   type="button"
-                  onClick={() => setServings((s) => Math.min(maxServings, s + 1))}
+                  onClick={() => chooseServings(Math.min(maxServings, servings + 1))}
                   disabled={servings >= maxServings}
                   className="grid size-10 place-items-center transition-opacity active:scale-90 disabled:opacity-30"
                   aria-label="Ajouter une portion"
@@ -345,7 +393,7 @@ function RecipeInteractiveInner({
                 quantités recalculées (la recette d’origine est pour {baseServings}){" · "}
                 <button
                   type="button"
-                  onClick={() => setServings(baseServings)}
+                  onClick={() => chooseServings(baseServings)}
                   className="underline underline-offset-4"
                 >
                   revenir à {baseServings}
@@ -438,13 +486,17 @@ function RecipeInteractiveInner({
             </div>
 
             <p className="mt-4 text-[0.9375rem] text-fg-3" data-print="hide">
-              Touchez une ligne pour la barrer pendant les courses ou la mise en place.
+              Touchez une ligne pour la barrer&#8239;: ce que vous avez déjà ne sera pas copié dans la liste.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-2" data-print="hide">
               <button type="button" onClick={copyList} className="btn btn-ghost h-10 px-4 text-[0.9375rem]">
                 {copied ? <Check size={17} /> : <Copy size={17} />}
-                {copied ? "C’est copié" : "Copier la liste de courses"}
+                {copied
+                  ? "C’est copié"
+                  : checked.size > 0
+                    ? "Copier ce qui reste à acheter"
+                    : "Copier la liste de courses"}
               </button>
               {(checked.size > 0 || done.size > 0) && (
                 <button
@@ -452,6 +504,7 @@ function RecipeInteractiveInner({
                   onClick={() => {
                     updateChecked((s) => s.clear());
                     updateDone((s) => s.clear());
+                    keepStep(null);
                   }}
                   className="btn btn-ghost h-10 px-4 text-[0.9375rem]"
                 >
@@ -469,7 +522,7 @@ function RecipeInteractiveInner({
 
             <button
               type="button"
-              onClick={() => openCooking(0)}
+              onClick={() => openCooking()}
               className="btn btn-primary mt-10 hidden w-full lg:inline-flex"
               data-print="hide"
             >
@@ -516,26 +569,15 @@ function RecipeInteractiveInner({
         data-print="hide"
         className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex items-center gap-2 rounded-[16px] bg-charcoal p-1.5 shadow-[4px_4px_0_var(--accent)] ring-1 ring-white/10 lg:hidden"
       >
-        <a
-          href="#ingredients-title"
-          className="grid h-12 flex-1 place-items-center rounded-[11px] text-[0.9375rem] font-semibold text-paper/85"
-        >
-          Ingrédients
-        </a>
-        <button
-          type="button"
-          onClick={() => openCooking(0)}
-          className="inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-[11px] bg-paper text-[0.9375rem] font-semibold text-charcoal"
-        >
-          <ChefHat size={19} /> Mode cuisine
-        </button>
+        <MobileBar onCook={() => openCooking()} />
       </div>
 
       <CookingMode
         open={cooking}
         onClose={() => {
           setCooking(false);
-          if (window.location.hash === "#cuisiner") history.replaceState(null, "", window.location.pathname);
+          if (window.location.hash === "#cuisiner")
+            history.replaceState(null, "", window.location.pathname + window.location.search);
         }}
         title={title}
         steps={flatSteps}
@@ -547,7 +589,41 @@ function RecipeInteractiveInner({
         slug={slug}
         film={film}
         startAt={startAt}
+        onStep={keepStep}
+        onPass={passStep}
       />
+    </>
+  );
+}
+
+/** With a timer running, the two buttons shrink to make room for it: a single line, whatever happens. */
+function MobileBar({ onCook }: { onCook: () => void }) {
+  const { timers, muted } = useTimers();
+  const busy = timers.length > 0 || muted;
+  return (
+    <>
+      <a
+        href="#ingredients-title"
+        aria-label="Ingrédients"
+        className={clsx(
+          "grid h-12 place-items-center rounded-[11px] text-[0.9375rem] font-semibold text-paper/85",
+          busy ? "w-12 shrink-0" : "flex-1",
+        )}
+      >
+        {busy ? <List size={20} /> : "Ingrédients"}
+      </a>
+      <TimerSlots className="min-w-0 flex-1" />
+      <button
+        type="button"
+        onClick={onCook}
+        aria-label="Mode cuisine"
+        className={clsx(
+          "inline-flex h-12 items-center justify-center gap-2 rounded-[11px] bg-paper text-[0.9375rem] font-semibold text-charcoal",
+          busy ? "w-14 shrink-0" : "flex-[1.4]",
+        )}
+      >
+        <ChefHat size={19} /> {!busy && "Mode cuisine"}
+      </button>
     </>
   );
 }

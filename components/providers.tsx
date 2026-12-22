@@ -18,7 +18,7 @@ export function Providers({ children }: { children: ReactNode }) {
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig reducedMotion="user">
         {children}
-        <TimerTray variant="floating" />
+        <TimerTray />
       </MotionConfig>
     </LazyMotion>
   );
