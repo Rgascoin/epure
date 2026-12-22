@@ -10,6 +10,7 @@ import { displayQty, fr, ingredientName, scaleQty } from "@/lib/format";
 import { ArrowLeft, ArrowRight, Close, List } from "../icons";
 import { TimerButton, TimerTray } from "../timers/timers";
 import { GestureChip, type StepGesture } from "../tools/gesture-chip";
+import { StepClip, partOf, type RecipeFilmData } from "../film/step-clip";
 
 export interface FlatStep extends Step {
   n: number;
@@ -35,6 +36,7 @@ export function CookingMode({
   hero,
   heroAlt,
   slug,
+  film,
   startAt = 0,
 }: {
   open: boolean;
@@ -47,6 +49,7 @@ export function CookingMode({
   hero: StaticImageData;
   heroAlt: string;
   slug: string;
+  film?: RecipeFilmData;
   startAt?: number;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -113,6 +116,7 @@ export function CookingMode({
   };
 
   const step = steps[Math.min(index, total - 1)];
+  const clip = partOf(film, step.title) !== undefined;
 
   return (
     <dialog
@@ -227,46 +231,63 @@ export function CookingMode({
                   className="no-scrollbar flex w-full cursor-grab touch-pan-y flex-col overflow-y-auto px-6 py-6 active:cursor-grabbing md:px-[8vw]"
                   aria-live="polite"
                 >
-                  <div className="my-auto">
-                    <p className="text-eyebrow text-[#f2ede4]/65">
-                      Étape {step.n} sur {total} · {step.section}
-                    </p>
-                    <div className="mt-4 flex items-baseline gap-4">
-                      <span className="serif-accent text-[clamp(3.5rem,9vw,7rem)] leading-[0.8] text-accent-bright">
-                        {step.n}.
-                      </span>
-                      <h2 className="text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold">{step.title}</h2>
-                    </div>
-                    <p
-                      className={clsx(
-                        "mt-6 max-w-[38ch] font-display leading-[1.18] [font-weight:calc(380+var(--dw))] text-balance [font-variation-settings:'SOFT'_80]",
-                        step.text.length > 240
-                          ? "text-[clamp(1.5rem,3.4vw,2.75rem)]"
-                          : "text-[clamp(1.75rem,4.2vw,3.4rem)]",
-                      )}
-                    >
-                      {fr(step.text)}
-                    </p>
-                    {step.tip && (
-                      <p className="mt-7 max-w-[56ch] border-l-2 border-accent pl-4 text-[clamp(1rem,1.5vw,1.1875rem)] leading-relaxed text-[#f2ede4]/70">
-                        <span className="mr-2 hand text-[1.5rem] text-accent-bright">psst.</span>
-                        {fr(step.tip)}
+                  <div
+                    className={clsx(
+                      "my-auto",
+                      clip &&
+                        "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,min(30vw,54vh))] lg:items-center lg:gap-x-[5vw]",
+                    )}
+                  >
+                    {/* The gesture plays by itself: in cooking mode, hands are busy. */}
+                    {clip && film && (
+                      <StepClip
+                        film={film}
+                        step={step.title}
+                        auto
+                        className="mb-6 w-[min(70vw,38vh)] ring-0 lg:order-last lg:mb-0 lg:w-full"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-eyebrow text-[#f2ede4]/65">
+                        Étape {step.n} sur {total} · {step.section}
                       </p>
-                    )}
-                    {(step.timer || step.gesture) && (
-                      <div className="mt-9 flex flex-wrap items-center gap-3">
-                        {step.timer && (
-                          <TimerButton
-                            id={`${slug}-step-${step.n}`}
-                            label={step.timer.label}
-                            minutes={step.timer.minutes}
-                            tone="dark"
-                            size="lg"
-                          />
-                        )}
-                        {step.gesture && <GestureChip gesture={step.gesture} tone="dark" />}
+                      <div className="mt-4 flex items-baseline gap-4">
+                        <span className="serif-accent text-[clamp(3.5rem,9vw,7rem)] leading-[0.8] text-accent-bright">
+                          {step.n}.
+                        </span>
+                        <h2 className="text-[clamp(1.25rem,2.4vw,1.75rem)] font-semibold">{step.title}</h2>
                       </div>
-                    )}
+                      <p
+                        className={clsx(
+                          "mt-6 max-w-[38ch] font-display leading-[1.18] [font-weight:calc(380+var(--dw))] text-balance [font-variation-settings:'SOFT'_80]",
+                          step.text.length > 240
+                            ? "text-[clamp(1.5rem,3.4vw,2.75rem)]"
+                            : "text-[clamp(1.75rem,4.2vw,3.4rem)]",
+                        )}
+                      >
+                        {fr(step.text)}
+                      </p>
+                      {step.tip && (
+                        <p className="mt-7 max-w-[56ch] border-l-2 border-accent pl-4 text-[clamp(1rem,1.5vw,1.1875rem)] leading-relaxed text-[#f2ede4]/70">
+                          <span className="mr-2 hand text-[1.5rem] text-accent-bright">psst.</span>
+                          {fr(step.tip)}
+                        </p>
+                      )}
+                      {(step.timer || step.gesture) && (
+                        <div className="mt-9 flex flex-wrap items-center gap-3">
+                          {step.timer && (
+                            <TimerButton
+                              id={`${slug}-step-${step.n}`}
+                              label={step.timer.label}
+                              minutes={step.timer.minutes}
+                              tone="dark"
+                              size="lg"
+                            />
+                          )}
+                          {step.gesture && <GestureChip gesture={step.gesture} tone="dark" />}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </m.article>
               )}

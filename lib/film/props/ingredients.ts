@@ -26,11 +26,13 @@ export function potatoPoint(u: number, v: number, seed: number, L: number, R: nu
   return [(u - 0.5) * L, Math.cos(a) * r * lump * 0.94 + bow, Math.sin(a) * r * lump];
 }
 
-const skinPaint = (seed: number) => (u: number, v: number, p: P3) => {
-  const patch = fbm(p[0] * 5 + seed, p[1] * 5, p[2] * 5);
-  const eye = noise(p[0] * 13 + seed * 3, p[1] * 13, p[2] * 13);
-  return mix(mix(SKIN, SKIN_DARK, smooth(clamp((patch - 0.42) * 2.4)) * 0.55), SKIN_DARK, eye > 0.83 ? 0.7 : 0);
-};
+const skinPaint =
+  (seed: number, skin = SKIN, dark = SKIN_DARK) =>
+  (u: number, v: number, p: P3) => {
+    const patch = fbm(p[0] * 5 + seed, p[1] * 5, p[2] * 5);
+    const eye = noise(p[0] * 13 + seed * 3, p[1] * 13, p[2] * 13);
+    return mix(mix(skin, dark, smooth(clamp((patch - 0.42) * 2.4)) * 0.55), dark, eye > 0.83 ? 0.7 : 0);
+  };
 
 export function potato(kit: Kit, seed: number, L = 0.95, R = 0.33) {
   return kit.mesh(
@@ -38,19 +40,34 @@ export function potato(kit: Kit, seed: number, L = 0.95, R = 0.33) {
     kit.food("potato skin", { painted: true, rough: 0.72, relief: 1.6, cells: 22 }),
   );
 }
-export const potatoGeometry = (seed: number, L = 0.95, R = 0.33) =>
-  grid(26, 30, (u, v) => potatoPoint(u, v, seed, L, R), { wrap: true, paint: skinPaint(seed) });
+export const potatoGeometry = (seed: number, L = 0.95, R = 0.33, skin?: string, dark?: string) =>
+  grid(26, 30, (u, v) => potatoPoint(u, v, seed, L, R), {
+    wrap: true,
+    paint: skinPaint(seed, skin ? new Color(skin) : SKIN, dark ? new Color(dark) : SKIN_DARK),
+  });
 export const potatoSkinMaterial = (kit: Kit) =>
   kit.food("potato skin", { painted: true, rough: 0.72, relief: 1.6, cells: 22 });
 export const potatoFleshMaterial = (kit: Kit) =>
   kit.food("potato flesh", { painted: true, rough: 0.5, wet: 0.35, relief: 0.7, cells: 18 });
 
 /** One round of a peeled potato, cut between `u0` and `u1`: side and two faces. */
-export function potatoRound(seed: number, u0: number, u1: number, L: number, R: number, steps = 6) {
+export function potatoRound(
+  seed: number,
+  u0: number,
+  u1: number,
+  L: number,
+  R: number,
+  steps = 6,
+  look?: { pale: string; flesh: string; side?: string },
+) {
+  const [pale, inside] = [look ? new Color(look.pale) : FLESH_PALE, look ? new Color(look.flesh) : FLESH];
+  const edge = look ? inside.clone().multiplyScalar(0.9) : EDGE;
+  const coat = look?.side ? new Color(look.side) : inside;
   const at = (u: number, v: number) => potatoPoint(u, v, seed, L, R);
   const side = grid(steps, 40, (u, v) => at(lerp(u0, u1, u), v), {
     wrap: true,
-    paint: (_u, _v, p) => mix(FLESH, EDGE, fbm(p[0] * 6 + seed, p[1] * 6, p[2] * 6) * 0.55),
+    paint: (_u, _v, p) =>
+      mix(coat, look?.side ? coat.clone().multiplyScalar(0.8) : edge, fbm(p[0] * 6 + seed, p[1] * 6, p[2] * 6) * 0.55),
   });
   // Its normals are those of the whole potato: before the cut, the rounds must not show.
   const normal = side.getAttribute("normal") as BufferAttribute;
@@ -84,8 +101,8 @@ export function potatoRound(seed: number, u0: number, u1: number, L: number, R: 
         flip,
         paint: (s, _v, p) =>
           mix(
-            mix(FLESH_PALE, FLESH, smooth(clamp((s - 0.62) / 0.3))),
-            EDGE,
+            mix(pale, inside, smooth(clamp((s - 0.62) / 0.3))),
+            edge,
             0.35 * fbm(p[1] * 9 + seed, p[2] * 9) + (s > 0.97 ? 0.3 : 0),
           ),
       },
@@ -94,7 +111,9 @@ export function potatoRound(seed: number, u0: number, u1: number, L: number, R: 
 }
 
 /** A ready-made round of potato, about 1 cm thick, lying flat (its axis is y). */
-export function roundGeometry(seed: number, r = 0.27, h = 0.11) {
+export function roundGeometry(seed: number, r = 0.27, h = 0.11, centre?: string, edge?: string) {
+  const [pale, flesh] = [centre ? new Color(centre) : FLESH_PALE, edge ? new Color(edge) : FLESH];
+  const rim = edge ? flesh.clone().multiplyScalar(0.86) : EDGE;
   const profile = soften(
     [
       [0, -h / 2],
@@ -121,8 +140,8 @@ export function roundGeometry(seed: number, r = 0.27, h = 0.11) {
       paint: (_u, _v, p) => {
         const d = Math.hypot(p[0], p[2]) / r;
         return mix(
-          mix(FLESH_PALE, FLESH, smooth(clamp((d - 0.55) / 0.4))),
-          EDGE,
+          mix(pale, flesh, smooth(clamp((d - 0.55) / 0.4))),
+          rim,
           0.45 * fbm(p[0] * 7 + seed, p[2] * 7) + (d > 0.9 ? 0.25 : 0),
         );
       },
@@ -134,7 +153,15 @@ export function roundGeometry(seed: number, r = 0.27, h = 0.11) {
  * A strip of skin that comes off as `progress` goes from 0 to 1: the part behind
  * the blade curls up. `v0`–`v1` is the slice of the potato it covers.
  */
-export function peelStrip(seed: number, L: number, R: number, v0: number, v1: number) {
+export function peelStrip(
+  seed: number,
+  L: number,
+  R: number,
+  v0: number,
+  v1: number,
+  look?: { skin: string; dark: string },
+) {
+  const tint = look ? skinPaint(seed, new Color(look.skin), new Color(look.dark)) : skinPaint(seed);
   const rho = 0.17;
   const at =
     (progress: number) =>
@@ -155,19 +182,18 @@ export function peelStrip(seed: number, L: number, R: number, v0: number, v1: nu
       return [base[0] - Math.sin(turn) * r, base[1] + Math.cos(a) * out, base[2] + Math.sin(a) * out];
     };
   const geometry = grid(46, 10, at(0), {
-    paint: (u, w) => skinPaint(seed)(u, w, potatoPoint(lerp(0.02, 0.98, u), lerp(v0, v1, w), seed, L, R)),
+    paint: (u, w) => tint(u, w, potatoPoint(lerp(0.02, 0.98, u), lerp(v0, v1, w), seed, L, R)),
   });
   return { geometry, peel: (progress: number) => geometry.reshape(at(progress)) };
 }
 
 /* --------------------------------- lardons -------------------------------- */
 
-const MEAT = new Color("#e88f84");
-const MEAT_DEEP = new Color("#cf655c");
-const FAT = new Color("#fff3e8");
-
 /** A small stick of smoked bacon: rounded edges, layers of lean and fat along its length. */
-export function lardonGeometry(seed: number) {
+export function lardonGeometry(seed: number, raw = "#e88f84", inner?: string) {
+  const lean0 = new Color(raw);
+  const deep = lean0.clone().multiplyScalar(0.72);
+  const fat = inner ? new Color(inner) : lean0;
   const [a, b, c] = [0.19, 0.062, 0.072];
   const round = (v: number, e: number) => Math.sign(v) * Math.pow(Math.abs(v), e);
   return grid(
@@ -189,8 +215,8 @@ export function lardonGeometry(seed: number) {
         const y = p[1] - 0.03 * Math.sin(p[0] * 10 + seed * 4);
         const wave = (fbm(p[0] * 7 + seed * 5, p[2] * 5 + 3) - 0.5) * 0.07;
         const layer = Math.abs(((y + wave + 0.02 * (seed % 3) + 0.2) % 0.068) - 0.034);
-        const lean = mix(MEAT, MEAT_DEEP, fbm(p[0] * 12, y * 20, p[2] * 12 + seed) * 1.2 - 0.1);
-        return mix(lean, FAT, 1 - smooth(clamp((layer - 0.009) / 0.008)));
+        const lean = mix(lean0, deep, fbm(p[0] * 12, y * 20, p[2] * 12 + seed) * 1.2 - 0.1);
+        return mix(lean, fat, 1 - smooth(clamp((layer - 0.009) / 0.008)));
       },
     },
   );
@@ -231,7 +257,8 @@ export function onion(kit: Kit, r = 0.42) {
 }
 
 /** A thin slice of onion: an arc, thicker in its middle. */
-export function onionSliver(seed: number) {
+export function onionSliver(seed: number, raw = "#ffffff") {
+  const colour = new Color(raw);
   const r = 0.27 + 0.1 * noise(seed * 3.3);
   const sweep = 2 + noise(seed * 7.7) * 0.9;
   return grid(
@@ -244,7 +271,7 @@ export function onionSliver(seed: number) {
       const rr = r + Math.cos(c) * 0.02 * w;
       return [Math.cos(a) * rr - r * 0.8, Math.sin(c) * 0.048 * w + 0.03 * Math.sin(a * 2 + seed), Math.sin(a) * rr];
     },
-    { wrap: true },
+    { wrap: true, paint: () => colour },
   );
 }
 export const onionMaterial = (kit: Kit) =>
@@ -397,8 +424,8 @@ export function pastille(kit: Kit) {
 
 /* ---------------------------------- salad --------------------------------- */
 
-export function leafGeometry(seed: number) {
-  const [a, b] = [new Color("#9abf58"), new Color("#dfe9a4")];
+export function leafGeometry(seed: number, raw = "#9abf58", vein = "#dfe9a4") {
+  const [a, b] = [new Color(raw), new Color(vein)];
   return grid(
     16,
     12,

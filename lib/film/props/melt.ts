@@ -1,8 +1,9 @@
 import { Color, Group, Vector3 } from "three";
 import { grid, tube, type P3 } from "../geometry";
 import type { Kit } from "../kit";
+import type { Contents } from "../script";
 import { TAU, clamp, fbm, lerp, noise, smooth } from "../math";
-import { bed } from "../scenes/common";
+import { bed } from "../sets/common";
 import { inDish } from "./cookware";
 import { PASTE, rindTint } from "./ingredients";
 import { CHEESE, HALVES, REST } from "./reblochon";
@@ -27,7 +28,9 @@ export interface Scoop {
   open: number;
 }
 
-export function meltingCheese(kit: Kit, parent: Group) {
+export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
+  const halves = contents.cover === "reblochon" ? HALVES : [];
+  const sauce = new Color(contents.colour ?? "#fdf1d8");
   const material = kit.food("melted paste", { painted: true, rough: 0.26, wet: 0.85, relief: 0.35, cells: 10 });
   const rindMaterial = kit.food("melted rind", { painted: true, rough: 0.55, wet: 0.35, relief: 1.5, cells: 30 });
 
@@ -38,7 +41,7 @@ export function meltingCheese(kit: Kit, parent: Group) {
     return smooth(clamp((r - Math.hypot(x - s.x, z - s.z)) / 0.07)) * smooth(clamp(s.open * 3));
   };
 
-  const caps = HALVES.map(([cx, cz], n) => {
+  const caps = halves.map(([cx, cz], n) => {
     const seed = n * 4 + 1;
     const { r: R, h } = CHEESE;
     const at =
@@ -77,6 +80,8 @@ export function meltingCheese(kit: Kit, parent: Group) {
   });
 
   const flow = (x: number, z: number, m: number) => {
+    // Cream goes everywhere on its own.
+    if (!halves.length) return 1;
     let best = 0;
     HALVES.forEach(([cx, cz], n) => {
       const [dx, dz] = [x - cx, z - cz];
@@ -88,12 +93,13 @@ export function meltingCheese(kit: Kit, parent: Group) {
     return best;
   };
   const field =
-    (m: number, t: number, scoop?: Scoop) =>
+    (m: number, t: number, scoop?: Scoop, full = 1) =>
     (s: number, v: number): P3 => {
       const [x, z] = inDish(Math.pow(s, 0.85), v, 0.075);
       const f = flow(x, z, m);
       const boil = 0.02 * m * (noise(x * 7, z * 7, t * 1.8) - 0.5);
-      const y = lerp(bed(x, z) - 0.2, bed(x, z) + 0.035 + 0.05 * m, f) + boil * f;
+      const calm = halves.length ? bed(x, z) + 0.035 : 0.34 + 0.1 * m * (bed(x, z) - 0.33) * 5;
+      const y = lerp(halves.length ? bed(x, z) - 0.2 : 0.02, calm + 0.05 * m, f * full) + boil * f;
       // The wall of the dish leans outwards: lower down, there is less room.
       const room = 1 - 0.13 * clamp((0.44 - y) / 0.32);
       return [x * room, y - hole(x, z, scoop) * 0.75, z * room];
@@ -101,10 +107,12 @@ export function meltingCheese(kit: Kit, parent: Group) {
   const fieldPaint =
     (m: number, brown: number) =>
     (_s: number, _v: number, p: P3): Color => {
-      const blister = smooth(clamp((fbm(p[0] * 5.2 + 11, p[2] * 5.2) - 0.62 + 0.2 * brown) * 5));
+      const blister = smooth(
+        clamp((fbm(p[0] * 5.2 + 11, p[2] * 5.2) - (halves.length ? 0.62 : 0.5) + 0.2 * brown) * 5),
+      );
       return c2
-        .copy(PASTE)
-        .lerp(CREAM, m * 0.85)
+        .copy(halves.length ? PASTE : sauce)
+        .lerp(CREAM, m * (halves.length ? 0.85 : 0.7))
         .lerp(BLISTER, blister * brown * 0.8);
     };
   const pasteGeometry = grid(44, 130, field(0, 0), { wrap: true, flat: true, paint: fieldPaint(0, 0) });
@@ -112,13 +120,14 @@ export function meltingCheese(kit: Kit, parent: Group) {
 
   let known = "";
   /** `m`: how melted; `brown`: how golden; `t`: the time, for what simmers. */
-  return (m: number, brown: number, t = 0, scoop?: Scoop) => {
+  return (m: number, brown: number, t = 0, scoop?: Scoop, full = 1) => {
     const key =
-      [m, brown, scoop?.open ?? 0].map((n) => n.toFixed(3)).join() + (m > 0.05 && brown < 0.999 ? t.toFixed(3) : "");
+      [m, brown, scoop?.open ?? 0, full].map((n) => n.toFixed(3)).join() +
+      (m > 0.05 && brown < 0.999 ? t.toFixed(3) : "");
     if (key === known) return;
     known = key;
     for (const cap of caps) cap(m, brown, scoop);
-    pasteGeometry.reshape(field(m, t, scoop), fieldPaint(m, brown));
+    pasteGeometry.reshape(field(m, t, scoop, full), fieldPaint(m, brown));
   };
 }
 

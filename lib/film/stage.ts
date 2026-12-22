@@ -139,10 +139,10 @@ export class FilmStage {
     }
     this.composer.addPass(new OutputPass());
     this.grade = new ShaderPass({
-      uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 } },
+      uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uAspect: { value: 1 }, uGrain: { value: 0.016 } },
       vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
       fragmentShader: /* glsl */ `
-        uniform sampler2D tDiffuse; uniform float uTime; uniform float uAspect; varying vec2 vUv;
+        uniform sampler2D tDiffuse; uniform float uTime; uniform float uAspect; uniform float uGrain; varying vec2 vUv;
         float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
         void main() {
           vec3 c = texture2D(tDiffuse, vUv).rgb;
@@ -151,7 +151,7 @@ export class FilmStage {
           // A slight S curve and warmth, then the grain of paper.
           c = mix(c, c * c * (3.0 - 2.0 * c), 0.1);
           c *= vec3(1.006, 1.0, 0.994);
-          c += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.016;
+          c += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * uGrain;
           gl_FragColor = vec4(c, 1.0);
         }
       `,
@@ -171,6 +171,21 @@ export class FilmStage {
       render(...args);
       for (const o of hidden) o.visible = true;
     };
+  }
+
+  /** Grain is lovely on screen and ruinous in a video file: the exporter turns it down. */
+  /** The visitor walks round the scene; `settle` brings them back, little by little. */
+  turn(azimuth: number, elevation: number) {
+    this.orbit.azimuth = clamp(this.orbit.azimuth + azimuth, -1.2, 1.2);
+    this.orbit.elevation = clamp(this.orbit.elevation + elevation, -0.5, 0.6);
+  }
+  settle() {
+    this.orbit.azimuth *= 0.9;
+    this.orbit.elevation *= 0.9;
+  }
+
+  setGrain(amount: number) {
+    this.grade.uniforms.uGrain.value = amount;
   }
 
   resize(width: number, height: number, ratio: number) {

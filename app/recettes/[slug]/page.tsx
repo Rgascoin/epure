@@ -6,7 +6,7 @@ import { categoryOf, categoryPath, getNeighbours, getRecipe, recipes, relatedRec
 import { collectionPath, collectionsOf } from "@/lib/collections";
 import { absoluteUrl } from "@/lib/site";
 import { formatDuration, plural } from "@/lib/format";
-import { breadcrumb, faqSchema, graph, organization, recipeSchema, webPage, website } from "@/lib/schema";
+import { breadcrumb, faqSchema, graph, organization, recipeSchema, videoSchema, webPage, website } from "@/lib/schema";
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
 import { Polaroid, RecipeHeroArch } from "@/components/recipe/recipe-hero";
@@ -31,6 +31,8 @@ import { GestureLinks } from "@/components/tools/gesture-links";
 import { gesturesForRecipe } from "@/lib/fish/guide";
 import { saucesFor } from "@/lib/sauces";
 import { Scribble } from "@/components/scribble";
+import { FilmLink, FilmSection } from "@/components/film/film-section";
+import { filmRecords } from "@/content/recipes/films";
 
 export function generateStaticParams() {
   return recipes.map((r) => ({ slug: r.slug }));
@@ -68,6 +70,14 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
   const recipe = getRecipe(slug);
   if (!recipe) notFound();
   const gestures = gesturesForRecipe(recipe.slug);
+  const record = filmRecords[recipe.slug];
+  const film = record && {
+    slug: recipe.slug,
+    record,
+    steps: recipe.method
+      .flatMap((part) => part.steps)
+      .map((s, i) => ({ title: s.title, number: i + 1, minutes: s.timer?.minutes })),
+  };
   const { next } = getNeighbours(recipe.slug);
   const related = relatedRecipes(recipe.slug, 3);
   const category = categoryOf(recipe);
@@ -96,7 +106,8 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
       dateModified: recipe.dateModified,
     }),
     crumbsLd,
-    recipeSchema(recipe),
+    recipeSchema(recipe, record),
+    ...(record ? [videoSchema(recipe, record)] : []),
     faqSchema(path, recipe.faq),
   );
 
@@ -204,6 +215,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
               <a href="#recette" className="btn btn-accent">
                 Aller à la recette
               </a>
+              {film && <FilmLink duration={film.record.duration} />}
               {recipe.easy && (
                 <EasyVersionLink
                   minutes={recipe.easy.times.prep + recipe.easy.times.cook + (recipe.easy.times.rest ?? 0)}
@@ -270,6 +282,26 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
         </div>
 
         {/* ---------------------------------------------------------------- */}
+        {/* The film: the whole recipe, seen                                  */}
+        {/* ---------------------------------------------------------------- */}
+        {film && (
+          <section
+            id="film"
+            aria-labelledby="film-title"
+            className="container-page mt-[clamp(4rem,10vh,7rem)] scroll-mt-[calc(var(--header-h)+1rem)]"
+            data-print="hide"
+          >
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
+              <h2 id="film-title" className="text-headline">
+                La recette en film
+              </h2>
+              <p className="hand text-[1.5rem] text-ink">chaque geste, sans le son : on peut laisser cuire</p>
+            </div>
+            <FilmSection {...film} film={film.record} title={recipe.title} />
+          </section>
+        )}
+
+        {/* ---------------------------------------------------------------- */}
         {/* The recipe                                                       */}
         {/* ---------------------------------------------------------------- */}
         <div className="mt-[clamp(4rem,12vh,8rem)] scroll-mt-[calc(var(--header-h)+1rem)]">
@@ -285,6 +317,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
             equipment={recipe.equipment}
             hero={recipe.hero}
             heroAlt={recipe.images.heroAlt}
+            film={film}
             gestures={gestures.flatMap((g) => (g.at ? [{ at: g.at, href: g.href, label: g.gesture }] : []))}
           />
         </div>

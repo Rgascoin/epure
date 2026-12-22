@@ -21,7 +21,11 @@
     "recipes:release": "bash scripts/release-batch.sh",
     "recipes:sheet": "node scripts/photo-sheet.mjs",
     "recipes:licences": "node scripts/photo-licences.mjs",
-    "a11y": "node scripts/a11y-audit.mjs"
+    "a11y": "node scripts/a11y-audit.mjs",
+    "film:new": "node scripts/film-new.mjs",
+    "film:check": "pnpm recipes:index && vitest run tests/film.test.ts -t",
+    "film:sheet": "node scripts/film-sheet.mjs",
+    "film:export": "node scripts/film-export.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

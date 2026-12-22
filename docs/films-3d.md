@@ -1,42 +1,64 @@
-# Films de recettes en 3D (expérience)
+# Films de recettes
 
-Un petit film three.js qui montre chaque étape d’une recette. Banc d’essai : la tartiflette (83 secondes, les 8 étapes).
+Chaque recette peut avoir son film : une minute et demie, sans son, chaque étape montrée en 3D. Sur la page, il se regarde en entier, étape par étape à côté du texte, et tout seul en mode cuisine. Banc d’essai : la tartiflette.
 
-**Rien n’est publié.** La page `/experiences/film/<slug>` n’est liée nulle part, n’est pas indexée, n’est pas dans le sitemap, et le site de production répond « page introuvable » (`VERCEL_ENV === "production"`).
+Un film s’écrit en **un petit fichier de données**. Tout le reste est calculé : durées, caméra, lumière, chutes, minuteur, vignettes. Lire cette page suffit ; inutile d’ouvrir `lib/film/`.
 
-## Voir et exporter
+## Faire un film (≈ 5 commandes)
 
 ```bash
-pnpm dev                                                   # puis http://localhost:3000/experiences/film/tartiflette
-node scripts/film-export.mjs tartiflette --scale 1.5       # .cache/films/tartiflette-16x9.mp4, 1080p
-node scripts/film-export.mjs tartiflette --format 9x16     # vertical, pour les réseaux
+pnpm film:new gratin-dauphinois      # brouillon tiré de la recette : content/recipes/<slug>/film.ts
+# relire le fichier : textes « À REVOIR », décors, verbes
+pnpm film:check gratin-dauphinois    # dit exactement quoi corriger
+pnpm dev                             # dans un autre terminal
+pnpm film:sheet gratin-dauphinois    # UNE image à regarder : .cache/films/<slug>.jpg (15 secondes)
+pnpm film:export gratin-dauphinois   # vidéos, vignettes et film.json (≈ 25 min de calcul, aucune intervention)
 ```
 
-`?t=65` ouvre à la 65e seconde, `?rendu=leger` donne le rendu des téléphones.
+Retirer `draft: true` avant l’export définitif : c’est ce qui met le film sur le site. Changer `film.ts` ensuite demande un nouvel export.
 
-## Le principe
+`film:sheet --at 12,14` agrandit des instants, `--tall` montre le format téléphone. `film:export --social 9x16` fait une vidéo avec ses textes, à publier ailleurs.
 
-Un film est une **fonction du temps** : `FilmStage.draw(t)` peint l’instant `t`, quel que soit ce qui était à l’écran avant. Pas de simulation, pas de hasard, pas de transition CSS. On peut donc reculer, sauter à une étape, figer une image, et exporter une vidéo exacte sur une machine lente.
+## Le script
 
-| Fichier                    | Rôle                                                                                      |
-| -------------------------- | ----------------------------------------------------------------------------------------- |
-| `lib/film/films/<slug>.ts` | Le scénario : scènes, chapitres, durées, textes courts, notes à la main                   |
-| `lib/film/scenes/`         | Les décors réutilisables : casserole, sauteuse, déglaçage, planche, plat, four, table     |
-| `lib/film/props/`          | Ustensiles et ingrédients, dessinés par le code (aucun modèle ni texture à télécharger)   |
-| `lib/film/fx.ts`           | Vapeur, flammes, liquides, bulles, versement, grains, morceaux qui tombent et qu’on remue |
-| `lib/film/stage.ts`        | Le studio : lumière, ombres, caméra, rendu, raccords entre scènes                         |
-| `components/film/`         | Le lecteur : textes en HTML, chapitres, lecture, clavier                                  |
+Exemples complets : `content/recipes/tartiflette/film.ts` (plat, four) et `content/recipes/gateau-au-yaourt/film.ts` (saladier, moule).
 
-Une unité vaut 10 cm : chaque objet a sa vraie taille. Les titres et les minutes viennent de la recette (`step` = le titre exact de l’étape) ; `tests/film.test.ts` vérifie que toutes les étapes y sont, dans l’ordre.
+Une scène = un décor (`set`) et ses chapitres. Un chapitre montre une étape (`step` = son titre exact : le numéro et les minutes viennent de la recette) ou porte un `title`.
 
-## Ajouter une recette
+| `set`                               | Ce qu’on y met                                                                                                  |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `table`                             | `items` : aliments avec leur `label` (« 200 g de lardons ») ; se rangent tout seuls. `dish` : `plat` ou `moule` |
+| `sauteuse`, `casserole`, `saladier` | `holds` : ce qu’il contient au départ (`{ add, done }`, `{ pour, level }`) ; chaque chapitre a ses verbes `do`  |
+| `planche`                           | `food`, et `peel: true` s’il s’épluche                                                                          |
+| `plat`, `moule`, `four`, `service`  | les mêmes `contents` : `under` (morceaux) et `cover` (`gratin`, `reblochon`, `gateau`) ; `prepare`, `beside`    |
 
-1. Écrire `lib/film/films/<slug>.ts` et l’ajouter à `films/index.ts`.
-2. Reprendre les scènes existantes (`boil({ potatoes: 9 })`, `fry({ lardons, onions })`…). Pour un geste ou un ingrédient nouveau, ajouter un décor ou un accessoire.
-3. Regarder le film image par image : `--width 480 --fps 4` suffit pour juger le mouvement.
+**Verbes** (`do`) : ceux d’un même objet vont ensemble, les objets se suivent.
 
-## Ce qui reste à faire avant de publier
+| Verbe                           | Effet                                                         |
+| ------------------------------- | ------------------------------------------------------------- |
+| `add: "lardons*34"`             | des morceaux tombent (nombre facultatif)                      |
+| `pour: "vin blanc", level: 0.9` | on verse ; `level` : hauteur atteinte, de 0 à 1               |
+| `cook: 1`                       | cuisson, de 0 (cru) à 1 (doré) ; lance le minuteur de l’étape |
+| `stir: 1.7`                     | tours de spatule                                              |
+| `reduce: 0.1`                   | le liquide s’évapore ; part qui reste                         |
+| `sprinkle: "poivre"`            | sel, poivre, sucre, persil, farine, cacao                     |
+| `blend: "#f8e6ae"`              | au saladier : fouetté en une pâte lisse de cette couleur      |
+| `poke: true`                    | la pointe du couteau vérifie                                  |
 
-- Mesurer la fluidité sur de vrais téléphones (jamais fait : seulement un rendu logiciel, sans carte graphique).
-- Rendre `boil`, `fry` et `peelAndSlice` moins liés à la tartiflette : ils ne connaissent encore que ses ingrédients.
-- Choisir entre le film en direct (interactif, plus lourd pour l’appareil) et la vidéo exportée (légère, partout pareille).
+`sign` : le signe que c’est prêt (45 caractères). `line` : quoi faire (90 caractères). `notes` : écrites à la main, `on` désigne un aliment. `seconds` : seulement si la durée proposée ne va pas.
+
+## Un aliment, un geste qui manquent
+
+- **Aliment** : une ligne dans `lib/film/foods.ts` (forme du morceau, couleurs cru, cuit, doré, aspect entier).
+- **Geste ou décor** : dans `lib/film/sets/`. Il servira à toutes les recettes suivantes ; le faire générique, puis vérifier que la tartiflette et le gâteau n’ont pas bougé (`film:sheet`).
+- Ne pas forcer : une étape sans image vaut mieux qu’une image fausse. Le contrôle demande les deux tiers des étapes.
+
+## La qualité, non négociable
+
+Regarder la planche avant tout export : le geste est-il juste, lisible, appétissant ? Rien ne traverse rien, aucune note ne se superpose, les couleurs du plat fini sont celles de la photo. Un film moyen reste en brouillon.
+
+## Comment ça marche
+
+Un film est une fonction du temps : `FilmStage.draw(t)` peint l’instant `t`, sans simulation ni hasard. L’atelier `/experiences/film/<slug>` le joue en direct (développement seulement, 404 en production) et l’exporteur le photographie. Le site ne charge jamais three.js pour un film : il lit une vidéo muette et sans texte (`public/films/<slug>/`), et `components/film/words.tsx` pose les mots par-dessus, en HTML, d’après `film.json`.
+
+Les vidéos pèsent quelques mégaoctets par recette. Quand le dépôt deviendra trop lourd, les héberger ailleurs et donner l’adresse dans `NEXT_PUBLIC_FILMS_URL` : rien d’autre à changer.

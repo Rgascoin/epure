@@ -229,3 +229,92 @@ export function wineGlass(kit: Kit) {
   wine.renderOrder = 4;
   return g;
 }
+
+/** Balloon whisk: the origin is the end of the wires, the handle goes up along +y. */
+export function whisk(kit: Kit) {
+  const g = new Group();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI;
+    const wire = kit.mesh(
+      grid(
+        40,
+        7,
+        (u, v) => {
+          // A long loop: down one side, up the other.
+          const k = u * 2 - 1;
+          const y = 1.25 * Math.pow(Math.abs(k), 2.2);
+          const x = 0.34 * Math.sin(k * Math.PI * 0.86) * (1 - 0.42 * Math.pow(Math.abs(k), 3));
+          const [c, s] = [Math.cos(v * TAU) * 0.013, Math.sin(v * TAU) * 0.013];
+          return [(x + c) * Math.cos(a) - s * Math.sin(a), y + c * 0.4, (x + c) * Math.sin(a) + s * Math.cos(a)];
+        },
+        { wrap: true },
+      ),
+      kit.steel(),
+      g,
+    );
+    wire.castShadow = i % 2 === 0;
+  }
+  const collar = kit.mesh(new CylinderGeometry(0.085, 0.07, 0.22, 24), kit.steel(), g);
+  collar.position.y = 1.3;
+  const grip = kit.mesh(new CapsuleGeometry(0.085, 1.05, 8, 20), kit.wood("beech"), g);
+  grip.position.y = 1.95;
+  return g;
+}
+
+/** Stoneware jug. The origin is its spout, on the +x side; the body goes down along −y. */
+export function jug(kit: Kit, content: string) {
+  const g = new Group();
+  const outline = soften(
+    [
+      [0, -1.25],
+      [0.46, -1.25],
+      [0.56, -0.8],
+      [0.34, -0.25],
+      [0.42, 0],
+    ],
+    0.28,
+    9,
+  );
+  const sides = 64;
+  const n = outline.length - 1;
+  const shell = (off: number, flip: boolean) =>
+    grid(
+      n,
+      sides,
+      (u, v) => {
+        const [r, y] = outline[Math.round(u * n)];
+        const a = v * TAU;
+        // The rim is drawn out into a spout.
+        const lip = 0.2 * Math.pow(Math.max(0, Math.cos(a)), 6) * Math.pow(Math.max(0, 1 + y / 0.45), 2);
+        const rr = Math.max(0, r + off) + lip;
+        return [Math.cos(a) * rr - 0.62, y, -Math.sin(a) * rr];
+      },
+      { wrap: true, flip },
+    );
+  kit.mesh(shell(0, false), kit.enamel("#efe3cd"), g);
+  kit.mesh(shell(-0.035, true), kit.enamel("#f7f0e2"), g);
+  const band = kit.mesh(new CylinderGeometry(0.565, 0.555, 0.07, 56, 1, true), kit.enamel("#b8402a"), g);
+  band.position.set(-0.62, -0.78, 0);
+  const inside = kit.mesh(
+    new CylinderGeometry(0.36, 0.36, 0.02, 40),
+    kit.mat(`jug ${content}`, () => ({ color: content, roughness: 0.2, clearcoat: 0.6 })),
+    g,
+  );
+  inside.position.set(-0.62, -0.24, 0);
+  const ear = kit.mesh(
+    grid(
+      30,
+      12,
+      (u, v) => {
+        const a = -Math.PI * 0.5 + u * Math.PI;
+        const [c, s] = [Math.cos(v * TAU) * 0.05, Math.sin(v * TAU) * 0.065];
+        return [-0.98 - Math.cos(a) * (0.34 + c), -0.55 + Math.sin(a) * (0.36 + c), s];
+      },
+      { wrap: true },
+    ),
+    kit.enamel("#efe3cd"),
+    g,
+  );
+  ear.castShadow = true;
+  return g;
+}

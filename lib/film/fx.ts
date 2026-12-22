@@ -245,19 +245,19 @@ export function flames(kit: Kit, parent: Object3D, y = 0.27, radius = 0.45, coun
 
 /** The surface of a liquid in a round vessel, that shivers when it boils. */
 export function pool(kit: Kit, parent: Object3D, r: number, material: Material, rings = 26) {
-  const at = (t: number, rough: number, y: number) => (u: number, v: number) => {
+  const at = (t: number, rough: number, y: number, k: number) => (u: number, v: number) => {
     const a = v * TAU;
-    const [x, z] = [Math.cos(a) * u * r, -Math.sin(a) * u * r];
+    const [x, z] = [Math.cos(a) * u * r * k, -Math.sin(a) * u * r * k];
     const wave =
       rough * (noise(x * 4 + t * 1.6, z * 4, t * 2.4) - 0.5) + rough * 0.5 * (noise(x * 9, z * 9 - t * 3, t * 3) - 0.5);
     return [x, y + wave * 0.12, z] as [number, number, number];
   };
-  const geometry = grid(rings, 60, at(0, 0, 0), { wrap: true });
+  const geometry = grid(rings, 60, at(0, 0, 0, 1), { wrap: true });
   const mesh = kit.mesh(geometry, material, parent, false);
   mesh.renderOrder = 3;
-  return (t: number, y: number, rough: number, visible = true) => {
+  return (t: number, y: number, rough: number, visible = true, k = 1) => {
     mesh.visible = visible;
-    if (visible) geometry.reshape(at(t, rough, y));
+    if (visible) geometry.reshape(at(t, rough, y, k));
   };
 }
 
