@@ -51,7 +51,7 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 
 - [x] `couscous` · **Couscous** · hiver · légumes, bouillon, semoule roulée ; version facile à la semoule précuite
 - [x] `tajine-de-poulet-citron` · **Tajine de poulet aux citrons confits** · hiver
-- [ ] `pates-au-pesto` · **Pâtes au pesto** · ete · pesto au mortier ou au mixeur
+- [x] `pates-au-pesto` · **Pâtes au pesto** · ete · pesto au mortier ou au mixeur
 - [x] `pates-sauce-tomate` · **Pâtes à la sauce tomate** · · la sauce tomate de base, 30 minutes
 - [x] `gratin-de-pates` · **Gratin de pâtes** · hiver · béchamel ; version facile à la crème
 - [x] `burger-maison` · **Burger maison** · barbecue, ete · cuisson du steak haché à cœur ; version facile aux pains du commerce
@@ -75,7 +75,7 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [x] `curry-de-legumes` · **Curry de légumes au lait de coco** · automne · végétalien
 - [ ] `cabillaud-en-papillote` · **Cabillaud en papillote** · printemps, ete
 - [x] `brandade-de-morue` · **Brandade de morue** · hiver · dessalage
-- [ ] `crevettes-a-l-ail` · **Crevettes à l’ail et au persil** · ete, apero
+- [x] `crevettes-a-l-ail` · **Crevettes à l’ail et au persil** · ete, apero
 - [ ] `poke-bowl` · **Poke bowl au saumon** · ete · poisson cru : règles
 - [ ] `bo-bun` · **Bo bun** · ete · bœuf sauté, nouilles de riz, nuoc-mâm
 - [x] `pad-thai` · **Pad thaï** · · sauce tamarin
@@ -135,8 +135,8 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [x] `canneles` · **Cannelés** · · moules, repos 24 h, cuisson en deux temps
 - [x] `chouquettes` · **Chouquettes** · · pâte à choux, sucre perlé
 - [x] `sables-bretons` · **Sablés bretons** · · beurre demi-sel
-- [ ] `churros` · **Churros** · mardi-gras · friture 180 °C
-- [ ] `beignets` · **Beignets au sucre** · mardi-gras · pâte levée, friture
+- [x] `churros` · **Churros** · mardi-gras · friture 180 °C
+- [x] `beignets` · **Beignets au sucre** · mardi-gras · pâte levée, friture
 - [x] `granola` · **Granola maison** · · au four, en grappes
 - [x] `porridge` · **Porridge** · hiver · flocons, proportions, garnitures
 - [x] `roses-des-sables` · **Roses des sables** · · sans cuisson, avec les enfants
@@ -164,7 +164,7 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 - [ ] `sauce-tomate` · **Sauce tomate maison** · ete · pâtes, pizza, gnocchis ; à faire d’avance
 - [ ] `pesto` · **Pesto au basilic** · ete · pâtes, gnocchis, minestrone ; au mortier ou au mixeur
 - [x] `creme-anglaise` · **Crème anglaise** · · 83 °C ; fondant, tarte tatin, crumble
-- [ ] `sauce-au-chocolat` · **Sauce au chocolat** · · profiteroles, poires, crêpes
+- [x] `sauce-au-chocolat` · **Sauce au chocolat** · · profiteroles, poires, crêpes
 - [ ] `coulis-de-fruits-rouges` · **Coulis de fruits rouges** · ete · panna cotta, cheesecake
 - [ ] `sauce-au-yaourt` · **Sauce au yaourt et aux herbes** · ete, barbecue · brochettes, légumes rôtis
 - [ ] `aioli` · **Aïoli** · ete · le vrai, monté sur l’ail
