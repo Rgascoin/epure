@@ -608,7 +608,12 @@ export const vessel =
         surface?.(
           t,
           y,
-          wet ? clamp(0.12 + heat * boil * 0.85 + splash * 0.7, 0, 1.6) : plated ? 0.05 : 0.35 + 0.55 * heat,
+          wet
+            ? clamp(0.12 + heat * boil * 0.85 + splash * 0.7, 0, 1.6)
+            : plated
+              ? 0.05
+              : // A thin film of oil ripples no deeper than itself: below, the pan would show through.
+                Math.min(0.35 + 0.55 * heat, Math.max(0, y - V.floor - 0.008) / 0.09),
           share > 0.03,
           radius(y) - (wet || plated ? 0 : 0.05),
         );
