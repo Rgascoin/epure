@@ -126,7 +126,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) {
   const s = (shots[shape] = await shoot(shape, w, h, false));
   const keys = s.chapters.map((c) => c.start.toFixed(3));
   encode(s, join(out, `${shape}.mp4`), H264, 27, keys);
-  encode(s, join(out, `${shape}.av1.mp4`), AV1, 44, keys);
+  encode(s, join(out, `${shape}.av1.mp4`), AV1, 40, keys);
 }
 const { chapters, duration } = shots.wide;
 

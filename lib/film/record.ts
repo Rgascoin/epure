@@ -40,7 +40,7 @@ export const filmFile = (slug: string, version: string, file: string) => `${HOME
 export const videoFile = (slug: string, r: Pick<FilmRecord, "version">, shape: Shape) =>
   filmFile(slug, r.version, `${shape}.mp4`);
 /**
- * The same video in the order the browser should try it: AV1, about 40 % lighter,
+ * The same video in the order the browser should try it: AV1, about a third lighter,
  * then H.264, which every device reads (an iPhone before the 15 Pro has no AV1).
  * Profile Main, level 4.0, 10 bits: what scripts/film-export.mjs makes.
  */
