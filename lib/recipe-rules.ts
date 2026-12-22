@@ -1,4 +1,5 @@
 import { isTag } from "./tags";
+import { unmarkedDoses, unreadableDoses } from "./doses";
 import type { Recipe } from "./types";
 import { licenceFamily } from "./licences";
 
@@ -102,6 +103,14 @@ export function durationsIn(text: string): Array<[number, number]> {
 
 type Report = (cond: boolean, msg: string) => unknown;
 
+/** Every dose of a step or a note is marked: it follows the portions, or says that it does not (lib/doses.ts). */
+function checkDoses(text: string | undefined, where: string, err: Report) {
+  if (!text) return;
+  for (const dose of unmarkedDoses(text))
+    err(false, `${where} : « ${dose} » sans accolades. {${dose}} suit les portions, {=${dose}} ne change jamais`);
+  for (const dose of unreadableDoses(text)) err(false, `${where} : {${dose}} n’est pas une dose lisible`);
+}
+
 function checkIngredients(groups: Recipe["ingredients"], prefix: string, err: Report, warn: Report) {
   err(groups.length >= 1, `${prefix}ingredients : au moins un groupe`);
   const allItems = groups.flatMap((g) => g.items);
@@ -112,6 +121,7 @@ function checkIngredients(groups: Recipe["ingredients"], prefix: string, err: Re
       `${prefix}ingredients : avec plusieurs groupes, chaque groupe a un titre`,
     );
   allItems.forEach((it) => {
+    checkDoses(it.noteDoses ?? it.note, `${prefix}ingrédient « ${it.name} », note`, err);
     err(
       it.name.charAt(0) === it.name.charAt(0).toLowerCase(),
       `${prefix}ingrédient « ${it.name} » : commence par une minuscule`,
@@ -144,6 +154,8 @@ function checkMethod(method: Recipe["method"], prefix: string, min: number, max:
     );
   steps.forEach((st, i) => {
     const where = `${prefix}étape ${i + 1}`;
+    checkDoses(st.textDoses ?? st.text, where, err);
+    checkDoses(st.tipDoses ?? st.tip, `${where}, astuce`, err);
     err(words(st.title) <= 5, `${where} : titre de 5 mots maximum (« ${st.title} »)`);
     err(words(st.text) <= 85, `${where} : 85 mots maximum (actuel : ${words(st.text)})`);
     if (st.timer) {

@@ -29,6 +29,7 @@ export default defineRecipe({
     "temps de marinade gravlax",
     "gravlax pour noël",
   ],
+  diet: ["glutenFree"],
   servings: 8,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 35, cook: 0, rest: 2880 },
@@ -105,7 +106,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer le mélange",
-          text: "Concassez le poivre au mortier ou sous le fond d’une casserole. Mélangez dans un bol le gros sel, le sucre, le poivre et le zeste du citron si vous en mettez. Hachez grossièrement les 50 g d’aneth, tiges comprises : elles ont autant de goût que les pluches.",
+          text: "Concassez le poivre au mortier ou sous le fond d’une casserole. Mélangez dans un bol le gros sel, le sucre, le poivre et le zeste du citron si vous en mettez. Hachez grossièrement les {50 g} d’aneth, tiges comprises : elles ont autant de goût que les pluches.",
         },
         {
           title: "Refermer chair contre chair",
@@ -114,7 +115,7 @@ export default defineRecipe({
         },
         {
           title: "Presser au froid",
-          text: "Posez une planchette sur le paquet et 1 kg de poids par-dessus. Placez au réfrigérateur pour 36 à 48 h. Toutes les 12 h, retournez le paquet et arrosez-le du liquide qui s’est formé au fond du plat : c’est la saumure, on la garde.",
+          text: "Posez une planchette sur le paquet et {=1 kg} de poids par-dessus. Placez au réfrigérateur pour 36 à 48 h. Toutes les 12 h, retournez le paquet et arrosez-le du liquide qui s’est formé au fond du plat : c’est la saumure, on la garde.",
           timer: { minutes: 720, label: "Retourner le saumon" },
         },
         {

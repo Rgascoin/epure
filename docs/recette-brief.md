@@ -56,6 +56,8 @@ Dans l’ordre d’utilisation. Groupes titrés dès qu’il y a plusieurs prép
 
 4 à 14 étapes, en sections au-delà. Titre : verbe à l’infinitif, ≤ 5 mots. Texte : impératif, ≤ 85 mots, avec l’action, le réglage (feu, °C), la durée et le **repère sensoriel** de fin (« quand il tremble à peine au centre »). Toute attente de plus d’une minute a un `timer` (libellé ≤ 32 car.), et **le texte annonce la même durée** (exacte, fourchette qui la contient, ou somme). 2 à 4 `tip` sur les gestes critiques. Le four se préchauffe au bon moment.
 
+**Les doses citées dans une étape, une astuce ou une `note` se mettent entre accolades** : « Ajoutez {80 g} de sucre aux {4 jaunes} ». Elles suivent alors le nombre de portions, comme la liste. Ce qui ne change jamais (un poids par pièce, l’eau d’un rattrapage) s’écrit `{=125 g}` : « {4 boules} de {=125 g} ». `recipes:check` refuse un poids, un volume ou une cuillerée sans accolades ; à vous de penser aux œufs, gousses, parts et moules individuels.
+
 ## Version facile (si un raccourci existe)
 
 Quand une étape se remplace couramment par un produit tout prêt (pâte à pizza, pâte brisée ou feuilletée, bouillon, compote), ajouter `easy` : `shortcut` (ce qu’on achète, ≤ 60 car., sans marque), `note` (ce qu’on gagne, ce qu’on perd, comment choisir le produit ; 60–320 car.), puis `times`, `ingredients` et `method` complets (2 à 10 étapes, mêmes règles de minuteurs). Plus courte que la recette maison. Pas de version facile si aucun raccourci honnête n’existe. Exemple : `content/recipes/pizza-margherita/index.ts`.

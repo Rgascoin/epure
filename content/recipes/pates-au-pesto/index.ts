@@ -61,7 +61,7 @@ export default defineRecipe({
     {
       title: "Les pâtes",
       items: [
-        { qty: 35, unit: "g", name: "gros sel", note: "pour 4 l d’eau", fixed: true },
+        { qty: 35, unit: "g", name: "gros sel", note: "pour {=4 l} d’eau", fixed: true },
         { qty: 400, unit: "g", name: "linguine", note: "ou spaghetti, trofie", step: 20 },
         { qty: 20, unit: "g", name: "parmesan en copeaux", note: "pour servir", step: 5 },
       ],
@@ -73,7 +73,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Chauffer l’eau",
-          text: "Portez 4 l d’eau à ébullition dans la grande casserole, à couvert. Comptez environ 10 minutes : c’est le temps de faire le pesto.",
+          text: "Portez {=4 l} d’eau à ébullition dans la grande casserole, à couvert. Comptez environ 10 minutes : c’est le temps de faire le pesto.",
           timer: { minutes: 10, label: "Ébullition de l’eau" },
         },
         {
@@ -99,11 +99,11 @@ export default defineRecipe({
         },
         {
           title: "Garder l’eau de cuisson",
-          text: "Juste avant d’égoutter, prélevez 20 cl d’eau de cuisson. Mettez le pesto dans le grand saladier et délayez-le avec 5 cl de cette eau : il devient crémeux.",
+          text: "Juste avant d’égoutter, prélevez {20 cl} d’eau de cuisson. Mettez le pesto dans le grand saladier et délayez-le avec {5 cl} de cette eau : il devient crémeux.",
         },
         {
           title: "Mélanger hors du feu",
-          text: "Égouttez les pâtes et versez-les aussitôt dans le saladier. Mélangez vivement en ajoutant encore 5 cl d’eau, un peu plus si elles collent, jusqu’à ce que la sauce brille et enrobe chaque brin. Servez tout de suite avec les copeaux de parmesan.",
+          text: "Égouttez les pâtes et versez-les aussitôt dans le saladier. Mélangez vivement en ajoutant encore {5 cl} d’eau, un peu plus si elles collent, jusqu’à ce que la sauce brille et enrobe chaque brin. Servez tout de suite avec les copeaux de parmesan.",
           tip: "Le pesto ne va jamais dans la casserole sur le feu : le fromage ferait des fils et le basilic brunirait.",
         },
       ],
@@ -159,7 +159,7 @@ export default defineRecipe({
     ingredients: [
       {
         items: [
-          { qty: 35, unit: "g", name: "gros sel", note: "pour 4 l d’eau", fixed: true },
+          { qty: 35, unit: "g", name: "gros sel", note: "pour {=4 l} d’eau", fixed: true },
           { qty: 400, unit: "g", name: "linguine", note: "ou spaghetti, trofie", step: 20 },
           { qty: 190, unit: "g", name: "pesto au basilic", note: "du rayon frais", step: 10 },
           { qty: 20, unit: "g", name: "parmesan en copeaux", note: "pour servir", step: 5 },
@@ -172,17 +172,17 @@ export default defineRecipe({
         steps: [
           {
             title: "Chauffer l’eau",
-            text: "Portez 4 l d’eau à ébullition à couvert, environ 10 minutes. Sortez le pesto du réfrigérateur pour qu’il ne refroidisse pas les pâtes.",
+            text: "Portez {=4 l} d’eau à ébullition à couvert, environ 10 minutes. Sortez le pesto du réfrigérateur pour qu’il ne refroidisse pas les pâtes.",
             timer: { minutes: 10, label: "Ébullition de l’eau" },
           },
           {
             title: "Cuire al dente",
-            text: "Salez l’eau et cuisez les linguine 8 à 10 minutes, une de moins que sur le paquet. Prélevez 20 cl d’eau de cuisson avant d’égoutter.",
+            text: "Salez l’eau et cuisez les linguine 8 à 10 minutes, une de moins que sur le paquet. Prélevez {20 cl} d’eau de cuisson avant d’égoutter.",
             timer: { minutes: 9, label: "Cuisson des linguine" },
           },
           {
             title: "Mélanger hors du feu",
-            text: "Délayez le pesto dans un grand saladier avec 5 cl d’eau de cuisson. Ajoutez les pâtes égouttées et encore un peu d’eau, puis mélangez jusqu’à ce que la sauce brille. Servez avec les copeaux de parmesan.",
+            text: "Délayez le pesto dans un grand saladier avec {5 cl} d’eau de cuisson. Ajoutez les pâtes égouttées et encore un peu d’eau, puis mélangez jusqu’à ce que la sauce brille. Servez avec les copeaux de parmesan.",
           },
         ],
       },

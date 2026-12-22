@@ -48,11 +48,11 @@ export default defineRecipe({
       title: "Les pains",
       items: [
         { qty: 250, unit: "g", name: "farine T45", note: "ou farine de gruau", step: 10 },
-        { qty: 4, unit: "g", name: "levure sèche de boulanger", note: "ou 10 g de levure fraîche", step: 1 },
+        { qty: 4, unit: "g", name: "levure sèche de boulanger", note: "ou {10 g} de levure fraîche", step: 1 },
         { qty: 10, unit: "g", name: "sucre", step: 5 },
         { qty: 5, unit: "g", name: "sel fin", step: 1 },
         { qty: 125, unit: "ml", name: "lait entier", note: "tiède, à 30 °C environ", step: 5 },
-        { qty: 1, name: "œuf", plural: "œufs", note: "battu, 1 cas gardée pour la dorure", step: 1 },
+        { qty: 1, name: "œuf", plural: "œufs", note: "battu, {1 cas} gardée pour la dorure", step: 1 },
         { qty: 25, unit: "g", name: "beurre", note: "mou", step: 5 },
         { qty: 1, unit: "cas", name: "graines de sésame", step: 1 },
       ],
@@ -108,7 +108,7 @@ export default defineRecipe({
         },
         {
           title: "Façonner les pains",
-          text: "Dégazez la pâte d’une pression de la main et divisez-la en 4 pâtons d’environ 115 g. Boulez-les en ramenant les bords dessous pour tendre la surface, puis posez-les sur la plaque couverte de papier cuisson, bien espacés. Aplatissez-les de la paume jusqu’à 9 cm de diamètre.",
+          text: "Dégazez la pâte d’une pression de la main et divisez-la en {4 pâtons} d’environ {=115 g}. Boulez-les en ramenant les bords dessous pour tendre la surface, puis posez-les sur la plaque couverte de papier cuisson, bien espacés. Aplatissez-les de la paume jusqu’à 9 cm de diamètre.",
         },
         {
           title: "Seconde pousse",
@@ -127,11 +127,11 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer sauce et garniture",
-          text: "Mélangez la mayonnaise, le ketchup, la moutarde et les cornichons hachés. Lavez et séchez la laitue. Coupez la tomate en 4 tranches et l’oignon en rondelles très fines.",
+          text: "Mélangez la mayonnaise, le ketchup, la moutarde et les cornichons hachés. Lavez et séchez la laitue. Coupez la tomate en {4 tranches} et l’oignon en rondelles très fines.",
         },
         {
           title: "Former les steaks",
-          text: "Divisez la viande en 4 portions de 150 g. Formez des galettes de 1,5 cm d’épaisseur, 1 cm plus larges que les pains, en tassant juste assez pour qu’elles se tiennent. Creusez le centre du pouce sur 5 mm. Gardez-les au réfrigérateur jusqu’à la cuisson, puis salez et poivrez les deux faces au dernier moment.",
+          text: "Divisez la viande en {4 portions} de {=150 g}. Formez des galettes de 1,5 cm d’épaisseur, 1 cm plus larges que les pains, en tassant juste assez pour qu’elles se tiennent. Creusez le centre du pouce sur 5 mm. Gardez-les au réfrigérateur jusqu’à la cuisson, puis salez et poivrez les deux faces au dernier moment.",
           tip: "Moins on manipule la viande, plus le steak reste tendre. Travaillez avec les mains froides, sans pétrir.",
         },
         {
@@ -147,7 +147,7 @@ export default defineRecipe({
         },
         {
           title: "Faire fondre le cheddar",
-          text: "Pendant la dernière minute de cuisson, posez une tranche de cheddar sur chaque steak, versez 1 cuillère à soupe d’eau dans la poêle, à côté de la viande, et couvrez. La vapeur fait fondre le fromage, qui doit couler sur les bords.",
+          text: "Pendant la dernière minute de cuisson, posez une tranche de cheddar sur chaque steak, versez {=1 cuillère à soupe} d’eau dans la poêle, à côté de la viande, et couvrez. La vapeur fait fondre le fromage, qui doit couler sur les bords.",
         },
         {
           title: "Monter les burgers",
@@ -259,11 +259,11 @@ export default defineRecipe({
         steps: [
           {
             title: "Préparer sauce et garniture",
-            text: "Mélangez la mayonnaise, le ketchup, la moutarde et les cornichons. Lavez la laitue, coupez la tomate en 4 tranches et l’oignon en rondelles très fines.",
+            text: "Mélangez la mayonnaise, le ketchup, la moutarde et les cornichons. Lavez la laitue, coupez la tomate en {4 tranches} et l’oignon en rondelles très fines.",
           },
           {
             title: "Former les steaks",
-            text: "Divisez la viande en 4 galettes de 150 g et 1,5 cm d’épaisseur, 1 cm plus larges que les pains, sans pétrir. Creusez le centre du pouce. Salez et poivrez les deux faces juste avant la cuisson.",
+            text: "Divisez la viande en {4 galettes} de {=150 g} et 1,5 cm d’épaisseur, 1 cm plus larges que les pains, sans pétrir. Creusez le centre du pouce. Salez et poivrez les deux faces juste avant la cuisson.",
           },
           {
             title: "Toaster les pains",
@@ -277,7 +277,7 @@ export default defineRecipe({
           },
           {
             title: "Fondre et monter",
-            text: "Pendant la dernière minute de cuisson, posez le cheddar sur les steaks, versez 1 cuillère à soupe d’eau à côté et couvrez. Tartinez les pains de sauce, montez laitue, steak, tomate et oignon, et servez aussitôt.",
+            text: "Pendant la dernière minute de cuisson, posez le cheddar sur les steaks, versez {=1 cuillère à soupe} d’eau à côté et couvrez. Tartinez les pains de sauce, montez laitue, steak, tomate et oignon, et servez aussitôt.",
           },
         ],
       },

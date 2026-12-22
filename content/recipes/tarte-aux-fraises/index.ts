@@ -203,7 +203,7 @@ export default defineRecipe({
             qty: 1,
             unit: "rouleau",
             name: "pâte sablée pur beurre",
-            note: "ronde, du commerce, environ 230 g",
+            note: "ronde, du commerce, environ {=230 g}",
             step: 1,
           },
           { qty: 10, unit: "g", name: "beurre mou", note: "pour le moule", step: 5, fixed: true },

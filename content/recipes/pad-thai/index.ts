@@ -57,7 +57,7 @@ export default defineRecipe({
           qty: 300,
           unit: "g",
           name: "crevettes crues",
-          note: "décortiquées, ou 350 g de blanc de poulet",
+          note: "décortiquées, ou {350 g} de blanc de poulet",
           step: 25,
         },
         { qty: 2, unit: "gousse", name: "ail", step: 1 },
@@ -94,7 +94,7 @@ export default defineRecipe({
         },
         {
           title: "Dorer le tofu",
-          text: "Faites chauffer le wok à feu vif jusqu’à ce qu’il fume légèrement, ajoutez 1 cuillerée à soupe d’huile et le tofu. Laissez-le dorer 4 à 5 minutes en le retournant de temps en temps, jusqu’à ce qu’il soit blond et ferme sur toutes ses faces. Réservez-le sur une assiette.",
+          text: "Faites chauffer le wok à feu vif jusqu’à ce qu’il fume légèrement, ajoutez {1 cuillerée à soupe} d’huile et le tofu. Laissez-le dorer 4 à 5 minutes en le retournant de temps en temps, jusqu’à ce qu’il soit blond et ferme sur toutes ses faces. Réservez-le sur une assiette.",
           timer: { minutes: 5, label: "Tofu doré" },
         },
       ],
@@ -104,18 +104,18 @@ export default defineRecipe({
       steps: [
         {
           title: "Saisir les crevettes",
-          text: "Remettez le wok à feu vif avec 2 cuillerées à soupe d’huile. Jetez-y la moitié de l’ail, de l’échalote et des blancs d’oignon, remuez 30 secondes, puis la moitié des crevettes. Faites-les sauter 1 à 2 minutes, jusqu’à ce qu’elles soient roses et opaques.",
+          text: "Remettez le wok à feu vif avec {2 cuillerées à soupe} d’huile. Jetez-y la moitié de l’ail, de l’échalote et des blancs d’oignon, remuez 30 secondes, puis la moitié des crevettes. Faites-les sauter 1 à 2 minutes, jusqu’à ce qu’elles soient roses et opaques.",
           timer: { minutes: 2, label: "Crevettes roses" },
         },
         {
           title: "Ajouter nouilles et sauce",
-          text: "Ajoutez la moitié des nouilles et la moitié de la sauce. Remuez sans arrêt avec la spatule pendant 2 à 3 minutes : les nouilles boivent la sauce, deviennent souples et brillantes. Si elles restent raides, versez 2 cuillerées à soupe d’eau et continuez.",
+          text: "Ajoutez la moitié des nouilles et la moitié de la sauce. Remuez sans arrêt avec la spatule pendant 2 à 3 minutes : les nouilles boivent la sauce, deviennent souples et brillantes. Si elles restent raides, versez {=2 cuillerées à soupe} d’eau et continuez.",
           timer: { minutes: 3, label: "Nouilles dans la sauce" },
           tip: "Soulevez et retournez par le fond plutôt que de tourner en rond : les nouilles cassent moins.",
         },
         {
           title: "Brouiller les œufs",
-          text: "Poussez les nouilles sur un côté du wok. Cassez 2 œufs dans l’espace libre, laissez-les prendre 20 secondes, puis brouillez-les grossièrement à la spatule et mélangez-les aux nouilles dès qu’ils ne coulent plus.",
+          text: "Poussez les nouilles sur un côté du wok. Cassez {2 œufs} dans l’espace libre, laissez-les prendre 20 secondes, puis brouillez-les grossièrement à la spatule et mélangez-les aux nouilles dès qu’ils ne coulent plus.",
         },
         {
           title: "Finir et servir",

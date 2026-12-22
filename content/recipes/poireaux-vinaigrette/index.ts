@@ -28,7 +28,7 @@ export default defineRecipe({
     "poireaux à la vapeur",
     "entrée aux poireaux",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 20, cook: 15, rest: 20 },
@@ -41,8 +41,14 @@ export default defineRecipe({
     {
       title: "Les poireaux",
       items: [
-        { qty: 8, name: "poireau fin", plural: "poireaux fins", note: "2 à 3 cm de diamètre, environ 1,2 kg", step: 1 },
-        { qty: 30, unit: "g", name: "gros sel", note: "pour 3 l d’eau", fixed: true },
+        {
+          qty: 8,
+          name: "poireau fin",
+          plural: "poireaux fins",
+          note: "2 à 3 cm de diamètre, environ {1,2 kg}",
+          step: 1,
+        },
+        { qty: 30, unit: "g", name: "gros sel", note: "pour {=3 l} d’eau", fixed: true },
       ],
     },
     {
@@ -79,7 +85,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire les poireaux",
-          text: "Portez 3 l d’eau à ébullition avec le gros sel. Plongez les bottes et laissez cuire 12 à 15 minutes à petits bouillons. Ils sont cuits quand la pointe d’un couteau entre dans le blanc comme dans du beurre mou. À la vapeur, comptez 18 à 20 minutes.",
+          text: "Portez {=3 l} d’eau à ébullition avec le gros sel. Plongez les bottes et laissez cuire 12 à 15 minutes à petits bouillons. Ils sont cuits quand la pointe d’un couteau entre dans le blanc comme dans du beurre mou. À la vapeur, comptez 18 à 20 minutes.",
           timer: { minutes: 15, label: "Cuisson des poireaux" },
         },
         {

@@ -80,13 +80,13 @@ export default defineRecipe({
         },
         {
           title: "Étuver à couvert",
-          text: "Versez 5 cl d’eau, qui grésille aussitôt, couvrez et baissez à feu moyen. Laissez étuver 5 minutes : la pointe d’un couteau entre dans une rondelle de carotte avec encore une petite résistance.",
+          text: "Versez {5 cl} d’eau, qui grésille aussitôt, couvrez et baissez à feu moyen. Laissez étuver 5 minutes : la pointe d’un couteau entre dans une rondelle de carotte avec encore une petite résistance.",
           timer: { minutes: 5, label: "Racines à couvert" },
           tip: "Le couvercle emprisonne la vapeur, qui attendrit le cœur des racines bien plus vite que la poêle seule.",
         },
         {
           title: "Ajouter le brocoli",
-          text: "Ajoutez le brocoli et sa tige, versez les 5 cl d’eau restants et recouvrez 3 minutes. Le brocoli doit virer au vert vif, pas au kaki.",
+          text: "Ajoutez le brocoli et sa tige, versez les {5 cl} d’eau restants et recouvrez 3 minutes. Le brocoli doit virer au vert vif, pas au kaki.",
           timer: { minutes: 3, label: "Brocoli à couvert" },
         },
         {

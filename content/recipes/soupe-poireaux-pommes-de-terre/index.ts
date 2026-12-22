@@ -45,7 +45,7 @@ export default defineRecipe({
   ingredients: [
     {
       items: [
-        { qty: 3, name: "poireau", plural: "poireaux", note: "environ 600 g, avec leur vert tendre", step: 1 },
+        { qty: 3, name: "poireau", plural: "poireaux", note: "environ {600 g}, avec leur vert tendre", step: 1 },
         { qty: 30, unit: "g", name: "beurre", step: 5 },
         { qty: 1, unit: "cac", name: "sel fin", step: 0.5 },
         {
@@ -73,7 +73,7 @@ export default defineRecipe({
           title: "Faire suer les poireaux",
           text: "Faites fondre le beurre dans le faitout à feu moyen-doux. Ajoutez les poireaux et une pincée de sel, couvrez et laissez suer 10 minutes en remuant de temps en temps. Ils doivent être souples et brillants, sans la moindre trace de doré.",
           timer: { minutes: 10, label: "Poireaux qui suent" },
-          tip: "S’ils commencent à attacher, ajoutez 2 cuillères à soupe d’eau plutôt que de monter le feu.",
+          tip: "S’ils commencent à attacher, ajoutez {=2 cuillères à soupe} d’eau plutôt que de monter le feu.",
         },
         {
           title: "Ajouter les pommes de terre",

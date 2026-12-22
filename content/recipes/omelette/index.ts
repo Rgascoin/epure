@@ -57,7 +57,7 @@ export default defineRecipe({
         },
         {
           title: "Faire mousser le beurre",
-          text: "Posez la poêle sur feu moyen et mettez-y 15 g de beurre. Il fond, chante, puis mousse. Quand la mousse commence à retomber, et avant qu’il ne prenne une couleur noisette, versez les œufs d’un coup.",
+          text: "Posez la poêle sur feu moyen et mettez-y {15 g} de beurre. Il fond, chante, puis mousse. Quand la mousse commence à retomber, et avant qu’il ne prenne une couleur noisette, versez les œufs d’un coup.",
         },
         {
           title: "Remuer en secouant",

@@ -60,7 +60,7 @@ export default defineRecipe({
     {
       title: "Le riz sauté",
       items: [
-        { qty: 1, name: "carotte", plural: "carottes", note: "environ 80 g", step: 1 },
+        { qty: 1, name: "carotte", plural: "carottes", note: "environ {80 g}", step: 1 },
         { qty: 4, name: "oignon nouveau", plural: "oignons nouveaux", step: 1 },
         { qty: 150, unit: "g", name: "jambon cuit", note: "en une tranche épaisse", step: 10 },
         { qty: 3, unit: "cas", name: "huile neutre", note: "arachide ou tournesol", step: 1 },
@@ -84,7 +84,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire le riz",
-          text: "Rincez le riz dans plusieurs eaux, jusqu’à ce qu’elle soit presque claire. Mettez-le dans la casserole avec 400 ml d’eau, portez à ébullition, couvrez et laissez 12 minutes à feu très doux. Coupez le feu et laissez 10 minutes sans soulever le couvercle : 22 minutes en tout. L’eau est absorbée, le grain tendre.",
+          text: "Rincez le riz dans plusieurs eaux, jusqu’à ce qu’elle soit presque claire. Mettez-le dans la casserole avec {400 ml} d’eau, portez à ébullition, couvrez et laissez 12 minutes à feu très doux. Coupez le feu et laissez 10 minutes sans soulever le couvercle : 22 minutes en tout. L’eau est absorbée, le grain tendre.",
           timer: { minutes: 22, label: "Cuisson et repos du riz" },
         },
         {
@@ -115,12 +115,12 @@ export default defineRecipe({
         },
         {
           title: "Saisir carotte et crevettes",
-          text: "Chauffez le wok à feu vif jusqu’à ce qu’il fume légèrement. Ajoutez 1 cuillerée à soupe d’huile, la carotte et les blancs d’oignon : 2 minutes en remuant. Ajoutez les crevettes, 2 minutes encore, jusqu’à ce qu’elles soient roses et opaques. Soit 4 minutes en tout. Réservez sur une assiette.",
+          text: "Chauffez le wok à feu vif jusqu’à ce qu’il fume légèrement. Ajoutez {1 cuillerée à soupe} d’huile, la carotte et les blancs d’oignon : 2 minutes en remuant. Ajoutez les crevettes, 2 minutes encore, jusqu’à ce qu’elles soient roses et opaques. Soit 4 minutes en tout. Réservez sur une assiette.",
           timer: { minutes: 4, label: "Carotte et crevettes" },
         },
         {
           title: "Faire sauter le riz",
-          text: "Remettez le wok à feu vif avec 2 cuillerées à soupe d’huile et le riz. Plaquez-le contre la paroi, laissez-le 30 secondes sans y toucher, puis retournez-le. Recommencez pendant 4 à 5 minutes : les grains se séparent, crépitent et sautent quand on secoue le wok.",
+          text: "Remettez le wok à feu vif avec {2 cuillerées à soupe} d’huile et le riz. Plaquez-le contre la paroi, laissez-le 30 secondes sans y toucher, puis retournez-le. Recommencez pendant 4 à 5 minutes : les grains se séparent, crépitent et sautent quand on secoue le wok.",
           timer: { minutes: 5, label: "Riz sauté" },
           tip: "Dans une sauteuse plus petite qu’un wok, faites le riz en deux fois.",
         },

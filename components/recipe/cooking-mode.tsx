@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import type { IngredientGroup, Step } from "@/lib/types";
 import { displayQty, fr, ingredientName, scaleQty } from "@/lib/format";
+import { scaleDoses } from "@/lib/doses";
 import { ArrowLeft, ArrowRight, Close, List } from "../icons";
 import { TimerButton, TimerTray } from "../timers/timers";
 import { GestureChip, type StepGesture } from "../tools/gesture-chip";
@@ -265,12 +266,12 @@ export function CookingMode({
                             : "text-[clamp(1.75rem,4.2vw,3.4rem)]",
                         )}
                       >
-                        {fr(step.text)}
+                        {fr(scaleDoses(step.textDoses ?? step.text, factor))}
                       </p>
                       {step.tip && (
                         <p className="mt-7 max-w-[56ch] border-l-2 border-accent pl-4 text-[clamp(1rem,1.5vw,1.1875rem)] leading-relaxed text-[#f2ede4]/70">
                           <span className="mr-2 hand text-[1.5rem] text-accent-bright">psst.</span>
-                          {fr(step.tip)}
+                          {fr(scaleDoses(step.tipDoses ?? step.tip, factor))}
                         </p>
                       )}
                       {(step.timer || step.gesture) && (
@@ -325,7 +326,11 @@ export function CookingMode({
                                 </span>
                               </div>
                               {/* The note carries what matters at the shop: fat rate, variety, cut. */}
-                              {ing.note && <p className="mt-0.5 text-[0.875rem] text-[#6b6155]">{fr(ing.note)}</p>}
+                              {ing.note && (
+                                <p className="mt-0.5 text-[0.875rem] text-[#6b6155]">
+                                  {fr(scaleDoses(ing.noteDoses ?? ing.note, factor))}
+                                </p>
+                              )}
                             </li>
                           );
                         })}

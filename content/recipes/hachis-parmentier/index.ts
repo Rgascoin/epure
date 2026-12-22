@@ -62,7 +62,7 @@ export default defineRecipe({
       title: "La viande",
       items: [
         { qty: 2, unit: "cas", name: "huile d’olive", step: 1 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "environ 250 g, hachés finement", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "environ {250 g}, hachés finement", step: 1 },
         { qty: 2, name: "gousse d’ail", plural: "gousses d’ail", note: "hachées", step: 1 },
         { qty: 800, unit: "g", name: "bœuf haché", note: "15 % de matières grasses, frais", step: 50 },
         { qty: 1, unit: "cas", name: "concentré de tomate", step: 0.5 },

@@ -99,7 +99,7 @@ export default defineRecipe({
         },
         {
           title: "Couper le chèvre",
-          text: "Coupez la bûche bien froide en 8 rondelles d’environ 1,5 cm, avec un couteau à lame fine passé sous l’eau chaude et essuyé entre chaque tranche. Froid, le chèvre se tranche net ; tiède, il s’écrase et colle à la lame.",
+          text: "Coupez la bûche bien froide en {8 rondelles} d’environ 1,5 cm, avec un couteau à lame fine passé sous l’eau chaude et essuyé entre chaque tranche. Froid, le chèvre se tranche net ; tiède, il s’écrase et colle à la lame.",
         },
         {
           title: "Griller le pain",

@@ -79,7 +79,7 @@ export default defineRecipe({
           qty: 1,
           name: "citron jaune non traité",
           plural: "citrons jaunes non traités",
-          note: "zeste râpé et 1 c. à soupe de jus",
+          note: "zeste râpé et {1 c. à soupe} de jus",
           step: 1,
         },
       ],
@@ -128,7 +128,7 @@ export default defineRecipe({
         },
         {
           title: "Finir l’appareil",
-          text: "Incorporez à la maryse la crème aigre, la vanille, le zeste et 1 c. à soupe de jus de citron. Versez sur la base refroidie, lissez, puis tapotez le moule sur le plan de travail pour faire remonter les bulles d’air.",
+          text: "Incorporez à la maryse la crème aigre, la vanille, le zeste et {1 c. à soupe} de jus de citron. Versez sur la base refroidie, lissez, puis tapotez le moule sur le plan de travail pour faire remonter les bulles d’air.",
         },
       ],
     },

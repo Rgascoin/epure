@@ -97,13 +97,13 @@ export default defineRecipe({
       steps: [
         {
           title: "Démarrer à froid",
-          text: "Mettez le paleron, le plat de côtes et le gîte dans la marmite et couvrez avec les 4 l d’eau froide. Portez doucement à frémissement sur feu moyen, en 20 à 30 minutes, sans couvrir.",
+          text: "Mettez le paleron, le plat de côtes et le gîte dans la marmite et couvrez avec les {4 l} d’eau froide. Portez doucement à frémissement sur feu moyen, en 20 à 30 minutes, sans couvrir.",
           timer: { minutes: 25, label: "Montée en température" },
           tip: "En partant de l’eau froide, la viande lâche ses protéines solubles peu à peu, et elles remontent en écume qu’on peut retirer. À l’eau bouillante, elles coagulent d’un coup et restent en suspension : le bouillon se trouble.",
         },
         {
           title: "Écumer patiemment",
-          text: "Quand l’écume grise monte, retirez-la à l’écumoire. Versez 10 cl d’eau froide pour casser le frémissement et faire remonter le reste, puis écumez encore. Continuez 15 minutes, jusqu’à ce que la mousse devienne blanche et rare.",
+          text: "Quand l’écume grise monte, retirez-la à l’écumoire. Versez {10 cl} d’eau froide pour casser le frémissement et faire remonter le reste, puis écumez encore. Continuez 15 minutes, jusqu’à ce que la mousse devienne blanche et rare.",
           timer: { minutes: 15, label: "Écumage" },
           tip: "Gardez un bol d’eau à côté pour rincer l’écumoire entre deux passages. C’est l’étape qui fait un bouillon clair : prenez-la au sérieux.",
         },
@@ -130,7 +130,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire les pommes de terre",
-          text: "En même temps, prélevez 1,5 l de bouillon dans une casserole et faites-y cuire les pommes de terre 25 minutes à petits bouillons, jusqu’à ce qu’un couteau les traverse facilement.",
+          text: "En même temps, prélevez {1,5 l} de bouillon dans une casserole et faites-y cuire les pommes de terre 25 minutes à petits bouillons, jusqu’à ce qu’un couteau les traverse facilement.",
           timer: { minutes: 25, label: "Pommes de terre" },
         },
         {

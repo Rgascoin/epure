@@ -28,7 +28,7 @@ export default defineRecipe({
     "tempérage chocolat noir",
     "chocolats maison à offrir",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 30,
   servingsLabel: { one: "mendiant", other: "mendiants" },
   times: { prep: 35, cook: 10, rest: 75 },
@@ -85,7 +85,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer le chocolat",
-          text: "Posez les feuilles de papier cuisson sur le plan de travail. Hachez finement 100 g de chocolat au couteau et cassez le reste en petits morceaux dans le bol du bain-marie.",
+          text: "Posez les feuilles de papier cuisson sur le plan de travail. Hachez finement {100 g} de chocolat au couteau et cassez le reste en petits morceaux dans le bol du bain-marie.",
         },
       ],
     },
@@ -94,12 +94,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Fondre deux tiers",
-          text: "Posez le bol sur la casserole d’eau à peine frémissante, sans que le fond touche l’eau, et faites fondre les 200 g de chocolat en remuant. Retirez le bol dès que le thermomètre marque 50 à 55 °C. Essuyez le dessous du bol : une goutte d’eau suffit à rendre le chocolat épais et granuleux.",
+          text: "Posez le bol sur la casserole d’eau à peine frémissante, sans que le fond touche l’eau, et faites fondre les {200 g} de chocolat en remuant. Retirez le bol dès que le thermomètre marque 50 à 55 °C. Essuyez le dessous du bol : une goutte d’eau suffit à rendre le chocolat épais et granuleux.",
           tip: "Au micro-ondes, chauffez par séries de 30 secondes à puissance moyenne, en remuant entre chacune, et contrôlez la température.",
         },
         {
           title: "Ajouter le dernier tiers",
-          text: "Versez les 100 g de chocolat haché et remuez sans arrêt à la maryse, en raclant les bords. Le chocolat haché fond en faisant baisser la température. Continuez jusqu’à 31–32 °C : la masse devient plus épaisse et plus brillante. S’il reste des morceaux à cette température, retirez-les.",
+          text: "Versez les {100 g} de chocolat haché et remuez sans arrêt à la maryse, en raclant les bords. Le chocolat haché fond en faisant baisser la température. Continuez jusqu’à 31–32 °C : la masse devient plus épaisse et plus brillante. S’il reste des morceaux à cette température, retirez-les.",
         },
         {
           title: "Tester le chocolat",

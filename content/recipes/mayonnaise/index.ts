@@ -96,12 +96,12 @@ export default defineRecipe({
         {
           title: "Poursuivre en filet",
           text: "Quand la base est prise, versez le reste de l’huile en filet fin comme une ficelle, toujours en fouettant. Si une flaque d’huile brille à la surface, arrêtez de verser et fouettez jusqu’à ce qu’elle soit absorbée. La mayonnaise est montée quand elle est épaisse, brillante, et qu’elle tient en pointe ferme au bout du fouet sans retomber.",
-          tip: "Elle devient liquide et granuleuse d’un coup ? Elle a tranché. N’ajoutez plus d’huile : reprenez-la dans un bol propre sur 1 cuillère à café de moutarde, en y versant la sauce ratée petit à petit.",
+          tip: "Elle devient liquide et granuleuse d’un coup ? Elle a tranché. N’ajoutez plus d’huile : reprenez-la dans un bol propre sur {=1 cuillère à café} de moutarde, en y versant la sauce ratée petit à petit.",
         },
         {
           title: "Assaisonner",
           text: "Ajoutez le vinaigre ou le jus de citron et fouettez encore quelques secondes : la mayonnaise blanchit et s’assouplit un peu, c’est normal. Goûtez sur un morceau de pain, puis rectifiez le sel et poivrez si vous le souhaitez.",
-          tip: "Trop ferme à votre goût ? 1 cuillère à café d’eau tiède la détend sans la faire trancher.",
+          tip: "Trop ferme à votre goût ? {=1 cuillère à café} d’eau tiède la détend sans la faire trancher.",
         },
         {
           title: "Garder au frais",

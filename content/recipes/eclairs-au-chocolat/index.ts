@@ -28,6 +28,7 @@ export default defineRecipe({
     "comment garnir un éclair",
     "cuisson éclair au four",
   ],
+  diet: ["vegetarian"],
   servings: 12,
   servingsLabel: { one: "éclair", other: "éclairs" },
   times: { prep: 45, cook: 60, rest: 135 },
@@ -65,7 +66,7 @@ export default defineRecipe({
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 1, unit: "cac", name: "sucre en poudre", step: 0.5 },
         { qty: 120, unit: "g", name: "farine", note: "T55, tamisée", step: 5 },
-        { qty: 4, name: "œuf", plural: "œufs", note: "environ 200 g, battus", step: 1 },
+        { qty: 4, name: "œuf", plural: "œufs", note: "environ {200 g}, battus", step: 1 },
       ],
     },
     {
@@ -117,7 +118,7 @@ export default defineRecipe({
         },
         {
           title: "Pocher les éclairs",
-          text: "Remplissez la poche. Tenez-la inclinée à 45°, douille à 1 cm de la plaque, et pochez 12 bâtons de 13 cm sur 2,5 cm de large, d’une pression régulière et sans vous arrêter. En bout de course, relâchez la pression et ramenez la douille vers l’arrière d’un petit coup sec pour couper la pâte.",
+          text: "Remplissez la poche. Tenez-la inclinée à 45°, douille à 1 cm de la plaque, et pochez {12 bâtons} de 13 cm sur 2,5 cm de large, d’une pression régulière et sans vous arrêter. En bout de course, relâchez la pression et ramenez la douille vers l’arrière d’un petit coup sec pour couper la pâte.",
         },
         {
           title: "Cuire porte fermée",

@@ -51,7 +51,7 @@ export default defineRecipe({
         { qty: 80, unit: "g", name: "pecorino romano", note: "râpé très finement", step: 5 },
         { qty: 20, unit: "g", name: "parmigiano reggiano", note: "râpé, pour adoucir", step: 5, optional: true },
         { qty: 2, unit: "cac", name: "poivre noir", note: "fraîchement concassé", step: 0.5 },
-        { qty: 20, unit: "g", name: "gros sel", note: "pour 3 l d’eau, moins que d’habitude", fixed: true },
+        { qty: 20, unit: "g", name: "gros sel", note: "pour {=3 l} d’eau, moins que d’habitude", fixed: true },
       ],
     },
   ],
@@ -61,12 +61,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Lancer l’eau",
-          text: "Faites bouillir 3 l d’eau dans une grande casserole (comptez 10 minutes) et ajoutez le gros sel. C’est moins que d’habitude : le guanciale et le pecorino apportent déjà beaucoup de sel.",
+          text: "Faites bouillir {=3 l} d’eau dans une grande casserole (comptez 10 minutes) et ajoutez le gros sel. C’est moins que d’habitude : le guanciale et le pecorino apportent déjà beaucoup de sel.",
           timer: { minutes: 10, label: "Ébullition de l’eau" },
         },
         {
           title: "Préparer la crème d’œufs",
-          text: "Dans un saladier, fouettez les jaunes et l’œuf entier avec 60 g de pecorino, le parmigiano et les trois quarts du poivre. Vous devez obtenir une pâte épaisse, presque une crème. Gardez le reste du fromage pour la fin.",
+          text: "Dans un saladier, fouettez les jaunes et l’œuf entier avec {60 g} de pecorino, le parmigiano et les trois quarts du poivre. Vous devez obtenir une pâte épaisse, presque une crème. Gardez le reste du fromage pour la fin.",
           tip: "Râpez le fromage très fin, avec une râpe type Microplane. Râpé gros, il fait des grumeaux au lieu de fondre.",
         },
         {
@@ -86,12 +86,12 @@ export default defineRecipe({
         },
         {
           title: "Enrober les pâtes",
-          text: "Gardez 250 ml d’eau de cuisson dans un bol, égouttez les pâtes et versez-les dans la poêle. Remettez sur feu moyen 1 minute en remuant à la pince, le temps que les spaghetti se couvrent de gras et d’amidon.",
+          text: "Gardez {250 ml} d’eau de cuisson dans un bol, égouttez les pâtes et versez-les dans la poêle. Remettez sur feu moyen 1 minute en remuant à la pince, le temps que les spaghetti se couvrent de gras et d’amidon.",
           timer: { minutes: 1, label: "Enrobage" },
         },
         {
           title: "Émulsionner hors du feu",
-          text: "Retirez la poêle du feu et attendez 30 secondes. Détendez la crème d’œufs avec 2 cuillerées à soupe d’eau de cuisson, versez-la sur les pâtes et remuez vivement à la pince. Ajoutez ensuite de l’eau, cuillerée par cuillerée, jusqu’à ce que la sauce brille et accroche aux spaghetti.",
+          text: "Retirez la poêle du feu et attendez 30 secondes. Détendez la crème d’œufs avec {2 cuillerées à soupe} d’eau de cuisson, versez-la sur les pâtes et remuez vivement à la pince. Ajoutez ensuite de l’eau, cuillerée par cuillerée, jusqu’à ce que la sauce brille et accroche aux spaghetti.",
           tip: "Trop épaisse, la sauce ? Un trait d’eau de cuisson. Trop liquide ? Quelques secondes sur feu très doux sans arrêter de remuer. Si elle a un peu grainé, un trait d’eau de cuisson tiède et beaucoup d’huile de coude, hors du feu, la rattrapent souvent.",
         },
         {

@@ -97,7 +97,7 @@ export default defineRecipe({
         },
         {
           title: "Pocher les choux",
-          text: "Remplissez la poche à douille. Tenez-la bien verticale, à 1 cm de la plaque, et pochez 24 boules de 3,5 cm, espacées de 4 cm. Badigeonnez-les avec le reste d’œuf battu et aplatissez les pointes avec le dos d’une fourchette mouillée.",
+          text: "Remplissez la poche à douille. Tenez-la bien verticale, à 1 cm de la plaque, et pochez {24 boules} de 3,5 cm, espacées de 4 cm. Badigeonnez-les avec le reste d’œuf battu et aplatissez les pointes avec le dos d’une fourchette mouillée.",
         },
         {
           title: "Cuire sans ouvrir",
@@ -117,7 +117,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer les boules de glace",
-          text: "Pendant que les choux refroidissent, façonnez 24 petites boules de glace avec la cuillère à glace. Posez-les sur une assiette froide tapissée de papier cuisson et remettez-les au congélateur jusqu’au service.",
+          text: "Pendant que les choux refroidissent, façonnez {24 petites boules} de glace avec la cuillère à glace. Posez-les sur une assiette froide tapissée de papier cuisson et remettez-les au congélateur jusqu’au service.",
         },
         {
           title: "Faire la sauce chocolat",
@@ -207,7 +207,7 @@ export default defineRecipe({
           },
           {
             title: "Préparer les boules de glace",
-            text: "Pendant ce temps, façonnez 24 petites boules de glace, posez-les sur une assiette froide et gardez-les au congélateur jusqu’au service.",
+            text: "Pendant ce temps, façonnez {24 petites boules} de glace, posez-les sur une assiette froide et gardez-les au congélateur jusqu’au service.",
           },
           {
             title: "Faire la sauce chocolat",

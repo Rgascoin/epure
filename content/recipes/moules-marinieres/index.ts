@@ -28,6 +28,7 @@ export default defineRecipe({
     "moules frites",
     "combien de moules par personne",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 15 },

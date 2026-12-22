@@ -46,8 +46,8 @@ export default defineRecipe({
     {
       title: "Le chou-fleur",
       items: [
-        { qty: 1, name: "gros chou-fleur", plural: "gros choux-fleurs", note: "environ 1,2 kg", step: 0.5 },
-        { qty: 30, unit: "g", name: "gros sel", note: "pour 3 l d’eau", fixed: true },
+        { qty: 1, name: "gros chou-fleur", plural: "gros choux-fleurs", note: "environ {=1,2 kg}", step: 0.5 },
+        { qty: 30, unit: "g", name: "gros sel", note: "pour {=3 l} d’eau", fixed: true },
       ],
     },
     {
@@ -59,7 +59,7 @@ export default defineRecipe({
         { qty: 0.5, unit: "cac", name: "sel fin", step: 0.5 },
         { name: "poivre", note: "du moulin" },
         { name: "noix de muscade", note: "râpée" },
-        { qty: 100, unit: "g", name: "comté râpé", note: "60 g pour la sauce, 40 g pour le dessus", step: 10 },
+        { qty: 100, unit: "g", name: "comté râpé", note: "{60 g} pour la sauce, {40 g} pour le dessus", step: 10 },
       ],
     },
     {
@@ -77,7 +77,7 @@ export default defineRecipe({
         },
         {
           title: "Blanchir les bouquets",
-          text: "Portez 3 l d’eau à ébullition avec le gros sel. Plongez les bouquets et comptez 5 à 6 minutes après la reprise de l’ébullition. La pointe d’un couteau doit entrer dans la tige avec une petite résistance : ils finiront de cuire au four.",
+          text: "Portez {=3 l} d’eau à ébullition avec le gros sel. Plongez les bouquets et comptez 5 à 6 minutes après la reprise de l’ébullition. La pointe d’un couteau doit entrer dans la tige avec une petite résistance : ils finiront de cuire au four.",
           timer: { minutes: 6, label: "Blanchiment" },
           tip: "Goûtez un bouquet : il doit être tendre en surface et encore ferme au cœur.",
         },
@@ -94,7 +94,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire le roux",
-          text: "Dans la casserole moyenne, faites fondre 40 g de beurre sur feu moyen. Ajoutez la farine d’un coup et fouettez 2 minutes : le mélange mousse et sent le biscuit, sans prendre de couleur.",
+          text: "Dans la casserole moyenne, faites fondre {40 g} de beurre sur feu moyen. Ajoutez la farine d’un coup et fouettez 2 minutes : le mélange mousse et sent le biscuit, sans prendre de couleur.",
           timer: { minutes: 2, label: "Roux" },
         },
         {
@@ -105,7 +105,7 @@ export default defineRecipe({
         },
         {
           title: "Assaisonner la sauce",
-          text: "Hors du feu, ajoutez 60 g de comté, le sel, du poivre et une râpée de muscade. Mélangez jusqu’à ce que le fromage ait fondu. Goûtez : la sauce doit être franchement assaisonnée, car le chou-fleur reste doux.",
+          text: "Hors du feu, ajoutez {60 g} de comté, le sel, du poivre et une râpée de muscade. Mélangez jusqu’à ce que le fromage ait fondu. Goûtez : la sauce doit être franchement assaisonnée, car le chou-fleur reste doux.",
         },
       ],
     },
@@ -114,7 +114,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Monter le gratin",
-          text: "Beurrez le plat avec 10 g de beurre. Rangez les bouquets en une seule couche, tête vers le haut, sans les tasser. Versez la béchamel en la faisant couler entre les bouquets, puis parsemez du reste de comté.",
+          text: "Beurrez le plat avec {10 g} de beurre. Rangez les bouquets en une seule couche, tête vers le haut, sans les tasser. Versez la béchamel en la faisant couler entre les bouquets, puis parsemez du reste de comté.",
         },
         {
           title: "Gratiner",

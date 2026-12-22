@@ -28,7 +28,7 @@ export default defineRecipe({
     "chocolat chaud lait végétal",
     "combien de chocolat pour un chocolat chaud",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 2,
   servingsLabel: { one: "tasse", other: "tasses" },
   times: { prep: 10, cook: 8 },

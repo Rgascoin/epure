@@ -28,6 +28,7 @@ export default defineRecipe({
     "temps de cuisson fondant au chocolat",
     "fondant au chocolat préparé la veille",
   ],
+  diet: ["vegetarian"],
   servings: 4,
   servingsLabel: { one: "fondant", other: "fondants" },
   times: { prep: 20, cook: 10 },

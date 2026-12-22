@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 4,
           name: "escalope de veau",
           plural: "escalopes de veau",
-          note: "environ 125 g chacune, dans la noix ou la sous-noix",
+          note: "environ {=125 g} chacune, dans la noix ou la sous-noix",
           step: 1,
         },
         { qty: 1, unit: "cac", name: "sel fin", step: 0.5 },
@@ -98,7 +98,7 @@ export default defineRecipe({
         },
         {
           title: "Chauffer la matière grasse",
-          text: "Dans la poêle, chauffez la moitié de l’huile et 25 g de beurre sur feu moyen. Quand le beurre a fini de mousser, jetez une pincée de chapelure : elle doit grésiller aussitôt et dorer doucement, sans noircir.",
+          text: "Dans la poêle, chauffez la moitié de l’huile et {25 g} de beurre sur feu moyen. Quand le beurre a fini de mousser, jetez une pincée de chapelure : elle doit grésiller aussitôt et dorer doucement, sans noircir.",
         },
         {
           title: "Dorer la première face",
@@ -113,7 +113,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire la seconde fournée",
-          text: "Essuyez la poêle avec du papier absorbant pour retirer les miettes brûlées. Remettez le reste de l’huile et 25 g de beurre, laissez chauffer de la même façon et faites cuire les deux autres escalopes comme les premières.",
+          text: "Essuyez la poêle avec du papier absorbant pour retirer les miettes brûlées. Remettez le reste de l’huile et {25 g} de beurre, laissez chauffer de la même façon et faites cuire les deux autres escalopes comme les premières.",
         },
         {
           title: "Servir avec le citron",

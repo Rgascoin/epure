@@ -41,12 +41,12 @@ export default defineRecipe({
       title: "Le velouté",
       items: [
         { qty: 20, unit: "g", name: "beurre", step: 5 },
-        { qty: 1, name: "oignon", plural: "oignons", note: "environ 100 g, émincé", step: 0.5 },
+        { qty: 1, name: "oignon", plural: "oignons", note: "environ {100 g}, émincé", step: 0.5 },
         {
           qty: 750,
           unit: "g",
           name: "chou-fleur",
-          note: "bouquets et tige pelée, pris sur un chou d’environ 1,2 kg",
+          note: "bouquets et tige pelée, pris sur un chou d’environ {1,2 kg}",
           step: 50,
         },
         {
@@ -79,12 +79,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer le chou-fleur",
-          text: "Préchauffez le four à 200 °C. Retirez les feuilles du chou-fleur, détachez les bouquets et gardez-en 150 g parmi les plus petits pour le dessus. Pelez la tige au couteau pour ôter la partie fibreuse, puis coupez-la en rondelles de 5 mm. Taillez les autres bouquets en morceaux de 3 cm.",
+          text: "Préchauffez le four à 200 °C. Retirez les feuilles du chou-fleur, détachez les bouquets et gardez-en {150 g} parmi les plus petits pour le dessus. Pelez la tige au couteau pour ôter la partie fibreuse, puis coupez-la en rondelles de 5 mm. Taillez les autres bouquets en morceaux de 3 cm.",
           tip: "La tige pelée a le même goût que les bouquets. Coupée fin, elle cuit au même rythme.",
         },
         {
           title: "Rôtir les petits bouquets",
-          text: "Étalez les petits bouquets sur la plaque, arrosez-les d’1 cas d’huile d’olive, ajoutez la fleur de sel et mélangez avec les mains. Enfournez pour 20 à 25 minutes en les retournant à mi-cuisson. Ils sont prêts quand les bords sont bien dorés, presque bruns, et que le cœur reste un peu ferme.",
+          text: "Étalez les petits bouquets sur la plaque, arrosez-les d’{=1 cas} d’huile d’olive, ajoutez la fleur de sel et mélangez avec les mains. Enfournez pour 20 à 25 minutes en les retournant à mi-cuisson. Ils sont prêts quand les bords sont bien dorés, presque bruns, et que le cœur reste un peu ferme.",
           timer: { minutes: 25, label: "Bouquets rôtis au four" },
         },
         {
@@ -94,7 +94,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter les légumes",
-          text: "Ajoutez le chou-fleur et la pomme de terre, salez avec la cuillère à café de sel et remuez le temps d’enrober le tout de beurre. Versez les 80 cl d’eau : elle doit arriver juste à hauteur des légumes, quitte à laisser dépasser quelques bouquets.",
+          text: "Ajoutez le chou-fleur et la pomme de terre, salez avec la cuillère à café de sel et remuez le temps d’enrober le tout de beurre. Versez les {80 cl} d’eau : elle doit arriver juste à hauteur des légumes, quitte à laisser dépasser quelques bouquets.",
         },
         {
           title: "Cuire juste à point",

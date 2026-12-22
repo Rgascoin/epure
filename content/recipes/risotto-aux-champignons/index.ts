@@ -81,7 +81,7 @@ export default defineRecipe({
           qty: 70,
           unit: "g",
           name: "parmigiano reggiano",
-          note: "râpé finement ; 50 g pour la mantecatura, le reste au service",
+          note: "râpé finement ; {50 g} pour la mantecatura, le reste au service",
           step: 5,
         },
         { qty: 3, unit: "brin", name: "persil plat", note: "haché", step: 1 },
@@ -141,7 +141,7 @@ export default defineRecipe({
         },
         {
           title: "Battre hors du feu",
-          text: "Retirez la sauteuse du feu et attendez quelques secondes. Ajoutez le beurre froid et 50 g de parmesan, puis battez vivement à la cuillère en bois en secouant la sauteuse d’avant en arrière : le risotto devient brillant et nappant. Couvrez et laissez reposer 2 minutes.",
+          text: "Retirez la sauteuse du feu et attendez quelques secondes. Ajoutez le beurre froid et {50 g} de parmesan, puis battez vivement à la cuillère en bois en secouant la sauteuse d’avant en arrière : le risotto devient brillant et nappant. Couvrez et laissez reposer 2 minutes.",
           timer: { minutes: 2, label: "Repos du risotto" },
           tip: "C’est la mantecatura. Faite sur le feu, le beurre tourne à l’huile et le parmesan file en grumeaux.",
         },

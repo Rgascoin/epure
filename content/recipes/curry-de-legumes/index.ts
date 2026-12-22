@@ -48,7 +48,7 @@ export default defineRecipe({
       items: [
         { qty: 2, unit: "cas", name: "huile de colza", note: "ou huile de coco", step: 0.5 },
         { qty: 1, unit: "cac", name: "graines de cumin", step: 0.5 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "émincés (300 g)", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "émincés ({300 g})", step: 1 },
         { qty: 3, unit: "gousse", name: "ail", note: "hachées", step: 1 },
         { qty: 20, unit: "g", name: "gingembre frais", note: "râpé", step: 5 },
         { qty: 2, unit: "cac", name: "coriandre moulue", step: 0.5 },
@@ -60,7 +60,13 @@ export default defineRecipe({
         { qty: 1, unit: "cac", name: "sel fin", step: 0.5 },
         { qty: 500, unit: "g", name: "patate douce", note: "en cubes de 2,5 cm", step: 50 },
         { qty: 500, unit: "g", name: "chou-fleur", note: "en bouquets (1 petit chou)", step: 50 },
-        { qty: 240, unit: "g", name: "pois chiches cuits", note: "égouttés et rincés (1 boîte de 400 g)", step: 10 },
+        {
+          qty: 240,
+          unit: "g",
+          name: "pois chiches cuits",
+          note: "égouttés et rincés ({1 boîte} de {=400 g})",
+          step: 10,
+        },
       ],
     },
     {
@@ -102,12 +108,12 @@ export default defineRecipe({
         },
         {
           title: "Mijoter la patate douce",
-          text: "Versez le lait de coco et les 200 ml d’eau, ajoutez le reste du sel et grattez le fond pour décoller les épices. Portez à petits frémissements, ajoutez la patate douce, couvrez et laissez cuire 10 minutes à feu doux.",
+          text: "Versez le lait de coco et les {200 ml} d’eau, ajoutez le reste du sel et grattez le fond pour décoller les épices. Portez à petits frémissements, ajoutez la patate douce, couvrez et laissez cuire 10 minutes à feu doux.",
           timer: { minutes: 10, label: "Patate douce" },
         },
         {
           title: "Cuire le riz",
-          text: "Pendant ce temps, rincez le riz dans la passoire jusqu’à ce que l’eau coule presque claire. Plongez-le dans 1,5 l d’eau bouillante salée et comptez 10 à 11 minutes : le grain doit être tendre, sans point blanc au centre. Égouttez, remettez dans la casserole et couvrez.",
+          text: "Pendant ce temps, rincez le riz dans la passoire jusqu’à ce que l’eau coule presque claire. Plongez-le dans {1,5 l} d’eau bouillante salée et comptez 10 à 11 minutes : le grain doit être tendre, sans point blanc au centre. Égouttez, remettez dans la casserole et couvrez.",
           timer: { minutes: 11, label: "Riz basmati" },
         },
         {

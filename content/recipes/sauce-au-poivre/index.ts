@@ -47,15 +47,15 @@ export default defineRecipe({
   ingredients: [
     {
       items: [
-        { qty: 10, unit: "g", name: "poivre noir en grains", note: "environ 2 cuillères à soupe", step: 1 },
-        { qty: 1, name: "échalote", plural: "échalotes", note: "environ 40 g, ciselée fin", step: 1 },
+        { qty: 10, unit: "g", name: "poivre noir en grains", note: "environ {2 cuillères à soupe}", step: 1 },
+        { qty: 1, name: "échalote", plural: "échalotes", note: "environ {40 g}, ciselée fin", step: 1 },
         { qty: 15, unit: "g", name: "beurre", note: "doux", step: 5 },
         { qty: 4, unit: "cl", name: "cognac", note: "ou armagnac", step: 1 },
         {
           qty: 15,
           unit: "cl",
           name: "fond de veau",
-          note: "prêt à l’emploi, ou 1 cuillère à soupe de fond déshydraté délayée dans 15 cl d’eau chaude",
+          note: "prêt à l’emploi, ou {1 cuillère à soupe} de fond déshydraté délayée dans {15 cl} d’eau chaude",
           step: 5,
         },
         { qty: 20, unit: "cl", name: "crème liquide entière", note: "30 % de matière grasse", step: 5 },

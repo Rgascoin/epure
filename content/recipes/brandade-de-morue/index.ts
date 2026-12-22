@@ -77,7 +77,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Dessaler la morue",
-          text: "Rincez la morue sous l’eau froide pour retirer le sel de surface et coupez-la en 4 morceaux. Plongez-les dans un grand saladier d’eau froide, couvrez et laissez 24 à 36 heures au réfrigérateur selon l’épaisseur. Changez l’eau 3 ou 4 fois, par exemple matin et soir.",
+          text: "Rincez la morue sous l’eau froide pour retirer le sel de surface et coupez-la en {4 morceaux}. Plongez-les dans un grand saladier d’eau froide, couvrez et laissez 24 à 36 heures au réfrigérateur selon l’épaisseur. Changez l’eau 3 ou 4 fois, par exemple matin et soir.",
           timer: { minutes: 1440, label: "Dessalage, 24 h minimum" },
           tip: "Pour savoir où vous en êtes, pochez un petit bout 2 minutes et goûtez-le : il doit être à peine salé, comme un jambon blanc.",
         },
@@ -103,12 +103,12 @@ export default defineRecipe({
         },
         {
           title: "Tiédir l’huile et le lait",
-          text: "Hachez l’ail finement et mettez-le dans une petite casserole avec les 150 ml d’huile. Chauffez 5 minutes à feu très doux : l’ail doit parfumer l’huile sans prendre de couleur. Faites tiédir le lait dans l’autre casserole. Les deux doivent être chauds au doigt, pas brûlants.",
+          text: "Hachez l’ail finement et mettez-le dans une petite casserole avec les {150 ml} d’huile. Chauffez 5 minutes à feu très doux : l’ail doit parfumer l’huile sans prendre de couleur. Faites tiédir le lait dans l’autre casserole. Les deux doivent être chauds au doigt, pas brûlants.",
           timer: { minutes: 5, label: "Huile à l’ail" },
         },
         {
           title: "Monter la brandade",
-          text: "Essuyez la sauteuse, mettez-y la morue et posez-la sur feu très doux. Écrasez-la à la cuillère en bois, puis versez l’huile à l’ail en filet, en alternant avec le lait et en battant fort. Gardez 3 cas de lait pour la fin. La morue doit blanchir et devenir crémeuse avant chaque nouvel ajout.",
+          text: "Essuyez la sauteuse, mettez-y la morue et posez-la sur feu très doux. Écrasez-la à la cuillère en bois, puis versez l’huile à l’ail en filet, en alternant avec le lait et en battant fort. Gardez {3 cas} de lait pour la fin. La morue doit blanchir et devenir crémeuse avant chaque nouvel ajout.",
           tip: "Si l’huile perle en surface, arrêtez de verser et battez avec une cuillerée de lait chaud jusqu’à ce que tout se lie de nouveau.",
         },
         {
@@ -117,7 +117,7 @@ export default defineRecipe({
         },
         {
           title: "Gratiner au four",
-          text: "Huilez le plat avec 1 cas d’huile, étalez la brandade et tracez des sillons à la fourchette. Parsemez de chapelure, arrosez avec la dernière cuillerée d’huile et enfournez 20 minutes à 200 °C, jusqu’à ce que le dessus soit doré et que les bords frémissent. Servez aussitôt.",
+          text: "Huilez le plat avec {1 cas} d’huile, étalez la brandade et tracez des sillons à la fourchette. Parsemez de chapelure, arrosez avec la dernière cuillerée d’huile et enfournez 20 minutes à 200 °C, jusqu’à ce que le dessus soit doré et que les bords frémissent. Servez aussitôt.",
           timer: { minutes: 20, label: "Gratin au four" },
         },
       ],

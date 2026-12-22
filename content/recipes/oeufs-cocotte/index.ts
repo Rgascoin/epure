@@ -75,12 +75,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Préchauffer le four",
-          text: "Sortez les œufs du réfrigérateur. Préchauffez le four à 180 °C, chaleur statique, pendant 15 minutes, et faites chauffer 1 litre d’eau dans la bouilloire.",
+          text: "Sortez les œufs du réfrigérateur. Préchauffez le four à 180 °C, chaleur statique, pendant 15 minutes, et faites chauffer {=1 litre} d’eau dans la bouilloire.",
           timer: { minutes: 15, label: "Préchauffage du four" },
         },
         {
           title: "Garnir les ramequins",
-          text: "Beurrez le fond et les parois des ramequins avec le beurre mou. Déposez au fond de chacun 1 cuillerée à soupe de crème, soit la moitié en tout, avec une pincée de sel et un tour de poivre.",
+          text: "Beurrez le fond et les parois des ramequins avec le beurre mou. Déposez au fond de chacun {=1 cuillerée à soupe} de crème, soit la moitié en tout, avec une pincée de sel et un tour de poivre.",
         },
         {
           title: "Casser les œufs",

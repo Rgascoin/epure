@@ -28,6 +28,7 @@ export default defineRecipe({
     "température à cœur foie gras",
     "comment déveiner un foie gras",
   ],
+  diet: ["glutenFree"],
   servings: 8,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 45, cook: 40, rest: 3000 },
@@ -46,7 +47,7 @@ export default defineRecipe({
     {
       items: [
         { qty: 500, unit: "g", name: "foie gras de canard cru", note: "un lobe entier, qualité extra", step: 50 },
-        { qty: 6, unit: "g", name: "sel fin", note: "12 g par kilo de foie", step: 0.5 },
+        { qty: 6, unit: "g", name: "sel fin", note: "{=12 g} par kilo de foie", step: 0.5 },
         { qty: 1, unit: "g", name: "poivre blanc moulu", note: "environ ½ cuillère à café", step: 0.5 },
         { qty: 2, unit: "cas", name: "armagnac", note: "ou cognac", step: 0.5, optional: true },
       ],
@@ -101,7 +102,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Presser",
-          text: "Retirez la sonde et sortez la terrine du bain-marie. Versez la graisse fondue dans un bol. Posez sur le foie la planchette enveloppée de film, avec un poids d’environ 500 g, et laissez tiédir 1 h à température ambiante.",
+          text: "Retirez la sonde et sortez la terrine du bain-marie. Versez la graisse fondue dans un bol. Posez sur le foie la planchette enveloppée de film, avec un poids d’environ {=500 g}, et laissez tiédir 1 h à température ambiante.",
           timer: { minutes: 60, label: "Terrine sous presse" },
         },
         {

@@ -27,6 +27,7 @@ export default defineRecipe({
     "où trouver du sucre perlé",
     "cuisson chouquettes",
   ],
+  diet: ["vegetarian"],
   servings: 8,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 30, rest: 10 },
@@ -50,7 +51,7 @@ export default defineRecipe({
         { qty: 1, unit: "cac", name: "sucre en poudre", step: 0.5 },
         { qty: 2, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 110, unit: "g", name: "farine", note: "T45 ou T55, tamisée", step: 5 },
-        { qty: 3, name: "œuf", plural: "œufs", note: "environ 165 g, battus", step: 1 },
+        { qty: 3, name: "œuf", plural: "œufs", note: "environ {165 g}, battus", step: 1 },
       ],
     },
     {

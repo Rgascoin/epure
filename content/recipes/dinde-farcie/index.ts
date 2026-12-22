@@ -74,7 +74,7 @@ export default defineRecipe({
           qty: 1,
           name: "dinde fermière",
           plural: "dindes fermières",
-          note: "4 kg prête à cuire, avec le cou et le gésier",
+          note: "{=4 kg} prête à cuire, avec le cou et le gésier",
           step: 1,
           fixed: true,
         },
@@ -120,7 +120,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Farcir sans tasser",
-          text: "Préchauffez le four à 170 °C. Salez et poivrez l’intérieur de la dinde, puis remplissez-la de farce aux trois quarts, environ 700 g, sans la tasser. Mettez le reste dans le petit plat beurré et réservez-le au réfrigérateur. Farcissez au tout dernier moment, juste avant d’enfourner.",
+          text: "Préchauffez le four à 170 °C. Salez et poivrez l’intérieur de la dinde, puis remplissez-la de farce aux trois quarts, environ {=700 g}, sans la tasser. Mettez le reste dans le petit plat beurré et réservez-le au réfrigérateur. Farcissez au tout dernier moment, juste avant d’enfourner.",
           tip: "La farce gonfle en cuisant. Tassée, elle forme un bloc dense que la chaleur met très longtemps à traverser.",
         },
         {

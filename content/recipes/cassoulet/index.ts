@@ -111,7 +111,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire les haricots",
-          text: "Remettez haricots et couenne dans le faitout avec les 3 l d’eau, l’oignon piqué du clou de girofle, la carotte, l’ail et le bouquet garni. Laissez frémir sans couvrir 1 h à 1 h 30, en salant au bout de 45 minutes. Ils sont prêts quand un haricot s’écrase entre la langue et le palais, la peau encore entière.",
+          text: "Remettez haricots et couenne dans le faitout avec les {3 l} d’eau, l’oignon piqué du clou de girofle, la carotte, l’ail et le bouquet garni. Laissez frémir sans couvrir 1 h à 1 h 30, en salant au bout de 45 minutes. Ils sont prêts quand un haricot s’écrase entre la langue et le palais, la peau encore entière.",
           timer: { minutes: 90, label: "Cuisson des haricots" },
           tip: "Ne remuez pas à la cuillère, les haricots éclatent : secouez le faitout par les anses.",
         },
@@ -127,7 +127,7 @@ export default defineRecipe({
         },
         {
           title: "Dorer le porc",
-          text: "Préchauffez le four à 150 °C. Chauffez 2 cuillères à soupe de graisse de canard dans la sauteuse à feu vif et faites dorer l’échine sur toutes les faces 10 minutes, en deux fois. Elle finira de cuire au four. Réservez.",
+          text: "Préchauffez le four à 150 °C. Chauffez {2 cuillères à soupe} de graisse de canard dans la sauteuse à feu vif et faites dorer l’échine sur toutes les faces 10 minutes, en deux fois. Elle finira de cuire au four. Réservez.",
           timer: { minutes: 10, label: "Échine dorée" },
         },
         {
@@ -142,7 +142,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Monter le cassoulet",
-          text: "Égouttez les haricots en gardant tout le jus de cuisson, retirez carotte, oignon et bouquet garni. Tapissez le fond de la cassole de couenne, côté gras contre la terre, puis alternez haricots, oignon fondu et viandes en finissant par des haricots. Versez du jus jusqu’à affleurer, poivrez et arrosez de 2 cuillères à soupe de graisse.",
+          text: "Égouttez les haricots en gardant tout le jus de cuisson, retirez carotte, oignon et bouquet garni. Tapissez le fond de la cassole de couenne, côté gras contre la terre, puis alternez haricots, oignon fondu et viandes en finissant par des haricots. Versez du jus jusqu’à affleurer, poivrez et arrosez de {2 cuillères à soupe} de graisse.",
         },
         {
           title: "Former la première croûte",

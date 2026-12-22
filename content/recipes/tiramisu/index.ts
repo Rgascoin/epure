@@ -90,7 +90,7 @@ export default defineRecipe({
         },
         {
           title: "Blanchir les jaunes",
-          text: "Ajoutez 80 g de sucre aux jaunes et fouettez au batteur 3 à 4 minutes : le mélange pâlit, double de volume et retombe en ruban épais quand vous soulevez le fouet.",
+          text: "Ajoutez {80 g} de sucre aux jaunes et fouettez au batteur 3 à 4 minutes : le mélange pâlit, double de volume et retombe en ruban épais quand vous soulevez le fouet.",
           timer: { minutes: 4, label: "Jaunes et sucre" },
         },
         {
@@ -100,7 +100,7 @@ export default defineRecipe({
         },
         {
           title: "Monter les blancs",
-          text: "Lavez et séchez les fouets. Montez les blancs avec le sel à vitesse moyenne ; quand ils moussent, versez les 20 g de sucre restants en pluie et continuez jusqu’à une neige ferme et brillante, qui forme un bec au bout du fouet.",
+          text: "Lavez et séchez les fouets. Montez les blancs avec le sel à vitesse moyenne ; quand ils moussent, versez les {20 g} de sucre restants en pluie et continuez jusqu’à une neige ferme et brillante, qui forme un bec au bout du fouet.",
         },
         {
           title: "Incorporer les blancs",

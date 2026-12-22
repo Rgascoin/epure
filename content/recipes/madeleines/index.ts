@@ -63,7 +63,7 @@ export default defineRecipe({
         },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 150, unit: "g", name: "farine T55", step: 5 },
-        { qty: 5, unit: "g", name: "levure chimique", note: "1 c. à café rase", step: 1 },
+        { qty: 5, unit: "g", name: "levure chimique", note: "{=1 c. à café} rase", step: 1 },
       ],
     },
     {
@@ -109,7 +109,7 @@ export default defineRecipe({
         },
         {
           title: "Garnir les empreintes",
-          text: "Sortez la pâte et le moule du froid au dernier moment. Déposez une bonne cuillerée à soupe de pâte, environ 25 g, au centre de chaque empreinte, sans l’étaler : elles doivent être remplies aux trois quarts. La pâte s’étalera seule en cuisant.",
+          text: "Sortez la pâte et le moule du froid au dernier moment. Déposez une bonne cuillerée à soupe de pâte, environ {=25 g}, au centre de chaque empreinte, sans l’étaler : elles doivent être remplies aux trois quarts. La pâte s’étalera seule en cuisant.",
         },
         {
           title: "Cuire avec un choc",

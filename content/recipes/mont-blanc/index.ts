@@ -28,7 +28,7 @@ export default defineRecipe({
     "mont-blanc meringue chantilly",
     "dessert à la crème de marrons",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 45, cook: 90, rest: 60 },
@@ -49,7 +49,13 @@ export default defineRecipe({
     {
       title: "La meringue",
       items: [
-        { qty: 2, name: "blanc d’œuf", plural: "blancs d’œufs", note: "environ 60 g, à température ambiante", step: 1 },
+        {
+          qty: 2,
+          name: "blanc d’œuf",
+          plural: "blancs d’œufs",
+          note: "environ {60 g}, à température ambiante",
+          step: 1,
+        },
         { qty: 60, unit: "g", name: "sucre en poudre", step: 5 },
         { qty: 60, unit: "g", name: "sucre glace", step: 5 },
       ],
@@ -81,7 +87,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer la plaque",
-          text: "Préchauffez le four à 100 °C, chaleur statique. Sur une feuille de papier cuisson, tracez au crayon six cercles de 8 cm à l’aide d’un verre, bien espacés, puis retournez la feuille sur la plaque, trait dessous.",
+          text: "Préchauffez le four à 100 °C, chaleur statique. Sur une feuille de papier cuisson, tracez au crayon {six cercles} de 8 cm à l’aide d’un verre, bien espacés, puis retournez la feuille sur la plaque, trait dessous.",
         },
         {
           title: "Monter les blancs",

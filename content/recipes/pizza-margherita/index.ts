@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 3,
           unit: "g",
           name: "levure de boulanger fraîche",
-          note: "ou 1 g de levure sèche",
+          note: "ou {1 g} de levure sèche",
           step: 1,
         },
         { qty: 600, unit: "g", name: "farine type 00", note: "spéciale pizza, ou T65", step: 10 },
@@ -62,7 +62,7 @@ export default defineRecipe({
     {
       title: "Garniture",
       items: [
-        { qty: 500, unit: "g", name: "mozzarella", note: "fior di latte, 4 boules de 125 g", step: 25 },
+        { qty: 500, unit: "g", name: "mozzarella", note: "fior di latte, {4 boules} de {=125 g}", step: 25 },
         {
           qty: 400,
           unit: "g",
@@ -98,7 +98,7 @@ export default defineRecipe({
         },
         {
           title: "Bouler et réfrigérer",
-          text: "Divisez la pâte en 4 pâtons d’environ 250 g. Rabattez les bords de chacun vers le centre, retournez-le et roulez-le sous la paume pour former une boule bien tendue. Posez-les, espacés, dans la boîte huilée, fermez et mettez au frigo 24 à 48 heures.",
+          text: "Divisez la pâte en {4 pâtons} d’environ {=250 g}. Rabattez les bords de chacun vers le centre, retournez-le et roulez-le sous la paume pour former une boule bien tendue. Posez-les, espacés, dans la boîte huilée, fermez et mettez au frigo 24 à 48 heures.",
           timer: { minutes: 1440, label: "Repos au frigo" },
         },
       ],
@@ -127,7 +127,7 @@ export default defineRecipe({
         },
         {
           title: "Garnir la pizza",
-          text: "Posez le disque sur la pelle saupoudrée de semoule. Étalez un quart des tomates (environ 100 g) en spirale, sans toucher le bord, puis un quart de la mozzarella bien égouttée. Secouez la pelle : la pizza doit glisser librement.",
+          text: "Posez le disque sur la pelle saupoudrée de semoule. Étalez un quart des tomates (environ {=100 g}) en spirale, sans toucher le bord, puis un quart de la mozzarella bien égouttée. Secouez la pelle : la pizza doit glisser librement.",
         },
         {
           title: "Cuire la pizza",
@@ -136,7 +136,7 @@ export default defineRecipe({
         },
         {
           title: "Finir et recommencer",
-          text: "Posez 4 feuilles de basilic, versez 1 cuillerée à soupe d’huile d’olive et servez aussitôt. Avant d’enfourner la suivante, laissez la pierre reprendre sa chaleur 5 minutes, porte fermée.",
+          text: "Posez 4 feuilles de basilic, versez {=1 cuillerée à soupe} d’huile d’olive et servez aussitôt. Avant d’enfourner la suivante, laissez la pierre reprendre sa chaleur 5 minutes, porte fermée.",
           timer: { minutes: 5, label: "La pierre reprend sa chaleur" },
         },
       ],
@@ -198,7 +198,7 @@ export default defineRecipe({
             qty: 1000,
             unit: "g",
             name: "pâte à pizza fraîche",
-            note: "4 boules de 250 g, ou 4 pâtes déjà étalées",
+            note: "{4 boules} de {=250 g}, ou {4 pâtes} déjà étalées",
             step: 250,
           },
           { qty: 30, unit: "g", name: "semoule fine de blé dur", note: "pour étaler", step: 5 },
@@ -207,7 +207,7 @@ export default defineRecipe({
       {
         title: "Garniture",
         items: [
-          { qty: 500, unit: "g", name: "mozzarella", note: "fior di latte, 4 boules de 125 g", step: 25 },
+          { qty: 500, unit: "g", name: "mozzarella", note: "fior di latte, {4 boules} de {=125 g}", step: 25 },
           { qty: 400, unit: "g", name: "tomates pelées en conserve", note: "entières", step: 20 },
           { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
           { qty: 16, unit: "feuille", name: "basilic", step: 1 },
@@ -239,7 +239,7 @@ export default defineRecipe({
           },
           {
             title: "Garnir et cuire",
-            text: "Étalez 3 cuillerées de tomate en laissant 1 cm de bord, ajoutez le quart de la mozzarella. Faites glisser la pizza sur la plaque chaude avec son papier et cuisez 7 à 9 minutes, jusqu’à ce que le bord dore et que le fromage bouillonne.",
+            text: "Étalez {=3 cuillerées} de tomate en laissant 1 cm de bord, ajoutez le quart de la mozzarella. Faites glisser la pizza sur la plaque chaude avec son papier et cuisez 7 à 9 minutes, jusqu’à ce que le bord dore et que le fromage bouillonne.",
             timer: { minutes: 8, label: "Cuisson de la pizza" },
           },
           {

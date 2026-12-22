@@ -50,7 +50,7 @@ export default defineRecipe({
       items: [
         { qty: 10, unit: "g", name: "beurre doux", note: "mou, pour le moule", fixed: true },
         { qty: 3, name: "œuf", plural: "œufs", note: "à température ambiante", step: 1 },
-        { qty: 200, unit: "g", name: "sucre en poudre", note: "environ 2 pots de yaourt", step: 10 },
+        { qty: 200, unit: "g", name: "sucre en poudre", note: "environ {2 pots} de yaourt", step: 10 },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         {
           qty: 1,
@@ -74,8 +74,8 @@ export default defineRecipe({
           note: "tournesol ou colza, environ un demi-pot",
           step: 5,
         },
-        { qty: 210, unit: "g", name: "farine T55", note: "environ 3 pots, sans tasser", step: 5 },
-        { qty: 1, unit: "sachet", name: "levure chimique", note: "11 g", step: 0.5 },
+        { qty: 210, unit: "g", name: "farine T55", note: "environ {3 pots}, sans tasser", step: 5 },
+        { qty: 1, unit: "sachet", name: "levure chimique", note: "{=11 g}", step: 0.5 },
         { name: "sucre glace", note: "pour servir", optional: true },
       ],
     },
@@ -96,7 +96,7 @@ export default defineRecipe({
         {
           title: "Ajouter yaourt et huile",
           text: "Videz le yaourt dans le saladier et fouettez. Versez l’huile en filet sans cesser de fouetter, jusqu’à ce que la pâte soit lisse et brillante.",
-          tip: "Gardez le pot vide : rincé et séché, il remplace la balance. Comptez 2 pots de sucre, 3 pots de farine sans tasser et un demi-pot d’huile, mais la farine varie vite d’un pot à l’autre.",
+          tip: "Gardez le pot vide : rincé et séché, il remplace la balance. Comptez {2 pots} de sucre, {3 pots} de farine sans tasser et un demi-pot d’huile, mais la farine varie vite d’un pot à l’autre.",
         },
         {
           title: "Incorporer la farine",
@@ -115,7 +115,7 @@ export default defineRecipe({
         },
         {
           title: "Laisser refroidir",
-          text: "Laissez-le refroidir au moins 30 minutes sur la grille avant de le couper en 8 parts. Juste avant de servir, saupoudrez-le de sucre glace si vous en mettez.",
+          text: "Laissez-le refroidir au moins 30 minutes sur la grille avant de le couper en {8 parts}. Juste avant de servir, saupoudrez-le de sucre glace si vous en mettez.",
           timer: { minutes: 30, label: "Refroidissement" },
         },
       ],

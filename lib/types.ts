@@ -41,6 +41,8 @@ export interface Ingredient {
   /** Don’t scale with servings (e.g. salt for pasta water). */
   fixed?: boolean;
   optional?: boolean;
+  /** `note` with its doses still marked. Derived (lib/doses.ts): never written by hand. */
+  noteDoses?: string;
 }
 
 export interface IngredientGroup {
@@ -51,12 +53,15 @@ export interface IngredientGroup {
 export interface Step {
   /** Short imperative title, e.g. "Saisir la viande". */
   title: string;
-  /** Full instruction, 1–4 sentences. */
+  /** Full instruction, 1–4 sentences. Doses go between braces: « Ajoutez {80 g} de sucre » (lib/doses.ts). */
   text: string;
   /** Optional timer surfaced in the UI and cooking mode. */
   timer?: { minutes: number; label: string };
   /** Optional pro tip shown under the step. */
   tip?: string;
+  /** `text` and `tip` with their doses still marked. Derived (lib/doses.ts): never written by hand. */
+  textDoses?: string;
+  tipDoses?: string;
 }
 
 export interface MethodSection {

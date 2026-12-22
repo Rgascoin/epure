@@ -96,7 +96,7 @@ export default defineRecipe({
           title: "Réduire à découvert",
           text: "Retirez le couvercle et laissez bouillonner doucement 30 à 40 minutes, en remuant de temps en temps. La sauce fonce et devient sirupeuse : elle nappe la viande, forme de grosses bulles brillantes, et le gras remonte en surface. La pointe d’un couteau entre dans le maigre sans résistance.",
           timer: { minutes: 35, label: "Réduire la sauce" },
-          tip: "Remuez plus souvent sur la fin : quand la sauce épaissit, le sucre peut accrocher au fond. Si ça attache, ajoutez 5 cl d’eau chaude et décollez à la cuillère.",
+          tip: "Remuez plus souvent sur la fin : quand la sauce épaissit, le sucre peut accrocher au fond. Si ça attache, ajoutez {=5 cl} d’eau chaude et décollez à la cuillère.",
         },
       ],
     },
@@ -105,7 +105,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire le riz",
-          text: "Pendant que la sauce réduit, rincez le riz dans plusieurs eaux, jusqu’à ce qu’elle soit presque claire. Mettez-le dans la casserole avec 45 cl d’eau, portez à ébullition, couvrez et laissez cuire 12 minutes à feu très doux, puis 10 minutes hors du feu sans soulever le couvercle, soit 22 minutes.",
+          text: "Pendant que la sauce réduit, rincez le riz dans plusieurs eaux, jusqu’à ce qu’elle soit presque claire. Mettez-le dans la casserole avec {45 cl} d’eau, portez à ébullition, couvrez et laissez cuire 12 minutes à feu très doux, puis 10 minutes hors du feu sans soulever le couvercle, soit 22 minutes.",
           timer: { minutes: 22, label: "Riz jasmin" },
         },
         {

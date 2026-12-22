@@ -29,6 +29,7 @@ export default defineRecipe({
     "comment faire une paella",
     "paella sans poulet",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 30, cook: 45, rest: 5 },
@@ -50,7 +51,7 @@ export default defineRecipe({
       items: [
         { qty: 500, unit: "g", name: "moules", note: "vivantes, bien fermées", step: 50 },
         { qty: 50, unit: "ml", name: "eau", step: 10 },
-        { qty: 8, name: "gamba", plural: "gambas", note: "crues et entières, environ 40 g pièce", step: 1 },
+        { qty: 8, name: "gamba", plural: "gambas", note: "crues et entières, environ {=40 g} pièce", step: 1 },
         {
           qty: 4,
           name: "langoustine",
@@ -69,14 +70,14 @@ export default defineRecipe({
           qty: 1400,
           unit: "ml",
           name: "fumet de poisson",
-          note: "maison ou en bocal ; 1,2 l pour la cuisson, 200 ml en réserve",
+          note: "maison ou en bocal ; {1,2 l} pour la cuisson, {200 ml} en réserve",
           step: 50,
         },
         { qty: 0.2, unit: "g", name: "safran en filaments", note: "2 dosettes", step: 0.1 },
         { qty: 5, unit: "cas", name: "huile d’olive", step: 1 },
         { qty: 1, name: "poivron rouge", plural: "poivrons rouges", note: "en lanières de 1 cm", step: 1 },
         { qty: 3, unit: "gousse", name: "ail", note: "hachées finement", step: 1 },
-        { qty: 2, name: "tomate mûre", plural: "tomates mûres", note: "environ 200 g, râpées", step: 1 },
+        { qty: 2, name: "tomate mûre", plural: "tomates mûres", note: "environ {200 g}, râpées", step: 1 },
         { qty: 1, unit: "cac", name: "paprika doux", note: "pimentón dulce, de préférence fumé", step: 0.5 },
         { qty: 320, unit: "g", name: "riz bomba", note: "ou autre riz rond espagnol à paella", step: 10 },
         { name: "sel fin" },
@@ -130,7 +131,7 @@ export default defineRecipe({
         },
         {
           title: "Mouiller et étaler",
-          text: "Versez 1,2 l de fumet bouillant d’un coup, en gardant le reste au chaud. Répartissez le riz en couche régulière avec une cuillère, d’un bord à l’autre. C’est la dernière fois que vous le touchez.",
+          text: "Versez {1,2 l} de fumet bouillant d’un coup, en gardant le reste au chaud. Répartissez le riz en couche régulière avec une cuillère, d’un bord à l’autre. C’est la dernière fois que vous le touchez.",
         },
         {
           title: "Cuire sans remuer",

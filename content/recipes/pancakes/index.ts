@@ -48,7 +48,7 @@ export default defineRecipe({
       title: "La pâte",
       items: [
         { qty: 250, unit: "g", name: "farine T45 ou T55", step: 10 },
-        { qty: 11, unit: "g", name: "levure chimique", note: "1 sachet", step: 1 },
+        { qty: 11, unit: "g", name: "levure chimique", note: "{1 sachet}", step: 1 },
         { qty: 30, unit: "g", name: "sucre en poudre", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 2, name: "œuf", plural: "œufs", note: "à température ambiante", step: 1 },
@@ -99,7 +99,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire la première face",
-          text: "Versez une louche de 50 ml de pâte par pancake, au centre, sans l’étaler : elle s’étale seule en un disque de 11 cm. Laissez cuire 2 à 3 minutes sans y toucher : des bulles montent, éclatent en laissant de petits trous, et les bords deviennent mats.",
+          text: "Versez une louche de {=50 ml} de pâte par pancake, au centre, sans l’étaler : elle s’étale seule en un disque de 11 cm. Laissez cuire 2 à 3 minutes sans y toucher : des bulles montent, éclatent en laissant de petits trous, et les bords deviennent mats.",
           timer: { minutes: 2, label: "Première face" },
           tip: "Retournez quand les trous laissés par les bulles ne se referment plus. Avant, la pâte encore liquide coule sous la spatule.",
         },

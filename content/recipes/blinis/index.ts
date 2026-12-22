@@ -46,7 +46,7 @@ export default defineRecipe({
       title: "La pâte",
       items: [
         { qty: 300, unit: "ml", name: "lait entier", note: "tiède, vers 35 °C", step: 10 },
-        { qty: 7, unit: "g", name: "levure de boulanger sèche", note: "1 sachet", step: 1 },
+        { qty: 7, unit: "g", name: "levure de boulanger sèche", note: "{1 sachet}", step: 1 },
         { qty: 1, unit: "cac", name: "sucre", step: 0.5 },
         { qty: 200, unit: "g", name: "farine de blé", note: "type 55", step: 10 },
         { qty: 50, unit: "g", name: "farine de sarrasin", step: 5 },

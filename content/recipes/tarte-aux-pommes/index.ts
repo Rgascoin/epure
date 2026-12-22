@@ -215,7 +215,7 @@ export default defineRecipe({
             qty: 1,
             unit: "rouleau",
             name: "pâte brisée pur beurre",
-            note: "ronde, du commerce, environ 230 g",
+            note: "ronde, du commerce, environ {=230 g}",
             step: 1,
           },
           { qty: 400, unit: "g", name: "compote de pommes", note: "sans sucre ajouté, bien épaisse", step: 10 },

@@ -28,6 +28,7 @@ export default defineRecipe({
     "soufflé au chocolat à l’avance",
     "dessert saint-valentin chocolat",
   ],
+  diet: ["vegetarian", "glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 15 },
@@ -84,7 +85,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter les jaunes",
-          text: "Incorporez les jaunes un à un au fouet. Le mélange épaissit, devient brillant et presque élastique. S’il paraît granuleux, ajoutez 1 cas de lait chaud et fouettez jusqu’à ce qu’il redevienne lisse.",
+          text: "Incorporez les jaunes un à un au fouet. Le mélange épaissit, devient brillant et presque élastique. S’il paraît granuleux, ajoutez {=1 cas} de lait chaud et fouettez jusqu’à ce qu’il redevienne lisse.",
         },
         {
           title: "Monter les blancs",

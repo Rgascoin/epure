@@ -41,8 +41,8 @@ export default defineRecipe({
       title: "Le potage",
       items: [
         { qty: 250, unit: "g", name: "pois cassés verts", step: 10 },
-        { qty: 1, name: "oignon", plural: "oignons", note: "environ 120 g", step: 1 },
-        { qty: 1, name: "carotte", plural: "carottes", note: "environ 100 g", step: 1 },
+        { qty: 1, name: "oignon", plural: "oignons", note: "environ {120 g}", step: 1 },
+        { qty: 1, name: "carotte", plural: "carottes", note: "environ {100 g}", step: 1 },
         {
           qty: 120,
           unit: "g",
@@ -62,7 +62,7 @@ export default defineRecipe({
     {
       title: "Les croûtons",
       items: [
-        { qty: 2, unit: "tranche", name: "pain de campagne", note: "rassis, environ 100 g", step: 1 },
+        { qty: 2, unit: "tranche", name: "pain de campagne", note: "rassis, environ {100 g}", step: 1 },
         { qty: 20, unit: "g", name: "beurre", step: 5 },
       ],
     },
@@ -81,12 +81,12 @@ export default defineRecipe({
         },
         {
           title: "Faire suer",
-          text: "Faites fondre 20 g de beurre dans la cocotte à feu moyen. Ajoutez l’oignon, la carotte et le lard, et remuez 5 minutes, jusqu’à ce que l’oignon devienne translucide sans prendre de couleur.",
+          text: "Faites fondre {20 g} de beurre dans la cocotte à feu moyen. Ajoutez l’oignon, la carotte et le lard, et remuez 5 minutes, jusqu’à ce que l’oignon devienne translucide sans prendre de couleur.",
           timer: { minutes: 5, label: "Oignon translucide" },
         },
         {
           title: "Lancer à l’eau froide",
-          text: "Ajoutez les pois, le thym, le laurier et 1,5 l d’eau froide. Ne salez pas. Portez à ébullition à feu vif, environ 10 minutes : en chauffant doucement avec les pois, l’eau fait remonter la mousse au fur et à mesure.",
+          text: "Ajoutez les pois, le thym, le laurier et {1,5 l} d’eau froide. Ne salez pas. Portez à ébullition à feu vif, environ 10 minutes : en chauffant doucement avec les pois, l’eau fait remonter la mousse au fur et à mesure.",
           timer: { minutes: 10, label: "Montée à ébullition" },
         },
         {
@@ -108,7 +108,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Dorer les croûtons",
-          text: "Pendant que le potage frémit, coupez le pain en dés de 1 cm. Faites-les dorer dans une poêle avec 20 g de beurre à feu moyen pendant 5 à 6 minutes, en les retournant souvent, jusqu’à ce qu’ils soient blonds et qu’ils sonnent sec. Égouttez-les sur du papier absorbant.",
+          text: "Pendant que le potage frémit, coupez le pain en dés de 1 cm. Faites-les dorer dans une poêle avec {20 g} de beurre à feu moyen pendant 5 à 6 minutes, en les retournant souvent, jusqu’à ce qu’ils soient blonds et qu’ils sonnent sec. Égouttez-les sur du papier absorbant.",
           timer: { minutes: 6, label: "Croûtons dorés" },
         },
         {
@@ -118,7 +118,7 @@ export default defineRecipe({
         },
         {
           title: "Ajuster et saler",
-          text: "S’il est trop épais, allongez-le d’eau chaude, 10 cl à la fois : il doit napper la cuillère et couler lentement. Salez seulement maintenant. Avec le lard, goûtez avant tout, une demi-cuillère à café suffit souvent ; sans lard, comptez environ 1,5 cuillère à café. Poivrez.",
+          text: "S’il est trop épais, allongez-le d’eau chaude, {=10 cl} à la fois : il doit napper la cuillère et couler lentement. Salez seulement maintenant. Avec le lard, goûtez avant tout, une demi-cuillère à café suffit souvent ; sans lard, comptez environ {1,5 cuillère à café}. Poivrez.",
           tip: "Servez-le un peu plus fluide que voulu : il épaissit dans l’assiette.",
         },
         {

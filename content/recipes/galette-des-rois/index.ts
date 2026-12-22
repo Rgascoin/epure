@@ -71,7 +71,7 @@ export default defineRecipe({
           qty: 2,
           unit: "rouleau",
           name: "pâte feuilletée pur beurre",
-          note: "ronde, du commerce, environ 230 g chacune",
+          note: "ronde, du commerce, environ {=230 g} chacune",
           step: 1,
         },
         { qty: 1, name: "fève", plural: "fèves", fixed: true },

@@ -28,6 +28,7 @@ export default defineRecipe({
     "rillettes de saumon apéritif",
     "rillettes de saumon grossesse",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 15, rest: 140 },
@@ -92,7 +93,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer l’assaisonnement",
-          text: "Râpez finement le zeste du citron, pressez-en le jus. Ciselez la ciboulette et l’aneth. Dans le saladier, mélangez la crème fraîche, le zeste, 2 cuillères à soupe de jus, l’échalote, les câpres et les herbes, puis poivrez généreusement.",
+          text: "Râpez finement le zeste du citron, pressez-en le jus. Ciselez la ciboulette et l’aneth. Dans le saladier, mélangez la crème fraîche, le zeste, {2 cuillères à soupe} de jus, l’échalote, les câpres et les herbes, puis poivrez généreusement.",
         },
         {
           title: "Couper le saumon fumé",

@@ -28,6 +28,7 @@ export default defineRecipe({
     "marinade poulet citron ail",
     "temps de cuisson brochettes de poulet",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 30, cook: 15, rest: 120 },

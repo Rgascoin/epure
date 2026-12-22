@@ -29,6 +29,7 @@ export default defineRecipe({
     "poulet fermier rôti",
     "poulet rôti du dimanche",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 20, cook: 80, rest: 15 },
@@ -51,7 +52,7 @@ export default defineRecipe({
           qty: 1,
           name: "poulet fermier",
           plural: "poulets fermiers",
-          note: "de 1,6 à 1,8 kg, prêt à cuire",
+          note: "de {=1,6 à 1,8 kg}, prêt à cuire",
           step: 1,
         },
         { qty: 2, unit: "cac", name: "sel fin", step: 0.5 },
@@ -86,15 +87,15 @@ export default defineRecipe({
         },
         {
           title: "Garnir l’intérieur",
-          text: "Salez l’intérieur avec une demi-cuillerée à café de sel et poivrez. Glissez-y les deux moitiés de citron, 2 gousses d’ail écrasées du plat de la main, 2 brins de thym et la feuille de laurier.",
+          text: "Salez l’intérieur avec une demi-cuillerée à café de sel et poivrez. Glissez-y les deux moitiés de citron, {2 gousses} d’ail écrasées du plat de la main, {2 brins} de thym et la feuille de laurier.",
         },
         {
           title: "Beurrer et assaisonner",
-          text: "Massez toute la peau avec le beurre mou, sans oublier les cuisses et le dessous des ailes. Salez avec le reste du sel (une cuillerée et demie à café), poivrez, et effeuillez les 2 derniers brins de thym par-dessus.",
+          text: "Massez toute la peau avec le beurre mou, sans oublier les cuisses et le dessous des ailes. Salez avec le reste du sel (une cuillerée et demie à café), poivrez, et effeuillez les {2 derniers brins} de thym par-dessus.",
         },
         {
           title: "Installer dans le plat",
-          text: "Répartissez les quartiers d’oignon et les 4 gousses d’ail restantes au fond du plat. Posez le poulet dessus, sur le dos, et versez 100 ml d’eau au fond. L’oignon surélève un peu la volaille et parfume le jus.",
+          text: "Répartissez les quartiers d’oignon et les {4 gousses} d’ail restantes au fond du plat. Posez le poulet dessus, sur le dos, et versez {100 ml} d’eau au fond. L’oignon surélève un peu la volaille et parfume le jus.",
         },
       ],
     },
@@ -103,7 +104,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Rôtir en arrosant",
-          text: "Enfournez à mi-hauteur. Arrosez le poulet avec le jus du plat au bout de 20 minutes, puis 20 minutes plus tard, et laissez ensuite la peau sécher et dorer. Comptez 65 à 80 minutes au total pour un poulet de 1,6 à 1,8 kg : la peau est dorée et tendue, et la cuisse bouge facilement.",
+          text: "Enfournez à mi-hauteur. Arrosez le poulet avec le jus du plat au bout de 20 minutes, puis 20 minutes plus tard, et laissez ensuite la peau sécher et dorer. Comptez 65 à 80 minutes au total pour un poulet de {=1,6 à 1,8 kg} : la peau est dorée et tendue, et la cuisse bouge facilement.",
           timer: { minutes: 70, label: "Cuisson du poulet" },
           tip: "Si le fond du plat attache et commence à noircir, ajoutez un peu d’eau. On veut des sucs bruns, pas brûlés.",
         },
@@ -128,7 +129,7 @@ export default defineRecipe({
         },
         {
           title: "Déglacer et réduire",
-          text: "Posez le plat sur feu moyen s’il le supporte (sinon, versez son contenu dans une casserole). Ajoutez 150 ml d’eau chaude, grattez les sucs à la spatule et écrasez l’ail et l’oignon. Laissez frémir 3 à 4 minutes, jusqu’à ce que le jus prenne une couleur ambrée. Ajoutez le jus rendu sur la planche, filtrez, goûtez et salez si besoin.",
+          text: "Posez le plat sur feu moyen s’il le supporte (sinon, versez son contenu dans une casserole). Ajoutez {150 ml} d’eau chaude, grattez les sucs à la spatule et écrasez l’ail et l’oignon. Laissez frémir 3 à 4 minutes, jusqu’à ce que le jus prenne une couleur ambrée. Ajoutez le jus rendu sur la planche, filtrez, goûtez et salez si besoin.",
           timer: { minutes: 4, label: "Réduction du jus" },
         },
         {

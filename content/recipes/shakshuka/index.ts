@@ -46,7 +46,7 @@ export default defineRecipe({
       title: "La sauce",
       items: [
         { qty: 3, unit: "cas", name: "huile d’olive", step: 1 },
-        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ 150 g, émincé", step: 1 },
+        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ {150 g}, émincé", step: 1 },
         { qty: 2, name: "poivron rouge", plural: "poivrons rouges", note: "en lanières de 1 cm", step: 1 },
         { qty: 3, unit: "gousse", name: "ail", note: "haché", step: 1 },
         { qty: 1, unit: "cac", name: "cumin moulu", step: 0.5 },
@@ -62,7 +62,7 @@ export default defineRecipe({
           qty: 800,
           unit: "g",
           name: "tomates concassées en conserve",
-          note: "ou 1 kg de tomates fraîches très mûres, pelées",
+          note: "ou {1 kg} de tomates fraîches très mûres, pelées",
           step: 50,
         },
         { qty: 1, unit: "cac", name: "sel fin", note: "rase", step: 0.5 },
@@ -111,7 +111,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Creuser les puits",
-          text: "Rectifiez l’assaisonnement de la sauce maintenant, après ce sera trop tard. Baissez sur feu doux. Avec le dos de la cuillère, creusez 8 puits bien espacés. Cassez chaque œuf dans la tasse, puis faites-le glisser dans un puits. Salez légèrement les blancs.",
+          text: "Rectifiez l’assaisonnement de la sauce maintenant, après ce sera trop tard. Baissez sur feu doux. Avec le dos de la cuillère, creusez {8 puits} bien espacés. Cassez chaque œuf dans la tasse, puis faites-le glisser dans un puits. Salez légèrement les blancs.",
           tip: "Passer par une tasse évite les éclats de coquille dans la sauce, et si un jaune crève, l’œuf part pour une autre recette.",
         },
         {

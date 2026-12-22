@@ -47,7 +47,7 @@ export default defineRecipe({
     {
       title: "Le chapon",
       items: [
-        { qty: 1, name: "chapon", plural: "chapons", note: "fermier, 3,5 kg prêt à cuire", step: 1, fixed: true },
+        { qty: 1, name: "chapon", plural: "chapons", note: "fermier, {=3,5 kg} prêt à cuire", step: 1, fixed: true },
         { qty: 2, unit: "cac", name: "sel fin", step: 0.5 },
         { name: "poivre noir du moulin" },
         { qty: 1, name: "oignon", plural: "oignons", note: "coupé en quatre", step: 1 },
@@ -60,7 +60,13 @@ export default defineRecipe({
     {
       title: "Le jus",
       items: [
-        { qty: 40, unit: "cl", name: "bouillon de volaille", note: "20 cl au départ, 20 cl pour déglacer", step: 5 },
+        {
+          qty: 40,
+          unit: "cl",
+          name: "bouillon de volaille",
+          note: "{20 cl} au départ, {20 cl} pour déglacer",
+          step: 5,
+        },
       ],
     },
   ],
@@ -89,7 +95,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire sur un flanc",
-          text: "Couchez le chapon sur une cuisse dans le plat et versez 20 cl de bouillon au fond. Enfournez pour 45 minutes, en l’arrosant de son jus deux fois en cours de route.",
+          text: "Couchez le chapon sur une cuisse dans le plat et versez {20 cl} de bouillon au fond. Enfournez pour 45 minutes, en l’arrosant de son jus deux fois en cours de route.",
           timer: { minutes: 45, label: "Premier flanc" },
         },
         {

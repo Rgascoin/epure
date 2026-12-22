@@ -56,7 +56,7 @@ export default defineRecipe({
     {
       title: "La fondue de poireaux",
       items: [
-        { qty: 800, unit: "g", name: "poireaux", note: "3 ou 4 moyens, soit 500 g environ une fois parés", step: 50 },
+        { qty: 800, unit: "g", name: "poireaux", note: "3 ou 4 moyens, soit {500 g} environ une fois parés", step: 50 },
         { qty: 40, unit: "g", name: "beurre", note: "doux", step: 5 },
         { qty: 1, unit: "pincee", name: "sel", step: 1 },
       ],
@@ -196,7 +196,7 @@ export default defineRecipe({
       {
         title: "Le fond",
         items: [
-          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "230 g environ", step: 1, fixed: true },
+          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "{=230 g} environ", step: 1, fixed: true },
         ],
       },
       {

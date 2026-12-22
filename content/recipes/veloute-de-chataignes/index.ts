@@ -52,7 +52,7 @@ export default defineRecipe({
           unit: "g",
           name: "marron cuit",
           plural: "marrons cuits",
-          note: "au naturel, sous vide ou en bocal, dont 50 g pour la garniture",
+          note: "au naturel, sous vide ou en bocal, dont {50 g} pour la garniture",
           step: 10,
         },
         { qty: 80, unit: "cl", name: "bouillon de volaille", note: "ou de légumes, chaud", step: 5 },
@@ -80,7 +80,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter les marrons",
-          text: "Mettez de côté 50 g des plus beaux marrons pour la garniture. Émiettez le reste dans la casserole et remuez 2 minutes dans le beurre, jusqu’à ce qu’ils commencent à sentir la noisette grillée.",
+          text: "Mettez de côté {50 g} des plus beaux marrons pour la garniture. Émiettez le reste dans la casserole et remuez 2 minutes dans le beurre, jusqu’à ce qu’ils commencent à sentir la noisette grillée.",
           timer: { minutes: 2, label: "Marrons" },
           tip: "Gardez des marrons entiers pour le dessus : dorés à la poêle, ils rappellent dans la bouche ce qu’il y a dans le bol.",
         },
@@ -97,7 +97,7 @@ export default defineRecipe({
         },
         {
           title: "Ajuster et assaisonner",
-          text: "Le velouté doit napper la cuillère et couler lentement. S’il est trop épais, ajoutez de l’eau chaude ou du bouillon, 5 cl à la fois. Goûtez seulement maintenant, puis salez, poivrez et ajoutez la muscade. Gardez-le au chaud à feu très doux.",
+          text: "Le velouté doit napper la cuillère et couler lentement. S’il est trop épais, ajoutez de l’eau chaude ou du bouillon, {=5 cl} à la fois. Goûtez seulement maintenant, puis salez, poivrez et ajoutez la muscade. Gardez-le au chaud à feu très doux.",
           tip: "Le bouillon est déjà salé, les lardons le seront aussi : il manque souvent moins de sel qu’on ne le croit.",
         },
       ],

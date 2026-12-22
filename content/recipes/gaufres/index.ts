@@ -51,7 +51,7 @@ export default defineRecipe({
       title: "La pâte",
       items: [
         { qty: 250, unit: "g", name: "farine T45", note: "ou T55", step: 10 },
-        { qty: 1, unit: "sachet", name: "levure chimique", note: "11 g", step: 0.5 },
+        { qty: 1, unit: "sachet", name: "levure chimique", note: "{=11 g}", step: 0.5 },
         { qty: 30, unit: "g", name: "sucre en poudre", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 3, name: "œuf", plural: "œufs", note: "blancs et jaunes séparés", step: 1 },
@@ -102,7 +102,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire les gaufres",
-          text: "Graissez les plaques au pinceau avec un peu d’huile. Versez une louche de pâte (100 à 120 ml) au centre de la plaque, étalez-la vers les bords avec le dos de la louche, fermez et laissez cuire 3 à 4 minutes sans ouvrir. La gaufre est prête quand la vapeur ne s’échappe presque plus et qu’elle est bien dorée.",
+          text: "Graissez les plaques au pinceau avec un peu d’huile. Versez une louche de pâte ({=100 à 120 ml}) au centre de la plaque, étalez-la vers les bords avec le dos de la louche, fermez et laissez cuire 3 à 4 minutes sans ouvrir. La gaufre est prête quand la vapeur ne s’échappe presque plus et qu’elle est bien dorée.",
           timer: { minutes: 4, label: "Cuisson d’une gaufre" },
           tip: "La première gaufre sert de test : elle vous dit s’il faut plus ou moins de pâte, et si l’appareil est assez chaud. Regraissez les plaques pour la deuxième ; ensuite, le beurre de la pâte suffit.",
         },

@@ -53,12 +53,12 @@ export default defineRecipe({
           unit: "kg",
           name: "tomate fraîche",
           plural: "tomates fraîches",
-          note: "très mûres, de juillet à septembre ; hors saison, 800 g de tomates pelées entières en conserve, avec leur jus",
+          note: "très mûres, de juillet à septembre ; hors saison, {800 g} de tomates pelées entières en conserve, avec leur jus",
           step: 0.1,
         },
         { qty: 1, unit: "cac", name: "sel fin", note: "plus une pincée pour l’oignon" },
         { qty: 20, unit: "g", name: "basilic", note: "1 bouquet : les tiges cuisent, les feuilles finissent", step: 5 },
-        { qty: 30, unit: "cl", name: "eau", note: "40 cl avec des tomates en conserve", step: 5 },
+        { qty: 30, unit: "cl", name: "eau", note: "{40 cl} avec des tomates en conserve", step: 5 },
         { qty: 1, unit: "cac", name: "sucre en poudre", note: "seulement si la soupe est acide", fixed: true },
       ],
     },
@@ -80,7 +80,7 @@ export default defineRecipe({
         },
         {
           title: "Faire fondre l’oignon",
-          text: "Chauffez 3 cuillères à soupe d’huile d’olive à feu moyen-doux dans le faitout. Ajoutez l’oignon et une pincée de sel, et remuez de temps en temps pendant 10 minutes. Il doit devenir translucide et tendre, sans prendre de couleur. S’il commence à dorer sur les bords, baissez le feu.",
+          text: "Chauffez {3 cuillères à soupe} d’huile d’olive à feu moyen-doux dans le faitout. Ajoutez l’oignon et une pincée de sel, et remuez de temps en temps pendant 10 minutes. Il doit devenir translucide et tendre, sans prendre de couleur. S’il commence à dorer sur les bords, baissez le feu.",
           timer: { minutes: 10, label: "Oignon fondu" },
           tip: "Une pincée de sel dès le départ fait sortir l’eau de l’oignon : il fond au lieu de griller.",
         },
@@ -95,7 +95,7 @@ export default defineRecipe({
         },
         {
           title: "Mouiller et frémir",
-          text: "Ajoutez l’eau, 30 cl avec des tomates fraîches, 40 cl avec la conserve. Portez à frémissement puis baissez le feu et laissez frémir 20 minutes, couvercle entrouvert. La surface doit à peine bouger. La soupe épaissit un peu et la couleur fonce.",
+          text: "Ajoutez l’eau, {30 cl} avec des tomates fraîches, {40 cl} avec la conserve. Portez à frémissement puis baissez le feu et laissez frémir 20 minutes, couvercle entrouvert. La surface doit à peine bouger. La soupe épaissit un peu et la couleur fonce.",
           timer: { minutes: 20, label: "Soupe qui frémit" },
         },
         {

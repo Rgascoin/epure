@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 1000,
           unit: "g",
           name: "potiron",
-          note: "une tranche avec la peau, pour obtenir 450 g de purée",
+          note: "une tranche avec la peau, pour obtenir {450 g} de purée",
           step: 50,
         },
       ],
@@ -92,7 +92,7 @@ export default defineRecipe({
         },
         {
           title: "Mixer la purée",
-          text: "Laissez tiédir les morceaux 10 minutes, puis raclez la chair à la cuillère et jetez la peau. Mixez jusqu’à obtenir une purée parfaitement lisse, sans filament, et pesez-en 450 g.",
+          text: "Laissez tiédir les morceaux 10 minutes, puis raclez la chair à la cuillère et jetez la peau. Mixez jusqu’à obtenir une purée parfaitement lisse, sans filament, et pesez-en {450 g}.",
           timer: { minutes: 10, label: "Potiron tiédi" },
         },
         {
@@ -195,12 +195,12 @@ export default defineRecipe({
       {
         title: "Le fond et la purée",
         items: [
-          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "environ 230 g", step: 1, fixed: true },
+          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "environ {=230 g}", step: 1, fixed: true },
           {
             qty: 1000,
             unit: "g",
             name: "potiron",
-            note: "une tranche avec la peau, pour obtenir 450 g de purée",
+            note: "une tranche avec la peau, pour obtenir {450 g} de purée",
             step: 50,
           },
         ],
@@ -229,7 +229,7 @@ export default defineRecipe({
           },
           {
             title: "Préparer la purée",
-            text: "Laissez tiédir 10 minutes, raclez la chair, mixez-la finement et pesez 450 g. Si elle laisse couler de l’eau, séchez-la quelques minutes à la poêle en remuant.",
+            text: "Laissez tiédir 10 minutes, raclez la chair, mixez-la finement et pesez {450 g}. Si elle laisse couler de l’eau, séchez-la quelques minutes à la poêle en remuant.",
             timer: { minutes: 10, label: "Potiron tiédi" },
           },
           {

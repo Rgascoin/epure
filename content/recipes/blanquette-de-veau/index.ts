@@ -96,17 +96,17 @@ export default defineRecipe({
         },
         {
           title: "Lancer le bouillon",
-          text: "Remettez la viande dans le faitout avec les 2 l d’eau froide, les carottes, le poireau, le céleri, l’oignon piqué des clous de girofle, le bouquet garni, le gros sel et le poivre. Portez à frémissement, écumez, puis laissez cuire 1 h 30 à couvert, à tout petits bouillons. La viande est prête quand un couteau s’y enfonce sans résistance.",
+          text: "Remettez la viande dans le faitout avec les {2 l} d’eau froide, les carottes, le poireau, le céleri, l’oignon piqué des clous de girofle, le bouquet garni, le gros sel et le poivre. Portez à frémissement, écumez, puis laissez cuire 1 h 30 à couvert, à tout petits bouillons. La viande est prête quand un couteau s’y enfonce sans résistance.",
           timer: { minutes: 90, label: "Cuisson du veau" },
         },
         {
           title: "Cuire la garniture",
-          text: "Une demi-heure avant la fin, lancez la garniture (15 minutes en tout). Mettez les oignons grelots dans la petite sauteuse avec 20 g de beurre et une louche de bouillon, couvrez et laissez cuire 10 minutes à feu doux. Ajoutez les champignons et poursuivez 5 minutes à découvert, jusqu’à ce que le liquide ait presque disparu et que tout brille, sans colorer.",
+          text: "Une demi-heure avant la fin, lancez la garniture (15 minutes en tout). Mettez les oignons grelots dans la petite sauteuse avec {20 g} de beurre et une louche de bouillon, couvrez et laissez cuire 10 minutes à feu doux. Ajoutez les champignons et poursuivez 5 minutes à découvert, jusqu’à ce que le liquide ait presque disparu et que tout brille, sans colorer.",
           timer: { minutes: 15, label: "Grelots et champignons" },
         },
         {
           title: "Filtrer le bouillon",
-          text: "Sortez la viande et les carottes à l’écumoire et gardez-les au chaud, à couvert. Passez le bouillon à la passoire fine et mesurez-en 1 l. Jetez le poireau, le céleri, l’oignon et le bouquet garni.",
+          text: "Sortez la viande et les carottes à l’écumoire et gardez-les au chaud, à couvert. Passez le bouillon à la passoire fine et mesurez-en {1 l}. Jetez le poireau, le céleri, l’oignon et le bouquet garni.",
         },
       ],
     },
@@ -115,7 +115,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Faire un roux blanc",
-          text: "Dans le faitout rincé, faites fondre 50 g de beurre à feu moyen-doux, ajoutez la farine et fouettez 2 minutes. Le roux mousse et sent le biscuit, mais doit rester pâle.",
+          text: "Dans le faitout rincé, faites fondre {50 g} de beurre à feu moyen-doux, ajoutez la farine et fouettez 2 minutes. Le roux mousse et sent le biscuit, mais doit rester pâle.",
           timer: { minutes: 2, label: "Roux blanc" },
         },
         {

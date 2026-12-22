@@ -60,7 +60,7 @@ export default defineRecipe({
     {
       title: "Le montage",
       items: [
-        { qty: 200, unit: "g", name: "jambon blanc", note: "4 tranches, en lanières de 1 cm", step: 25 },
+        { qty: 200, unit: "g", name: "jambon blanc", note: "{4 tranches}, en lanières de 1 cm", step: 25 },
         { qty: 100, unit: "g", name: "emmental râpé", note: "pour le dessus", step: 10 },
       ],
     },
@@ -71,7 +71,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer four et plat",
-          text: "Préchauffez le four à 200 °C. Beurrez le plat à gratin. Mettez 3 l d’eau à bouillir dans la grande casserole avec le gros sel.",
+          text: "Préchauffez le four à 200 °C. Beurrez le plat à gratin. Mettez {3 l} d’eau à bouillir dans la grande casserole avec le gros sel.",
         },
         {
           title: "Cuire les pâtes",
@@ -81,12 +81,12 @@ export default defineRecipe({
         },
         {
           title: "Faire le roux",
-          text: "Pendant ce temps, faites fondre 40 g de beurre dans la casserole moyenne à feu moyen. Ajoutez la farine d’un coup et fouettez 2 minutes : le mélange mousse et sent le biscuit, sans prendre de couleur.",
+          text: "Pendant ce temps, faites fondre {40 g} de beurre dans la casserole moyenne à feu moyen. Ajoutez la farine d’un coup et fouettez 2 minutes : le mélange mousse et sent le biscuit, sans prendre de couleur.",
           timer: { minutes: 2, label: "Roux" },
         },
         {
           title: "Monter la béchamel",
-          text: "Versez le lait froid en trois fois, en fouettant bien entre chaque ajout. Portez à frémissement sans cesser de fouetter, puis laissez cuire 5 minutes à feu doux : la sauce nappe le dos d’une cuillère et un trait de doigt y reste net. Hors du feu, ajoutez la muscade, un peu de sel, du poivre et 50 g de fromage.",
+          text: "Versez le lait froid en trois fois, en fouettant bien entre chaque ajout. Portez à frémissement sans cesser de fouetter, puis laissez cuire 5 minutes à feu doux : la sauce nappe le dos d’une cuillère et un trait de doigt y reste net. Hors du feu, ajoutez la muscade, un peu de sel, du poivre et {50 g} de fromage.",
           timer: { minutes: 5, label: "Béchamel" },
           tip: "Lait froid dans un roux chaud : l’écart de température évite les grumeaux.",
         },
@@ -96,7 +96,7 @@ export default defineRecipe({
         },
         {
           title: "Gratiner",
-          text: "Parsemez les 100 g d’emmental sur toute la surface, jusqu’aux bords. Enfournez 20 à 25 minutes, jusqu’à ce que la sauce bouillonne sur les côtés et que le dessus soit doré, avec des taches plus brunes par endroits.",
+          text: "Parsemez les {100 g} d’emmental sur toute la surface, jusqu’aux bords. Enfournez 20 à 25 minutes, jusqu’à ce que la sauce bouillonne sur les côtés et que le dessus soit doré, avec des taches plus brunes par endroits.",
           timer: { minutes: 25, label: "Gratin au four" },
         },
         {
@@ -172,8 +172,8 @@ export default defineRecipe({
           { qty: 150, unit: "ml", name: "lait entier", step: 25 },
           { qty: 1, unit: "pincee", name: "noix de muscade râpée", step: 1 },
           { name: "poivre" },
-          { qty: 200, unit: "g", name: "jambon blanc", note: "4 tranches, en lanières de 1 cm", step: 25 },
-          { qty: 150, unit: "g", name: "emmental râpé", note: "50 g dans la crème, 100 g dessus", step: 10 },
+          { qty: 200, unit: "g", name: "jambon blanc", note: "{4 tranches}, en lanières de 1 cm", step: 25 },
+          { qty: 150, unit: "g", name: "emmental râpé", note: "{50 g} dans la crème, {100 g} dessus", step: 10 },
         ],
       },
     ],
@@ -183,7 +183,7 @@ export default defineRecipe({
         steps: [
           {
             title: "Préparer four et plat",
-            text: "Préchauffez le four à 200 °C, beurrez le plat et mettez 3 l d’eau salée au gros sel à bouillir.",
+            text: "Préchauffez le four à 200 °C, beurrez le plat et mettez {3 l} d’eau salée au gros sel à bouillir.",
           },
           {
             title: "Cuire les pâtes",
@@ -192,11 +192,11 @@ export default defineRecipe({
           },
           {
             title: "Mélanger la crème",
-            text: "Dans la casserole vide, fouettez la crème, le lait, la muscade, du poivre et 50 g d’emmental. Ne salez pas : le jambon et le fromage suffisent. Ajoutez les pâtes et le jambon, mélangez, versez dans le plat.",
+            text: "Dans la casserole vide, fouettez la crème, le lait, la muscade, du poivre et {50 g} d’emmental. Ne salez pas : le jambon et le fromage suffisent. Ajoutez les pâtes et le jambon, mélangez, versez dans le plat.",
           },
           {
             title: "Gratiner",
-            text: "Couvrez avec les 100 g d’emmental restants et enfournez 20 minutes, jusqu’à ce que les bords bouillonnent et que le dessus soit bien doré.",
+            text: "Couvrez avec les {100 g} d’emmental restants et enfournez 20 minutes, jusqu’à ce que les bords bouillonnent et que le dessus soit bien doré.",
             timer: { minutes: 20, label: "Gratin au four" },
           },
           {

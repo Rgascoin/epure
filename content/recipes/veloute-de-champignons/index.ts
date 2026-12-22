@@ -80,23 +80,23 @@ export default defineRecipe({
       steps: [
         {
           title: "Nettoyer les champignons",
-          text: "Coupez le bout terreux des pieds et frottez les chapeaux avec un linge humide. S’ils sont très sales, passez-les vite sous l’eau et séchez-les aussitôt dans un torchon. Coupez les 750 g du velouté en quartiers, ou en lamelles de 5 mm pour les plus gros. Gardez 150 g des plus jolis à part pour la garniture.",
+          text: "Coupez le bout terreux des pieds et frottez les chapeaux avec un linge humide. S’ils sont très sales, passez-les vite sous l’eau et séchez-les aussitôt dans un torchon. Coupez les {750 g} du velouté en quartiers, ou en lamelles de 5 mm pour les plus gros. Gardez {150 g} des plus jolis à part pour la garniture.",
           tip: "Un champignon qui trempe boit l’eau comme une éponge, et il ne dorera plus.",
         },
         {
           title: "Faire fondre l’échalote",
-          text: "Dans la casserole, faites fondre 10 g de beurre à feu moyen-doux. Ajoutez les échalotes, l’ail et le thym avec une pincée de sel. Laissez fondre 8 à 10 minutes en remuant de temps en temps : elles deviennent translucides et tendres, sans colorer. Pendant ce temps, passez à la poêle.",
+          text: "Dans la casserole, faites fondre {10 g} de beurre à feu moyen-doux. Ajoutez les échalotes, l’ail et le thym avec une pincée de sel. Laissez fondre 8 à 10 minutes en remuant de temps en temps : elles deviennent translucides et tendres, sans colorer. Pendant ce temps, passez à la poêle.",
           timer: { minutes: 10, label: "Échalotes fondues" },
         },
         {
           title: "Dorer en trois fournées",
-          text: "Chauffez 1 cuillerée d’huile dans la poêle à feu vif. Étalez un tiers des champignons en une seule couche, sans saler, et n’y touchez pas pendant 3 minutes. Remuez, ajoutez 5 g de beurre et poursuivez 3 minutes. Ils sont prêts quand ils sont bien dorés et que la poêle grésille au lieu de bouillonner. Versez-les dans la casserole et recommencez deux fois.",
+          text: "Chauffez {=1 cuillerée} d’huile dans la poêle à feu vif. Étalez un tiers des champignons en une seule couche, sans saler, et n’y touchez pas pendant 3 minutes. Remuez, ajoutez {=5 g} de beurre et poursuivez 3 minutes. Ils sont prêts quand ils sont bien dorés et que la poêle grésille au lieu de bouillonner. Versez-les dans la casserole et recommencez deux fois.",
           timer: { minutes: 6, label: "Une fournée de champignons" },
           tip: "Si le fond de la poêle reste visible entre les morceaux, la quantité est bonne.",
         },
         {
           title: "Déglacer la poêle",
-          text: "Versez 10 cl du bouillon dans la poêle encore chaude et grattez le fond avec la spatule pour décoller les sucs bruns. Ajoutez ce jus dans la casserole : une bonne partie du goût est là.",
+          text: "Versez {10 cl} du bouillon dans la poêle encore chaude et grattez le fond avec la spatule pour décoller les sucs bruns. Ajoutez ce jus dans la casserole : une bonne partie du goût est là.",
         },
         {
           title: "Mijoter",
@@ -116,7 +116,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Poêler la garniture",
-          text: "Essuyez la poêle et remettez-la à feu vif avec 10 g de beurre. Quand il mousse, étalez les lamelles réservées et laissez-les dorer 4 à 5 minutes en les retournant une fois. Salez seulement à la fin, poivrez et ajoutez le persil.",
+          text: "Essuyez la poêle et remettez-la à feu vif avec {10 g} de beurre. Quand il mousse, étalez les lamelles réservées et laissez-les dorer 4 à 5 minutes en les retournant une fois. Salez seulement à la fin, poivrez et ajoutez le persil.",
           timer: { minutes: 5, label: "Garniture dorée" },
         },
         {

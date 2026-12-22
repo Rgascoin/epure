@@ -65,7 +65,7 @@ export default defineRecipe({
           qty: 4,
           name: "citron jaune non traité",
           plural: "citrons jaunes non traités",
-          note: "le zeste de 2, le jus des 4 (150 ml)",
+          note: "le zeste de {2}, le jus des {4} ({150 ml})",
           step: 1,
         },
         { qty: 15, unit: "g", name: "fécule de maïs", step: 5 },
@@ -77,7 +77,7 @@ export default defineRecipe({
     {
       title: "Meringue suisse",
       items: [
-        { qty: 3, name: "blanc d’œuf", plural: "blancs d’œufs", note: "ceux des jaunes, environ 100 g", step: 1 },
+        { qty: 3, name: "blanc d’œuf", plural: "blancs d’œufs", note: "ceux des jaunes, environ {100 g}", step: 1 },
         { qty: 170, unit: "g", name: "sucre en poudre", step: 10 },
       ],
     },
@@ -113,7 +113,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Zester et presser",
-          text: "Mettez le sucre dans une casserole et râpez finement par-dessus le zeste de 2 citrons, sans le blanc amer. Frottez sucre et zeste du bout des doigts pour en libérer le parfum. Pressez les 4 citrons : il vous faut 150 ml de jus.",
+          text: "Mettez le sucre dans une casserole et râpez finement par-dessus le zeste de {2 citrons}, sans le blanc amer. Frottez sucre et zeste du bout des doigts pour en libérer le parfum. Pressez les {4 citrons} : il vous faut {150 ml} de jus.",
         },
         {
           title: "Cuire la crème",
@@ -210,7 +210,7 @@ export default defineRecipe({
             qty: 1,
             unit: "rouleau",
             name: "pâte sablée pur beurre",
-            note: "ronde, du commerce, environ 230 g",
+            note: "ronde, du commerce, environ {=230 g}",
             step: 1,
           },
           { qty: 10, unit: "g", name: "beurre mou", note: "pour le moule", step: 5, fixed: true },
@@ -224,7 +224,7 @@ export default defineRecipe({
             qty: 4,
             name: "citron jaune non traité",
             plural: "citrons jaunes non traités",
-            note: "le zeste de 2, le jus des 4 (150 ml)",
+            note: "le zeste de {2}, le jus des {4} ({150 ml})",
             step: 1,
           },
           { qty: 15, unit: "g", name: "fécule de maïs", step: 5 },
@@ -236,7 +236,7 @@ export default defineRecipe({
       {
         title: "Meringue suisse",
         items: [
-          { qty: 3, name: "blanc d’œuf", plural: "blancs d’œufs", note: "ceux des jaunes, environ 100 g", step: 1 },
+          { qty: 3, name: "blanc d’œuf", plural: "blancs d’œufs", note: "ceux des jaunes, environ {100 g}", step: 1 },
           { qty: 170, unit: "g", name: "sucre en poudre", step: 10 },
         ],
       },
@@ -263,7 +263,7 @@ export default defineRecipe({
         steps: [
           {
             title: "Zester et presser",
-            text: "Mettez le sucre dans une casserole et râpez finement par-dessus le zeste de 2 citrons, sans le blanc amer. Frottez sucre et zeste du bout des doigts pour en libérer le parfum. Pressez les 4 citrons : il vous faut 150 ml de jus.",
+            text: "Mettez le sucre dans une casserole et râpez finement par-dessus le zeste de {2 citrons}, sans le blanc amer. Frottez sucre et zeste du bout des doigts pour en libérer le parfum. Pressez les {4 citrons} : il vous faut {150 ml} de jus.",
           },
           {
             title: "Cuire la crème",

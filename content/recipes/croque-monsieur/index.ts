@@ -66,7 +66,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Faire le roux",
-          text: "Préchauffez le four à 220 °C, chaleur statique. Dans une petite casserole, faites fondre 20 g de beurre à feu moyen, ajoutez la farine d’un coup et remuez au fouet 1 à 2 minutes : le mélange mousse et sent le biscuit, sans colorer.",
+          text: "Préchauffez le four à 220 °C, chaleur statique. Dans une petite casserole, faites fondre {20 g} de beurre à feu moyen, ajoutez la farine d’un coup et remuez au fouet 1 à 2 minutes : le mélange mousse et sent le biscuit, sans colorer.",
           timer: { minutes: 2, label: "Roux" },
         },
         {
@@ -82,11 +82,11 @@ export default defineRecipe({
       steps: [
         {
           title: "Beurrer le pain",
-          text: "Beurrez une face de chaque tranche de pain de mie avec les 40 g de beurre mou, jusqu’aux bords. Posez 4 tranches sur la plaque couverte de papier cuisson, face beurrée dessous.",
+          text: "Beurrez une face de chaque tranche de pain de mie avec les {40 g} de beurre mou, jusqu’aux bords. Posez {4 tranches} sur la plaque couverte de papier cuisson, face beurrée dessous.",
         },
         {
           title: "Garnir les croques",
-          text: "Étalez la moitié de la béchamel tiède sur les 4 tranches posées, en vous arrêtant à 5 mm des bords. Ajoutez 60 g de fromage, une tranche de jambon pliée au format du pain, puis le reste du fromage. Tartinez le reste de béchamel sur la face nue des 4 autres tranches et refermez les croques, beurre vers le haut.",
+          text: "Étalez la moitié de la béchamel tiède sur les {4 tranches} posées, en vous arrêtant à 5 mm des bords. Ajoutez {60 g} de fromage, une tranche de jambon pliée au format du pain, puis le reste du fromage. Tartinez le reste de béchamel sur la face nue des {4 autres} tranches et refermez les croques, beurre vers le haut.",
           tip: "Le jambon qui dépasse sèche et noircit au four : repliez-le plutôt que de le laisser déborder.",
         },
       ],
@@ -183,7 +183,7 @@ export default defineRecipe({
         steps: [
           {
             title: "Préparer la crème",
-            text: "Préchauffez le four à 220 °C, chaleur statique. Dans un bol, mélangez la crème fraîche avec 40 g de comté, la muscade et quelques tours de poivre. Ne salez pas : le jambon et le fromage s’en chargent. Le mélange doit rester épais et se tenir sur la cuillère.",
+            text: "Préchauffez le four à 220 °C, chaleur statique. Dans un bol, mélangez la crème fraîche avec {40 g} de comté, la muscade et quelques tours de poivre. Ne salez pas : le jambon et le fromage s’en chargent. Le mélange doit rester épais et se tenir sur la cuillère.",
           },
         ],
       },
@@ -192,11 +192,11 @@ export default defineRecipe({
         steps: [
           {
             title: "Beurrer le pain",
-            text: "Beurrez une face de chaque tranche de pain de mie avec les 40 g de beurre mou, jusqu’aux bords. Posez 4 tranches sur la plaque couverte de papier cuisson, face beurrée dessous.",
+            text: "Beurrez une face de chaque tranche de pain de mie avec les {40 g} de beurre mou, jusqu’aux bords. Posez {4 tranches} sur la plaque couverte de papier cuisson, face beurrée dessous.",
           },
           {
             title: "Garnir les croques",
-            text: "Étalez la moitié de la crème sur les 4 tranches posées, en vous arrêtant à 1 cm des bords. Ajoutez 40 g de fromage, une tranche de jambon pliée au format du pain, puis le reste du fromage. Tartinez le reste de crème sur la face nue des 4 autres tranches et refermez les croques, beurre vers le haut.",
+            text: "Étalez la moitié de la crème sur les {4 tranches} posées, en vous arrêtant à 1 cm des bords. Ajoutez {40 g} de fromage, une tranche de jambon pliée au format du pain, puis le reste du fromage. Tartinez le reste de crème sur la face nue des {4 autres} tranches et refermez les croques, beurre vers le haut.",
             tip: "Gardez bien cette marge : en chauffant, la crème devient plus fluide qu’une béchamel et file sur la plaque si elle touche le bord.",
           },
         ],

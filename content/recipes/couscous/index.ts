@@ -48,7 +48,7 @@ export default defineRecipe({
       items: [
         { qty: 3, unit: "cas", name: "huile d’olive", step: 1 },
         { qty: 800, unit: "g", name: "collier d’agneau", note: "en 6 morceaux, avec l’os", step: 50 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "300 g, émincés", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "{300 g}, émincés", step: 1 },
         { qty: 1, unit: "cas", name: "ras el hanout", step: 0.5 },
         { qty: 1, unit: "cac", name: "paprika doux", step: 0.5 },
         { qty: 1, unit: "cas", name: "concentré de tomate", step: 1 },
@@ -62,13 +62,19 @@ export default defineRecipe({
           qty: 6,
           name: "haut de cuisse de poulet",
           plural: "hauts de cuisse de poulet",
-          note: "avec l’os, 900 g environ",
+          note: "avec l’os, {900 g} environ",
           step: 1,
         },
-        { qty: 4, name: "carotte", plural: "carottes", note: "500 g, coupées en deux dans la longueur", step: 1 },
-        { qty: 4, name: "navet", plural: "navets", note: "400 g, petits, en quartiers", step: 1 },
-        { qty: 3, name: "courgette", plural: "courgettes", note: "500 g, en tronçons de 6 cm fendus en deux", step: 1 },
-        { qty: 250, unit: "g", name: "pois chiches cuits", note: "égouttés, une boîte de 400 g", step: 50 },
+        { qty: 4, name: "carotte", plural: "carottes", note: "{500 g}, coupées en deux dans la longueur", step: 1 },
+        { qty: 4, name: "navet", plural: "navets", note: "{400 g}, petits, en quartiers", step: 1 },
+        {
+          qty: 3,
+          name: "courgette",
+          plural: "courgettes",
+          note: "{500 g}, en tronçons de 6 cm fendus en deux",
+          step: 1,
+        },
+        { qty: 250, unit: "g", name: "pois chiches cuits", note: "égouttés, {une boîte} de {=400 g}", step: 50 },
         { name: "harissa", note: "pour servir", optional: true },
       ],
     },
@@ -89,12 +95,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Dorer l’agneau",
-          text: "Dans la marmite du couscoussier, chauffez 3 cuillerées d’huile à feu moyen-vif. Faites dorer l’agneau sur toutes les faces, 8 minutes environ, en deux fois si la marmite est étroite. Ajoutez les oignons et laissez-les fondre 5 minutes en grattant les sucs du fond.",
+          text: "Dans la marmite du couscoussier, chauffez {3 cuillerées} d’huile à feu moyen-vif. Faites dorer l’agneau sur toutes les faces, 8 minutes environ, en deux fois si la marmite est étroite. Ajoutez les oignons et laissez-les fondre 5 minutes en grattant les sucs du fond.",
           timer: { minutes: 13, label: "Agneau et oignons" },
         },
         {
           title: "Lancer le bouillon",
-          text: "Ajoutez le ras el hanout, le paprika et le concentré de tomate, remuez quelques secondes, puis les tomates râpées. Versez 2,5 l d’eau, ajoutez le bouquet d’herbes ficelé, le sel et le poivre. Portez à ébullition, écumez, puis couvrez et laissez frémir 40 minutes. Pendant ce temps, préparez la semoule.",
+          text: "Ajoutez le ras el hanout, le paprika et le concentré de tomate, remuez quelques secondes, puis les tomates râpées. Versez {2,5 l} d’eau, ajoutez le bouquet d’herbes ficelé, le sel et le poivre. Portez à ébullition, écumez, puis couvrez et laissez frémir 40 minutes. Pendant ce temps, préparez la semoule.",
           timer: { minutes: 40, label: "Agneau seul dans le bouillon" },
         },
       ],
@@ -104,7 +110,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Huiler la semoule",
-          text: "Versez la semoule dans le grand plat, arrosez-la de 2 cuillerées d’huile et frottez-la entre vos paumes pour enrober chaque grain. Faites dissoudre le sel dans l’eau tiède. Versez-en la moitié en pluie, petit à petit, sans cesser de frotter, puis laissez gonfler 10 minutes.",
+          text: "Versez la semoule dans le grand plat, arrosez-la de {2 cuillerées} d’huile et frottez-la entre vos paumes pour enrober chaque grain. Faites dissoudre le sel dans l’eau tiède. Versez-en la moitié en pluie, petit à petit, sans cesser de frotter, puis laissez gonfler 10 minutes.",
           timer: { minutes: 10, label: "Semoule qui gonfle" },
           tip: "Frottez sans presser, comme pour égrener du sable mouillé. Les grains doivent rester séparés.",
         },
@@ -201,7 +207,7 @@ export default defineRecipe({
         items: [
           { qty: 3, unit: "cas", name: "huile d’olive", step: 1 },
           { qty: 800, unit: "g", name: "collier d’agneau", note: "en 6 morceaux, avec l’os", step: 50 },
-          { qty: 2, name: "oignon", plural: "oignons", note: "300 g, émincés", step: 1 },
+          { qty: 2, name: "oignon", plural: "oignons", note: "{300 g}, émincés", step: 1 },
           { qty: 1, unit: "cas", name: "ras el hanout", step: 0.5 },
           { qty: 1, unit: "cas", name: "concentré de tomate", step: 1 },
           { qty: 250, unit: "cl", name: "eau", step: 10 },
@@ -210,13 +216,13 @@ export default defineRecipe({
             qty: 6,
             name: "haut de cuisse de poulet",
             plural: "hauts de cuisse de poulet",
-            note: "avec l’os, 900 g environ",
+            note: "avec l’os, {900 g} environ",
             step: 1,
           },
-          { qty: 4, name: "carotte", plural: "carottes", note: "500 g, coupées en deux", step: 1 },
-          { qty: 4, name: "navet", plural: "navets", note: "400 g, en quartiers", step: 1 },
-          { qty: 3, name: "courgette", plural: "courgettes", note: "500 g, en tronçons de 6 cm", step: 1 },
-          { qty: 250, unit: "g", name: "pois chiches cuits", note: "égouttés, une boîte de 400 g", step: 50 },
+          { qty: 4, name: "carotte", plural: "carottes", note: "{500 g}, coupées en deux", step: 1 },
+          { qty: 4, name: "navet", plural: "navets", note: "{400 g}, en quartiers", step: 1 },
+          { qty: 3, name: "courgette", plural: "courgettes", note: "{500 g}, en tronçons de 6 cm", step: 1 },
+          { qty: 250, unit: "g", name: "pois chiches cuits", note: "égouttés, {une boîte} de {=400 g}", step: 50 },
         ],
       },
       {
@@ -236,7 +242,7 @@ export default defineRecipe({
         steps: [
           {
             title: "Dorer l’agneau",
-            text: "Dans une cocotte de 7 l, chauffez l’huile à feu moyen-vif et faites dorer l’agneau sur toutes les faces, 8 minutes environ. Ajoutez les oignons et laissez-les fondre 5 minutes.",
+            text: "Dans une cocotte de {=7 l}, chauffez l’huile à feu moyen-vif et faites dorer l’agneau sur toutes les faces, 8 minutes environ. Ajoutez les oignons et laissez-les fondre 5 minutes.",
             timer: { minutes: 13, label: "Agneau et oignons" },
           },
           {
@@ -256,7 +262,7 @@ export default defineRecipe({
           },
           {
             title: "Gonfler la semoule",
-            text: "Dans un grand saladier, frottez la semoule avec l’huile et le sel entre vos paumes. Versez dessus 60 cl de bouillon brûlant prélevé dans la cocotte, couvrez d’une assiette et laissez gonfler 5 minutes.",
+            text: "Dans un grand saladier, frottez la semoule avec l’huile et le sel entre vos paumes. Versez dessus {60 cl} de bouillon brûlant prélevé dans la cocotte, couvrez d’une assiette et laissez gonfler 5 minutes.",
             timer: { minutes: 5, label: "Semoule qui gonfle" },
           },
           {

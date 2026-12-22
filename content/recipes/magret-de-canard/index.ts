@@ -28,6 +28,7 @@ export default defineRecipe({
     "température magret rosé",
     "sauce pour magret de canard",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 15, cook: 15, rest: 15 },
@@ -46,7 +47,7 @@ export default defineRecipe({
     {
       title: "Les magrets",
       items: [
-        { qty: 2, name: "magret de canard", plural: "magrets de canard", note: "de 350 à 400 g chacun", step: 1 },
+        { qty: 2, name: "magret de canard", plural: "magrets de canard", note: "de {=350 à 400 g} chacun", step: 1 },
         { name: "sel fin" },
         { name: "poivre du moulin" },
       ],

@@ -28,6 +28,7 @@ export default defineRecipe({
     "poulet piperade",
     "poulet basquaise facile",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 70 },
@@ -48,7 +49,7 @@ export default defineRecipe({
           qty: 8,
           name: "haut de cuisse de poulet",
           plural: "hauts de cuisse de poulet",
-          note: "avec la peau et l’os, environ 1,2 kg",
+          note: "avec la peau et l’os, environ {1,2 kg}",
           step: 1,
         },
         { qty: 2, unit: "cas", name: "huile d’olive", step: 1 },
@@ -85,12 +86,12 @@ export default defineRecipe({
         },
         {
           title: "Fondre oignons et poivrons",
-          text: "Ne gardez que 2 cuillerées de gras dans la sauteuse. Faites-y fondre les oignons et les poivrons 12 minutes sur feu moyen, en remuant : ils deviennent souples et se colorent légèrement sur les bords. Ajoutez l’ail pour la dernière minute.",
+          text: "Ne gardez que {2 cuillerées} de gras dans la sauteuse. Faites-y fondre les oignons et les poivrons 12 minutes sur feu moyen, en remuant : ils deviennent souples et se colorent légèrement sur les bords. Ajoutez l’ail pour la dernière minute.",
           timer: { minutes: 12, label: "Oignons et poivrons" },
         },
         {
           title: "Ajouter tomates et piment",
-          text: "Versez le vin blanc et laissez-le s’évaporer à moitié. Ajoutez les tomates, le thym, le laurier et 1 cuillère à café de piment d’Espelette, salez et laissez bouillotter 5 minutes : les tomates commencent à s’effondrer.",
+          text: "Versez le vin blanc et laissez-le s’évaporer à moitié. Ajoutez les tomates, le thym, le laurier et {1 cuillère à café} de piment d’Espelette, salez et laissez bouillotter 5 minutes : les tomates commencent à s’effondrer.",
           timer: { minutes: 5, label: "Tomates" },
         },
         {

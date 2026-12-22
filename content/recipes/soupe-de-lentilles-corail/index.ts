@@ -43,7 +43,7 @@ export default defineRecipe({
       items: [
         { qty: 250, unit: "g", name: "lentilles corail", step: 25 },
         { qty: 2, unit: "cas", name: "huile d’olive", step: 1 },
-        { qty: 1, name: "oignon", plural: "oignons", note: "150 g environ, émincé", step: 1 },
+        { qty: 1, name: "oignon", plural: "oignons", note: "{150 g} environ, émincé", step: 1 },
         { qty: 1, name: "carotte", plural: "carottes", note: "en rondelles fines", step: 1 },
         { qty: 2, unit: "gousse", name: "ail", note: "hachées", step: 1 },
         { qty: 20, unit: "g", name: "gingembre frais", note: "râpé", step: 5 },
@@ -76,7 +76,7 @@ export default defineRecipe({
         },
         {
           title: "Faire fondre l’oignon",
-          text: "Chauffez 2 cuillerées d’huile dans la casserole à feu moyen. Ajoutez l’oignon et la carotte avec une pincée de sel et laissez cuire 8 minutes en remuant de temps en temps, jusqu’à ce que l’oignon soit tendre et commence à blondir sur les bords.",
+          text: "Chauffez {2 cuillerées} d’huile dans la casserole à feu moyen. Ajoutez l’oignon et la carotte avec une pincée de sel et laissez cuire 8 minutes en remuant de temps en temps, jusqu’à ce que l’oignon soit tendre et commence à blondir sur les bords.",
           timer: { minutes: 8, label: "Oignon et carotte" },
         },
         {
@@ -103,7 +103,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer l’huile au paprika",
-          text: "Dans la petite casserole, faites chauffer 2 cuillerées d’huile à feu doux, sans la laisser fumer. Hors du feu, ajoutez le paprika et le piment, et remuez : ils doivent à peine grésiller, et l’huile devient rouge orangé en quelques secondes.",
+          text: "Dans la petite casserole, faites chauffer {2 cuillerées} d’huile à feu doux, sans la laisser fumer. Hors du feu, ajoutez le paprika et le piment, et remuez : ils doivent à peine grésiller, et l’huile devient rouge orangé en quelques secondes.",
         },
         {
           title: "Finir au citron",

@@ -59,7 +59,7 @@ export default defineRecipe({
           qty: 7,
           unit: "g",
           name: "levure de boulanger sèche",
-          note: "instantanée, ou 20 g de levure fraîche",
+          note: "instantanée, ou {20 g} de levure fraîche",
           step: 1,
         },
         { qty: 8, unit: "g", name: "sel fin", step: 1 },
@@ -95,7 +95,7 @@ export default defineRecipe({
         },
         {
           title: "Étaler et couper",
-          text: "Chassez l’air en appuyant du plat de la main. Sur un plan de travail à peine fariné, étalez la pâte en un rectangle de 24 × 30 cm, sur 1,2 cm d’épaisseur. Coupez 20 carrés de 6 cm avec un grand couteau, d’un geste net, sans scier.",
+          text: "Chassez l’air en appuyant du plat de la main. Sur un plan de travail à peine fariné, étalez la pâte en un rectangle de 24 × 30 cm, sur 1,2 cm d’épaisseur. Coupez {20 carrés} de 6 cm avec un grand couteau, d’un geste net, sans scier.",
           tip: "Couper des carrés évite les chutes. Avec un emporte-pièce rond, il faut réétaler, et les beignets du second tour lèvent moins bien.",
         },
         {

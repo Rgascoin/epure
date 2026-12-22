@@ -48,7 +48,7 @@ export default defineRecipe({
       title: "La farce",
       items: [
         { qty: 10, unit: "g", name: "beurre", step: 5 },
-        { qty: 2, name: "échalote", plural: "échalotes", note: "environ 60 g, hachées", step: 1 },
+        { qty: 2, name: "échalote", plural: "échalotes", note: "environ {60 g}, hachées", step: 1 },
         { qty: 1, name: "gousse d’ail", plural: "gousses d’ail", note: "hachée", step: 1 },
         { qty: 500, unit: "g", name: "échine de porc", note: "désossée, sans couenne, bien froide", step: 10 },
         { qty: 400, unit: "g", name: "gorge de porc", note: "ou poitrine fraîche sans couenne, bien froide", step: 10 },
@@ -56,7 +56,7 @@ export default defineRecipe({
         { qty: 1, name: "œuf", plural: "œufs", step: 1 },
         { qty: 4, unit: "cl", name: "cognac", note: "ou armagnac", step: 1, optional: true },
         { qty: 2, unit: "cas", name: "persil plat", note: "ciselé", step: 1 },
-        { qty: 19, unit: "g", name: "sel fin", note: "16 g par kilo de viande", step: 1 },
+        { qty: 19, unit: "g", name: "sel fin", note: "{=16 g} par kilo de viande", step: 1 },
         { qty: 3, unit: "g", name: "poivre noir", note: "fraîchement moulu", step: 0.5 },
         { qty: 0.5, unit: "cac", name: "quatre-épices", step: 0.25 },
       ],
@@ -68,7 +68,7 @@ export default defineRecipe({
           qty: 1,
           name: "crépine de porc",
           plural: "crépines de porc",
-          note: "environ 30 × 40 cm, ou 200 g de barde fine",
+          note: "environ 30 × 40 cm, ou {=200 g} de barde fine",
           step: 1,
         },
         { qty: 2, name: "brin de thym", plural: "brins de thym", step: 1 },
@@ -130,7 +130,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Presser",
-          text: "Sortez la terrine du four et du bain-marie. Posez sur la farce une planchette ou un carton coupé à sa taille, enveloppé de film, puis un poids d’environ 1 kg, deux boîtes de conserve par exemple. Laissez tiédir 1 h à température ambiante, pas davantage.",
+          text: "Sortez la terrine du four et du bain-marie. Posez sur la farce une planchette ou un carton coupé à sa taille, enveloppé de film, puis un poids d’environ {=1 kg}, deux boîtes de conserve par exemple. Laissez tiédir 1 h à température ambiante, pas davantage.",
           timer: { minutes: 60, label: "Terrine sous presse" },
         },
         {

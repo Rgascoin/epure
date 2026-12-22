@@ -48,7 +48,7 @@ export default defineRecipe({
           qty: 4,
           name: "cuisse de canard confite",
           plural: "cuisses de canard confites",
-          note: "1 boîte d’environ 1,3 kg, avec sa graisse",
+          note: "{1 boîte} d’environ {1,3 kg}, avec sa graisse",
           step: 1,
         },
         { qty: 120, unit: "g", name: "échalote", plural: "échalotes", note: "3 ou 4, ciselées", step: 10 },
@@ -96,12 +96,12 @@ export default defineRecipe({
         },
         {
           title: "Effilocher le canard",
-          text: "Retirez la peau, puis défaites la viande avec deux fourchettes ou du bout des doigts, en filaments. Passez chaque poignée entre vos doigts pour retrouver les petits os, les cartilages et les nerfs. Vous devez obtenir environ 600 g de viande.",
+          text: "Retirez la peau, puis défaites la viande avec deux fourchettes ou du bout des doigts, en filaments. Passez chaque poignée entre vos doigts pour retrouver les petits os, les cartilages et les nerfs. Vous devez obtenir environ {600 g} de viande.",
           tip: "Les cuisses de canard cachent de fins os de la taille d’une aiguille près de l’articulation. Le contrôle à la main est le seul fiable.",
         },
         {
           title: "Lier avec les échalotes",
-          text: "Remettez 1 cuillère à soupe de graisse de canard dans la sauteuse, à feu moyen-doux. Faites fondre les échalotes 5 minutes, jusqu’à ce qu’elles soient translucides et souples. Ajoutez la viande, le bouillon et le poivre, et remuez 3 minutes, le temps que le liquide soit presque absorbé. Hors du feu, ajoutez le persil. Goûtez avant de penser au sel : en général, il n’en faut pas.",
+          text: "Remettez {1 cuillère à soupe} de graisse de canard dans la sauteuse, à feu moyen-doux. Faites fondre les échalotes 5 minutes, jusqu’à ce qu’elles soient translucides et souples. Ajoutez la viande, le bouillon et le poivre, et remuez 3 minutes, le temps que le liquide soit presque absorbé. Hors du feu, ajoutez le persil. Goûtez avant de penser au sel : en général, il n’en faut pas.",
           timer: { minutes: 8, label: "Échalotes et canard" },
         },
         {
@@ -110,7 +110,7 @@ export default defineRecipe({
         },
         {
           title: "Écraser la purée",
-          text: "Égouttez les pommes de terre et remettez-les dans le faitout chaud, feu éteint, le temps que la vapeur s’échappe. Passez-les au presse-purée, ajoutez le beurre et 1 cuillère à soupe de graisse de canard, puis le lait chaud en trois fois, en mélangeant à la spatule. La purée doit être souple mais tenir en pic. Salez légèrement, poivrez.",
+          text: "Égouttez les pommes de terre et remettez-les dans le faitout chaud, feu éteint, le temps que la vapeur s’échappe. Passez-les au presse-purée, ajoutez le beurre et {1 cuillère à soupe} de graisse de canard, puis le lait chaud en trois fois, en mélangeant à la spatule. La purée doit être souple mais tenir en pic. Salez légèrement, poivrez.",
           tip: "Jamais de mixeur ni de robot : les lames déchirent les cellules de la pomme de terre et la purée devient élastique.",
         },
         {

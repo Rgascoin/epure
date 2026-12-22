@@ -28,6 +28,7 @@ export default defineRecipe({
     "filet mignon moutarde à l’ancienne",
     "température filet mignon de porc",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 15, cook: 35 },
@@ -46,7 +47,7 @@ export default defineRecipe({
     {
       title: "La viande",
       items: [
-        { qty: 800, unit: "g", name: "filet mignon de porc", note: "2 filets d’environ 400 g", step: 10 },
+        { qty: 800, unit: "g", name: "filet mignon de porc", note: "{2 filets} d’environ {=400 g}", step: 10 },
         { qty: 1, unit: "cas", name: "huile neutre", step: 1 },
         { qty: 20, unit: "g", name: "beurre", step: 5 },
         { name: "sel et poivre du moulin" },

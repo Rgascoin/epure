@@ -39,6 +39,14 @@ export interface Collection {
   priority: number;
   /** Slugs to show first (the dishes that best carry the occasion). */
   lead?: string[];
+  /** What to make ahead, and when: shown above the recipes of the collection. */
+  plan?: PlanStep[];
+}
+
+/** A moment of a « rétroplanning ». Every delay comes from the recipe itself (its rests, its storage). */
+export interface PlanStep {
+  when: string;
+  tasks: Array<{ slug: string; text: string }>;
 }
 
 /* ------------------------------------------------------------------------ */
@@ -117,6 +125,38 @@ export const collections: Collection[] = [
     seoTitle: "Recettes de Noël : du foie gras à la bûche",
     description:
       "Le menu de Noël au gramme près : foie gras mi-cuit, volaille rôtie, gratin, bûche et biscuits, avec un rétroplanning pour ne pas tout faire le 24.",
+    plan: [
+      {
+        when: "Une à deux semaines avant",
+        tasks: [
+          { slug: "sables-de-noel", text: "se gardent 2 semaines dans une boîte en fer." },
+          { slug: "pain-d-epices", text: "tient 10 jours bien emballé, et s’améliore les premiers." },
+          { slug: "truffes-au-chocolat", text: "se gardent 1 semaine au réfrigérateur, dans une boîte fermée." },
+        ],
+      },
+      {
+        when: "Trois à quatre jours avant",
+        tasks: [
+          { slug: "foie-gras-mi-cuit", text: "demande deux jours de repos et se garde 5 jours, repos compris." },
+          { slug: "saumon-gravlax", text: "prend 36 à 48 heures au sel, puis attend sans se plaindre." },
+        ],
+      },
+      {
+        when: "La veille",
+        tasks: [
+          { slug: "buche-de-noel", text: "se roule, se glace et passe la nuit au frais." },
+          { slug: "gratin-dauphinois", text: "se cuit la veille et se réchauffe 20 à 25 minutes à 160 °C." },
+          { slug: "veloute-de-chataignes", text: "se réchauffe doucement, les lardons gardés à part." },
+        ],
+      },
+      {
+        when: "Le jour même",
+        tasks: [
+          { slug: "chapon-roti", text: "occupe le four l’après-midi : comptez 4 h 40 en tout, repos compris." },
+          { slug: "saint-jacques-poelees", text: "se poêlent au moment de passer à table." },
+        ],
+      },
+    ],
     headline: "Noël approche.",
     lede: "Ce qui se prépare la veille, ce qui se fait le jour même, et de quoi finir sur une bûche.",
     period: "de début novembre à Noël",

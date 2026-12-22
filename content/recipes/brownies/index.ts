@@ -101,7 +101,7 @@ export default defineRecipe({
         },
         {
           title: "Découper en carrés",
-          text: "Soulevez le brownie par les bords du papier et posez-le sur une planche. Coupez 16 carrés de 5 cm avec un grand couteau trempé dans l’eau chaude, essuyé entre chaque coupe.",
+          text: "Soulevez le brownie par les bords du papier et posez-le sur une planche. Coupez {16 carrés} de 5 cm avec un grand couteau trempé dans l’eau chaude, essuyé entre chaque coupe.",
           tip: "Pour des carrés très nets, passez d’abord le brownie froid au réfrigérateur une demi-heure.",
         },
       ],

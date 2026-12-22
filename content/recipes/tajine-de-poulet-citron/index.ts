@@ -46,7 +46,7 @@ export default defineRecipe({
     {
       title: "La marinade",
       items: [
-        { qty: 1, unit: "pincee", name: "safran en pistils", note: "une dose de 0,1 g", step: 1 },
+        { qty: 1, unit: "pincee", name: "safran en pistils", note: "une dose de {=0,1 g}", step: 1 },
         { qty: 2, unit: "cas", name: "eau tiède", step: 1 },
         { qty: 3, unit: "gousse", name: "ail", note: "râpées", step: 1 },
         { qty: 1, unit: "cac", name: "gingembre en poudre", step: 0.5 },
@@ -64,11 +64,11 @@ export default defineRecipe({
           qty: 8,
           name: "haut de cuisse de poulet",
           plural: "hauts de cuisse de poulet",
-          note: "avec la peau et l’os, 1,3 kg environ",
+          note: "avec la peau et l’os, {1,3 kg} environ",
           step: 1,
         },
         { qty: 2, unit: "cas", name: "huile d’olive", step: 1 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "300 g, émincés très finement", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "{300 g}, émincés très finement", step: 1 },
         { qty: 20, unit: "cl", name: "eau", step: 5 },
         { qty: 2, name: "citron confit", plural: "citrons confits", note: "au sel", step: 1 },
         { qty: 150, unit: "g", name: "olives vertes", note: "ou violettes, égouttées", step: 25 },
@@ -82,7 +82,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Infuser le safran",
-          text: "Émiettez le safran du bout des doigts dans un saladier, versez dessus 2 cuillerées d’eau tiède et laissez infuser 10 minutes : l’eau prend une couleur orange vif. Ajoutez l’ail, le gingembre, le curcuma, le poivre, la moitié des herbes et l’huile, et mélangez.",
+          text: "Émiettez le safran du bout des doigts dans un saladier, versez dessus {2 cuillerées} d’eau tiède et laissez infuser 10 minutes : l’eau prend une couleur orange vif. Ajoutez l’ail, le gingembre, le curcuma, le poivre, la moitié des herbes et l’huile, et mélangez.",
           timer: { minutes: 10, label: "Safran qui infuse" },
         },
         {
@@ -98,13 +98,13 @@ export default defineRecipe({
       steps: [
         {
           title: "Faire fondre les oignons",
-          text: "Posez la tajine sur un diffuseur, ou la cocotte directement sur le feu. Chauffez 2 cuillerées d’huile à feu moyen-doux, ajoutez les oignons et laissez-les fondre 10 minutes en remuant souvent, jusqu’à ce qu’ils soient tendres et à peine blonds.",
+          text: "Posez la tajine sur un diffuseur, ou la cocotte directement sur le feu. Chauffez {2 cuillerées} d’huile à feu moyen-doux, ajoutez les oignons et laissez-les fondre 10 minutes en remuant souvent, jusqu’à ce qu’ils soient tendres et à peine blonds.",
           timer: { minutes: 10, label: "Oignons fondus" },
           tip: "Une tajine en terre ne supporte ni le feu vif ni les écarts de température brusques : elle peut se fendre.",
         },
         {
           title: "Mijoter le poulet",
-          text: "Posez les hauts de cuisse sur les oignons, peau dessus, avec toute la marinade. Versez 20 cl d’eau sur les bords, couvrez et laissez mijoter 45 minutes à feu doux, en retournant les morceaux à mi-cuisson. Ça doit frémir doucement, jamais bouillir.",
+          text: "Posez les hauts de cuisse sur les oignons, peau dessus, avec toute la marinade. Versez {20 cl} d’eau sur les bords, couvrez et laissez mijoter 45 minutes à feu doux, en retournant les morceaux à mi-cuisson. Ça doit frémir doucement, jamais bouillir.",
           timer: { minutes: 45, label: "Poulet qui mijote" },
         },
         {

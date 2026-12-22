@@ -53,7 +53,7 @@ export default defineRecipe({
           note: "paleron, joue ou macreuse, en cubes de 5 cm",
           step: 10,
         },
-        { qty: 75, unit: "cl", name: "vin rouge de Bourgogne", note: "pinot noir, soit une bouteille", step: 5 },
+        { qty: 75, unit: "cl", name: "vin rouge de Bourgogne", note: "pinot noir, soit {une bouteille}", step: 5 },
         { qty: 1, name: "carotte", plural: "carottes", note: "en rondelles épaisses", step: 1 },
         { qty: 1, name: "oignon", plural: "oignons", note: "émincé", step: 1 },
         { qty: 2, unit: "gousse", name: "ail", note: "écrasées", step: 1 },
@@ -146,12 +146,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Glacer les oignons",
-          text: "Pendant la dernière heure, mettez les oignons grelots dans une sauteuse avec 10 g de beurre, le sucre, une pincée de sel et de l’eau à mi-hauteur. Couvrez d’un rond de papier sulfurisé et laissez cuire 20 minutes environ, jusqu’à ce que l’eau ait disparu, puis roulez-les dans le jus qui caramélise.",
+          text: "Pendant la dernière heure, mettez les oignons grelots dans une sauteuse avec {10 g} de beurre, le sucre, une pincée de sel et de l’eau à mi-hauteur. Couvrez d’un rond de papier sulfurisé et laissez cuire 20 minutes environ, jusqu’à ce que l’eau ait disparu, puis roulez-les dans le jus qui caramélise.",
           timer: { minutes: 20, label: "Oignons glacés" },
         },
         {
           title: "Dorer lardons et champignons",
-          text: "Faites revenir les lardons à sec dans la grande poêle pendant 5 minutes. Ajoutez 10 g de beurre et les champignons, et faites-les sauter 6 à 7 minutes à feu vif, jusqu’à ce qu’ils soient bien dorés. S’ils rendent de l’eau, continuez : elle va s’évaporer.",
+          text: "Faites revenir les lardons à sec dans la grande poêle pendant 5 minutes. Ajoutez {10 g} de beurre et les champignons, et faites-les sauter 6 à 7 minutes à feu vif, jusqu’à ce qu’ils soient bien dorés. S’ils rendent de l’eau, continuez : elle va s’évaporer.",
           timer: { minutes: 12, label: "Lardons et champignons" },
         },
         {

@@ -50,7 +50,7 @@ export default defineRecipe({
           qty: 4,
           name: "pavé de saumon",
           plural: "pavés de saumon",
-          note: "150 g et 3 cm d’épaisseur, avec la peau",
+          note: "{=150 g} et 3 cm d’épaisseur, avec la peau",
           step: 1,
         },
         { name: "sel fin" },
@@ -81,7 +81,7 @@ export default defineRecipe({
         },
         {
           title: "Mélanger la moutarde",
-          text: "Râpez finement le zeste du citron, sans le blanc amer, puis coupez le citron en quartiers. Dans un bol, mélangez la moutarde à l’ancienne, le miel, 1 cuillerée à soupe d’huile d’olive, le zeste et deux ou trois tours de poivre.",
+          text: "Râpez finement le zeste du citron, sans le blanc amer, puis coupez le citron en quartiers. Dans un bol, mélangez la moutarde à l’ancienne, le miel, {1 cuillerée à soupe} d’huile d’olive, le zeste et deux ou trois tours de poivre.",
         },
         {
           title: "Badigeonner le saumon",

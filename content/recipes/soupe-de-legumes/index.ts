@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 2,
           name: "poireau",
           plural: "poireaux",
-          note: "environ 300 g, le blanc et le vert tendre",
+          note: "environ {300 g}, le blanc et le vert tendre",
           step: 1,
         },
         {
@@ -63,14 +63,14 @@ export default defineRecipe({
           step: 50,
         },
         { qty: 150, unit: "g", name: "navet", plural: "navets", note: "1 navet moyen", step: 50 },
-        { qty: 150, unit: "g", name: "céleri-rave", note: "ou 2 branches de céleri", step: 50 },
+        { qty: 150, unit: "g", name: "céleri-rave", note: "ou {2 branches} de céleri", step: 50 },
         { qty: 1, name: "oignon", plural: "oignons", step: 1 },
       ],
     },
     {
       title: "La cuisson",
       items: [
-        { qty: 1.5, unit: "l", name: "eau froide", note: "2 l pour la soupe en morceaux", step: 0.25 },
+        { qty: 1.5, unit: "l", name: "eau froide", note: "{2 l} pour la soupe en morceaux", step: 0.25 },
         { qty: 2, unit: "cac", name: "sel fin", note: "1 au départ, le reste au goût", step: 0.5 },
         { qty: 1, name: "bouquet garni", plural: "bouquets garnis", note: "thym, laurier, queues de persil", step: 1 },
         { name: "poivre du moulin" },
@@ -79,7 +79,7 @@ export default defineRecipe({
     {
       title: "Pour servir",
       items: [
-        { qty: 30, unit: "g", name: "beurre", note: "ou 6 cas de crème fraîche", step: 5 },
+        { qty: 30, unit: "g", name: "beurre", note: "ou {6 cas} de crème fraîche", step: 5 },
         { qty: 10, unit: "g", name: "persil plat ou cerfeuil", note: "ciselé", step: 5, optional: true },
       ],
     },
@@ -99,7 +99,7 @@ export default defineRecipe({
         },
         {
           title: "Mouiller à hauteur",
-          text: "Mettez les légumes dans la marmite avec le bouquet garni et 1 cac de sel, puis versez l’eau froide : 1,5 l pour la soupe mixée, de quoi couvrir tout juste les légumes, ou 2 l pour la soupe en morceaux, qui a besoin de bouillon.",
+          text: "Mettez les légumes dans la marmite avec le bouquet garni et {1 cac} de sel, puis versez l’eau froide : {1,5 l} pour la soupe mixée, de quoi couvrir tout juste les légumes, ou {2 l} pour la soupe en morceaux, qui a besoin de bouillon.",
           tip: "Mettez plutôt un peu moins d’eau que trop. Une soupe épaisse s’allonge en dix secondes ; une soupe trop claire doit réduire longtemps, et les légumes y perdent leur fraîcheur.",
         },
       ],
@@ -119,7 +119,7 @@ export default defineRecipe({
         },
         {
           title: "Goûter, puis saler",
-          text: "Goûtez maintenant seulement, et ajoutez le reste du sel par demi-cuillère, en goûtant entre chaque ajout, puis poivrez. Si la soupe mixée est trop épaisse, allongez-la d’eau chaude, 10 cl à la fois, et resalez légèrement.",
+          text: "Goûtez maintenant seulement, et ajoutez le reste du sel par demi-cuillère, en goûtant entre chaque ajout, puis poivrez. Si la soupe mixée est trop épaisse, allongez-la d’eau chaude, {=10 cl} à la fois, et resalez légèrement.",
           tip: "La cuisson a fait évaporer un peu d’eau et concentré le sel du départ : c’est pour cela qu’on n’a mis qu’une cuillère au début.",
         },
         {

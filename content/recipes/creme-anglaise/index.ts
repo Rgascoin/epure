@@ -32,7 +32,7 @@ export default defineRecipe({
     "crème anglaise à la nappe",
     "température crème anglaise",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 10, cook: 15 },

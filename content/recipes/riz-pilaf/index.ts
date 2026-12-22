@@ -46,8 +46,8 @@ export default defineRecipe({
       items: [
         { qty: 45, unit: "cl", name: "bouillon de volaille ou de légumes", note: "maison ou en cube", step: 5 },
         { qty: 30, unit: "g", name: "beurre", step: 5 },
-        { qty: 1, name: "oignon", plural: "oignons", note: "environ 80 g, finement ciselé", step: 1 },
-        { qty: 250, unit: "g", name: "riz long", note: "basmati ou long grain, soit 30 cl en volume", step: 25 },
+        { qty: 1, name: "oignon", plural: "oignons", note: "environ {80 g}, finement ciselé", step: 1 },
+        { qty: 250, unit: "g", name: "riz long", note: "basmati ou long grain, soit {30 cl} en volume", step: 25 },
         { qty: 1, unit: "feuille", name: "laurier", step: 1 },
         { qty: 2, unit: "brin", name: "thym", step: 1 },
         { name: "sel fin" },
@@ -66,7 +66,7 @@ export default defineRecipe({
         },
         {
           title: "Fondre l’oignon",
-          text: "Faites fondre les 30 g de beurre dans la casserole à fond épais, à feu moyen-doux. Ajoutez l’oignon et laissez-le cuire 4 à 5 minutes en remuant de temps en temps, jusqu’à ce qu’il soit translucide et tendre, sans prendre de couleur.",
+          text: "Faites fondre les {30 g} de beurre dans la casserole à fond épais, à feu moyen-doux. Ajoutez l’oignon et laissez-le cuire 4 à 5 minutes en remuant de temps en temps, jusqu’à ce qu’il soit translucide et tendre, sans prendre de couleur.",
           timer: { minutes: 5, label: "Oignon" },
         },
         {
