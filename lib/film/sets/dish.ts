@@ -21,7 +21,7 @@ import {
 import { BOARD, DISH, board, bowl, dish, inDish, linen, trivet } from "../props/cookware";
 import { CRUST, butter, cheeseHalf, garlicHalf, leafGeometry, leafMaterial, pastille } from "../props/ingredients";
 import { CHEESE, HALVES, REST } from "../props/reblochon";
-import { type Scoop, meltingCheese, strands } from "../props/melt";
+import { type Scoop, isDark, meltingCheese, strands } from "../props/melt";
 import { OVEN, oven } from "../props/oven";
 import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { rising, tin } from "../props/cake";
@@ -298,7 +298,12 @@ export const assemble =
     const drop = filling(kit, plat, contents, [fill, fill + 1.15]);
     const mist = steam(kit, plat, [0, 0.4, 0], 2.8, 2, 2);
 
-    const finish = halves ? splitCheese(kit, group, cheese) : creamAndCheese(kit, plat, contents, cheese - 0.3);
+    const finish: Finish =
+      contents.cover === "nu"
+        ? { update() {}, shots: [] }
+        : halves
+          ? splitCheese(kit, group, cheese)
+          : creamAndCheese(kit, plat, contents, cheese - 0.3);
 
     return {
       group,
@@ -348,7 +353,8 @@ export const bake =
     if (loaf) lining(kit, plat)(1);
     kit.cast(plat, group, 0.95);
     const under = cake ? null : filling(kit, plat, contents);
-    const cheese = cake ? null : meltingCheese(kit, plat, contents);
+    const bare = contents.cover === "nu";
+    const cheese = cake || bare ? null : meltingCheese(kit, plat, contents);
     const snow = contents.cover === "gratin" && contents.cheese !== false ? grated(kit, plat, [-9, -8]) : null;
     const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6", contents) : null;
     const rand = seeded(31);
@@ -388,7 +394,7 @@ export const bake =
         cheese?.(melted, golden, t);
         snow?.(t, melted);
         sponge?.(1, smooth(clamp((m - 0.08) / 0.62)), smooth(clamp((m - 0.3) / 0.7)), t);
-        simmer(t, cake ? 0 : smooth(clamp((m - 0.35) / 0.4)));
+        simmer(t, cake || bare || isDark(contents) ? 0 : smooth(clamp((m - 0.35) / 0.4)));
         mist(t, 0.32 * smooth(clamp((m - 0.3) / 0.5)));
       },
       camera: follow([

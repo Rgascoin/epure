@@ -76,6 +76,7 @@ interface Pile {
   tint: ReturnType<typeof cookTint>;
   /** Height of its lowest piece; the tint that turns it into a given colour. */
   low: number;
+  rides: (i: number) => boolean;
   coated: (to: Color) => Color;
   /** When its first piece falls, and how done it is then. */
   from: number;
@@ -330,7 +331,10 @@ export const vessel =
       const there = plated ? level(from) : 0;
       const reach =
         (there > 0.03 ? 0.5 : 1) *
-        Math.max(0.25, radius(V.floor + heap + 0.1) - (m.margin - 0.12) * Math.min(1.1, size));
+        Math.max(
+          0.25,
+          radius(V.floor + heap + 0.1) - (m.margin - (f.piece === "feuille" ? -0.12 : 0.12)) * Math.min(1.1, size),
+        );
       // On a plate, what comes after the soup lies on it.
       const lie = there > 0.03 ? top(from) + m.lift * size * 0.45 + heap * 0.3 : V.floor + m.lift * size + heap;
       const layers = Math.max(1, n / 2.2);
@@ -370,6 +374,8 @@ export const vessel =
         ),
         tint: cookTint(f),
         low: lie,
+        // In a stew, these come up with the sauce; the others stay at the bottom.
+        rides: (i: number) => f.piece === "oeuf plat" || (deepWater ? i >= low : i % 2 === 0),
         // Pieces are painted with their raw colour: the tint is what brings it to the other one.
         coated: (to) =>
           coatTone.setRGB(to.r / Math.max(raw.r, 0.02), to.g / Math.max(raw.g, 0.02), to.b / Math.max(raw.b, 0.02)),
@@ -623,8 +629,10 @@ export const vessel =
         for (const p of piles) {
           const cook = doneness(p.from, p.done, t);
           const mixed = batter ? batter.mixed(t, p.from) : 0;
-          p.swarm.draw((bit, look) => {
+          p.swarm.draw((bit, look, i) => {
             dropBit(bit, look, t);
+            if (script.chunky && !inBowl && !plated && p.rides(i))
+              look.p.y += Math.max(0, top(t) + (p.food.piece === "oeuf plat" ? 0.05 : -0.03) * bit.size - bit.at.y);
             look.s *= 1 - (p.food.shrink ?? 0) * cook;
             // In a hot pan, butter is soon gone; in a hot sauce, it melts as it is stirred.
             if ((p.name === "beurre" || p.name === "chocolat") && !inBowl)

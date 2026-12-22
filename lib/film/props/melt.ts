@@ -28,9 +28,19 @@ export interface Scoop {
   open: number;
 }
 
+/** Is what fills the dish a dark batter? */
+export const isDark = (contents: Contents) => {
+  const c = new Color(contents.colour ?? "#fdf1d8");
+  return c.r + c.g + c.b < 0.5;
+};
+
 export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const halves = contents.cover === "reblochon" ? HALVES : [];
   const sauce = new Color(contents.colour ?? "#fdf1d8");
+  // A chocolate batter does not turn golden: it dries on top into a thin, paler, crackled crust.
+  const dark = isDark(contents);
+  const crust = sauce.clone().lerp(new Color("#a8754e"), 0.42);
+  const crack = sauce.clone().multiplyScalar(0.55);
   const material = kit.food("melted paste", { painted: true, rough: 0.26, wet: 0.85, relief: 0.35, cells: 10 });
   const rindMaterial = kit.food("melted rind", { painted: true, rough: 0.55, wet: 0.35, relief: 1.5, cells: 30 });
 
@@ -119,6 +129,16 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const fieldPaint =
     (m: number, brown: number) =>
     (_s: number, _v: number, p: P3): Color => {
+      if (dark) {
+        const dry = brown * (0.75 + 0.25 * fbm(p[0] * 4 + 3, p[2] * 4));
+        const line = Math.abs(fbm(p[0] * 2.6 + 21, p[2] * 2.6 + 5) - 0.5);
+        const edge = Math.abs(fbm(p[0] * 3.7 + 2, p[2] * 3.7 + 31) - 0.52);
+        const split = smooth(clamp(1 - Math.min(line, edge) / 0.016));
+        return c2
+          .copy(sauce)
+          .lerp(crust, dry)
+          .lerp(crack, split * smooth(clamp((brown - 0.4) / 0.5)) * 0.85);
+      }
       const blister = smooth(
         clamp((fbm(p[0] * 5.2 + 11, p[2] * 5.2) - (halves.length ? 0.62 : 0.5) + 0.2 * brown) * 5),
       );

@@ -21,6 +21,52 @@ interface Manner {
 }
 
 export const MANNERS: Record<PieceShape, Manner> = {
+  spaghetti: {
+    rough: 0.35,
+    wet: 0.5,
+    relief: 0.1,
+    cells: 10,
+    lift: 0.05,
+    step: 0.035,
+    lean: 0.12,
+    margin: 0.62,
+    volume: 0.003,
+  },
+  moule: {
+    rough: 0.3,
+    wet: 0.7,
+    relief: 0.35,
+    cells: 16,
+    lift: 0.12,
+    step: 0.13,
+    lean: 0.4,
+    margin: 0.42,
+    volume: 0.02,
+  },
+  fuseau: {
+    rough: 0.42,
+    wet: 0.45,
+    relief: 0.4,
+    cells: 16,
+    lift: 0.17,
+    step: 0.24,
+    lean: 0.06,
+    margin: 0.62,
+    volume: 0.06,
+  },
+  demi: { rough: 0.5, wet: 0.4, relief: 0.5, cells: 18, lift: 0.09, step: 0.12, lean: 0.5, margin: 0.42, volume: 0.02 },
+  "oeuf plat": {
+    rough: 0.25,
+    wet: 0.7,
+    relief: 0.1,
+    cells: 10,
+    lift: 0.04,
+    step: 0.03,
+    lean: 0.02,
+    margin: 0.4,
+    volume: 0.005,
+  },
+  flan: { rough: 0.22, wet: 0.75, relief: 0.05, cells: 8, lift: 0.02, step: 0.1, lean: 0, margin: 0.6, volume: 0.1 },
   baton: {
     rough: 0.42,
     wet: 0.55,
@@ -315,6 +361,127 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
   const [raw, inner] = [new Color(f.raw), new Color(f.inner ?? f.raw)];
   const speck = (p: P3, k = 0.25) => mix(raw, inner, fbm(p[0] * 9 + seed * 3, p[1] * 9, p[2] * 9) * k);
   switch (f.piece) {
+    case "spaghetti":
+      // A long strand, softly coiled.
+      return grid(
+        44,
+        7,
+        (u, v) => {
+          const a = u * (2.6 + 1.5 * noise(seed * 3.7)) + seed * 2;
+          const d = 0.42 + 0.13 * Math.sin(u * 7 + seed * 5);
+          const r = 0.02 * (u < 0.01 || u > 0.99 ? 0.3 : 1);
+          const w = v * TAU;
+          return [
+            Math.cos(a) * (d + Math.cos(w) * r) - Math.cos(seed * 2 + 1.6) * 0.2,
+            Math.sin(w) * r + 0.045 * Math.sin(u * 9 + seed * 3),
+            Math.sin(a) * (d + Math.cos(w) * r) - Math.sin(seed * 2 + 1.6) * 0.2,
+          ];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.4) },
+      );
+    case "moule": {
+      // Two valves in one closed outline: round the outside, then back along the flesh, or the edge when it is shut.
+      const gape = f.skin ? 0.62 : 0.06;
+      const shell = new Color("#c9ccd8");
+      return grid(
+        30,
+        40,
+        (u, v) => {
+          const x = (u - 0.5) * 0.52;
+          // Pointed at the hinge, round at the other end.
+          const w = Math.pow(Math.sin(Math.PI * Math.pow(clamp(0.004 + u * 0.992), 0.72)), 0.7);
+          const out = v < 0.6;
+          const k = out ? v / 0.6 : (1 - v) / 0.4;
+          const a = -Math.PI / 2 + (k - 0.5) * 2 * (Math.PI - gape);
+          const r = out ? 1 : f.skin ? 0.8 - 0.24 * Math.exp(-Math.pow((k - 0.5) / 0.2, 2)) : 0.9;
+          return [x, Math.sin(a) * r * 0.115 * w, Math.cos(a) * r * 0.125 * w];
+        },
+        {
+          paint: (u, v) => {
+            if (v < 0.6) return mix(raw, new Color("#6a708c"), 0.55 * noise(u * 16 + seed, 2) + 0.1);
+            const k = Math.abs((1 - v) / 0.4 - 0.5);
+            return mix(inner, shell, smooth(clamp((k - 0.27) / 0.06)));
+          },
+        },
+      );
+    }
+    case "fuseau":
+      return grid(
+        36,
+        28,
+        (u, v) => {
+          const a = v * TAU;
+          const r = 0.17 * Math.pow(Math.sin(Math.PI * clamp(0.01 + 0.98 * Math.pow(u, 0.8))), 0.62);
+          // The edges of the leaves, one over the other.
+          const fold = 1 + 0.07 * Math.sin(a * 3 + u * 5 + seed) * Math.sin(Math.PI * u);
+          return [
+            (u - 0.5) * 0.98,
+            Math.cos(a) * r * fold * 0.9,
+            Math.sin(a) * r * fold + 0.03 * Math.sin(u * 3 + seed),
+          ];
+        },
+        {
+          wrap: true,
+          paint: (u, v, p) =>
+            mix(
+              speck(p, 0.12),
+              inner,
+              0.85 * smooth(clamp((u - 0.62) / 0.3)) + 0.25 * Math.max(0, Math.sin(v * TAU * 3 + u * 5 + seed)),
+            ),
+        },
+      );
+    case "demi":
+      // The cut side below, with its tight leaves; the dome above.
+      return grid(
+        26,
+        26,
+        (u, v) => {
+          const a = v * TAU;
+          const flat = u < 0.45;
+          const b = ((u - 0.45) / 0.55) * (Math.PI / 2);
+          const r = flat
+            ? (u / 0.45) * 0.15
+            : Math.cos(b) * 0.15 * (1 + 0.06 * noise(Math.cos(a) * 2 + seed, Math.sin(a) * 2));
+          return [Math.cos(a) * r * 1.15, flat ? -0.05 : -0.05 + Math.sin(b) * 0.15, Math.sin(a) * r];
+        },
+        {
+          wrap: true,
+          paint: (u, v) =>
+            u < 0.43
+              ? mix(inner, raw, 0.5 * Math.pow(Math.abs(Math.sin(u * 34 + Math.sin(v * TAU * 2) * 0.8)), 3))
+              : mix(raw, inner, 0.4 * Math.pow(Math.abs(Math.sin(v * TAU * 2.5 + u * 4)), 6)),
+        },
+      );
+    case "oeuf plat":
+      return grid(
+        24,
+        40,
+        (u, v) => {
+          const a = v * TAU;
+          const r = u * 0.27 * (1 + 0.18 * u * (noise(Math.cos(a) * 1.6 + seed * 3, Math.sin(a) * 1.6 + 4) - 0.4));
+          const yolk = r < 0.1 ? 0.075 * Math.sqrt(1 - Math.pow(r / 0.1, 2)) : 0;
+          return [Math.cos(a) * r, 0.03 * Math.sqrt(1 - Math.pow(u, 4)) + yolk, Math.sin(a) * r];
+        },
+        { wrap: true, paint: (_u, _v, p) => (Math.hypot(p[0], p[2]) < 0.1 ? inner.clone() : raw.clone()) },
+      );
+    case "flan":
+      return grid(
+        36,
+        48,
+        (u, v) => {
+          const a = v * TAU;
+          // Up the side, over a soft edge, then to the middle of the top.
+          const side = clamp(u / 0.5);
+          const edge = clamp((u - 0.5) / 0.15);
+          const r =
+            u < 0.65
+              ? lerp(0.4, 0.34, side) - 0.05 * (1 - Math.cos((edge * Math.PI) / 2))
+              : lerp(0.29, 0, (u - 0.65) / 0.35);
+          const y = u < 0.5 ? side * 0.26 : 0.26 + 0.05 * Math.sin((edge * Math.PI) / 2);
+          return [Math.cos(a) * r, y, Math.sin(a) * r];
+        },
+        { wrap: true, paint: (_u, _v, p) => speck(p, 0.15) },
+      );
     case "baton":
       return lardonGeometry(seed, f.raw, f.inner);
     case "lamelle":
