@@ -10,6 +10,7 @@ import type {
   Recipe as SchemaRecipe,
   RestrictedDiet,
   Thing,
+  VideoObject,
   WebApplication,
   WebPage,
   WebSite,
@@ -17,6 +18,8 @@ import type {
 import { absoluteUrl, site } from "./site";
 import type { Recipe } from "./types";
 import type { GestureGuide } from "./gestures/guide";
+import type { FilmRecord } from "./film/record";
+import { filmFile, videoFile } from "./film/record";
 import { ingredientPhrase, isoDuration } from "./format";
 
 /**
@@ -107,7 +110,34 @@ const DIETS: Record<NonNullable<Recipe["diet"]>[number], RestrictedDiet> = {
   lowLactose: "https://schema.org/LowLactoseDiet" as unknown as RestrictedDiet,
 };
 
-export function recipeSchema(r: Recipe): SchemaRecipe {
+/** The film of a recipe, with its chapters: « moments clés » in search results. */
+export function videoSchema(r: Recipe, film: FilmRecord): VideoObject {
+  const url = absoluteUrl(`/recettes/${r.slug}`);
+  return {
+    "@type": "VideoObject",
+    "@id": `${url}#video`,
+    name: `${r.title} : la recette en film`,
+    description: `${r.title}, étape par étape, en images 3D et sans son. ${r.description}`,
+    thumbnailUrl: [absoluteUrl(filmFile(r.slug, film.version, "video.jpg"))],
+    uploadDate: `${film.exported}T08:00:00+01:00`,
+    duration: `PT${Math.floor(film.duration / 60)}M${Math.round(film.duration % 60)}S`,
+    contentUrl: absoluteUrl(videoFile(r.slug, film, "wide")),
+    inLanguage: "fr-FR",
+    isFamilyFriendly: true,
+    publisher: { "@id": ORG_ID },
+    hasPart: film.chapters
+      .filter((c) => c.step)
+      .map((c) => ({
+        "@type": "Clip",
+        name: c.step!,
+        startOffset: Math.round(c.start),
+        endOffset: Math.round(c.end),
+        url: `${url}?film=${Math.round(c.start)}#film`,
+      })),
+  } as VideoObject;
+}
+
+export function recipeSchema(r: Recipe, film?: FilmRecord): SchemaRecipe {
   const url = absoluteUrl(`/recettes/${r.slug}`);
   let stepIndex = 0;
   const toStep = (s: Recipe["method"][number]["steps"][number]): HowToStep => {
@@ -159,6 +189,7 @@ export function recipeSchema(r: Recipe): SchemaRecipe {
     tool: r.equipment.map((name) => ({ "@type": "HowToTool", name })),
     recipeIngredient: r.ingredients.flatMap((g) => g.items.map((i) => ingredientPhrase(i))),
     recipeInstructions: instructions,
+    ...(film ? { video: { "@id": `${url}#video` } } : {}),
     nutrition: {
       "@type": "NutritionInformation",
       servingSize: `1 ${r.servingsLabel.one}`,
