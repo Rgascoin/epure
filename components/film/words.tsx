@@ -13,6 +13,10 @@ import { fr } from "@/lib/format";
  * on screen depends on `t` alone.
  */
 
+/** From three hours on, the clock counts in hours: « 48 h » reads better than « 2880 min ». */
+const LONG = 180;
+const clockTotal = (minutes: number) => (minutes < LONG ? minutes : Math.round(minutes / 60));
+
 export interface FilmStep {
   title: string;
   number: number;
@@ -86,7 +90,7 @@ export function useFilmWords(host: React.RefObject<HTMLElement | null>, chapters
           const arc = get(`arc-${i}`);
           if (arc) arc.style.strokeDashoffset = String(1 - run);
           const count = get(`count-${i}`);
-          if (count) count.textContent = String(Math.round(run * Number(count.dataset.minutes)));
+          if (count) count.textContent = String(Math.round(run * Number(count.dataset.total)));
         }
         if (c.sign) {
           const on = here ? shown(u, c.sign.at, c.duration - 0.05) : 0;
@@ -273,10 +277,16 @@ function ChapterWords({
             />
           </svg>
           <p className="text-center text-[length:calc(var(--u)*6.4)] leading-[0.9] font-medium">
-            <span ref={register(`count-${i}`)} data-minutes={step.minutes} className="font-display tabular-nums">
+            <span
+              ref={register(`count-${i}`)}
+              data-total={clockTotal(step.minutes)}
+              className="font-display tabular-nums"
+            >
               0
             </span>
-            <span className="mt-[0.15em] block font-mono text-[0.36em] tracking-wide">min</span>
+            <span className="mt-[0.15em] block font-mono text-[0.36em] tracking-wide">
+              {step.minutes < LONG ? "min" : "h"}
+            </span>
           </p>
         </div>
       )}

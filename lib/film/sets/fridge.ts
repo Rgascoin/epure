@@ -1,8 +1,9 @@
-import { Group } from "three";
+import { Group, IcosahedronGeometry, Matrix4, Quaternion, Vector3 } from "three";
 import { fbm, lerp, seeded, smooth, span, phase, TAU } from "../math";
 import { grid } from "../geometry";
-import { bowl } from "../props/cookware";
+import { BOARD, DISH, board, bowl, dish, tin } from "../props/cookware";
 import { FRIDGE, fridge as cabinet } from "../props/fridge";
+import { BLOCK, HALVES, salmonPiece, sandwich, wrap } from "../props/salmon";
 import { jar, paperSheet, rose, roseMaterial, rows, tray, truffle, truffleMaterial } from "../props/tray";
 import type { Kit } from "../kit";
 import type { FridgeScene } from "../script";
@@ -37,6 +38,38 @@ function kept(kit: Kit, script: FridgeScene): { object: Group; height: number; w
       g.scale.setScalar(0.96);
       return { object: g, height: 0.5, width: 4 };
     }
+    case "saumon": {
+      g.add(tray(kit));
+      const fillet = new Group();
+      salmonPiece(kit, fillet, { from: () => HALVES.head, to: () => 0.9 });
+      fillet.position.x = -0.2;
+      const pack = new Group();
+      pack.add(fillet);
+      pack.position.y = 0.06;
+      wrap(kit, pack, 1.85, 0.62, 0.47)(1);
+      g.add(pack);
+      return { object: g, height: 0.7, width: 4.2 };
+    }
+    case "saumon pressé": {
+      g.add(dish(kit, "#5f7f86"));
+      const pack = new Group();
+      pack.position.y = DISH.floor;
+      sandwich(kit, pack).close(1);
+      wrap(kit, pack, BLOCK.hw, BLOCK.hd, BLOCK.h)(1);
+      g.add(pack);
+      const plank = board(kit, 1.05, 0.6);
+      plank.position.y = DISH.floor + BLOCK.h + 0.03;
+      g.add(plank);
+      // One kilo: two tins.
+      for (const x of [-0.42, 0.42]) {
+        const can = tin(kit);
+        can.position.set(x, DISH.floor + BLOCK.h + 0.03 + BOARD, 0);
+        // Their weight is written on the side that faces us.
+        can.rotation.y = -Math.PI / 2 - x * 0.4;
+        g.add(can);
+      }
+      return { object: g, height: 1.9, width: 3.6 };
+    }
     default: {
       g.add(bowl(kit, 1.4, 0.95, "#5f7f86"));
       // Smooth and dull: it has set, with the wave the spatula left.
@@ -59,6 +92,32 @@ function kept(kit: Kit, script: FridgeScene): { object: Group; height: number; w
   }
 }
 
+/** Hoar frost, in the corners and along the shelves. */
+function frost(kit: Kit, parent: Group) {
+  const rand = seeded(23);
+  const n = 900;
+  const ice = kit.mat("frost", () => ({ color: "#f7fcff", roughness: 0.55, clearcoat: 0.5, flatShading: true }));
+  const mesh = kit.instances(new IcosahedronGeometry(1, 0), ice, n, parent);
+  const [m, p, q, s] = [new Matrix4(), new Vector3(), new Quaternion(), new Vector3()];
+  const { w, h, d, floor, shelf } = FRIDGE;
+  for (let i = 0; i < n; i++) {
+    const near = Math.pow(rand(), 2.2);
+    const back = -d / 2 + 0.1;
+    const along = (rand() - 0.5) * w;
+    const where = i % 5;
+    if (where === 0) p.set(along, floor + h - 0.05 - near * 0.5, back);
+    else if (where === 1) p.set(along, shelf + near * 0.45, back);
+    else if (where === 2)
+      p.set((rand() < 0.5 ? -1 : 1) * (w / 2 - 0.03), shelf + rand() * (h - 0.8), back + near * 0.9);
+    else if (where === 3) p.set((rand() < 0.5 ? -1 : 1) * (w / 2 - near * 0.4), shelf + rand() * (h - 0.8), back);
+    else p.set((rand() < 0.5 ? -1 : 1) * (w / 2 - near * 0.5), shelf + 0.01, back + rand() * (d - 0.5));
+    q.set(rand() - 0.5, rand() - 0.5, rand() - 0.5, rand()).normalize();
+    const size = (0.02 + 0.07 * rand() * rand()) * (1.2 - near * 0.7);
+    mesh.setMatrixAt(i, m.compose(p, q, s.set(size, size * (0.5 + rand() * 0.7), size)));
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+}
+
 /** It goes on the shelf, the door comes to, and the hours go by. */
 export const fridge =
   (script: FridgeScene): SceneBuilder =>
@@ -67,6 +126,7 @@ export const fridge =
     const end = marks[marks.length - 1];
     const box = cabinet(kit, script.freezer ? "#c9d3da" : undefined);
     kit.cast(box.group, group, 0);
+    if (script.freezer) frost(kit, box.group);
     const { object, height, width } = kept(kit, script);
     const thing = new Group();
     thing.add(object);

@@ -247,3 +247,31 @@ export function trivet(kit: Kit, r = 1.2) {
   kit.mesh(new CylinderGeometry(r, r, 0.09, 64), cork, g).position.y = 0.045;
   return g;
 }
+
+/** A tin of 500 g, that serves as a weight. */
+export function tin(kit: Kit, r = 0.37, h = 0.8) {
+  const g = new Group();
+  const lid = kit.mesh(new CylinderGeometry(r, r, h, 48), kit.steel(), g);
+  lid.position.y = h / 2;
+  for (const y of [0.02, h]) {
+    const rim = kit.mesh(new TorusGeometry(r, 0.018, 10, 48), kit.steel(), g);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = y;
+  }
+  const label = kit.mat("tin label", () => ({
+    roughness: 0.7,
+    map: kit.painted(512, 160, (c, w, d) => {
+      c.fillStyle = "#b8402a";
+      c.fillRect(0, 0, w, d);
+      c.fillStyle = "#f6efdf";
+      c.fillRect(0, 34, w, 92);
+      c.fillStyle = "#1b1712";
+      c.textAlign = "center";
+      c.font = "italic 54px Georgia, serif";
+      for (const x of [w * 0.25, w * 0.75]) c.fillText("500 g", x, 98);
+    }),
+  }));
+  const band = kit.mesh(new CylinderGeometry(r + 0.006, r + 0.006, h * 0.8, 48, 1, true), label, g);
+  band.position.y = h / 2;
+  return g;
+}

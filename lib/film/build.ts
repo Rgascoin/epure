@@ -1,7 +1,9 @@
+import { blinis } from "./sets/blinis";
 import { board } from "./sets/board";
 import { fillTin } from "./sets/cake";
 import { assemble, bake, serve } from "./sets/dish";
 import { fridge } from "./sets/fridge";
+import { salmon } from "./sets/salmon";
 import { table } from "./sets/table";
 import { tray } from "./sets/tray";
 import { vessel } from "./sets/vessel";
@@ -27,6 +29,10 @@ function builder(s: SceneScript): SceneBuilder {
       return tray(s);
     case "frigo":
       return fridge(s);
+    case "saumon":
+      return salmon(s);
+    case "blinis":
+      return blinis(s);
     default:
       return vessel(s as VesselScene);
   }

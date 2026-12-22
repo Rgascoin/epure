@@ -246,7 +246,7 @@ const ROOM_FOR: Record<WholeShape, number> = {
   pot: 0.95,
   bol: 1.35,
   poudre: 1.2,
-  bouquet: 1,
+  bouquet: 1.6,
   volaille: 2.9,
   filet: 3.1,
 };

@@ -358,7 +358,9 @@ export const vessel =
         const grinder = pepper ? mill(kit) : null;
         if (grinder) {
           holderOf.add(grinder);
-          kit.cast(holderOf, group, c.from - 0.4, Math.max(c.to + 0.6, end));
+          // It makes room for what comes next in the same chapter.
+          const busy = cues.some((o) => o.chapter === c.chapter && o.from >= c.to - 0.01);
+          kit.cast(holderOf, group, c.from - 0.4, busy ? c.to + 0.1 : Math.max(c.to + 0.6, end));
         }
         const height = kind === "casserole" ? 2.9 : 1.55;
         const floor = kind === "casserole" ? top(c.to) : V.floor + 0.14 + heap * 2;
