@@ -1,9 +1,11 @@
 import { board } from "./sets/board";
 import { fillTin } from "./sets/cake";
 import { assemble, bake, serve } from "./sets/dish";
+import { fridge } from "./sets/fridge";
 import { table } from "./sets/table";
+import { tray } from "./sets/tray";
 import { vessel } from "./sets/vessel";
-import { type FilmScript, type SceneScript, chaptersOf } from "./script";
+import { type FilmScript, type SceneScript, type VesselScene, chaptersOf } from "./script";
 import type { Film, SceneBuilder } from "./types";
 
 /** The set that plays each kind of scene. */
@@ -21,8 +23,12 @@ function builder(s: SceneScript): SceneBuilder {
       return bake(s);
     case "service":
       return serve(s);
+    case "plaque":
+      return tray(s);
+    case "frigo":
+      return fridge(s);
     default:
-      return vessel(s);
+      return vessel(s as VesselScene);
   }
 }
 

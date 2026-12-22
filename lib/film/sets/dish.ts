@@ -25,6 +25,7 @@ import { type Scoop, meltingCheese, strands } from "../props/melt";
 import { OVEN, oven } from "../props/oven";
 import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { rising, tin } from "../props/cake";
+import { lining, loafTin, risingLoaf } from "../props/loaf";
 import { bottle, jug, knife, ladle, wineGlass } from "../props/tools";
 import type { Kit } from "../kit";
 import type { Contents, DishScene, OvenScene, ServeScene } from "../script";
@@ -304,18 +305,20 @@ export const bake =
   (script: OvenScene): SceneBuilder =>
   (kit, marks) => {
     const { contents } = script;
-    const cake = contents.cover === "gateau";
+    const loaf = contents.cover === "cake";
+    const cake = loaf || contents.cover === "gateau";
     const group = new Group();
     const end = marks[marks.length - 1];
     const four = oven(kit);
     kit.cast(four.group, group, 0.4);
     const plat = new Group();
-    plat.add(cake ? tin(kit) : dish(kit));
+    plat.add(loaf ? loafTin(kit) : cake ? tin(kit) : dish(kit));
+    if (loaf) lining(kit, plat)(1);
     kit.cast(plat, group, 0.95);
     const under = cake ? null : filling(kit, plat, contents);
     const cheese = cake ? null : meltingCheese(kit, plat, contents);
     const snow = contents.cover === "gratin" && contents.cheese !== false ? grated(kit, plat, [-9, -8]) : null;
-    const sponge = cake ? rising(kit, plat, contents.colour ?? "#f7e3a6") : null;
+    const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6") : null;
     const rand = seeded(31);
     const spots = Array.from({ length: 46 }, () => {
       const v = rand();
@@ -361,11 +364,23 @@ export const bake =
         [into, { target: [0, 1.6, 0.4], azimuth: -7, elevation: 14, width: 6.6, height: 4.2 }],
         [
           into + 1.3,
-          { target: [0, 1.22, 0], azimuth: -5, elevation: 22, width: cake ? 3.1 : 3.7, height: cake ? 1.9 : 2.05 },
+          {
+            target: [0, 1.22, 0],
+            azimuth: -5,
+            elevation: loaf ? 26 : 22,
+            width: loaf ? 3.5 : cake ? 3.1 : 3.7,
+            height: cake ? 1.9 : 2.05,
+          },
         ],
         [
           end,
-          { target: [0.05, 1.24, 0], azimuth: 6, elevation: 25, width: cake ? 2.7 : 3.1, height: cake ? 1.75 : 1.8 },
+          {
+            target: [0.05, 1.24, 0],
+            azimuth: 6,
+            elevation: loaf ? 27 : 25,
+            width: loaf ? 3.2 : cake ? 2.7 : 3.1,
+            height: cake ? 1.75 : 1.8,
+          },
         ],
       ]),
       mood: (t) =>
@@ -396,7 +411,7 @@ export const bake =
 export const serve =
   (script: ServeScene): SceneBuilder =>
   (kit, marks) => {
-    if (script.contents.cover === "gateau") return serveCake(script)(kit, marks);
+    if (script.contents.cover === "gateau" || script.contents.cover === "cake") return serveCake(script)(kit, marks);
     const { contents, beside = [] } = script;
     const group = new Group();
     // Without a rest, the table is laid from the start.

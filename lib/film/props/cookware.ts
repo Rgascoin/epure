@@ -224,6 +224,22 @@ export function linen(kit: Kit, w: number, d: number, stripe = "#b8402a") {
   );
 }
 
+/** A cooling rack, 24 cm deep. Its wires are 0.26 above the table. */
+export function rack(kit: Kit, w = 3.2, d = 1.9) {
+  const g = new Group();
+  const bar = (len: number, r: number, x: number, y: number, z: number, along: "x" | "z") => {
+    const b = kit.mesh(new CylinderGeometry(r, r, len, 10), kit.steel(), g);
+    b.rotation[along === "x" ? "z" : "x"] = Math.PI / 2;
+    b.position.set(x, y, z);
+  };
+  for (let i = 0; i < 17; i++) bar(d, 0.016, -w / 2 + (i * w) / 16, 0.25, 0, "z");
+  for (const z of [-d / 2, 0, d / 2]) bar(w, 0.026, 0, 0.22, z, "x");
+  for (const x of [-w / 2 + 0.2, w / 2 - 0.2])
+    for (const z of [-d / 2 + 0.05, d / 2 - 0.05])
+      kit.mesh(new CylinderGeometry(0.03, 0.03, 0.22, 10), kit.steel(), g).position.set(x, 0.11, z);
+  return g;
+}
+
 /** Three feet of cork under a hot dish. */
 export function trivet(kit: Kit, r = 1.2) {
   const g = new Group();

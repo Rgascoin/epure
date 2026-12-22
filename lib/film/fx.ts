@@ -59,6 +59,8 @@ export class Swarm {
     const counts = shapes.map(() => 0);
     for (const b of bits) this.slots.push(counts[b.shape]++);
     this.meshes = shapes.map((g, i) => kit.instances(g, material, Math.max(1, counts[i]), parent));
+    // A shape nobody uses would still show one copy of itself, at the origin.
+    this.meshes.forEach((m, i) => (m.visible = counts[i] > 0));
   }
 
   draw(place: (bit: Bit, look: Look, i: number) => void) {
