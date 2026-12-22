@@ -190,6 +190,33 @@ export function bowl(kit: Kit, r: number, h: number, colour: string, inside = "#
   return g;
 }
 
+/** A stoneware cup, its handle towards +x. */
+export const CUP = { r: 0.66, h: 0.86 };
+export function cup(kit: Kit, colour = "#f3ead9") {
+  const g = new Group();
+  const { r, h } = CUP;
+  const outline = soften(
+    [
+      [0, 0],
+      [r * 0.72, 0],
+      [r * 0.98, 0.34],
+      [r, h],
+      [r - 0.03, h + 0.025],
+      [r - 0.06, h],
+      [r - 0.1, 0.32],
+      [r * 0.6, 0.07],
+      [0, 0.07],
+    ],
+    0.16,
+    6,
+  );
+  kit.mesh(turned(outline, 80), kit.enamel(colour), g).castShadow = true;
+  const ear = kit.mesh(new TorusGeometry(0.24, 0.055, 14, 36, Math.PI * 1.1), kit.enamel(colour), g);
+  ear.position.set(r - 0.02, h * 0.52, 0);
+  ear.rotation.z = -Math.PI * 0.55;
+  return g;
+}
+
 /** A folded linen cloth, with two woven stripes. */
 export function linen(kit: Kit, w: number, d: number, stripe = "#b8402a") {
   const m = kit.mat(`linen ${stripe}`, () => ({

@@ -18,12 +18,12 @@ import {
 import { grid } from "../geometry";
 import type { Kit } from "../kit";
 import { TAU, clamp, easeInOut, fbm, hold, lerp, noise, phase, scatter, seeded, smooth, span } from "../math";
-import { PAN, POT, RING, bowl, burner, linen, pan, pot } from "../props/cookware";
+import { CUP, PAN, POT, RING, bowl, burner, cup, linen, pan, pot } from "../props/cookware";
 import { pepperMaterial } from "../props/ingredients";
 import { MANNERS, cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { flask } from "../props/wholes";
-import { bottle, jug, knife, mill, spatula, whisk } from "../props/tools";
-import { type Cue, type Pieces, type VesselScene, cuesOf, isBowl, piecesOf } from "../script";
+import { bottle, jug, knife, mill, mixer, spatula, whisk } from "../props/tools";
+import { type Cue, type Pieces, type VesselScene, cuesOf, isBowl, isPlated, piecesOf } from "../script";
 import type { SceneBuilder, Shot } from "../types";
 import { ROOM, follow, room } from "./common";
 
@@ -55,6 +55,8 @@ const VESSELS: Record<VesselScene["set"], Vessel> = {
     brim: 1.11,
   },
   saladier: { base: 0, floor: 0.08, low: 0.62, high: 1.32, depth: 0.95, brim: 0.72 },
+  assiette: { base: 0, floor: 0.06, low: 0.63, high: 1.5, depth: 0.42, brim: 0.3 },
+  tasse: { base: 0, floor: 0.08, low: CUP.r * 0.75, high: CUP.r - 0.03, depth: CUP.h, brim: 0.74 },
   // The bowl rests on the rim of the pot.
   "bain-marie": { base: RING + POT.height - 0.36, floor: 0.08, low: 0.62, high: 1.32, depth: 0.95, brim: 0.72 },
 };
@@ -87,7 +89,8 @@ export const vessel =
     const kind = script.set;
     const V = VESSELS[kind];
     const inBowl = isBowl(kind);
-    const stove = kind !== "saladier";
+    const plated = isPlated(kind);
+    const stove = kind !== "saladier" && !plated;
     const zoom = script.scale ?? 1;
     const group = new Group();
     const end = marks[marks.length - 1];
@@ -111,13 +114,21 @@ export const vessel =
     const body = new Group();
     body.position.y = V.base;
     body.add(
-      kind === "sauteuse" ? pan(kit) : kind === "casserole" ? pot(kit) : bowl(kit, V.high + 0.08, V.depth, "#5f7f86"),
+      kind === "sauteuse"
+        ? pan(kit)
+        : kind === "casserole"
+          ? pot(kit)
+          : kind === "tasse"
+            ? cup(kit)
+            : kind === "assiette"
+              ? bowl(kit, V.high, V.depth, "#f3ead9", "#f8f1e4")
+              : bowl(kit, V.high + 0.08, V.depth, "#5f7f86"),
     );
     kit.cast(body, group, 0.12);
     /** Inner radius at a height, a little inside the wall. */
     const radius = (y: number) => {
       const k = clamp((y - V.floor) / V.depth);
-      return lerp(V.low, V.high, inBowl ? Math.pow(k, 0.58) : k) - 0.03;
+      return lerp(V.low, V.high, inBowl ? Math.pow(k, 0.58) : kind === "assiette" ? Math.pow(k, 0.365) : k) - 0.03;
     };
 
     /* ----------------------------- how done it is --------------------------- */
@@ -131,7 +142,7 @@ export const vessel =
     /** Warmed gently, a liquid does not bubble; from 0.6 on, it boils. */
     const boil = smooth(span(Math.max(0, ...cooking.map((c) => c.cook!), each("reduce").length ? 1 : 0), 0.4, 0.6));
     const heats = [...cooking, ...each("reduce")];
-    const lit = stove ? (heats[0]?.from ?? 0.7) : Infinity;
+    const lit = stove ? (heats[0]?.from ?? 0.7) : 1e6;
     /** Off the heat, until something cooks again. */
     const offs = each("off").map((c) => ({ from: c.from, to: heats.find((h) => h.from > c.from)?.from ?? 1e6 }));
     const hot = (t: number) =>
@@ -151,16 +162,20 @@ export const vessel =
     const level = (t: number) => {
       let l = held[0]?.level ?? 0;
       for (const c of cues) {
-        if (c.pour) l = lerp(l, Math.max(l, c.level ?? 0.9), smooth(span(t, c.from + 1, c.to)));
+        if (c.pour && !c.swirl) l = lerp(l, Math.max(l, c.level ?? 0.9), smooth(span(t, c.from + 1, c.to)));
         if (c.reduce !== undefined) l = lerp(l, l * c.reduce, smooth(span(t, c.from, c.to)));
       }
       return l;
     };
-    const juice = first ? food(first).liquid : undefined;
+    const natural = first ? food(first).liquid : undefined;
+    const juice = natural && script.colour ? { ...natural, colour: script.colour, opacity: 0.97 } : natural;
+    /** Colour of what is poured: a soup that comes in a jug is a soup. */
+    const pouring = (name: FoodName) =>
+      script.colour && name === first ? script.colour : (food(name).liquid?.colour ?? food(name).raw);
     const top = (t: number) => V.floor + 0.02 + V.brim * (level(t) + 0.17 * foam(t));
     const liquidMaterial =
       juice &&
-      kit.mat(`liquid ${first}`, () => ({
+      kit.mat(`liquid ${first} ${script.colour ?? ""}`, () => ({
         color: juice.colour,
         roughness: 0.06,
         transparent: juice.opacity < 1,
@@ -171,7 +186,7 @@ export const vessel =
         envMapIntensity: 1.25,
       }));
     // Clear water in a bowl is a surface like that of a pot; anything else makes a batter.
-    const clear = inBowl && Boolean(held[0] && juice && juice.opacity < 0.9);
+    const clear = inBowl && Boolean(held[0] && juice && juice.opacity < 0.9 && !script.colour);
     const surface = (!inBowl || clear) && liquidMaterial ? pool(kit, body, 1, liquidMaterial, 28) : null;
     const boilings =
       surface &&
@@ -197,7 +212,7 @@ export const vessel =
       const f = food(c.pour!);
       const from = f.liquid?.from ?? "pichet";
       const holder = new Group();
-      if (from !== "bouteille") holder.add(jug(kit, f.liquid?.colour ?? f.raw));
+      if (from !== "bouteille") holder.add(jug(kit, pouring(c.pour!)));
       else if (c.pour === "vin blanc" || c.pour === "vin rouge") holder.add(bottle(kit));
       else {
         // Its mouth at the origin, like the others.
@@ -206,16 +221,62 @@ export const vessel =
         holder.add(plain);
       }
       kit.cast(holder, group, c.from, c.to + 0.3);
-      const material = kit.mat(`thread ${c.pour}`, () => ({
-        color: new Color(f.liquid?.colour ?? f.raw).lerp(new Color("#ffffff"), 0.25),
-        emissive: f.liquid?.colour ?? f.raw,
-        emissiveIntensity: 0.18,
+      const material = kit.mat(`thread ${c.pour} ${pouring(c.pour!)}`, () => ({
+        color: new Color(pouring(c.pour!)).lerp(new Color("#ffffff"), 0.25),
+        emissive: pouring(c.pour!),
+        emissiveIntensity: script.colour ? 0.5 : 0.18,
         roughness: 0.04,
         transparent: (f.liquid?.opacity ?? 1) < 0.9,
         opacity: Math.max(0.8, f.liquid?.opacity ?? 1),
         clearcoat: 1,
       }));
       return { c, holder, from, thread: stream(kit, body, material), mouth: new Vector3(), side: i % 2 ? 1 : -1 };
+    });
+
+    /** Cream on a soup: a ribbon that winds from the middle outwards, as the jug turns. */
+    const swirls = each("swirl").map((c) => {
+      const wide = kind === "tasse" ? 0.3 : 0.62;
+      const spot = (u: number): [number, number] => {
+        const a = 0.6 + u * TAU * 2.1;
+        const r = wide * (0.1 + 0.9 * u);
+        return [Math.cos(a) * r, -Math.sin(a) * r];
+      };
+      const grown = (t: number) => span(t, c.from + 0.95, c.to - 0.1);
+      const at = (k: number, y: number) => (u: number, v: number) => {
+        const [x, z] = spot(u * k);
+        const d = Math.hypot(x, z) || 1;
+        const w =
+          (v - 0.5) *
+          wide *
+          0.24 *
+          (0.7 + 0.6 * noise(u * 9, 4)) *
+          Math.pow(Math.sin(Math.PI * clamp(u * 0.94 + 0.05)), 0.4);
+        return [x + (x / d) * w, y + 0.008 + 0.012 * (1 - Math.pow(2 * v - 1, 2)), z + (z / d) * w] as [
+          number,
+          number,
+          number,
+        ];
+      };
+      const geometry = grid(120, 6, at(0, 0));
+      const mesh = kit.mesh(
+        geometry,
+        kit.mat(`swirl ${c.pour}`, () => ({ color: pouring(c.pour!), roughness: 0.25, clearcoat: 0.8, side: 2 })),
+        body,
+        false,
+      );
+      mesh.renderOrder = 5;
+      return {
+        c,
+        tip: (t: number) => {
+          const [x, z] = spot(grown(t));
+          return new Vector3(x, 0, z);
+        },
+        draw(t: number, y: number) {
+          const k = grown(t);
+          mesh.visible = k > 0.01;
+          if (mesh.visible) geometry.reshape(at(k, y));
+        },
+      };
     });
 
     /* --------------------------------- pieces ------------------------------- */
@@ -265,9 +326,13 @@ export const vessel =
       const size = (f.size ?? 1) * zoom;
       const deepWater = kind === "casserole" && held.length > 0;
       // Butter floats on what is in the pot when it falls.
-      const floats = deepWater && name === "beurre";
-      const reach = Math.max(0.25, radius(V.floor + heap + 0.1) - (m.margin - 0.12) * Math.min(1.1, size));
-      const lie = V.floor + m.lift * size + heap;
+      const floats = deepWater && (name === "beurre" || name === "vanille");
+      const there = plated ? level(from) : 0;
+      const reach =
+        (there > 0.03 ? 0.5 : 1) *
+        Math.max(0.25, radius(V.floor + heap + 0.1) - (m.margin - 0.12) * Math.min(1.1, size));
+      // On a plate, what comes after the soup lies on it.
+      const lie = there > 0.03 ? top(from) + m.lift * size * 0.45 + heap * 0.3 : V.floor + m.lift * size + heap;
       const layers = Math.max(1, n / 2.2);
       const low = Math.round(n * 0.45);
       const spots = deepWater
@@ -313,7 +378,8 @@ export const vessel =
       });
     };
     for (const h of script.holds ?? []) if ("add" in h) pile(h.add, -9, -8, h.done ?? 0, h.seed);
-    for (const c of cues) for (const p of listOf(c.add)) pile(p, c.from, c.to - 0.05, 0);
+    for (const c of cues)
+      for (const p of listOf(c.add)) pile(p, c.from, c.to - 0.05, plated && !p.startsWith("beurre") ? 1 : 0);
     for (const c of cues) if (c.sprinkle === "persil") pile("persil*26", c.from, c.to, 0);
 
     /** In a pot, a powder stands in a heap until it is mixed or dissolved. */
@@ -362,6 +428,7 @@ export const vessel =
             firms: each("firm"),
             pieces: piles.map((p) => p.name),
             held,
+            colour: script.colour,
             radius,
             floor: V.floor,
             brim: V.brim,
@@ -370,8 +437,9 @@ export const vessel =
 
     /* ---------------------------------- hands ------------------------------- */
     const stirs = cues.filter((c) => c.stir || c.coat || (c.blend && inBowl));
+    const blending = script.tool === "mixeur";
     const whisking = inBowl ? script.tool !== "spatule" : script.tool === "fouet";
-    const tool = whisking ? whisk(kit) : spatula(kit);
+    const tool = blending ? mixer(kit) : whisking ? whisk(kit) : spatula(kit);
     const holder = new Group();
     holder.add(tool);
     if (stirs.length) kit.cast(holder, group, stirs[0].from - 0.25, stirs[stirs.length - 1].to + 0.4);
@@ -391,7 +459,9 @@ export const vessel =
         kind === "casserole" ? 2.6 : 1.75,
         0.75 + Math.sin(angle) * 0.35,
       ).normalize();
-      if (inBowl) up.set(0.62 - Math.cos(angle) * 0.2, 2, 0.45 + Math.sin(angle) * 0.2).normalize();
+      // A blender is held upright, its bell on the bottom.
+      if (blending) up.set(0.42 - Math.cos(angle) * 0.12, 2, 0.3 + Math.sin(angle) * 0.12).normalize();
+      else if (inBowl) up.set(0.62 - Math.cos(angle) * 0.2, 2, 0.45 + Math.sin(angle) * 0.2).normalize();
       tool.quaternion.copy(lean.setFromUnitVectors(new Vector3(0, 1, 0), up));
       tool.rotateY(-angle * (inBowl ? 1.6 : 0.35));
     };
@@ -450,8 +520,9 @@ export const vessel =
     const fire = !stove
       ? null
       : flames(kit, ring, 0.27, kind === "sauteuse" ? 0.62 : 0.45, kind === "sauteuse" ? 40 : 30);
-    const mist = !stove ? null : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
-    const swelling = each("rise").length
+    const mist = !stove && !plated ? null : steam(kit, body, [0, kind === "casserole" ? 1.05 : 0.3, 0], 2.6, 3, 3);
+    // Egg whites and cream rise without a bubble: only a dough has them.
+    const swelling = each("rise").some((c) => c.firm === undefined)
       ? bubbles(
           kit,
           body,
@@ -484,14 +555,14 @@ export const vessel =
     );
     const fatty = piles.some((p) => p.name === "lardons" || p.name === "beurre") || first === "huile";
     const grease =
-      kind === "sauteuse" && fatty
+      stove && !inBowl && fatty && !(kind === "casserole" && held.length)
         ? kit.mesh(
-            disc(PAN.radius - 0.17),
-            kit.mat("fat", () => ({
+            disc((kind === "casserole" ? POT.radius : PAN.radius) - 0.17),
+            kit.mat(`fat ${kind}`, () => ({
               color: "#ffdc92",
               roughness: 0.08,
               transparent: true,
-              opacity: 0.08,
+              opacity: kind === "casserole" ? 0.5 : 0.08,
               clearcoat: 1,
               depthWrite: false,
             })),
@@ -532,9 +603,9 @@ export const vessel =
         surface?.(
           t,
           y,
-          wet ? clamp(0.12 + heat * boil * 0.85 + splash * 0.7, 0, 1.6) : 0.35 + 0.55 * heat,
+          wet ? clamp(0.12 + heat * boil * 0.85 + splash * 0.7, 0, 1.6) : plated ? 0.05 : 0.35 + 0.55 * heat,
           share > 0.03,
-          radius(y) - (wet ? 0 : 0.05),
+          radius(y) - (wet || plated ? 0 : 0.05),
         );
         boilings?.(t, Math.max(heat * boil * clamp(Math.max(share * 1.6, 0.35)), foam(t)), y + 0.01);
         for (const h of heaps) h(t, y);
@@ -546,13 +617,18 @@ export const vessel =
             dropBit(bit, look, t);
             look.s *= 1 - (p.food.shrink ?? 0) * cook;
             // In a hot pan, butter is soon gone; in a hot sauce, it melts as it is stirred.
-            if (p.name === "beurre" && !inBowl)
+            if ((p.name === "beurre" || p.name === "chocolat") && !inBowl)
               look.s *=
                 1 -
                 Math.max(
-                  smooth(clamp(cook / 0.22)),
+                  p.name === "beurre" ? smooth(clamp(cook / 0.22)) : 0,
                   ...blends.map((b) => (b.from > p.from ? smooth(span(t, b.from + 0.2, b.to - 0.7)) : 0)),
                 );
+            // Under the blades, everything is soon part of the soup.
+            if (blending && !inBowl)
+              for (const b of blends)
+                if (b.from > bit.t0)
+                  look.s *= 1 - smooth(clamp(span(t, b.from + 0.4, b.to - 0.6) * 1.7 - bit.luck * 0.7));
             p.tint(look.c, cook, bit.luck);
             for (const k of coats)
               if (k.c.to > bit.t0)
@@ -605,10 +681,11 @@ export const vessel =
           }
         }
         for (const snow of snows) snow(t);
+        for (const s of swirls) s.draw(t, y);
 
         for (const { c, holder: h, from, thread, mouth, side } of jets) {
           const tip = hold(t, c.from + 0.3, c.from + 0.85, c.to - 0.2, c.to + 0.25);
-          const rise = kind === "casserole" ? 0.95 : inBowl ? 0.55 : 0;
+          const rise = kind === "casserole" ? 0.95 : inBowl ? 0.55 : kind === "tasse" ? 0.35 : 0;
           const bottled = from === "bouteille";
           const x = side * (c.drip ? 0.35 : bottled ? 1 : 0.55);
           h.position.set(x + side * 0.25 * (1 - tip), V.base + (bottled ? 1.75 : 1.35) + rise + 0.45 * (1 - tip), 0.05);
@@ -620,8 +697,10 @@ export const vessel =
             thread(
               t,
               mouth,
-              new Vector3(-side * (bottled ? 0.55 : 0.4), 0, 0.05),
-              floor,
+              c.swirl
+                ? swirls.find((s) => s.c === c)!.tip(t)
+                : new Vector3(-side * (kind === "tasse" ? 0.05 : bottled ? 0.55 : 0.4), 0, 0.05),
+              plated ? y : floor,
               span(t, c.from + 0.8, c.from + 1.05),
               span(t, c.to - 0.15, c.to + 0.05),
             );
@@ -631,7 +710,7 @@ export const vessel =
           swing(
             angle,
             1 - force,
-            inBowl && batter ? batter.height(0.4, 0, t) - 0.28 : kind === "casserole" ? 0.55 : 0.1,
+            inBowl && batter ? batter.height(0.4, 0, t) - 0.28 : blending ? 0.24 : kind === "casserole" ? 0.55 : 0.1,
           );
         for (const { c, holderOf, grinder, fallOf } of pinches) {
           fallOf(t);
@@ -661,7 +740,7 @@ export const vessel =
           kind === "sauteuse"
             ? pours.reduce((m, c) => Math.max(m, hold(t, c.from + 1.05, c.from + 1.65, c.to + 1.1, c.to + 3.1)), 0)
             : 0;
-        mist?.(t, (wet ? 0.95 : 0.42) * heat + 1.05 * burst + 1.3 * foam(t));
+        mist?.(t, plated ? 0.5 * smooth(clamp(share * 8)) : (wet ? 0.95 : 0.42) * heat + 1.05 * burst + 1.3 * foam(t));
       },
       camera: follow(shots),
       mood: () =>
@@ -688,8 +767,28 @@ export const vessel =
 /** The camera: wide when something arrives, close when something changes, drifting from left to right all along. */
 function framing(script: VesselScene, cues: Cue[], end: number): Array<[number, Shot]> {
   const kind = script.set;
-  const y = kind === "casserole" ? 0.72 : kind === "bain-marie" ? 1.12 : kind === "saladier" ? -0.05 : 0;
-  const size = kind === "casserole" ? 1.06 : kind === "bain-marie" ? 1.32 : kind === "saladier" ? 1.08 : 1;
+  const y =
+    kind === "casserole"
+      ? 0.72
+      : kind === "bain-marie"
+        ? 1.12
+        : kind === "saladier"
+          ? -0.05
+          : kind === "tasse"
+            ? 0.02
+            : kind === "assiette"
+              ? -0.22
+              : 0;
+  const size =
+    kind === "casserole"
+      ? 1.06
+      : kind === "bain-marie"
+        ? 1.32
+        : kind === "saladier"
+          ? 1.08
+          : kind === "tasse"
+            ? 0.86
+            : 1;
   const turn = (t: number) => lerp(-20, 16, t / end);
   const shot = (t: number, name: "open" | "add" | "close" | "tall" | "poke"): Shot => {
     const [h, elevation, width, height] = {
@@ -735,6 +834,8 @@ function batterOf(
     rises: Cue[];
     firms: Cue[];
     held: Array<{ pour: FoodName; level: number }>;
+    /** What it looks like at the start, when it is no longer the food it was. */
+    colour?: string;
     /** What lies in it, when nothing is poured: it is what melts. */
     pieces: FoodName[];
     radius: (y: number) => number;
@@ -742,7 +843,7 @@ function batterOf(
     brim: number;
   },
 ) {
-  const start = new Color(food(o.held[0]?.pour ?? o.pours[0]?.pour ?? o.pieces[0] ?? "crème").raw);
+  const start = new Color(o.colour ?? food(o.held[0]?.pour ?? o.pours[0]?.pour ?? o.pieces[0] ?? "crème").raw);
   // Nothing wet in the bowl: flours, matt and dusty.
   const dry = !o.pours.length && !o.held.length && o.powders.length > 1;
   const material = kit.food(dry ? "dry mix" : "batter", {

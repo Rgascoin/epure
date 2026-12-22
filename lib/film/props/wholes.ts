@@ -270,6 +270,16 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
       string.position.set(-0.58, 0.1, 0);
       return { object: g, w: 1.7, tip: [0.15, 0.25, 0.1] };
     }
+    case "gousse": {
+      [0, 1].forEach((i) => {
+        const pod = kit.mesh(pieceGeometry(name, i + 1), pieceMaterial(kit, name), g);
+        pod.scale.setScalar(1.25);
+        pod.position.set(i * 0.12 - 0.06, 0.09 + i * 0.03, i * 0.2 - 0.1);
+        pod.rotation.y = 0.35 - i * 0.3;
+        pod.castShadow = true;
+      });
+      return { object: g, w: 1.5, tip: [0.25, 0.12, 0.05] };
+    }
     case "volaille": {
       put(board(kit, 1.6, 1.05), 0, 0, 0);
       const bird = new Group();
