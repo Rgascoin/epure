@@ -47,7 +47,7 @@ export const preparerUnFiletDeCabillaud: GestureGuide = {
     {
       title: "Retirer la membrane noire",
       text: "Posez le filet côté peau sur la planche, le ventre vers vous. Une membrane sombre tapisse la partie mince, là où se trouvaient les viscères. Soulevez-en un coin côté tête avec la pointe du couteau, pincez-le dans du papier absorbant et tirez doucement vers la queue. Grattez ce qui résiste avec le dos de la lame.",
-      tip: "Cette membrane ne présente pas de danger, mais elle a un goût amer et laisse des traces noires dans une sauce ou une brandade.",
+      tip: "Cette membrane ne présente pas de danger, mais elle laisse des traces noires dans une sauce ou une brandade, et peut y mettre un peu d’amertume.",
       notes: [
         {
           id: "membrane",
@@ -187,7 +187,7 @@ export const preparerUnFiletDeCabillaud: GestureGuide = {
     },
     {
       q: "Qu’est-ce que la membrane noire du cabillaud ?",
-      a: "Le péritoine, la membrane qui tapissait la cavité abdominale. Elle est naturelle et sans danger, mais amère et peu appétissante. Elle se retire en tirant dessus, avec du papier absorbant pour ne pas glisser.",
+      a: "Le péritoine, la membrane qui tapissait la cavité abdominale. Elle est naturelle et sans danger ; on la retire surtout parce qu’elle tache la chair et la sauce. Elle se retire en tirant dessus, avec du papier absorbant pour ne pas glisser.",
     },
     {
       q: "Faut-il enlever la peau de la morue avant de la pocher ?",

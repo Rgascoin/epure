@@ -90,7 +90,7 @@ export const trancherUnGravlax: GestureGuide = {
     {
       title: "Dresser et garder le reste",
       text: "Posez les tranches sur une assiette froide, chacune à moitié sur la précédente. Servez aussitôt, avec la sauce à la moutarde et à l’aneth. Rabattez la peau libérée sur la coupe du morceau restant, filmez-le serré et remettez-le au réfrigérateur : en bloc, il se garde 4 à 5 jours.",
-      tip: "Ne tranchez que ce que vous servez. Les tranches sèchent sur les bords en moins d’une heure.",
+      tip: "Ne tranchez que ce que vous servez. Une fois coupées, les tranches sèchent vite sur les bords.",
       notes: [
         {
           id: "assiette",
