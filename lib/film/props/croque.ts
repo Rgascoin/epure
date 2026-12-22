@@ -1,7 +1,7 @@
 import { Color, type Object3D, Vector3 } from "three";
 import { type P3, grid, roundedRect, tube } from "../geometry";
 import type { Kit } from "../kit";
-import { TAU, clamp, fbm, lerp, noise, smooth } from "../math";
+import { TAU, clamp, fbm, lerp, noise, seeded, smooth } from "../math";
 
 /** A slice of sandwich bread, 10 cm wide, and what goes between two of them. */
 export const BREAD = { hw: 0.5, h: 0.13 };
@@ -211,16 +211,30 @@ const HAM = new Color("#e8948a");
  */
 export function melted(kit: Kit, parent: Object3D, outline: Outline, seed: number) {
   const [cx, cz] = outline.centre;
-  const n = 20;
+  const n = 24;
+  const rand = seeded(seed * 31 + 7);
+  // The runs are set on the whole slice: a croque and its two halves then show the same ones.
+  const runs = Array.from({ length: 11 }, (_, i) => {
+    const [x, z] = WHOLE.at((i + 0.2 + 0.6 * rand()) / 11);
+    return { x, z, wide: 0.05 + 0.035 * rand(), long: 0.25 + 0.75 * rand() * rand() };
+  });
+  /** How far the cheese has run at this point of the edge: a rounded tongue, joined to its neighbours by a soft hem. */
+  const run = (x: number, z: number) => {
+    let far = 0.1 * noise(x * 7 + seed, z * 7);
+    for (const r of runs) {
+      const d = Math.hypot(x - r.x, z - r.z) / r.wide;
+      if (d < 1.6) far = Math.max(far, r.long * (d < 1 ? 0.25 + 0.75 * Math.sqrt(1 - d * d) : 0.25 * smooth((1.6 - d) / 0.6)));
+    }
+    return far;
+  };
   const at =
     (k: number, over: boolean) =>
     (u: number, v: number): P3 => {
       const [ox, oz] = outline.at(v);
       const cut = outline.cut(v);
       const l = Math.hypot(ox - cx, oz - cz);
-      const where = noise(ox * 8 + seed * 3, oz * 8);
-      const drip = cut ? 0 : smooth(clamp((k - 0.35) / 0.65)) * smooth(clamp((where - 0.42) / 0.3));
-      const bulge = cut ? 0.004 : lerp(-0.035, 0.012, k) + 0.05 * drip;
+      const drip = cut ? 0 : smooth(clamp((k - 0.35) / 0.65)) * run(ox, oz);
+      const bulge = cut ? 0.004 : lerp(-0.035, 0.012, k) + 0.022 * drip;
       const y = lerp(FILLING + 0.012, -0.012 - 0.14 * drip, u);
       const belly = Math.sin(Math.PI * clamp((FILLING - y) / (FILLING + 0.15 * drip + 0.001)));
       const out = bulge * (0.45 + 0.55 * belly) + (y < 0 ? 0.012 : 0);
@@ -239,10 +253,10 @@ export function melted(kit: Kit, parent: Object3D, outline: Outline, seed: numbe
       if (!cut) tone.lerp(CHEESE, 0.8 * k);
       return tone.lerp(
         CHEESE_DARK,
-        cut ? 0 : 0.55 * k * smooth(clamp((fbm(p[0] * 11, p[2] * 11, p[1] * 8) - 0.45) * 4)),
+        cut ? 0 : 0.3 * k * smooth(clamp((fbm(p[0] * 11, p[2] * 11, p[1] * 8) - 0.45) * 4)),
       );
     };
-  const geometry = grid(n, SIDES * 2, at(0, false), { wrap: true, paint: paint(0) });
+  const geometry = grid(n, SIDES * 6, at(0, false), { wrap: true, paint: paint(0) });
   kit.mesh(geometry, kit.food("croque filling", { painted: true, rough: 0.3, wet: 0.6, relief: 0.3 }), parent);
   let known = 0;
   /** `over`: the croque has been turned, so that it runs down the other way. */

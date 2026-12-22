@@ -5,7 +5,7 @@
  *   pnpm dev                                    # in another terminal (or pnpm build && pnpm start)
  *   pnpm film:export tartiflette                # what the site shows (see below)
  *   pnpm film:export tartiflette --social 9x16  # one video with its words, to post: 16x9, 9x16, 1x1, 4x5
- *        [--workers 4] [--fps 24] [--url http://localhost:3000]
+ *        [--gpu] [--workers 4] [--fps 24] [--url http://localhost:3000]
  *
  * For the site: public/films/<slug>/ gets two silent videos without words (wide
  * and tall), each in AV1 and in H.264, their posters and one picture per chapter; content/recipes/<slug>/
@@ -43,6 +43,21 @@ for (const f of readdirSync("lib/film", { recursive: true }).sort())
 const stamp = hash.digest("hex").slice(0, 8);
 const cache = join(".cache/films", `${slug}-${stamp}${flag("fresh") ? `-${Date.now()}` : ""}`);
 const ffmpeg = (...args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...args.flat().map(String)]);
+
+// Said now rather than after the whole computation.
+const encoders = (() => {
+  try {
+    return execFileSync("ffmpeg", ["-hide_banner", "-encoders"], { encoding: "utf8" });
+  } catch {
+    return "";
+  }
+})();
+const lacking = ["libx264", "libsvtav1"].filter((c) => !encoders.includes(c));
+if (lacking.length) {
+  console.error(encoders ? `Il manque ${lacking.join(" et ")} à ffmpeg.` : "ffmpeg manque.");
+  console.error("Installation : docs/films-3d.md, « Sur un PC Windows ».");
+  process.exit(1);
+}
 
 /** Every frame of the film in one shape. `words`: a screenshot of the page; otherwise the picture alone. */
 async function shoot(name, width, height, words) {

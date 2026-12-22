@@ -3,7 +3,7 @@ import { type Bit, Swarm, dropBit, steam, tilt } from "../fx";
 import type { Kit } from "../kit";
 import { TAU, clamp, easeIn, easeInOut, easeOut, fall, hold, lerp, phase, seeded, smooth, span } from "../math";
 import { BOARD, board, bowl, linen } from "../props/cookware";
-import { BREAD, FILLING, WHOLE, bechamel, half, ham, melted, slice, threads } from "../props/croque";
+import { BREAD, FILLING, type Outline, WHOLE, bechamel, half, ham, melted, slice, threads } from "../props/croque";
 import { butter, leafGeometry, leafMaterial } from "../props/ingredients";
 import { OVEN, oven } from "../props/oven";
 import { pieceGeometry, pieceMaterial } from "../props/pieces";
@@ -299,10 +299,9 @@ function halving(kit: Kit, group: Group, a: number, b: number): Act {
   croque.position.set(0.12, y, 0.12);
   croque.scale.setScalar(1.18);
   setting.add(croque);
-  const [back, front] = ([-1, 1] as const).map((side) => {
+  const stack = (outline: Outline) => {
     const g = new Group();
     croque.add(g);
-    const outline = half(side);
     const part = (at: number) => {
       const p = new Group();
       p.position.y = at;
@@ -313,7 +312,11 @@ function halving(kit: Kit, group: Group, a: number, b: number): Act {
     melted(kit, part(BREAD.h), outline, 2)(1);
     slice(kit, part(BREAD.h + FILLING), outline, 2)({ butter: 1, top: 0.84 });
     return g;
-  });
+  };
+  // In one piece until the blade is through: two halves side by side would show their seam before the cut.
+  // It is walked round in the same direction as the halves, so that it takes the light as they do.
+  const whole = stack({ ...WHOLE, at: (v) => WHOLE.at(-v) });
+  const [back, front] = ([-1, 1] as const).map((side) => stack(half(side)));
   const rand = seeded(6);
   const strings = threads(
     kit,
@@ -344,6 +347,8 @@ function halving(kit: Kit, group: Group, a: number, b: number): Act {
       const down = smooth(span(t, cut, through));
       const saw = 0.16 * Math.sin((t - cut) * 9) * hold(t, cut, cut + 0.2, through - 0.1, through + 0.1);
       hand.position.set(saw * 0.7, lerp(0.75, 0.02, down) + 0.8 * easeIn(span(t, through + 0.1, part)), -saw * 0.7);
+      whole.visible = t < through;
+      back.visible = front.visible = !whole.visible;
       const k = easeInOut(span(t, part, part + 2.2));
       front.position.set(0.3 * k, 0, 0.26 * k);
       front.rotation.y = 0.16 * k;

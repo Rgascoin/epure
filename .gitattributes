@@ -1,0 +1,2 @@
+# The same line endings everywhere: Windows would otherwise rewrite every file.
+* text=auto eol=lf
