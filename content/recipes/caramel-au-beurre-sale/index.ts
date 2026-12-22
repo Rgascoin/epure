@@ -181,6 +181,7 @@ export default defineRecipe({
     { slug: "quatre-quarts", role: "with", why: "pour napper une tranche le lendemain" },
     { slug: "cheesecake", role: "with", why: "en nappage, à la place du coulis" },
     { slug: "profiteroles", role: "with", why: "chaud, à la place de la sauce au chocolat" },
+    { slug: "churros", role: "with", why: "tiède, pour y tremper les churros à la place du chocolat" },
     { slug: "ile-flottante", role: "with", why: "en filet sur les blancs, plus souple qu’un caramel sec" },
   ],
   lab: {
