@@ -151,6 +151,8 @@ export function RecipeBrowser({
   return (
     <LayoutGroup>
       <div className="flex flex-col gap-6">
+        {/* While filtering on a phone the title makes way for the answers: it is still read aloud. */}
+        {intro && filtering && <h1 className="sr-only md:hidden">Toutes les recettes</h1>}
         {intro && <div className={clsx("order-2 md:order-none md:mb-4", filtering && "max-md:hidden")}>{intro}</div>}
         {/* Search */}
         <div className={clsx("group relative w-full max-w-2xl", intro && "order-1 md:order-none")}>
@@ -359,6 +361,8 @@ export function RecipeBrowser({
         </div>
       ) : visible.length ? (
         <section aria-label={filtering ? "Résultats" : "Les recettes"} className="mt-6">
+          {/* The cards are titled one level below. */}
+          <h2 className="sr-only">{filtering ? "Résultats" : "Les recettes"}</h2>
           <m.ul layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((item) => (
