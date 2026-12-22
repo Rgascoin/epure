@@ -76,7 +76,7 @@ export default defineRecipe({
         },
         {
           title: "Premier bain à 150 °C",
-          text: "Plongez 250 g de frites à la fois et laissez cuire 6 à 7 minutes. Elles restent pâles mais s’écrasent quand on en pince une entre deux doigts. Égouttez sur une grille ou du papier absorbant, et attendez que l’huile revienne à 150 °C avant la fournée suivante.",
+          text: "Plongez {=250 g} de frites à la fois et laissez cuire 6 à 7 minutes. Elles restent pâles mais s’écrasent quand on en pince une entre deux doigts. Égouttez sur une grille ou du papier absorbant, et attendez que l’huile revienne à 150 °C avant la fournée suivante.",
           timer: { minutes: 7, label: "Premier bain" },
           tip: "Petites fournées : trop de frites d’un coup font chuter la température et les frites boivent l’huile.",
         },
@@ -87,7 +87,7 @@ export default defineRecipe({
         },
         {
           title: "Second bain à 180 °C",
-          text: "Plongez de nouveau 250 g de frites à la fois, 2 à 3 minutes, jusqu’à ce qu’elles soient dorées et qu’elles sonnent creux quand on secoue le panier. Visez un doré clair : trop brunes, elles sont plus amères.",
+          text: "Plongez de nouveau {=250 g} de frites à la fois, 2 à 3 minutes, jusqu’à ce qu’elles soient dorées et qu’elles sonnent creux quand on secoue le panier. Visez un doré clair : trop brunes, elles sont plus amères.",
           timer: { minutes: 3, label: "Second bain" },
           tip: "Laissez l’huile remonter à 180 °C entre deux fournées, sinon la croûte ne prend pas.",
         },

@@ -28,7 +28,7 @@ export default defineRecipe({
     "conservation truffes au chocolat",
     "truffes au chocolat à offrir",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 30,
   servingsLabel: { one: "truffe", other: "truffes" },
   times: { prep: 40, cook: 5, rest: 150 },
@@ -102,7 +102,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Prélever les portions",
-          text: "Prélevez des noix de ganache de 13 g environ à la cuillère à café, et posez-les sur une feuille de papier cuisson. Il en faut une trentaine.",
+          text: "Prélevez des noix de ganache de {=13 g} environ à la cuillère à café, et posez-les sur une feuille de papier cuisson. Il en faut une trentaine.",
         },
         {
           title: "Rouler les truffes",

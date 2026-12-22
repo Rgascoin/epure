@@ -28,6 +28,7 @@ export default defineRecipe({
     "quel vin pour la tartiflette",
     "quelle pomme de terre pour tartiflette",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 60, rest: 5 },
@@ -55,7 +56,7 @@ export default defineRecipe({
       title: "La garniture",
       items: [
         { qty: 200, unit: "g", name: "lardons fumés", step: 10 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "environ 300 g, émincés", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "environ {300 g}, émincés", step: 1 },
         { qty: 15, unit: "cl", name: "vin blanc sec de Savoie", note: "jacquère, apremont ou chignin", step: 1 },
         { name: "poivre du moulin" },
       ],
@@ -65,7 +66,7 @@ export default defineRecipe({
       items: [
         { qty: 1, name: "gousse d’ail", plural: "gousses d’ail", note: "coupée en deux", fixed: true },
         { qty: 10, unit: "g", name: "beurre", note: "pour le plat", step: 5 },
-        { qty: 1, name: "reblochon", plural: "reblochons", note: "fermier de préférence, environ 450 g", step: 0.5 },
+        { qty: 1, name: "reblochon", plural: "reblochons", note: "fermier de préférence, environ {=450 g}", step: 0.5 },
       ],
     },
   ],

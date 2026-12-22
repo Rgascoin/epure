@@ -57,7 +57,7 @@ export default defineRecipe({
           qty: 55,
           unit: "cl",
           name: "lait entier",
-          note: "à température ambiante, dont 5 cl pour ajuster",
+          note: "à température ambiante, dont {5 cl} pour ajuster",
           step: 5,
         },
         { qty: 1, unit: "cas", name: "eau de fleur d’oranger", step: 0.5, optional: true },
@@ -84,7 +84,7 @@ export default defineRecipe({
         },
         {
           title: "Détendre au lait",
-          text: "Versez 50 cl de lait en quatre ou cinq fois, en fouettant bien entre chaque ajout. Incorporez le beurre noisette tiède, puis la fleur d’oranger si vous en mettez. La pâte doit napper la louche comme une crème liquide ; si elle est plus épaisse, ajoutez le reste du lait.",
+          text: "Versez {50 cl} de lait en quatre ou cinq fois, en fouettant bien entre chaque ajout. Incorporez le beurre noisette tiède, puis la fleur d’oranger si vous en mettez. La pâte doit napper la louche comme une crème liquide ; si elle est plus épaisse, ajoutez le reste du lait.",
         },
         {
           title: "Laisser reposer",

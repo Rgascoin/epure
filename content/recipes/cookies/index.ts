@@ -98,7 +98,7 @@ export default defineRecipe({
         },
         {
           title: "Façonner les boules",
-          text: "Formez 16 boules de 55 g environ, une cuillère à glace bien pleine. Posez-les serrées dans une boîte, enfoncez sur le dessus les pépites gardées de côté et fermez la boîte.",
+          text: "Formez {16 boules} de {=55 g} environ, une cuillère à glace bien pleine. Posez-les serrées dans une boîte, enfoncez sur le dessus les pépites gardées de côté et fermez la boîte.",
         },
         {
           title: "Laisser reposer au frais",

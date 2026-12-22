@@ -45,15 +45,15 @@ export default defineRecipe({
           qty: 1300,
           unit: "g",
           name: "potiron",
-          note: "chair épluchée et épépinée, soit une tranche d’environ 1,8 kg",
+          note: "chair épluchée et épépinée, soit une tranche d’environ {1,8 kg}",
           step: 50,
         },
-        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ 150 g", step: 1 },
+        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ {150 g}", step: 1 },
         {
           qty: 1,
           name: "pomme de terre farineuse",
           plural: "pommes de terre farineuses",
-          note: "environ 200 g, type bintje",
+          note: "environ {200 g}, type bintje",
           step: 1,
         },
         { qty: 25, unit: "g", name: "beurre", step: 5 },
@@ -113,7 +113,7 @@ export default defineRecipe({
         },
         {
           title: "Ajuster la texture",
-          text: "La soupe doit napper le dos d’une cuillère. Trop épaisse, allongez-la d’eau chaude, 50 ml à la fois. Trop liquide, laissez-la réduire à découvert et à feu moyen 5 à 10 minutes en remuant. Goûtez, puis poivrez, salez si besoin et ajoutez la muscade.",
+          text: "La soupe doit napper le dos d’une cuillère. Trop épaisse, allongez-la d’eau chaude, {=50 ml} à la fois. Trop liquide, laissez-la réduire à découvert et à feu moyen 5 à 10 minutes en remuant. Goûtez, puis poivrez, salez si besoin et ajoutez la muscade.",
           timer: { minutes: 10, label: "Réduction si trop liquide" },
         },
         {

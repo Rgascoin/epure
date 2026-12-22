@@ -60,7 +60,7 @@ export default defineRecipe({
     {
       title: "La tadka",
       items: [
-        { qty: 30, unit: "g", name: "ghee", note: "ou 2 cas d’huile neutre pour une version végane", step: 5 },
+        { qty: 30, unit: "g", name: "ghee", note: "ou {2 cas} d’huile neutre pour une version végane", step: 5 },
         { qty: 1, unit: "cac", name: "graine de moutarde noire", plural: "graines de moutarde noire", step: 0.5 },
         { qty: 1, unit: "cac", name: "graine de cumin", plural: "graines de cumin", step: 0.5 },
         { qty: 2, name: "piment rouge séché", plural: "piments rouges séchés", note: "entiers", step: 1 },
@@ -86,7 +86,7 @@ export default defineRecipe({
         },
         {
           title: "Lancer la cuisson",
-          text: "Dans la casserole de 3 l, mettez les lentilles, 1 l d’eau, le curcuma et le gingembre râpé. Portez à ébullition à feu moyen et retirez à la cuillère l’écume blanche qui monte.",
+          text: "Dans la casserole de {=3 l}, mettez les lentilles, {1 l} d’eau, le curcuma et le gingembre râpé. Portez à ébullition à feu moyen et retirez à la cuillère l’écume blanche qui monte.",
         },
         {
           title: "Cuire jusqu’à défaire",
@@ -96,7 +96,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire le riz",
-          text: "Pendant ce temps, rincez le riz à l’eau froide jusqu’à ce qu’elle soit presque claire. Mettez-le dans la petite casserole avec 375 ml d’eau et le sel, portez à ébullition, couvrez et laissez cuire 12 minutes à feu très doux, sans soulever le couvercle.",
+          text: "Pendant ce temps, rincez le riz à l’eau froide jusqu’à ce qu’elle soit presque claire. Mettez-le dans la petite casserole avec {375 ml} d’eau et le sel, portez à ébullition, couvrez et laissez cuire 12 minutes à feu très doux, sans soulever le couvercle.",
           timer: { minutes: 12, label: "Riz" },
         },
         {

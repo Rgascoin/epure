@@ -54,7 +54,7 @@ export default defineRecipe({
       title: "La pâte à choux",
       items: [
         { qty: 6, unit: "cl", name: "eau", step: 1 },
-        { qty: 6, unit: "cl", name: "lait entier", note: "plus 1 cuillère à soupe pour dorer", step: 1 },
+        { qty: 6, unit: "cl", name: "lait entier", note: "plus {1 cuillère à soupe} pour dorer", step: 1 },
         { qty: 50, unit: "g", name: "beurre", note: "en dés", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 75, unit: "g", name: "farine", note: "type 55, tamisée", step: 5 },
@@ -70,7 +70,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préchauffer et râper",
-          text: "Préchauffez le four à 200 °C, chaleur statique, et tapissez la plaque de papier cuisson. Râpez finement le comté et mettez-en 10 g de côté pour le dessus.",
+          text: "Préchauffez le four à 200 °C, chaleur statique, et tapissez la plaque de papier cuisson. Râpez finement le comté et mettez-en {10 g} de côté pour le dessus.",
         },
         {
           title: "Faire bouillir le liquide",
@@ -99,7 +99,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter le fromage",
-          text: "Incorporez 50 g de comté râpé, deux tours de moulin à poivre et la muscade. Mélangez juste ce qu’il faut pour répartir le fromage.",
+          text: "Incorporez {50 g} de comté râpé, deux tours de moulin à poivre et la muscade. Mélangez juste ce qu’il faut pour répartir le fromage.",
         },
       ],
     },

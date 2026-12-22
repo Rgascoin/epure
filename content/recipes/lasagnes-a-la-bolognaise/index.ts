@@ -78,7 +78,7 @@ export default defineRecipe({
           qty: 250,
           unit: "g",
           name: "feuilles de lasagne aux œufs",
-          note: "sèches, sans précuisson (12 feuilles environ)",
+          note: "sèches, sans précuisson ({12 feuilles} environ)",
           step: 10,
         },
         { qty: 100, unit: "g", name: "parmigiano reggiano", note: "râpé finement", step: 10 },
@@ -132,11 +132,11 @@ export default defineRecipe({
       steps: [
         {
           title: "Préchauffer et beurrer",
-          text: "Préchauffez le four à 180 °C, chaleur statique. Beurrez le plat avec un peu des 20 g de beurre et gardez le reste pour le dessus. Retirez la cocotte du feu : le ragù doit être chaud ou tiède quand vous montez les lasagnes.",
+          text: "Préchauffez le four à 180 °C, chaleur statique. Beurrez le plat avec un peu des {20 g} de beurre et gardez le reste pour le dessus. Retirez la cocotte du feu : le ragù doit être chaud ou tiède quand vous montez les lasagnes.",
         },
         {
           title: "Monter les couches",
-          text: "Étalez une louche de béchamel au fond du plat. Puis répétez quatre fois : une couche de feuilles qui se chevauchent à peine, un quart du ragù, une louche et demie de béchamel et 15 g de parmesan. Terminez par le reste de béchamel, les 40 g de parmesan restants et le beurre en petits morceaux.",
+          text: "Étalez une louche de béchamel au fond du plat. Puis répétez quatre fois : une couche de feuilles qui se chevauchent à peine, un quart du ragù, une louche et demie de béchamel et {15 g} de parmesan. Terminez par le reste de béchamel, les {40 g} de parmesan restants et le beurre en petits morceaux.",
           tip: "Les feuilles doivent être entièrement couvertes de sauce, surtout dans les coins. Une feuille à l’air reste dure et sèche à la cuisson.",
         },
         {
@@ -297,7 +297,7 @@ export default defineRecipe({
         steps: [
           {
             title: "Monter les couches",
-            text: "Beurrez le plat avec un peu des 20 g de beurre. Étalez une louche de béchamel au fond, puis répétez quatre fois : une couche de feuilles fraîches, crues, qui se chevauchent à peine, un quart du ragù chaud, une louche et demie de béchamel et 15 g de parmesan. Terminez par le reste de béchamel, les 40 g de parmesan restants et le reste du beurre en petits morceaux.",
+            text: "Beurrez le plat avec un peu des {20 g} de beurre. Étalez une louche de béchamel au fond, puis répétez quatre fois : une couche de feuilles fraîches, crues, qui se chevauchent à peine, un quart du ragù chaud, une louche et demie de béchamel et {15 g} de parmesan. Terminez par le reste de béchamel, les {40 g} de parmesan restants et le reste du beurre en petits morceaux.",
             tip: "Les feuilles doivent être entièrement couvertes de sauce, surtout dans les coins. Une feuille à l’air sèche et durcit au four.",
           },
           {

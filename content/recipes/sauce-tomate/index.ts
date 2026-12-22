@@ -51,7 +51,7 @@ export default defineRecipe({
     {
       items: [
         { qty: 3, unit: "cas", name: "huile d’olive", step: 0.5 },
-        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ 120 g", step: 1 },
+        { qty: 1, name: "oignon jaune", plural: "oignons jaunes", note: "environ {120 g}", step: 1 },
         { qty: 1, unit: "cac", name: "sel fin", step: 0.5 },
         { qty: 2, unit: "gousse", name: "ail", step: 1 },
         { qty: 1, unit: "cas", name: "concentré de tomate", step: 0.5 },

@@ -52,7 +52,7 @@ export default defineRecipe({
           qty: 4,
           name: "œuf",
           plural: "œufs",
-          note: "à température ambiante, environ 240 g avec la coquille",
+          note: "à température ambiante, environ {240 g} avec la coquille",
           step: 1,
         },
         { qty: 240, unit: "g", name: "beurre demi-sel", note: "le poids des œufs", step: 10 },
@@ -71,7 +71,7 @@ export default defineRecipe({
         },
         {
           title: "Peser les œufs",
-          text: "Posez les 4 œufs, dans leur coquille, sur la balance. Notez le poids, autour de 240 g, et pesez exactement la même quantité de beurre, de sucre et de farine. Cassez les œufs en séparant les blancs des jaunes, dans deux grands saladiers bien propres.",
+          text: "Posez les {4 œufs}, dans leur coquille, sur la balance. Notez le poids, autour de {240 g}, et pesez exactement la même quantité de beurre, de sucre et de farine. Cassez les œufs en séparant les blancs des jaunes, dans deux grands saladiers bien propres.",
           tip: "Pas une trace de jaune dans les blancs : la moindre goutte de gras les empêche de monter.",
         },
         {

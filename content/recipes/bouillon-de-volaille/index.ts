@@ -50,7 +50,7 @@ export default defineRecipe({
         { qty: 1500, unit: "g", name: "carcasse de poulet", note: "crues, environ 4, avec les cous", step: 50 },
         { qty: 1000, unit: "g", name: "aile de poulet", note: "entières", step: 50 },
         { qty: 4, unit: "l", name: "eau froide", step: 0.5 },
-        { qty: 2, name: "carotte", plural: "carottes", note: "environ 250 g, en tronçons de 5 cm", step: 1 },
+        { qty: 2, name: "carotte", plural: "carottes", note: "environ {250 g}, en tronçons de 5 cm", step: 1 },
         { qty: 1, name: "poireau", plural: "poireaux", note: "le blanc et un peu de vert, fendu et lavé", step: 1 },
         { qty: 2, name: "oignon", plural: "oignons", note: "pelés, coupés en deux", step: 1 },
         { qty: 2, name: "branche de céleri", plural: "branches de céleri", note: "avec les feuilles", step: 1 },
@@ -68,8 +68,8 @@ export default defineRecipe({
     {
       title: "Pour servir en bouillon",
       items: [
-        { qty: 120, unit: "g", name: "vermicelle", note: "15 g par bol", step: 5 },
-        { name: "sel fin", note: "environ 8 g par litre, au moment de servir" },
+        { qty: 120, unit: "g", name: "vermicelle", note: "{=15 g} par bol", step: 5 },
+        { name: "sel fin", note: "environ {=8 g} par litre, au moment de servir" },
       ],
     },
   ],
@@ -83,7 +83,7 @@ export default defineRecipe({
         },
         {
           title: "Démarrer à froid",
-          text: "Mettez carcasses et ailes dans la marmite et versez les 4 l d’eau froide : elle doit couvrir les os de 3 à 4 cm. Faites chauffer à feu moyen, sans couvrir, 25 à 30 minutes, jusqu’à ce que de petites bulles apparaissent sur les bords.",
+          text: "Mettez carcasses et ailes dans la marmite et versez les {4 l} d’eau froide : elle doit couvrir les os de 3 à 4 cm. Faites chauffer à feu moyen, sans couvrir, 25 à 30 minutes, jusqu’à ce que de petites bulles apparaissent sur les bords.",
           timer: { minutes: 30, label: "Montée en température" },
         },
         {
@@ -124,7 +124,7 @@ export default defineRecipe({
         },
         {
           title: "Servir aux vermicelles",
-          text: "Pour 8 bols, portez le bouillon à ébullition, salez à raison d’environ 8 g par litre et goûtez. Versez les vermicelles en pluie et laissez cuire 3 à 4 minutes à petits bouillons, jusqu’à ce qu’ils soient tendres sous la dent. Servez aussitôt : ils continuent de gonfler dans le bol.",
+          text: "Pour {8 bols}, portez le bouillon à ébullition, salez à raison d’environ {=8 g} par litre et goûtez. Versez les vermicelles en pluie et laissez cuire 3 à 4 minutes à petits bouillons, jusqu’à ce qu’ils soient tendres sous la dent. Servez aussitôt : ils continuent de gonfler dans le bol.",
           timer: { minutes: 4, label: "Vermicelles" },
         },
       ],

@@ -61,7 +61,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer la plaque",
-          text: "Couvrez une plaque de papier cuisson, ou disposez-y 20 caissettes en papier. Faites de la place dans le réfrigérateur pour la plaque : une fois les roses formées, elles doivent y aller tout de suite.",
+          text: "Couvrez une plaque de papier cuisson, ou disposez-y {20 caissettes} en papier. Faites de la place dans le réfrigérateur pour la plaque : une fois les roses formées, elles doivent y aller tout de suite.",
         },
         {
           title: "Fondre au bain-marie",
@@ -86,7 +86,7 @@ export default defineRecipe({
         },
         {
           title: "Former les roses",
-          text: "Avec deux cuillères à café, prélevez un petit tas de la taille d’une noix et déposez-le sur la plaque en le poussant avec la seconde cuillère. Ne tassez pas : ce sont les pétales qui dépassent qui donnent la forme de rose. Faites 20 tas.",
+          text: "Avec deux cuillères à café, prélevez un petit tas de la taille d’une noix et déposez-le sur la plaque en le poussant avec la seconde cuillère. Ne tassez pas : ce sont les pétales qui dépassent qui donnent la forme de rose. Faites {20 tas}.",
           tip: "Allez vite : en refroidissant, le chocolat colle moins. S’il durcit dans le saladier, reposez-le une minute sur le bain-marie chaud.",
         },
         {

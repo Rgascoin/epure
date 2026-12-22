@@ -63,7 +63,7 @@ export default defineRecipe({
         { qty: 1, name: "gousse d’ail", plural: "gousses d’ail", note: "coupée en deux", fixed: true },
         { qty: 40, unit: "cl", name: "vin blanc sec de Savoie", note: "apremont, chignin ou jacquère", step: 5 },
         { qty: 1, unit: "cac", name: "fécule de maïs", step: 0.5 },
-        { qty: 2, unit: "cas", name: "kirsch", note: "facultatif, ou 2 cas de vin blanc", step: 1 },
+        { qty: 2, unit: "cas", name: "kirsch", note: "facultatif, ou {2 cas} de vin blanc", step: 1 },
         { name: "poivre du moulin" },
         { name: "noix de muscade" },
       ],
@@ -105,7 +105,7 @@ export default defineRecipe({
         },
         {
           title: "Lier la fondue",
-          text: "Délayez la fécule dans le kirsch, ou dans 2 cas de vin blanc. Versez dans la fondue et tournez encore 2 minutes : elle devient brillante et nappe la cuillère sans couler en fils trop liquides. Poivrez et râpez un peu de muscade.",
+          text: "Délayez la fécule dans le kirsch, ou dans {2 cas} de vin blanc. Versez dans la fondue et tournez encore 2 minutes : elle devient brillante et nappe la cuillère sans couler en fils trop liquides. Poivrez et râpez un peu de muscade.",
           timer: { minutes: 2, label: "Liaison" },
         },
         {

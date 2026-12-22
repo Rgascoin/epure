@@ -73,7 +73,7 @@ export default defineRecipe({
         },
         {
           title: "Cuire en remuant",
-          text: "Baissez à feu doux et laissez cuire 5 minutes en remuant souvent, en raclant bien le fond. C’est prêt quand les flocons ont gonflé, sont tendres sous la dent, et que la cuillère laisse dans la casserole une trace qui se referme lentement. Trop épais, ajoutez 5 cl de lait.",
+          text: "Baissez à feu doux et laissez cuire 5 minutes en remuant souvent, en raclant bien le fond. C’est prêt quand les flocons ont gonflé, sont tendres sous la dent, et que la cuillère laisse dans la casserole une trace qui se referme lentement. Trop épais, ajoutez {=5 cl} de lait.",
           timer: { minutes: 5, label: "Cuisson en remuant" },
           tip: "Avec des petits flocons, 2 minutes suffisent à ce stade : au-delà, ils tournent en bouillie.",
         },

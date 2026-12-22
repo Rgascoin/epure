@@ -42,7 +42,7 @@ export default defineRecipe({
       items: [
         { qty: 1200, unit: "g", name: "paleron ou macreuse de bœuf", note: "en cubes de 5 cm", step: 100 },
         { qty: 2, unit: "cas", name: "huile de tournesol", step: 1 },
-        { qty: 2, name: "oignon", plural: "oignons", note: "300 g environ, émincés", step: 1 },
+        { qty: 2, name: "oignon", plural: "oignons", note: "{300 g} environ, émincés", step: 1 },
         { qty: 2, unit: "gousse", name: "ail", note: "écrasées", step: 1 },
         { qty: 1, unit: "cas", name: "concentré de tomate", step: 1 },
         { qty: 1, unit: "cas", name: "farine", step: 1 },

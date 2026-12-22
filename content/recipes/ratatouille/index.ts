@@ -55,7 +55,7 @@ export default defineRecipe({
           qty: 800,
           unit: "g",
           name: "tomates bien mûres",
-          note: "ou une boîte de 800 g de tomates pelées hors saison",
+          note: "ou {une boîte} de {=800 g} de tomates pelées hors saison",
           step: 50,
         },
         { qty: 4, unit: "brin", name: "thym frais", step: 1 },
@@ -65,8 +65,8 @@ export default defineRecipe({
     {
       title: "Les légumes",
       items: [
-        { qty: 2, name: "aubergine", plural: "aubergines", note: "environ 600 g", step: 1 },
-        { qty: 3, name: "courgette", plural: "courgettes", note: "fines et fermes, environ 600 g", step: 1 },
+        { qty: 2, name: "aubergine", plural: "aubergines", note: "environ {600 g}", step: 1 },
+        { qty: 3, name: "courgette", plural: "courgettes", note: "fines et fermes, environ {600 g}", step: 1 },
         { qty: 2, name: "poivron", plural: "poivrons", note: "un rouge et un jaune", step: 1 },
         {
           qty: 7,
@@ -102,7 +102,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Fondre les oignons",
-          text: "Dans la cocotte, faites chauffer 2 cuillerées à soupe d’huile à feu moyen-doux. Ajoutez les oignons et une pincée de sel, et laissez-les fondre 10 minutes en remuant de temps en temps : ils deviennent translucides et tendres, à peine blonds.",
+          text: "Dans la cocotte, faites chauffer {2 cuillerées à soupe} d’huile à feu moyen-doux. Ajoutez les oignons et une pincée de sel, et laissez-les fondre 10 minutes en remuant de temps en temps : ils deviennent translucides et tendres, à peine blonds.",
           timer: { minutes: 10, label: "Oignons fondus" },
         },
         {
@@ -117,18 +117,18 @@ export default defineRecipe({
       steps: [
         {
           title: "Dorer les aubergines",
-          text: "Faites chauffer 3 cuillerées à soupe d’huile dans la poêle à feu moyen-vif. Ajoutez les aubergines en une seule couche (en deux fois si besoin) et faites-les dorer 10 minutes en les retournant souvent : elles doivent être dorées sur plusieurs faces et fondantes à cœur. Égouttez-les sur du papier absorbant et salez-les.",
+          text: "Faites chauffer {3 cuillerées à soupe} d’huile dans la poêle à feu moyen-vif. Ajoutez les aubergines en une seule couche (en deux fois si besoin) et faites-les dorer 10 minutes en les retournant souvent : elles doivent être dorées sur plusieurs faces et fondantes à cœur. Égouttez-les sur du papier absorbant et salez-les.",
           timer: { minutes: 10, label: "Aubergines" },
           tip: "Elles boivent d’abord toute l’huile et semblent sèches. N’en rajoutez pas : en cuisant, elles vont la rendre.",
         },
         {
           title: "Saisir les courgettes",
-          text: "Dans la même poêle, faites chauffer 2 cuillerées à soupe d’huile et saisissez les courgettes à feu vif 6 à 8 minutes : elles dorent sur les bords mais restent légèrement fermes. Réservez-les avec les aubergines et salez-les.",
+          text: "Dans la même poêle, faites chauffer {2 cuillerées à soupe} d’huile et saisissez les courgettes à feu vif 6 à 8 minutes : elles dorent sur les bords mais restent légèrement fermes. Réservez-les avec les aubergines et salez-les.",
           timer: { minutes: 7, label: "Courgettes" },
         },
         {
           title: "Cuire les poivrons",
-          text: "Faites chauffer les 2 dernières cuillerées à soupe d’huile et faites cuire les poivrons 8 à 10 minutes à feu moyen, en remuant : ils s’assouplissent et leurs bords caramélisent légèrement. Salez-les.",
+          text: "Faites chauffer les {2 dernières cuillerées} à soupe d’huile et faites cuire les poivrons 8 à 10 minutes à feu moyen, en remuant : ils s’assouplissent et leurs bords caramélisent légèrement. Salez-les.",
           timer: { minutes: 9, label: "Poivrons" },
         },
       ],
@@ -144,7 +144,7 @@ export default defineRecipe({
         },
         {
           title: "Assaisonner et reposer",
-          text: "Retirez le thym et le laurier, goûtez, puis salez et poivrez. Hors du feu, ajoutez les feuilles de basilic ciselées et 1 cuillerée à soupe d’huile d’olive crue. Laissez reposer 15 minutes avant de servir : la ratatouille est meilleure tiède que brûlante.",
+          text: "Retirez le thym et le laurier, goûtez, puis salez et poivrez. Hors du feu, ajoutez les feuilles de basilic ciselées et {1 cuillerée à soupe} d’huile d’olive crue. Laissez reposer 15 minutes avant de servir : la ratatouille est meilleure tiède que brûlante.",
           timer: { minutes: 15, label: "Repos de la ratatouille" },
         },
       ],

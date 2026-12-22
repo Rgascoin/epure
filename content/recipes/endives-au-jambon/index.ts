@@ -45,7 +45,7 @@ export default defineRecipe({
     {
       title: "Les endives",
       items: [
-        { qty: 8, name: "endive", plural: "endives", note: "moyennes et de même taille (1 kg)", step: 1 },
+        { qty: 8, name: "endive", plural: "endives", note: "moyennes et de même taille ({1 kg})", step: 1 },
         { qty: 20, unit: "g", name: "beurre", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", fixed: true },
         { qty: 1, unit: "cac", name: "sucre", step: 0.5 },
@@ -58,7 +58,7 @@ export default defineRecipe({
         { qty: 50, unit: "g", name: "beurre", step: 5 },
         { qty: 50, unit: "g", name: "farine", note: "type 45 ou 55", step: 5 },
         { qty: 60, unit: "cl", name: "lait entier", note: "froid", step: 5 },
-        { qty: 120, unit: "g", name: "comté râpé", note: "60 g dans la sauce, 60 g dessus", step: 10 },
+        { qty: 120, unit: "g", name: "comté râpé", note: "{60 g} dans la sauce, {60 g} dessus", step: 10 },
         { qty: 1, unit: "pincee", name: "noix de muscade râpée", fixed: true },
         { name: "poivre du moulin" },
       ],
@@ -67,7 +67,7 @@ export default defineRecipe({
       title: "Le montage",
       items: [
         { qty: 10, unit: "g", name: "beurre", note: "pour le plat", step: 5 },
-        { qty: 8, unit: "tranche", name: "jambon blanc", note: "fines (320 g environ)", step: 1 },
+        { qty: 8, unit: "tranche", name: "jambon blanc", note: "fines ({320 g} environ)", step: 1 },
       ],
     },
   ],
@@ -98,12 +98,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire le roux",
-          text: "Pendant l’égouttage, faites fondre 50 g de beurre dans la casserole sur feu moyen. Ajoutez la farine d’un coup et remuez au fouet 1 à 2 minutes, jusqu’à ce que le mélange mousse et sente le biscuit, sans prendre de couleur.",
+          text: "Pendant l’égouttage, faites fondre {50 g} de beurre dans la casserole sur feu moyen. Ajoutez la farine d’un coup et remuez au fouet 1 à 2 minutes, jusqu’à ce que le mélange mousse et sente le biscuit, sans prendre de couleur.",
           timer: { minutes: 2, label: "Roux blanc" },
         },
         {
           title: "Épaissir la béchamel",
-          text: "Versez le lait froid en une fois en fouettant vivement, puis remuez sans arrêt jusqu’à l’ébullition. Laissez ensuite épaissir 3 minutes à petit feu, toujours en remuant : la sauce nappe épais le dos d’une cuillère. Hors du feu, ajoutez 60 g de comté, la muscade, du poivre, et goûtez avant de saler.",
+          text: "Versez le lait froid en une fois en fouettant vivement, puis remuez sans arrêt jusqu’à l’ébullition. Laissez ensuite épaissir 3 minutes à petit feu, toujours en remuant : la sauce nappe épais le dos d’une cuillère. Hors du feu, ajoutez {60 g} de comté, la muscade, du poivre, et goûtez avant de saler.",
           timer: { minutes: 3, label: "Béchamel qui épaissit" },
           tip: "Lait froid sur roux chaud, en une fois : c’est ce qui évite les grumeaux.",
         },

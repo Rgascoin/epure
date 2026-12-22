@@ -28,7 +28,7 @@ export default defineRecipe({
     "comment pocher des poires",
     "dessert poire chocolat",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 20, cook: 35, rest: 60 },
@@ -106,7 +106,7 @@ export default defineRecipe({
         },
         {
           title: "Faire la sauce chocolat",
-          text: "Hachez le chocolat et mettez-le dans un bol. Portez la crème à ébullition et versez-la sur le chocolat. Laissez fondre un instant sans toucher, puis mélangez à la spatule en partant du centre, en petits cercles, jusqu’à une sauce lisse et brillante. Détendez-la avec 3 cas de sirop de pochage chaud.",
+          text: "Hachez le chocolat et mettez-le dans un bol. Portez la crème à ébullition et versez-la sur le chocolat. Laissez fondre un instant sans toucher, puis mélangez à la spatule en partant du centre, en petits cercles, jusqu’à une sauce lisse et brillante. Détendez-la avec {3 cas} de sirop de pochage chaud.",
           tip: "Elle doit couler en nappe de la cuillère. Trop épaisse, ajoutez une cuillerée de sirop chaud.",
         },
         {

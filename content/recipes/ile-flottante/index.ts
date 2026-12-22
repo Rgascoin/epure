@@ -49,7 +49,7 @@ export default defineRecipe({
       items: [
         { qty: 750, unit: "ml", name: "lait entier", step: 10 },
         { qty: 1, unit: "gousse", name: "vanille", note: "fendue et grattée", step: 1 },
-        { qty: 6, name: "jaune d’œuf", plural: "jaunes d’œufs", note: "gardez 4 blancs pour les îles", step: 1 },
+        { qty: 6, name: "jaune d’œuf", plural: "jaunes d’œufs", note: "gardez {4 blancs} pour les îles", step: 1 },
         { qty: 100, unit: "g", name: "sucre en poudre", step: 5 },
       ],
     },
@@ -113,7 +113,7 @@ export default defineRecipe({
         },
         {
           title: "Pocher les îles",
-          text: "Chauffez l’eau dans la sauteuse jusqu’à un frémissement léger, sans bouillons, vers 80 à 90 °C. Formez 6 grosses boules de meringue avec deux grandes cuillères et pochez-les par trois, 4 minutes en tout, 2 minutes de chaque côté, en les retournant à l’écumoire. Elles sont prêtes quand elles ont gonflé et restent fermes sous le doigt. Égouttez-les sur un torchon propre.",
+          text: "Chauffez l’eau dans la sauteuse jusqu’à un frémissement léger, sans bouillons, vers 80 à 90 °C. Formez {6 grosses boules} de meringue avec deux grandes cuillères et pochez-les par trois, 4 minutes en tout, 2 minutes de chaque côté, en les retournant à l’écumoire. Elles sont prêtes quand elles ont gonflé et restent fermes sous le doigt. Égouttez-les sur un torchon propre.",
           timer: { minutes: 4, label: "Pochage d’une fournée" },
           tip: "Au micro-ondes, déposez chaque île dans un bol passé sous l’eau froide et faites-la cuire 20 à 30 secondes à 800 W, jusqu’à ce qu’elle soit ferme au centre.",
         },
@@ -129,7 +129,7 @@ export default defineRecipe({
         },
         {
           title: "Dresser",
-          text: "Versez la crème anglaise froide dans six assiettes creuses ou coupes, posez une île sur chacune et faites couler le caramel en fils fins avec une cuillère. Parsemez d’amandes grillées si vous en mettez, et servez aussitôt, avant que le caramel ne fonde dans la crème.",
+          text: "Versez la crème anglaise froide dans {six assiettes} creuses ou coupes, posez une île sur chacune et faites couler le caramel en fils fins avec une cuillère. Parsemez d’amandes grillées si vous en mettez, et servez aussitôt, avant que le caramel ne fonde dans la crème.",
         },
       ],
     },

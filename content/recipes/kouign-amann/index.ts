@@ -52,7 +52,7 @@ export default defineRecipe({
       items: [
         { qty: 250, unit: "g", name: "farine", note: "de blé, type 45 ou 55", step: 10 },
         { qty: 3, unit: "g", name: "sel fin", step: 1 },
-        { qty: 5, unit: "g", name: "levure de boulanger sèche", note: "ou 10 g de levure fraîche", step: 1 },
+        { qty: 5, unit: "g", name: "levure de boulanger sèche", note: "ou {10 g} de levure fraîche", step: 1 },
         { qty: 15, unit: "cl", name: "eau", note: "tiède", step: 1 },
       ],
     },

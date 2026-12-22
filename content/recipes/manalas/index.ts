@@ -48,7 +48,7 @@ export default defineRecipe({
       title: "La pâte",
       items: [
         { qty: 20, unit: "cl", name: "lait entier", note: "tiède, 35 °C au plus", step: 1 },
-        { qty: 20, unit: "g", name: "levure fraîche de boulanger", note: "ou 7 g de levure sèche", step: 1 },
+        { qty: 20, unit: "g", name: "levure fraîche de boulanger", note: "ou {7 g} de levure sèche", step: 1 },
         { qty: 500, unit: "g", name: "farine", note: "T45 ou T55", step: 10 },
         { qty: 70, unit: "g", name: "sucre", step: 5 },
         { qty: 8, unit: "g", name: "sel fin", step: 1 },
@@ -97,7 +97,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Diviser en pâtons",
-          text: "Dégazez la pâte en l’aplatissant de la paume, puis divisez-la en 8 pâtons de 120 g. Roulez chacun en boudin de 15 cm, un peu plus épais à un bout pour la tête. Couvrez et laissez reposer 10 minutes : la pâte se détend et se façonne mieux.",
+          text: "Dégazez la pâte en l’aplatissant de la paume, puis divisez-la en {8 pâtons} de {=120 g}. Roulez chacun en boudin de 15 cm, un peu plus épais à un bout pour la tête. Couvrez et laissez reposer 10 minutes : la pâte se détend et se façonne mieux.",
           timer: { minutes: 10, label: "Détente des pâtons" },
         },
         {

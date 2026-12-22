@@ -49,7 +49,7 @@ export default defineRecipe({
       items: [
         { qty: 300, unit: "g", name: "farine", note: "type 55", step: 10 },
         { qty: 150, unit: "g", name: "sucre en poudre", step: 10 },
-        { qty: 1, unit: "sachet", name: "levure chimique", note: "11 g", step: 1 },
+        { qty: 1, unit: "sachet", name: "levure chimique", note: "{=11 g}", step: 1 },
         { qty: 0.5, unit: "cac", name: "sel fin", step: 0.5 },
         { qty: 1, name: "citron non traité", plural: "citrons non traités", note: "le zeste seulement", step: 1 },
       ],

@@ -79,7 +79,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer la garniture",
-          text: "Mettez quatre assiettes au réfrigérateur. Taillez le parmesan en copeaux à l’économe, lavez et essorez la roquette, égouttez les câpres. Tout doit être prêt avant que la viande sorte du froid.",
+          text: "Mettez {quatre assiettes} au réfrigérateur. Taillez le parmesan en copeaux à l’économe, lavez et essorez la roquette, égouttez les câpres. Tout doit être prêt avant que la viande sorte du froid.",
         },
         {
           title: "Trancher finement",

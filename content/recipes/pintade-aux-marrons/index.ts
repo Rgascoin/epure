@@ -50,7 +50,7 @@ export default defineRecipe({
           qty: 1,
           name: "pintade fermière",
           plural: "pintades fermières",
-          note: "1,3 à 1,5 kg, prête à cuire",
+          note: "{=1,3 à 1,5 kg}, prête à cuire",
           step: 1,
         },
         { qty: 40, unit: "g", name: "beurre doux", note: "très mou, pour sous la peau", step: 5 },
@@ -77,7 +77,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer le beurre",
-          text: "Préchauffez le four à 190 °C, chaleur statique. Effeuillez deux brins de thym et écrasez les feuilles à la fourchette avec les 40 g de beurre très mou, une bonne pincée de sel et un tour de poivre. Le mélange doit être souple comme une pommade.",
+          text: "Préchauffez le four à 190 °C, chaleur statique. Effeuillez {deux brins} de thym et écrasez les feuilles à la fourchette avec les {40 g} de beurre très mou, une bonne pincée de sel et un tour de poivre. Le mélange doit être souple comme une pommade.",
         },
         {
           title: "Beurrer sous la peau",
@@ -91,7 +91,7 @@ export default defineRecipe({
         },
         {
           title: "Enfourner avec les échalotes",
-          text: "Posez la pintade sur le dos, blancs vers le haut, et répartissez les échalotes autour. Versez 5 cl de bouillon au fond pour que les sucs ne brûlent pas. Enfournez sans couvercle pour 30 minutes, en arrosant la pintade avec le jus du fond au bout de 15 minutes.",
+          text: "Posez la pintade sur le dos, blancs vers le haut, et répartissez les échalotes autour. Versez {5 cl} de bouillon au fond pour que les sucs ne brûlent pas. Enfournez sans couvercle pour 30 minutes, en arrosant la pintade avec le jus du fond au bout de 15 minutes.",
           timer: { minutes: 30, label: "Rôtir, 1re étape" },
         },
         {
@@ -118,7 +118,7 @@ export default defineRecipe({
         },
         {
           title: "Glacer les marrons",
-          text: "Remettez la cocotte sur feu moyen avec les marrons, les échalotes et les 20 g de beurre. Roulez-les 3 à 4 minutes dans les sucs : ils doivent briller et prendre une couleur caramel. Débarrassez-les dans le plat de service, au chaud.",
+          text: "Remettez la cocotte sur feu moyen avec les marrons, les échalotes et les {20 g} de beurre. Roulez-les 3 à 4 minutes dans les sucs : ils doivent briller et prendre une couleur caramel. Débarrassez-les dans le plat de service, au chaud.",
           timer: { minutes: 4, label: "Glacer les marrons" },
         },
         {

@@ -50,7 +50,7 @@ export default defineRecipe({
           qty: 3,
           unit: "rouleau",
           name: "pâte feuilletée pur beurre",
-          note: "du commerce, 230 g chacun, rectangulaire de préférence",
+          note: "du commerce, {=230 g} chacun, rectangulaire de préférence",
           step: 1,
         },
         { qty: 1, name: "œuf", plural: "œufs", note: "battu avec une pincée de sel", step: 1 },

@@ -29,6 +29,7 @@ export default defineRecipe({
     "cannelés moule cuivre",
     "cuisson cannelés",
   ],
+  diet: ["vegetarian"],
   servings: 16,
   servingsLabel: { one: "cannelé", other: "cannelés" },
   times: { prep: 25, cook: 75, rest: 1475 },
@@ -69,7 +70,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Infuser le lait",
-          text: "Fendez la gousse de vanille dans la longueur et grattez les graines avec la pointe d’un couteau. Mettez le lait, la gousse, les graines et 50 g de beurre dans une casserole, et portez à frémissement à feu moyen. Retirez du feu, couvrez et laissez infuser 15 min.",
+          text: "Fendez la gousse de vanille dans la longueur et grattez les graines avec la pointe d’un couteau. Mettez le lait, la gousse, les graines et {50 g} de beurre dans une casserole, et portez à frémissement à feu moyen. Retirez du feu, couvrez et laissez infuser 15 min.",
           timer: { minutes: 15, label: "Infusion de la vanille" },
         },
         {

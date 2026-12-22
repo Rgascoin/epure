@@ -48,7 +48,7 @@ export default defineRecipe({
           note: "à chair orange, de taille égale, 3 ou 4",
           step: 0.1,
         },
-        { qty: 30, unit: "g", name: "beurre", note: "demi-sel ou doux ; ou 2 cas d’huile d’olive", step: 5 },
+        { qty: 30, unit: "g", name: "beurre", note: "demi-sel ou doux ; ou {2 cas} d’huile d’olive", step: 5 },
         { qty: 0.5, unit: "cac", name: "sel fin", note: "un peu moins avec du beurre demi-sel" },
         {
           name: "muscade, cumin ou gingembre moulu",

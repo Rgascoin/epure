@@ -151,6 +151,7 @@ Une recette est un fichier `content/recipes/<slug>/index.ts` typé (`RecipeSourc
   2. le **réglage** (feu doux / moyen / vif, four en °C, chaleur tournante ou non) ;
   3. la **durée** ;
   4. le **repère sensoriel** de fin.
+- **Doses entre accolades** **[auto]** : une quantité citée dans une étape, une astuce ou une `note` d’ingrédient s’écrit `{80 g}`, `{2 cuillères à soupe}` ou `{4 jaunes}`, et suit alors le nombre de portions comme la liste. Ce qui ne change jamais (poids par pièce, eau de cuisson dont le sel est `fixed`, rattrapage) s’écrit `{=125 g}`. Le contrôle repère les poids, volumes et cuillerées sans accolades ; les pièces comptées (« les {4 citrons} », « {6 ramequins} ») sont à marquer soi-même. Les accolades n’apparaissent nulle part sur le site (`lib/doses.ts`).
 - **Minuteurs** : toute attente de plus d’une minute reçoit un `timer` avec un libellé court **[auto ≤ 32 caractères]** (« Cuisson des pâtes »). **Le texte annonce la même durée que le minuteur** **[auto]** : soit la durée exacte, soit une fourchette qui la contient (« 8 à 10 minutes », minuteur à 9), soit la somme des durées citées.
 - **Astuce d’étape (`tip`)** : 2 à 4 dans la recette, sur les gestes critiques. Elle commence par le fait, pas par « Astuce : » (le site ajoute « psst. »).
 - **Four** : on dit quand le préchauffer, au bon moment de la recette, pas à la première ligne si la pâte repose une heure.

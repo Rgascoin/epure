@@ -68,7 +68,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Blanchir les jaunes",
-          text: "Dans un saladier, fouettez les 3 jaunes avec le sucre jusqu’à ce que le mélange pâlisse, épaississe et forme un ruban qui s’efface lentement quand vous soulevez le fouet.",
+          text: "Dans un saladier, fouettez les {3 jaunes} avec le sucre jusqu’à ce que le mélange pâlisse, épaississe et forme un ruban qui s’efface lentement quand vous soulevez le fouet.",
         },
         {
           title: "Ajouter le beurre",

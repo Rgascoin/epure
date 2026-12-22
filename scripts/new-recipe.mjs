@@ -110,6 +110,7 @@ export default defineRecipe({
       title: "${TODO}",
       steps: [
         // 4–14 étapes, titre ≤ 5 mots, texte ≤ 85 mots. Un minuteur = la durée écrite dans le texte.
+        // Doses entre accolades : « Ajoutez {80 g} de sucre » suit les portions, « {=125 g} » ne change jamais.
         { title: "${TODO}", text: "${TODO}" },
         { title: "${TODO}", text: "${TODO}" },
         { title: "${TODO}", text: "${TODO}" },

@@ -28,6 +28,7 @@ export default defineRecipe({
     "petit salé poitrine palette",
     "petit salé traditionnel",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 30, cook: 135, rest: 120 },
@@ -53,7 +54,7 @@ export default defineRecipe({
         { qty: 2, unit: "gousse", name: "ail", note: "pelées, entières", step: 1 },
         { qty: 1, unit: "cac", name: "poivre noir en grains", step: 0.5 },
         { qty: 3, unit: "l", name: "eau froide", step: 0.5 },
-        { qty: 4, name: "carotte", plural: "carottes", note: "environ 400 g", step: 1 },
+        { qty: 4, name: "carotte", plural: "carottes", note: "environ {400 g}", step: 1 },
       ],
     },
     {
@@ -91,7 +92,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Lancer le bouillon",
-          text: "Remettez la viande dans le faitout avec l’oignon, le bouquet garni, l’ail et le poivre en grains. Versez les 3 litres d’eau froide : la viande doit être couverte. Portez doucement à frémissement, environ 15 minutes, en retirant l’écume à l’écumoire. Ne salez pas.",
+          text: "Remettez la viande dans le faitout avec l’oignon, le bouquet garni, l’ail et le poivre en grains. Versez les {3 litres} d’eau froide : la viande doit être couverte. Portez doucement à frémissement, environ 15 minutes, en retirant l’écume à l’écumoire. Ne salez pas.",
           timer: { minutes: 15, label: "Montée à frémissement" },
         },
         {

@@ -73,7 +73,7 @@ export default defineRecipe({
         },
         {
           title: "Napper les ramequins",
-          text: "Versez aussitôt le caramel dans les ramequins, environ 1 cas par ramequin, et faites-les tourner pour en couvrir le fond. Il durcit en quelques secondes, c’est normal : il redeviendra liquide au contact de la crème. Il est brûlant, tenez les ramequins avec un torchon.",
+          text: "Versez aussitôt le caramel dans les ramequins, environ {=1 cas} par ramequin, et faites-les tourner pour en couvrir le fond. Il durcit en quelques secondes, c’est normal : il redeviendra liquide au contact de la crème. Il est brûlant, tenez les ramequins avec un torchon.",
         },
       ],
     },

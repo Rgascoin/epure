@@ -42,7 +42,7 @@ export default defineRecipe({
       items: [
         { qty: 100, unit: "g", name: "chocolat noir", note: "60 à 70 % de cacao, haché finement", step: 10 },
         { qty: 30, unit: "g", name: "fécule de maïs", step: 5 },
-        { qty: 50, unit: "cl", name: "lait entier", note: "10 cl froid pour la fécule, 40 cl à chauffer", step: 5 },
+        { qty: 50, unit: "cl", name: "lait entier", note: "{10 cl} froid pour la fécule, {40 cl} à chauffer", step: 5 },
         { qty: 20, unit: "cl", name: "crème liquide entière", note: "30 % de matière grasse", step: 5 },
         { qty: 60, unit: "g", name: "sucre", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", fixed: true },
@@ -55,12 +55,12 @@ export default defineRecipe({
       steps: [
         {
           title: "Délayer la fécule",
-          text: "Hachez finement le chocolat. Dans un bol, délayez la fécule dans 10 cl de lait froid à la fourchette, jusqu’à ce qu’il ne reste aucun grumeau. Posez les pots près de la casserole : il faudra les remplir vite.",
+          text: "Hachez finement le chocolat. Dans un bol, délayez la fécule dans {10 cl} de lait froid à la fourchette, jusqu’à ce qu’il ne reste aucun grumeau. Posez les pots près de la casserole : il faudra les remplir vite.",
           tip: "Toujours dans du lait froid : dans du lait chaud, la fécule fait des grumeaux.",
         },
         {
           title: "Chauffer lait et crème",
-          text: "Dans la casserole, faites chauffer les 40 cl de lait restants, la crème, le sucre et le sel sur feu moyen, en remuant, jusqu’aux premiers frémissements sur les bords.",
+          text: "Dans la casserole, faites chauffer les {40 cl} de lait restants, la crème, le sucre et le sel sur feu moyen, en remuant, jusqu’aux premiers frémissements sur les bords.",
         },
         {
           title: "Fondre le chocolat",

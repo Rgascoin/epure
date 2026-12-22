@@ -28,6 +28,7 @@ export default defineRecipe({
     "combien de feuilles de gélatine pour une panna cotta",
     "panna cotta à démouler",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 10, rest: 385 },
@@ -46,7 +47,7 @@ export default defineRecipe({
     {
       title: "La crème",
       items: [
-        { qty: 4, unit: "feuille", name: "gélatine", note: "feuilles de 2 g, soit 8 g", step: 1 },
+        { qty: 4, unit: "feuille", name: "gélatine", note: "feuilles de {=2 g}, soit {8 g}", step: 1 },
         { qty: 50, unit: "cl", name: "crème liquide entière", note: "30 % de matières grasses minimum", step: 5 },
         { qty: 10, unit: "cl", name: "lait entier", step: 1 },
         { qty: 70, unit: "g", name: "sucre", step: 5 },

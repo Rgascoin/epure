@@ -61,7 +61,7 @@ export default defineRecipe({
           qty: 6,
           name: "pomme",
           plural: "pommes",
-          note: "environ 1 kg : moitié boskoop, moitié golden",
+          note: "environ {1 kg} : moitié boskoop, moitié golden",
           step: 1,
         },
         { qty: 30, unit: "g", name: "cassonade", step: 5 },

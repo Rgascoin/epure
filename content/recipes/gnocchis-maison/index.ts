@@ -62,7 +62,7 @@ export default defineRecipe({
           qty: 200,
           unit: "g",
           name: "farine",
-          note: "T45 ou T55, 250 g par kilo de pulpe au maximum, plus un peu pour le plan de travail",
+          note: "T45 ou T55, {=250 g} par kilo de pulpe au maximum, plus un peu pour le plan de travail",
           step: 10,
         },
       ],
@@ -70,7 +70,7 @@ export default defineRecipe({
     {
       title: "La cuisson et le beurre de sauge",
       items: [
-        { qty: 40, unit: "g", name: "gros sel", note: "pour 4 l d’eau", step: 5 },
+        { qty: 40, unit: "g", name: "gros sel", note: "pour {4 l} d’eau", step: 5 },
         { qty: 1, unit: "cas", name: "huile d’olive", step: 1 },
         { qty: 80, unit: "g", name: "beurre", note: "doux", step: 10 },
         { qty: 12, name: "feuille de sauge", plural: "feuilles de sauge", note: "fraîches", step: 1 },
@@ -91,17 +91,17 @@ export default defineRecipe({
         },
         {
           title: "Passer la pulpe chaude",
-          text: "Coupez-les en deux dès la sortie du four, tenez-les dans un torchon et videz la chair à la cuillère. Passez-la aussitôt au presse-purée dans un saladier posé sur la balance : vous devez avoir environ 800 g de pulpe. Étalez-la en couche lâche sur le plan de travail et laissez-la fumer 5 minutes.",
+          text: "Coupez-les en deux dès la sortie du four, tenez-les dans un torchon et videz la chair à la cuillère. Passez-la aussitôt au presse-purée dans un saladier posé sur la balance : vous devez avoir environ {800 g} de pulpe. Étalez-la en couche lâche sur le plan de travail et laissez-la fumer 5 minutes.",
           timer: { minutes: 5, label: "Laisser fumer la pulpe" },
         },
         {
           title: "Incorporer la farine",
-          text: "Salez la pulpe, ajoutez la muscade et le jaune d’œuf si vous en mettez. Parsemez 150 g de farine et rassemblez du bout des doigts, sans pétrir. Ajoutez le reste par cuillerées, seulement tant que la pâte colle franchement aux doigts. Elle est prête quand elle est souple, à peine collante, et se tient en boule.",
+          text: "Salez la pulpe, ajoutez la muscade et le jaune d’œuf si vous en mettez. Parsemez {150 g} de farine et rassemblez du bout des doigts, sans pétrir. Ajoutez le reste par cuillerées, seulement tant que la pâte colle franchement aux doigts. Elle est prête quand elle est souple, à peine collante, et se tient en boule.",
           tip: "Ne pétrissez pas. Plus on travaille la farine, plus elle forme de gluten, et plus les gnocchis deviennent élastiques sous la dent.",
         },
         {
           title: "Tester un gnocchi",
-          text: "Portez 4 l d’eau à ébullition avec le gros sel. Pochez une boulette de pâte de la taille d’une noix pendant 2 minutes : elle doit remonter à la surface et garder sa forme. Si elle se délite, ajoutez 20 g de farine à la pâte et refaites le test. Baissez ensuite le feu pendant le façonnage.",
+          text: "Portez {4 l} d’eau à ébullition avec le gros sel. Pochez une boulette de pâte de la taille d’une noix pendant 2 minutes : elle doit remonter à la surface et garder sa forme. Si elle se délite, ajoutez {=20 g} de farine à la pâte et refaites le test. Baissez ensuite le feu pendant le façonnage.",
           timer: { minutes: 2, label: "Gnocchi test" },
         },
         {

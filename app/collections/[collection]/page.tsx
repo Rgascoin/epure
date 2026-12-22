@@ -9,7 +9,7 @@ import {
   publishedCollections,
   recipesInCollection,
 } from "@/lib/collections";
-import { categoryOf } from "@/lib/recipes";
+import { categories as allCategories, categoryPath, getRecipe, recipePath } from "@/lib/recipes";
 import { formatDuration, fr } from "@/lib/format";
 import { breadcrumb, graph, organization, recipeList, webPage, website } from "@/lib/schema";
 import { absoluteUrl } from "@/lib/site";
@@ -20,6 +20,9 @@ import { browsable } from "@/components/browsable";
 import { PhotoStrip } from "@/components/photo-strip";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArrowRight } from "@/components/icons";
+
+/** From this many recipes on, a collection is arranged by course. */
+const MENU_FROM = 8;
 
 export function generateStaticParams() {
   return publishedCollections().map((c) => ({ collection: c.slug }));
@@ -76,7 +79,9 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   );
 
   const others = publishedCollections().filter((c) => c.slug !== collection.slug);
-  const categories = [...new Map(list.map((r) => [categoryOf(r).slug, categoryOf(r)])).values()];
+  const categories = allCategories.filter((c) => list.some((r) => r.category === c.name));
+  // A long collection reads like a menu: starters, mains, sides, desserts.
+  const asMenu = list.length >= MENU_FROM && categories.length > 1;
 
   return (
     <PageTransition>
@@ -127,6 +132,34 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         <PhotoStrip recipes={list} />
       </section>
 
+      {collection.plan && (
+        <section className="container-page pt-[clamp(3rem,8vh,5rem)]" aria-labelledby="plan-title">
+          <h2 id="plan-title" className="text-title">
+            Le rétroplanning.
+          </h2>
+          <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {collection.plan.map((step) => (
+              <li key={step.when} className="border-t-2 border-fg pt-4">
+                <h3 className="text-eyebrow text-ink">{step.when}</h3>
+                <ul className="mt-3 space-y-3 text-[1rem] leading-relaxed text-fg-2">
+                  {step.tasks.map((t) => (
+                    <li key={t.slug}>
+                      <Link
+                        href={recipePath(t.slug)}
+                        className="font-semibold text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+                      >
+                        {getRecipe(t.slug)?.title}
+                      </Link>{" "}
+                      {fr(t.text)}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       <section
         className="container-page pt-[clamp(3rem,8vh,5rem)] pb-[clamp(4rem,10vh,7rem)]"
         aria-labelledby="list-title"
@@ -135,9 +168,13 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           Les recettes de la collection
         </h2>
         <RecipeBrowser
-          categories={[{ slug: "collection", label: collection.title, href: path }]}
+          categories={
+            asMenu
+              ? categories.map((c) => ({ slug: c.slug, label: c.label, href: categoryPath(c) }))
+              : [{ slug: "collection", label: collection.title, href: path }]
+          }
           placeholder={`Chercher dans « ${collection.title} »…`}
-          items={list.map((r) => browsable(r, "collection"))}
+          items={list.map((r) => browsable(r, asMenu ? undefined : "collection"))}
         />
       </section>
 

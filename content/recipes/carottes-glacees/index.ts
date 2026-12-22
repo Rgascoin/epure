@@ -71,7 +71,7 @@ export default defineRecipe({
           title: "Cuire sous la cartouche",
           text: "Laissez cuire 15 à 20 minutes à bon frémissement, en secouant la sauteuse de temps en temps. Elles sont prêtes quand il ne reste qu’un fond de liquide sirupeux et qu’une rondelle s’écrase sous la fourchette en gardant un léger croquant au centre.",
           timer: { minutes: 15, label: "Cuisson sous la cartouche" },
-          tip: "Si l’eau a disparu avant que les carottes soient tendres, ajoutez 3 ou 4 cas d’eau. Si elles sont cuites et nagent encore, retirez la cartouche et montez le feu.",
+          tip: "Si l’eau a disparu avant que les carottes soient tendres, ajoutez {=3 ou 4 cas} d’eau. Si elles sont cuites et nagent encore, retirez la cartouche et montez le feu.",
         },
         {
           title: "Glacer",

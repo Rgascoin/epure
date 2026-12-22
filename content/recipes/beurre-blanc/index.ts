@@ -32,7 +32,7 @@ export default defineRecipe({
     "rattraper un beurre blanc",
     "beurre blanc qui tranche",
   ],
-  diet: ["vegetarian"],
+  diet: ["vegetarian", "glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 10, cook: 15 },
@@ -44,7 +44,7 @@ export default defineRecipe({
   ingredients: [
     {
       items: [
-        { qty: 2, name: "échalote", plural: "échalotes", note: "environ 60 g, ciselées très fin", step: 1 },
+        { qty: 2, name: "échalote", plural: "échalotes", note: "environ {60 g}, ciselées très fin", step: 1 },
         { qty: 5, unit: "cl", name: "vin blanc sec", note: "un muscadet par exemple", step: 1 },
         { qty: 5, unit: "cl", name: "vinaigre de vin blanc", step: 1 },
         { qty: 200, unit: "g", name: "beurre", note: "doux, très froid, en dés de 1 cm", step: 10 },

@@ -43,7 +43,7 @@ export default defineRecipe({
           qty: 3,
           name: "banane très mûre",
           plural: "bananes très mûres",
-          note: "peau tachée de noir, 350 g une fois pelées",
+          note: "peau tachée de noir, {350 g} une fois pelées",
           step: 1,
         },
         { qty: 100, unit: "g", name: "beurre doux", note: "fondu et tiédi, plus un peu pour le moule", step: 10 },
@@ -51,7 +51,7 @@ export default defineRecipe({
         { qty: 2, name: "œuf", plural: "œufs", note: "à température ambiante", step: 1 },
         { qty: 1, unit: "cac", name: "extrait de vanille", step: 0.5 },
         { qty: 220, unit: "g", name: "farine T55", step: 10 },
-        { qty: 1, unit: "cac", name: "bicarbonate de soude", note: "rase, environ 5 g", step: 0.5 },
+        { qty: 1, unit: "cac", name: "bicarbonate de soude", note: "rase, environ {5 g}", step: 0.5 },
         { qty: 1, unit: "pincee", name: "sel fin", step: 1 },
         { qty: 1, unit: "cac", name: "cannelle en poudre", step: 0.5, optional: true },
         { qty: 80, unit: "g", name: "cerneaux de noix", note: "concassés", step: 10, optional: true },
@@ -69,7 +69,7 @@ export default defineRecipe({
         {
           title: "Écraser les bananes",
           text: "Pelez les bananes et écrasez-les à la fourchette dans un saladier. Laissez quelques petits morceaux : ils feront des poches fondantes dans la mie.",
-          tip: "Pesez les bananes pelées : c’est le poids qui compte, pas le nombre. Entre 330 et 370 g, tout va bien.",
+          tip: "Pesez les bananes pelées : c’est le poids qui compte, pas le nombre. Entre {330 et 370 g}, tout va bien.",
         },
         {
           title: "Mélanger beurre, sucre, œufs",
@@ -97,7 +97,7 @@ export default defineRecipe({
         },
         {
           title: "Trancher",
-          text: "Coupez-le en 10 tranches de 2,5 cm environ avec un couteau à pain, en sciant doucement. Il est encore meilleur le lendemain, bien emballé.",
+          text: "Coupez-le en {10 tranches} de 2,5 cm environ avec un couteau à pain, en sciant doucement. Il est encore meilleur le lendemain, bien emballé.",
         },
       ],
     },

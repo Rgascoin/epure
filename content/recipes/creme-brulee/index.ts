@@ -70,11 +70,11 @@ export default defineRecipe({
         },
         {
           title: "Préchauffer le four",
-          text: "Allumez le four à 100 °C en chaleur statique (90 °C en chaleur tournante). Faites chauffer de l’eau à la bouilloire pour le bain-marie et posez les 6 ramequins dans le grand plat.",
+          text: "Allumez le four à 100 °C en chaleur statique (90 °C en chaleur tournante). Faites chauffer de l’eau à la bouilloire pour le bain-marie et posez les {6 ramequins} dans le grand plat.",
         },
         {
           title: "Mélanger jaunes et sucre",
-          text: "Dans un saladier, mélangez les 6 jaunes et 90 g de sucre au fouet, juste assez pour dissoudre le sucre. Ne fouettez pas énergiquement : on ne cherche pas à faire mousser.",
+          text: "Dans un saladier, mélangez les {6 jaunes} et {90 g} de sucre au fouet, juste assez pour dissoudre le sucre. Ne fouettez pas énergiquement : on ne cherche pas à faire mousser.",
           tip: "Toute la mousse créée maintenant remontera à la surface des crèmes et cuira en une couche spongieuse.",
         },
         {
@@ -108,11 +108,11 @@ export default defineRecipe({
       steps: [
         {
           title: "Saupoudrer le sucre",
-          text: "Au moment de servir, épongez délicatement la surface des crèmes avec du papier absorbant si de la condensation s’y est formée. Saupoudrez chacune de 5 g de cassonade, en couche fine, et inclinez le ramequin en le tapotant pour l’étaler jusqu’aux bords.",
+          text: "Au moment de servir, épongez délicatement la surface des crèmes avec du papier absorbant si de la condensation s’y est formée. Saupoudrez chacune de {=5 g} de cassonade, en couche fine, et inclinez le ramequin en le tapotant pour l’étaler jusqu’aux bords.",
         },
         {
           title: "Caraméliser au chalumeau",
-          text: "Passez la flamme du chalumeau à 5 cm du sucre, en petits cercles, jusqu’à ce qu’il fonde, bouillonne et prenne une couleur ambre foncé. Ajoutez les 5 g de cassonade restants et recommencez. Laissez le caramel durcir quelques instants, puis servez aussitôt.",
+          text: "Passez la flamme du chalumeau à 5 cm du sucre, en petits cercles, jusqu’à ce qu’il fonde, bouillonne et prenne une couleur ambre foncé. Ajoutez les {=5 g} de cassonade restants et recommencez. Laissez le caramel durcir quelques instants, puis servez aussitôt.",
           tip: "Deux couches fines valent mieux qu’une épaisse : le caramel est plus régulier et casse net sous la cuillère, sans grains de sucre cru.",
         },
       ],

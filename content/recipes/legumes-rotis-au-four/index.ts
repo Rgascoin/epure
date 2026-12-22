@@ -73,12 +73,12 @@ export default defineRecipe({
         },
         {
           title: "Enrober d’huile",
-          text: "Dans le saladier, mélangez carottes, panais, butternut et oignons avec 3 cas d’huile, le sel, du poivre et les feuilles de 4 brins de thym. Retournez-les à la main jusqu’à ce que chaque morceau brille. Enrobez les betteraves à part, avec la dernière cas d’huile.",
+          text: "Dans le saladier, mélangez carottes, panais, butternut et oignons avec {3 cas} d’huile, le sel, du poivre et les feuilles de {4 brins} de thym. Retournez-les à la main jusqu’à ce que chaque morceau brille. Enrobez les betteraves à part, avec la dernière cas d’huile.",
           tip: "Les betteraves en dernier et à part : mélangées aux autres, elles teintent tout en rose.",
         },
         {
           title: "Étaler en une couche",
-          text: "Répartissez les légumes sur les deux plaques, en une seule couche, avec 1 à 2 cm entre chaque morceau. Posez-les sur leur face la plus plate. Regroupez les betteraves dans un coin et glissez les 2 brins de thym restants entre les légumes.",
+          text: "Répartissez les légumes sur les deux plaques, en une seule couche, avec 1 à 2 cm entre chaque morceau. Posez-les sur leur face la plus plate. Regroupez les betteraves dans un coin et glissez les {2 brins} de thym restants entre les légumes.",
           tip: "Si les morceaux se touchent, c’est qu’il manque une plaque. C’est le point qui fait la différence entre rôti et bouilli.",
         },
       ],

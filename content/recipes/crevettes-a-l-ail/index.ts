@@ -48,7 +48,7 @@ export default defineRecipe({
           qty: 500,
           unit: "g",
           name: "crevettes crues décortiquées",
-          note: "soit environ 900 g de crevettes entières",
+          note: "soit environ {900 g} de crevettes entières",
           step: 50,
         },
         { qty: 4, unit: "gousse", name: "ail", step: 1 },

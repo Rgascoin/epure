@@ -63,7 +63,7 @@ export default defineRecipe({
           qty: 6,
           unit: "brin",
           name: "estragon",
-          note: "frais ; les tiges pour la réduction, les feuilles hachées pour la fin (2 c. à soupe)",
+          note: "frais ; les tiges pour la réduction, les feuilles hachées pour la fin ({2 c. à soupe})",
           step: 1,
         },
       ],
@@ -89,7 +89,7 @@ export default defineRecipe({
           qty: 4,
           unit: "brin",
           name: "cerfeuil",
-          note: "frais, haché (1 c. à soupe) ; à défaut, un peu de persil plat",
+          note: "frais, haché ({1 c. à soupe}) ; à défaut, un peu de persil plat",
           optional: true,
           step: 1,
         },
@@ -109,7 +109,7 @@ export default defineRecipe({
         },
         {
           title: "Réduire échalotes et vinaigre",
-          text: "Dans la casserole à fond épais, réunissez les échalotes ciselées, le vinaigre, le vin blanc, le poivre concassé et les tiges d’estragon (gardez les feuilles). Faites réduire à feu moyen, à petits bouillons, 6 à 8 minutes : il ne doit rester qu’environ 2 cuillerées à soupe de liquide sirupeux autour des échalotes, et l’odeur de vinaigre ne pique plus le nez.",
+          text: "Dans la casserole à fond épais, réunissez les échalotes ciselées, le vinaigre, le vin blanc, le poivre concassé et les tiges d’estragon (gardez les feuilles). Faites réduire à feu moyen, à petits bouillons, 6 à 8 minutes : il ne doit rester qu’environ {2 cuillerées à soupe} de liquide sirupeux autour des échalotes, et l’odeur de vinaigre ne pique plus le nez.",
           timer: { minutes: 7, label: "Réduction" },
         },
         {
@@ -123,7 +123,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Monter le sabayon",
-          text: "Ajoutez les 3 jaunes et la cuillerée d’eau froide à la réduction tiède. Posez la casserole sur feu très doux (ou sur un bain-marie à peine frémissant) et fouettez sans arrêt 3 à 5 minutes, en raclant le fond et les angles. Le mélange mousse, pâlit, puis épaissit : il est prêt quand le fouet laisse une trace qui montre le fond de la casserole. Ne dépassez pas 65 °C : il ne doit jamais frémir.",
+          text: "Ajoutez les {3 jaunes} et la cuillerée d’eau froide à la réduction tiède. Posez la casserole sur feu très doux (ou sur un bain-marie à peine frémissant) et fouettez sans arrêt 3 à 5 minutes, en raclant le fond et les angles. Le mélange mousse, pâlit, puis épaissit : il est prêt quand le fouet laisse une trace qui montre le fond de la casserole. Ne dépassez pas 65 °C : il ne doit jamais frémir.",
           timer: { minutes: 4, label: "Sabayon" },
           tip: "Dès que ça épaissit trop vite ou que le fond accroche, sortez la casserole du feu sans cesser de fouetter, puis remettez-la. C’est la main qui règle la chaleur, pas le bouton.",
         },

@@ -51,7 +51,7 @@ export default defineRecipe({
   ingredients: [
     {
       items: [
-        { qty: 4, unit: "gousse", name: "ail", note: "ferme et sans germe vert, environ 20 g", step: 1 },
+        { qty: 4, unit: "gousse", name: "ail", note: "ferme et sans germe vert, environ {20 g}", step: 1 },
         { qty: 0.5, unit: "cac", name: "gros sel", step: 0.25 },
         { qty: 1, name: "jaune d’œuf", plural: "jaunes d’œufs", note: "extra-frais, à température ambiante", step: 1 },
         { qty: 25, unit: "cl", name: "huile d’olive", note: "douce, à température ambiante", step: 1 },
@@ -79,7 +79,7 @@ export default defineRecipe({
         },
         {
           title: "Verser goutte à goutte",
-          text: "Versez l’huile goutte à goutte, en tournant toujours dans le même mouvement régulier. Attendez que chaque goutte ait disparu avant la suivante. Après 3 cuillères à soupe environ, la sauce épaissit et le pilon commence à coller : la prise est faite.",
+          text: "Versez l’huile goutte à goutte, en tournant toujours dans le même mouvement régulier. Attendez que chaque goutte ait disparu avant la suivante. Après {3 cuillères à soupe} environ, la sauce épaissit et le pilon commence à coller : la prise est faite.",
           tip: "Le pilon vous fatigue ? Une fois la sauce prise, continuez au fouet dans un bol.",
         },
         {

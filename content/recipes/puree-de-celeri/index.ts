@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 1,
           name: "pomme de terre",
           plural: "pommes de terre",
-          note: "farineuse, environ 150 g",
+          note: "farineuse, environ {150 g}",
           step: 1,
           optional: true,
         },

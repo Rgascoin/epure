@@ -28,6 +28,7 @@ export default defineRecipe({
     "congeler saumon pour tartare",
     "tartare de saumon à l’avocat",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 25, cook: 0 },
@@ -52,8 +53,8 @@ export default defineRecipe({
           note: "sans peau, qualité sashimi ou congelé 24 h à −20 °C",
           step: 10,
         },
-        { qty: 1, name: "échalote", plural: "échalotes", note: "environ 40 g", step: 1 },
-        { qty: 1, name: "citron vert", plural: "citrons verts", note: "non traité, zeste et 2 cas de jus", step: 1 },
+        { qty: 1, name: "échalote", plural: "échalotes", note: "environ {40 g}", step: 1 },
+        { qty: 1, name: "citron vert", plural: "citrons verts", note: "non traité, zeste et {2 cas} de jus", step: 1 },
         { qty: 2, unit: "cas", name: "huile d’olive", step: 0.5 },
         { qty: 10, unit: "g", name: "ciboulette", step: 5 },
         { qty: 5, unit: "g", name: "aneth", step: 5 },
@@ -81,7 +82,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer l’assaisonnement",
-          text: "Ciselez l’échalote très finement. Râpez le zeste du citron vert, puis pressez-le pour obtenir 2 cuillères à soupe de jus. Ciselez la ciboulette en gardant une pincée pour le décor, et l’aneth. Mélangez dans un bol l’échalote, le zeste, le jus et l’huile d’olive.",
+          text: "Ciselez l’échalote très finement. Râpez le zeste du citron vert, puis pressez-le pour obtenir {2 cuillères à soupe} de jus. Ciselez la ciboulette en gardant une pincée pour le décor, et l’aneth. Mélangez dans un bol l’échalote, le zeste, le jus et l’huile d’olive.",
         },
         {
           title: "Assaisonner au dernier moment",

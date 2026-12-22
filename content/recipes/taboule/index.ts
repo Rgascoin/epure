@@ -48,8 +48,8 @@ export default defineRecipe({
       title: "Le taboulé",
       items: [
         { qty: 40, unit: "g", name: "boulgour fin", note: "ou extra-fin", step: 5 },
-        { qty: 8, unit: "cl", name: "jus de citron", note: "environ 2 citrons", step: 1 },
-        { qty: 250, unit: "g", name: "persil plat", note: "environ 3 bottes, feuilles et tiges fines", step: 10 },
+        { qty: 8, unit: "cl", name: "jus de citron", note: "environ {2 citrons}", step: 1 },
+        { qty: 250, unit: "g", name: "persil plat", note: "environ {3 bottes}, feuilles et tiges fines", step: 10 },
         { qty: 20, unit: "g", name: "menthe fraîche", note: "les feuilles d’une petite botte", step: 5 },
         { qty: 300, unit: "g", name: "tomates", note: "fermes et mûres", step: 25 },
         { qty: 3, name: "oignon nouveau", plural: "oignons nouveaux", note: "le blanc et un peu du vert", step: 1 },

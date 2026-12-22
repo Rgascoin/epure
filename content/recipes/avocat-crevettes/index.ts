@@ -44,7 +44,7 @@ export default defineRecipe({
         { qty: 1, unit: "cac", name: "moutarde de Dijon", step: 1 },
         { name: "sel fin" },
         { qty: 8, unit: "cl", name: "huile de tournesol", note: "ou de colza", step: 1 },
-        { qty: 1.5, unit: "cas", name: "ketchup", note: "ou 1 cac de concentré de tomate", step: 0.5 },
+        { qty: 1.5, unit: "cas", name: "ketchup", note: "ou {1 cac} de concentré de tomate", step: 0.5 },
         { qty: 1, unit: "cac", name: "cognac", note: "il reste cru", step: 0.5, optional: true },
         { qty: 1, unit: "pincee", name: "piment d’Espelette", note: "ou 3 gouttes de Tabasco", step: 1 },
       ],
@@ -56,7 +56,7 @@ export default defineRecipe({
           qty: 200,
           unit: "g",
           name: "crevettes roses cuites",
-          note: "décortiquées, ou 450 g entières",
+          note: "décortiquées, ou {450 g} entières",
           step: 10,
         },
         { qty: 2, name: "avocat", plural: "avocats", note: "mûrs, de préférence Hass", step: 1 },
@@ -85,7 +85,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer les crevettes",
-          text: "Si elles sont entières, retirez la tête puis la carapace. Fendez le dos à la pointe du couteau et ôtez le petit boyau noir quand il y en a un. Mettez de côté 4 belles crevettes pour le dessus, coupez les plus grosses en deux et épongez le tout dans du papier absorbant.",
+          text: "Si elles sont entières, retirez la tête puis la carapace. Fendez le dos à la pointe du couteau et ôtez le petit boyau noir quand il y en a un. Mettez de côté {4 belles crevettes} pour le dessus, coupez les plus grosses en deux et épongez le tout dans du papier absorbant.",
           tip: "Des crevettes bien sèches gardent la sauce nappante. Mouillées, elles la détendent et elle finit au fond de l’assiette.",
         },
         {

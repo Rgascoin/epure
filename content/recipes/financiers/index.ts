@@ -55,7 +55,7 @@ export default defineRecipe({
         { qty: 60, unit: "g", name: "poudre d’amandes", note: "fruit à coque", step: 5 },
         { qty: 50, unit: "g", name: "farine T55", step: 5 },
         { qty: 1, unit: "pincee", name: "sel fin", fixed: true },
-        { qty: 150, unit: "g", name: "blancs d’œufs", note: "environ 5 blancs, à température ambiante", step: 10 },
+        { qty: 150, unit: "g", name: "blancs d’œufs", note: "environ {5 blancs}, à température ambiante", step: 10 },
       ],
     },
     {
@@ -106,7 +106,7 @@ export default defineRecipe({
         },
         {
           title: "Garnir les moules",
-          text: "Remplissez chaque empreinte aux trois quarts, à la cuillère ou à la poche, soit environ 30 g de pâte. Si le moule ne suffit pas pour tout, gardez le reste au frais pour une seconde fournée.",
+          text: "Remplissez chaque empreinte aux trois quarts, à la cuillère ou à la poche, soit environ {=30 g} de pâte. Si le moule ne suffit pas pour tout, gardez le reste au frais pour une seconde fournée.",
         },
         {
           title: "Cuire les financiers",

@@ -93,13 +93,13 @@ export default defineRecipe({
         },
         {
           title: "Mixer longuement",
-          text: "Hors du feu, ajoutez 100 ml de crème et la muscade. Mixez au mixeur plongeant au moins 2 minutes, en promenant la tête dans toute la cocotte, jusqu’à ce que le velouté soit parfaitement lisse et qu’on ne voie plus aucun éclat de peau.",
+          text: "Hors du feu, ajoutez {100 ml} de crème et la muscade. Mixez au mixeur plongeant au moins 2 minutes, en promenant la tête dans toute la cocotte, jusqu’à ce que le velouté soit parfaitement lisse et qu’on ne voie plus aucun éclat de peau.",
           timer: { minutes: 2, label: "Mixage" },
           tip: "Au blender, mixez en deux fois, bol rempli à moitié, couvercle tenu avec un torchon : la vapeur du velouté brûlant peut le soulever.",
         },
         {
           title: "Rectifier la texture",
-          text: "Goûtez, puis salez et poivrez. Le velouté doit napper le dos d’une cuillère. Trop épais, ajoutez de l’eau chaude ou du bouillon, 50 ml à la fois. Trop liquide, laissez-le réduire à découvert sur feu doux, en remuant. Gardez-le ensuite au chaud sur feu très doux.",
+          text: "Goûtez, puis salez et poivrez. Le velouté doit napper le dos d’une cuillère. Trop épais, ajoutez de l’eau chaude ou du bouillon, {=50 ml} à la fois. Trop liquide, laissez-le réduire à découvert sur feu doux, en remuant. Gardez-le ensuite au chaud sur feu très doux.",
         },
         {
           title: "Griller les graines",

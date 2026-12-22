@@ -46,7 +46,7 @@ export default defineRecipe({
     {
       title: "La fondue de poireaux",
       items: [
-        { qty: 2, name: "poireau", plural: "poireaux", note: "le blanc et le vert tendre, environ 400 g", step: 1 },
+        { qty: 2, name: "poireau", plural: "poireaux", note: "le blanc et le vert tendre, environ {400 g}", step: 1 },
         { qty: 20, unit: "g", name: "beurre", step: 5 },
         { qty: 5, unit: "cl", name: "eau", step: 1 },
         { qty: 2, unit: "cas", name: "crème fraîche épaisse", step: 1 },
@@ -81,7 +81,7 @@ export default defineRecipe({
         },
         {
           title: "Faire fondre doucement",
-          text: "Faites fondre 20 g de beurre dans la sauteuse à feu moyen-doux. Ajoutez les poireaux, la pincée de sel et 5 cl d’eau, couvrez et laissez fondre 20 minutes en remuant de temps en temps. Ils doivent devenir tendres et brillants, sans prendre de couleur. Ajoutez la crème, mélangez et gardez au chaud, couvercle posé.",
+          text: "Faites fondre {20 g} de beurre dans la sauteuse à feu moyen-doux. Ajoutez les poireaux, la pincée de sel et {5 cl} d’eau, couvrez et laissez fondre 20 minutes en remuant de temps en temps. Ils doivent devenir tendres et brillants, sans prendre de couleur. Ajoutez la crème, mélangez et gardez au chaud, couvercle posé.",
           timer: { minutes: 20, label: "Fondue de poireaux" },
         },
       ],
@@ -96,7 +96,7 @@ export default defineRecipe({
         },
         {
           title: "Chauffer la poêle",
-          text: "Préparez les assiettes chaudes avec la fondue avant de commencer. Faites chauffer la poêle à feu vif pendant 2 minutes, puis versez 1 cas d’huile : elle doit onduler et lâcher un premier filet de fumée.",
+          text: "Préparez les assiettes chaudes avec la fondue avant de commencer. Faites chauffer la poêle à feu vif pendant 2 minutes, puis versez {1 cas} d’huile : elle doit onduler et lâcher un premier filet de fumée.",
           timer: { minutes: 2, label: "Chauffer la poêle" },
         },
         {
@@ -107,7 +107,7 @@ export default defineRecipe({
         },
         {
           title: "Arroser au beurre",
-          text: "Retournez-les dans le même ordre et ajoutez 20 g de beurre. Quand il mousse, inclinez la poêle et arrosez les noix à la cuillère pendant 1 min 30 à 2 min. Retirez-les quand les flancs sont encore nacrés et que la noix, pressée du doigt, reste souple.",
+          text: "Retournez-les dans le même ordre et ajoutez {20 g} de beurre. Quand il mousse, inclinez la poêle et arrosez les noix à la cuillère pendant 1 min 30 à 2 min. Retirez-les quand les flancs sont encore nacrés et que la noix, pressée du doigt, reste souple.",
           timer: { minutes: 2, label: "Seconde face au beurre" },
           tip: "Dans le doute, coupez-en une : le centre doit rester translucide sur un bon tiers de l’épaisseur. Blanche et opaque jusqu’au cœur, elle est déjà trop cuite.",
         },

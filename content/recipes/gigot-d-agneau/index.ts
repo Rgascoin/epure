@@ -29,6 +29,7 @@ export default defineRecipe({
     "gigot d’agneau de pâques",
     "comment découper un gigot",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 20, cook: 70, rest: 20 },
@@ -53,7 +54,7 @@ export default defineRecipe({
         { qty: 4, unit: "brin", name: "thym", step: 1 },
         { qty: 3, unit: "cas", name: "huile d’olive", step: 1 },
         { name: "fleur de sel et poivre du moulin" },
-        { qty: 25, unit: "cl", name: "eau chaude", note: "10 cl pour le plat, 15 cl pour le jus", step: 5 },
+        { qty: 25, unit: "cl", name: "eau chaude", note: "{10 cl} pour le plat, {15 cl} pour le jus", step: 5 },
       ],
     },
   ],
@@ -67,12 +68,12 @@ export default defineRecipe({
         },
         {
           title: "Piquer d’ail",
-          text: "Coupez 4 gousses d’ail épluchées en trois ou quatre bâtonnets, sans le germe s’il est vert. Avec la pointe du petit couteau, faites une douzaine d’entailles de 2 cm sur le dessus et les côtés du gigot. Glissez dans chacune un bâtonnet d’ail et quelques aiguilles de romarin, enfoncés du bout du doigt.",
+          text: "Coupez {4 gousses} d’ail épluchées en trois ou quatre bâtonnets, sans le germe s’il est vert. Avec la pointe du petit couteau, faites une douzaine d’entailles de 2 cm sur le dessus et les côtés du gigot. Glissez dans chacune un bâtonnet d’ail et quelques aiguilles de romarin, enfoncés du bout du doigt.",
           tip: "Poussez l’ail bien au fond des entailles. Resté en surface, il brûle à 230 °C et devient amer.",
         },
         {
           title: "Huiler et assaisonner",
-          text: "Posez le gigot dans le plat, côté bombé vers le haut. Massez-le avec l’huile d’olive, salez généreusement à la fleur de sel et poivrez. Disposez autour les 8 gousses d’ail en chemise, le thym et le reste du romarin.",
+          text: "Posez le gigot dans le plat, côté bombé vers le haut. Massez-le avec l’huile d’olive, salez généreusement à la fleur de sel et poivrez. Disposez autour les {8 gousses} d’ail en chemise, le thym et le reste du romarin.",
         },
         {
           title: "Saisir à 230 °C",
@@ -81,7 +82,7 @@ export default defineRecipe({
         },
         {
           title: "Baisser et arroser",
-          text: "Baissez le four à 180 °C et versez 10 cl d’eau chaude au fond du plat, pas sur la viande. Poursuivez 45 à 50 minutes pour un gigot de 2,2 kg, en l’arrosant de jus deux fois. Le fond doit rester humide : ajoutez un peu d’eau s’il commence à attacher.",
+          text: "Baissez le four à 180 °C et versez {10 cl} d’eau chaude au fond du plat, pas sur la viande. Poursuivez 45 à 50 minutes pour un gigot de {=2,2 kg}, en l’arrosant de jus deux fois. Le fond doit rester humide : ajoutez un peu d’eau s’il commence à attacher.",
           timer: { minutes: 50, label: "Cuisson à 180 °C" },
         },
         {
@@ -101,7 +102,7 @@ export default defineRecipe({
         },
         {
           title: "Déglacer le jus",
-          text: "Pendant ce temps, posez le plat sur feu moyen. Écrasez les gousses confites pour en faire sortir la purée, versez 15 cl d’eau chaude et grattez les sucs à la cuillère en bois. Laissez réduire 3 à 4 minutes, jusqu’à une couleur noisette. Ajoutez le jus rendu par le gigot sur la planche, goûtez et salez.",
+          text: "Pendant ce temps, posez le plat sur feu moyen. Écrasez les gousses confites pour en faire sortir la purée, versez {15 cl} d’eau chaude et grattez les sucs à la cuillère en bois. Laissez réduire 3 à 4 minutes, jusqu’à une couleur noisette. Ajoutez le jus rendu par le gigot sur la planche, goûtez et salez.",
           timer: { minutes: 4, label: "Réduction du jus" },
         },
         {

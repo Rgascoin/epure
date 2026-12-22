@@ -74,7 +74,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer le plat",
-          text: "Allumez le four à 170 °C, chaleur statique. Coupez une gousse d’ail en deux et frottez-en tout l’intérieur du plat, puis beurrez-le généreusement avec les 15 g de beurre. Hachez finement les 2 autres gousses.",
+          text: "Allumez le four à 170 °C, chaleur statique. Coupez une gousse d’ail en deux et frottez-en tout l’intérieur du plat, puis beurrez-le généreusement avec les {15 g} de beurre. Hachez finement les {2 autres} gousses.",
         },
         {
           title: "Frémir dans le lait",

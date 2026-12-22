@@ -44,7 +44,7 @@ export default defineRecipe({
           qty: 800,
           unit: "g",
           name: "tomates pelées entières en conserve",
-          note: "2 boîtes de 400 g, avec leur jus",
+          note: "{2 boîtes} de {=400 g}, avec leur jus",
           step: 50,
         },
         { qty: 4, unit: "cas", name: "huile d’olive vierge extra", step: 1 },
@@ -70,7 +70,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Chauffer l’eau",
-          text: "Versez 4 litres d’eau dans la grande casserole, couvrez et mettez à feu vif. Elle mettra 10 à 15 minutes à bouillir : c’est le temps de lancer la sauce.",
+          text: "Versez {4 litres} d’eau dans la grande casserole, couvrez et mettez à feu vif. Elle mettra 10 à 15 minutes à bouillir : c’est le temps de lancer la sauce.",
           timer: { minutes: 15, label: "Eau des pâtes" },
         },
         {
@@ -95,11 +95,11 @@ export default defineRecipe({
         },
         {
           title: "Garder l’eau de cuisson",
-          text: "Juste avant d’égoutter, prélevez 25 cl d’eau de cuisson à la louche. Égouttez les pâtes sans les secouer longtemps : un peu d’eau qui reste accrochée est la bienvenue.",
+          text: "Juste avant d’égoutter, prélevez {25 cl} d’eau de cuisson à la louche. Égouttez les pâtes sans les secouer longtemps : un peu d’eau qui reste accrochée est la bienvenue.",
         },
         {
           title: "Finir dans la sauteuse",
-          text: "Retirez les tiges de basilic, puis mettez les pâtes dans la sauce, à feu moyen-vif, avec 10 cl d’eau de cuisson. Mélangez sans arrêt à la pince pendant 2 minutes, jusqu’à ce que la sauce épaississe, brille et accroche aux pâtes. Si elle sèche, ajoutez de l’eau de cuisson par petites quantités.",
+          text: "Retirez les tiges de basilic, puis mettez les pâtes dans la sauce, à feu moyen-vif, avec {10 cl} d’eau de cuisson. Mélangez sans arrêt à la pince pendant 2 minutes, jusqu’à ce que la sauce épaississe, brille et accroche aux pâtes. Si elle sèche, ajoutez de l’eau de cuisson par petites quantités.",
           timer: { minutes: 2, label: "Pâtes dans la sauce" },
           tip: "Le mouvement compte : en remuant vite, l’amidon de l’eau émulsionne l’huile et le jus de tomate en une sauce crémeuse.",
         },

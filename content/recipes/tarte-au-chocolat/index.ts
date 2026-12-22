@@ -176,7 +176,7 @@ export default defineRecipe({
     ingredients: [
       {
         title: "Le fond",
-        items: [{ qty: 1, unit: "rouleau", name: "pâte sablée pur beurre", note: "230 g environ", step: 1 }],
+        items: [{ qty: 1, unit: "rouleau", name: "pâte sablée pur beurre", note: "{=230 g} environ", step: 1 }],
       },
       {
         title: "La ganache",

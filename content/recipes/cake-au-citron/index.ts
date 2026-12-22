@@ -89,7 +89,7 @@ export default defineRecipe({
         },
         {
           title: "Parfumer le sucre",
-          text: "Brossez les citrons sous l’eau chaude et séchez-les. Râpez leur zeste directement au-dessus des 170 g de sucre, sans attaquer la peau blanche. Frottez zeste et sucre entre vos doigts jusqu’à ce que le sucre soit humide, jaune pâle et très parfumé.",
+          text: "Brossez les citrons sous l’eau chaude et séchez-les. Râpez leur zeste directement au-dessus des {170 g} de sucre, sans attaquer la peau blanche. Frottez zeste et sucre entre vos doigts jusqu’à ce que le sucre soit humide, jaune pâle et très parfumé.",
         },
         {
           title: "Fouetter œufs et sucre",
@@ -103,7 +103,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter le beurre",
-          text: "Gardez 1 cuillère à café de beurre fondu. Versez le reste dans la pâte en deux fois en mélangeant doucement : elle doit être lisse, brillante, et tomber de la spatule en ruban épais.",
+          text: "Gardez {1 cuillère à café} de beurre fondu. Versez le reste dans la pâte en deux fois en mélangeant doucement : elle doit être lisse, brillante, et tomber de la spatule en ruban épais.",
         },
         {
           title: "Cuire le cake",
@@ -118,7 +118,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Préparer le sirop",
-          text: "Pendant la cuisson, pressez les citrons. Chauffez 6 cl de jus avec 60 g de sucre dans la petite casserole jusqu’à ce que le sucre soit dissous et que le sirop frémisse. Gardez le reste du jus pour le glaçage.",
+          text: "Pendant la cuisson, pressez les citrons. Chauffez {6 cl} de jus avec {60 g} de sucre dans la petite casserole jusqu’à ce que le sucre soit dissous et que le sirop frémisse. Gardez le reste du jus pour le glaçage.",
         },
         {
           title: "Imbiber le cake chaud",
@@ -133,7 +133,7 @@ export default defineRecipe({
         },
         {
           title: "Glacer le cake",
-          text: "Mélangez le sucre glace et 2 cuillères à soupe de jus de citron jusqu’à un glaçage lisse et épais, qui coule lentement comme un miel froid. Versez-le sur le dessus du cake et laissez-le couler sur les côtés. Laissez prendre 30 minutes avant de couper.",
+          text: "Mélangez le sucre glace et {2 cuillères à soupe} de jus de citron jusqu’à un glaçage lisse et épais, qui coule lentement comme un miel froid. Versez-le sur le dessus du cake et laissez-le couler sur les côtés. Laissez prendre 30 minutes avant de couper.",
           timer: { minutes: 30, label: "Glaçage qui prend" },
         },
       ],

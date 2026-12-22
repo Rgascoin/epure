@@ -72,7 +72,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Confire les oignons",
-          text: "Faites chauffer 3 cuillerées à soupe d’huile d’olive à feu doux dans une grande poêle. Ajoutez les oignons, l’ail, les feuilles de 2 brins de thym et le sel, et laissez cuire 15 minutes en remuant souvent. Ils doivent devenir fondants et blonds, sans brunir.",
+          text: "Faites chauffer {3 cuillerées à soupe} d’huile d’olive à feu doux dans une grande poêle. Ajoutez les oignons, l’ail, les feuilles de {2 brins} de thym et le sel, et laissez cuire 15 minutes en remuant souvent. Ils doivent devenir fondants et blonds, sans brunir.",
           timer: { minutes: 15, label: "Oignons confits" },
         },
         {
@@ -95,7 +95,7 @@ export default defineRecipe({
         },
         {
           title: "Assaisonner",
-          text: "Arrosez avec les 4 cuillerées à soupe d’huile d’olive, salez et poivrez. Effeuillez du thym par-dessus et glissez quelques brins entiers entre les légumes, avec le romarin si vous en avez.",
+          text: "Arrosez avec les {4 cuillerées à soupe} d’huile d’olive, salez et poivrez. Effeuillez du thym par-dessus et glissez quelques brins entiers entre les légumes, avec le romarin si vous en avez.",
         },
         {
           title: "Cuire à couvert",

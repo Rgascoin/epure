@@ -72,7 +72,7 @@ export default defineRecipe({
       title: "La cuisson et la sauce",
       items: [
         { qty: 2, unit: "cas", name: "huile neutre", step: 1 },
-        { qty: 40, unit: "g", name: "beurre", note: "20 g pour dorer, 20 g mou pour la liaison", step: 5 },
+        { qty: 40, unit: "g", name: "beurre", note: "{20 g} pour dorer, {20 g} mou pour la liaison", step: 5 },
         { qty: 25, unit: "cl", name: "bouillon de volaille", note: "peu salé", step: 5 },
         { qty: 20, unit: "g", name: "farine", step: 5 },
         { name: "sel et poivre du moulin" },
@@ -106,7 +106,7 @@ export default defineRecipe({
         },
         {
           title: "Saisir le poulet",
-          text: "Ajoutez l’huile et 20 g de beurre au gras des lardons, sur feu moyen-vif. Posez les morceaux côté peau en dessous, en deux fournées, et laissez-les 5 minutes sans y toucher, puis 3 minutes de l’autre côté. La peau doit être dorée et se décoller seule.",
+          text: "Ajoutez l’huile et {20 g} de beurre au gras des lardons, sur feu moyen-vif. Posez les morceaux côté peau en dessous, en deux fournées, et laissez-les 5 minutes sans y toucher, puis 3 minutes de l’autre côté. La peau doit être dorée et se décoller seule.",
           timer: { minutes: 8, label: "Coloration (une fournée)" },
         },
         {
@@ -137,7 +137,7 @@ export default defineRecipe({
         },
         {
           title: "Lier au beurre manié",
-          text: "Écrasez à la fourchette 20 g de beurre mou avec la farine. Fouettez cette pâte dans la sauce frémissante, par petits morceaux, et laissez cuire 2 minutes : la sauce devient brillante et nappe le dos d’une cuillère. Goûtez, salez, remettez le poulet et la garniture, parsemez de persil.",
+          text: "Écrasez à la fourchette {20 g} de beurre mou avec la farine. Fouettez cette pâte dans la sauce frémissante, par petits morceaux, et laissez cuire 2 minutes : la sauce devient brillante et nappe le dos d’une cuillère. Goûtez, salez, remettez le poulet et la garniture, parsemez de persil.",
           timer: { minutes: 2, label: "Liaison" },
           tip: "Ajoutez la pâte petit à petit et arrêtez quand la consistance vous plaît. Une sauce trop épaisse se rattrape avec un trait de bouillon.",
         },

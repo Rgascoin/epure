@@ -16,6 +16,7 @@ import {
   plural,
   scaleQty,
 } from "@/lib/format";
+import { scaleDoses } from "@/lib/doses";
 import { Check, ChefHat, Copy, Minus, Plus, Reset } from "../icons";
 import { CookingMode, type FlatStep } from "./cooking-mode";
 import { TimerButton } from "../timers/timers";
@@ -259,7 +260,9 @@ function RecipeInteractiveInner({
       "",
       ...ingredients.flatMap((g) => [
         ...(g.title ? [`${g.title}`] : []),
-        ...g.items.map((i) => `• ${ingredientPhrase(i, factor)}${i.note ? ` (${i.note})` : ""}`),
+        ...g.items.map(
+          (i) => `• ${ingredientPhrase(i, factor)}${i.note ? ` (${scaleDoses(i.noteDoses ?? i.note, factor)})` : ""}`,
+        ),
         "",
       ]),
       window.location.href.split("#")[0],
@@ -422,7 +425,7 @@ function RecipeInteractiveInner({
                                   isChecked ? "text-fg-3/70" : "text-fg-3",
                                 )}
                               >
-                                {fr(ing.note)}
+                                {fr(scaleDoses(ing.noteDoses ?? ing.note, factor))}
                               </span>
                             )}
                           </button>
@@ -488,8 +491,16 @@ function RecipeInteractiveInner({
               {done.size > 0 ? ` · ${done.size} faite${done.size > 1 ? "s" : ""}` : ""}
             </p>
           </div>
+          {factor !== 1 && (
+            <p className="mt-6 rounded-[var(--radius-card)] bg-tint px-5 py-4 text-[1rem] leading-relaxed text-fg-2">
+              Les doses des étapes suivent&#8239;: elles sont recalculées {servingsText.toLowerCase()}. Les temps de
+              cuisson et la taille du plat restent ceux de la recette pour {baseServings}&#8239;: fiez-vous au repère
+              donné à chaque étape.
+            </p>
+          )}
           <MethodList
             method={method}
+            factor={factor}
             slug={slug}
             gestures={gestures}
             film={film}
@@ -543,6 +554,7 @@ function RecipeInteractiveInner({
 
 function MethodList({
   method,
+  factor,
   slug,
   gestures,
   film,
@@ -551,6 +563,7 @@ function MethodList({
   onCookFrom,
 }: {
   method: MethodSection[];
+  factor: number;
   slug: string;
   gestures?: StepGesture[];
   film?: RecipeFilmData;
@@ -630,11 +643,11 @@ function MethodList({
                       <StepHeading className="text-[1.25rem] leading-tight font-semibold tracking-[-0.01em]">
                         {step.title}
                       </StepHeading>
-                      <p className="mt-2 text-body text-fg-2">{fr(step.text)}</p>
+                      <p className="mt-2 text-body text-fg-2">{fr(scaleDoses(step.textDoses ?? step.text, factor))}</p>
                       {step.tip && (
                         <p className="mt-4 border-l-2 border-accent pl-4 text-[1rem] leading-relaxed text-fg-2">
                           <span className="mr-1.5 hand text-[1.35rem] text-ink">psst.</span>
-                          {fr(step.tip)}
+                          {fr(scaleDoses(step.tipDoses ?? step.tip, factor))}
                         </p>
                       )}
                       <div className="mt-5 flex flex-wrap items-center gap-2" data-print="hide">

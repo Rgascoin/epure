@@ -67,7 +67,7 @@ export default defineRecipe({
     {
       title: "Les épices entières",
       items: [
-        { qty: 3, unit: "cas", name: "huile de tournesol", note: "ou 40 g de ghee", step: 1 },
+        { qty: 3, unit: "cas", name: "huile de tournesol", note: "ou {40 g} de ghee", step: 1 },
         { qty: 1, unit: "cac", name: "graines de cumin", step: 0.5 },
         { qty: 4, unit: "gousse", name: "cardamome verte", note: "légèrement écrasées", step: 1 },
         { qty: 1, name: "bâton de cannelle", plural: "bâtons de cannelle", note: "de 5 cm", step: 1, fixed: true },
@@ -78,7 +78,13 @@ export default defineRecipe({
     {
       title: "La sauce",
       items: [
-        { qty: 2, name: "oignon jaune", plural: "oignons jaunes", note: "environ 300 g, émincés finement", step: 0.5 },
+        {
+          qty: 2,
+          name: "oignon jaune",
+          plural: "oignons jaunes",
+          note: "environ {300 g}, émincés finement",
+          step: 0.5,
+        },
         { name: "sel fin" },
         { qty: 4, unit: "gousse", name: "ail", step: 1 },
         { qty: 20, unit: "g", name: "gingembre frais", note: "pelé", step: 5 },
@@ -88,7 +94,7 @@ export default defineRecipe({
           qty: 400,
           unit: "g",
           name: "tomates concassées",
-          note: "en conserve, ou 3 tomates bien mûres râpées",
+          note: "en conserve, ou {3 tomates} bien mûres râpées",
           step: 50,
         },
         { qty: 150, unit: "ml", name: "eau", step: 10 },
@@ -103,7 +109,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Mariner le poulet",
-          text: "Dans un saladier, mélangez le poulet avec le yaourt, 1 cuillerée à café de sel, le curcuma et le piment, jusqu’à ce que chaque morceau soit bien enrobé. Couvrez et laissez au réfrigérateur au moins 30 minutes, ou jusqu’au lendemain si vous vous y prenez la veille.",
+          text: "Dans un saladier, mélangez le poulet avec le yaourt, {1 cuillerée à café} de sel, le curcuma et le piment, jusqu’à ce que chaque morceau soit bien enrobé. Couvrez et laissez au réfrigérateur au moins 30 minutes, ou jusqu’au lendemain si vous vous y prenez la veille.",
           timer: { minutes: 30, label: "Marinade du poulet" },
         },
         {
@@ -122,7 +128,7 @@ export default defineRecipe({
         },
         {
           title: "Dorer les oignons",
-          text: "Ajoutez les oignons et une pincée de sel. Faites-les cuire 15 à 20 minutes à feu moyen en remuant souvent, jusqu’à ce qu’ils soient d’un brun doré uniforme, couleur caramel blond. S’ils attachent, versez une cuillerée à soupe d’eau, prise sur les 150 ml, et grattez le fond.",
+          text: "Ajoutez les oignons et une pincée de sel. Faites-les cuire 15 à 20 minutes à feu moyen en remuant souvent, jusqu’à ce qu’ils soient d’un brun doré uniforme, couleur caramel blond. S’ils attachent, versez une cuillerée à soupe d’eau, prise sur les {150 ml}, et grattez le fond.",
           timer: { minutes: 18, label: "Oignons dorés" },
           tip: "C’est l’étape qui fait la sauce. Juste fondus, les oignons donnent un curry pâle et sucré ; bien dorés, ils lui donnent sa couleur et son épaisseur.",
         },

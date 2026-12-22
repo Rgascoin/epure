@@ -68,7 +68,7 @@ export default defineRecipe({
       title: "Les pâtes",
       items: [
         { qty: 400, unit: "g", name: "spaghetti", step: 10 },
-        { qty: 20, unit: "g", name: "gros sel", note: "pour 4 l d’eau", fixed: true },
+        { qty: 20, unit: "g", name: "gros sel", note: "pour {=4 l} d’eau", fixed: true },
         { qty: 60, unit: "g", name: "parmigiano reggiano", note: "râpé finement", step: 5 },
       ],
     },
@@ -100,7 +100,7 @@ export default defineRecipe({
         },
         {
           title: "Mijoter à feu doux",
-          text: "Ajoutez les tomates écrasées, rincez la boîte avec 10 cl d’eau et versez-la aussi. Ajoutez le laurier, salez légèrement, poivrez. Laissez mijoter 45 à 60 minutes à feu très doux, à demi couvert. Chaque fois que la sauce épaissit et commence à attacher, versez une petite louche d’eau chaude et remuez, 3 ou 4 fois en tout. C’est prêt quand l’huile perle en surface et que la cuillère laisse un sillon net.",
+          text: "Ajoutez les tomates écrasées, rincez la boîte avec {10 cl} d’eau et versez-la aussi. Ajoutez le laurier, salez légèrement, poivrez. Laissez mijoter 45 à 60 minutes à feu très doux, à demi couvert. Chaque fois que la sauce épaissit et commence à attacher, versez une petite louche d’eau chaude et remuez, 3 ou 4 fois en tout. C’est prêt quand l’huile perle en surface et que la cuillère laisse un sillon net.",
           timer: { minutes: 50, label: "Mijotage" },
           tip: "L’eau ajoutée petit à petit, comme pour un risotto, garde la sauce moelleuse : le gras et le jus se lient à chaque fois au lieu de se séparer. En fin de cuisson, laissez-la réduire jusqu’au sillon.",
         },
@@ -111,7 +111,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire les spaghetti",
-          text: "Un quart d’heure avant la fin du mijotage, portez 4 l d’eau à ébullition et ajoutez le gros sel. Faites cuire les spaghetti 1 minute de moins que ce qu’indique le paquet (le minuteur est réglé sur 9 minutes, pour un paquet à 10 minutes). Ils doivent rester un peu fermes au centre.",
+          text: "Un quart d’heure avant la fin du mijotage, portez {=4 l} d’eau à ébullition et ajoutez le gros sel. Faites cuire les spaghetti 1 minute de moins que ce qu’indique le paquet (le minuteur est réglé sur 9 minutes, pour un paquet à 10 minutes). Ils doivent rester un peu fermes au centre.",
           timer: { minutes: 9, label: "Cuisson des pâtes" },
         },
         {

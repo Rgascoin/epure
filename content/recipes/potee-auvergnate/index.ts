@@ -51,7 +51,7 @@ export default defineRecipe({
           qty: 2,
           name: "saucisse de Morteau",
           plural: "saucisses de Morteau",
-          note: "ou saucisse fumée d’Auvergne à cuire, 300 g environ chacune",
+          note: "ou saucisse fumée d’Auvergne à cuire, {=300 g} environ chacune",
           step: 1,
         },
       ],
@@ -70,7 +70,7 @@ export default defineRecipe({
           fixed: true,
         },
         { qty: 10, name: "grain de poivre noir", plural: "grains de poivre noir", step: 1 },
-        { qty: 1, name: "chou vert frisé", plural: "choux verts frisés", note: "environ 1,2 kg", step: 0.5 },
+        { qty: 1, name: "chou vert frisé", plural: "choux verts frisés", note: "environ {1,2 kg}", step: 0.5 },
         { qty: 6, name: "carotte", plural: "carottes", note: "pelées, coupées en deux", step: 1 },
         { qty: 4, name: "navet", plural: "navets", note: "pelés, coupés en deux", step: 1 },
         { qty: 800, unit: "g", name: "pomme de terre à chair ferme", note: "pelées, de taille moyenne", step: 50 },
@@ -96,7 +96,7 @@ export default defineRecipe({
         },
         {
           title: "Partir à l’eau froide",
-          text: "Égouttez les viandes, posez-les dans la marmite et couvrez-les de 4 l d’eau froide, sans sel. Chauffez à feu moyen : il faut environ 20 minutes pour atteindre le frémissement. Retirez au fur et à mesure la mousse grise qui monte, jusqu’à ce qu’elle devienne blanche et rare.",
+          text: "Égouttez les viandes, posez-les dans la marmite et couvrez-les de {4 l} d’eau froide, sans sel. Chauffez à feu moyen : il faut environ 20 minutes pour atteindre le frémissement. Retirez au fur et à mesure la mousse grise qui monte, jusqu’à ce qu’elle devienne blanche et rare.",
           timer: { minutes: 20, label: "Montée au frémissement" },
         },
         {

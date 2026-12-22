@@ -47,7 +47,7 @@ export default defineRecipe({
         { qty: 2, unit: "cac", name: "origan séché", step: 0.5 },
         { qty: 0.5, unit: "cac", name: "sel fin", step: 0.25 },
         { qty: 1, unit: "cas", name: "eau tiède", step: 0.5 },
-        { qty: 40, unit: "g", name: "persil plat", note: "les feuilles, soit 2 bottes environ", step: 5 },
+        { qty: 40, unit: "g", name: "persil plat", note: "les feuilles, soit {2 bottes} environ", step: 5 },
         { qty: 3, unit: "gousse", name: "ail", note: "dégermées", step: 1 },
         { qty: 1, name: "piment rouge frais", plural: "piments rouges frais", note: "moyen, épépiné", step: 1 },
         { qty: 3, unit: "cas", name: "vinaigre de vin rouge", step: 0.5 },

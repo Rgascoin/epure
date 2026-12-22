@@ -65,7 +65,13 @@ export default defineRecipe({
       title: "L’appareil",
       items: [
         { qty: 4, name: "œuf", plural: "œufs", note: "à température ambiante", step: 1 },
-        { qty: 150, unit: "g", name: "sucre en poudre", note: "100 g pour les jaunes, 50 g pour les blancs", step: 10 },
+        {
+          qty: 150,
+          unit: "g",
+          name: "sucre en poudre",
+          note: "{100 g} pour les jaunes, {50 g} pour les blancs",
+          step: 10,
+        },
         { qty: 50, unit: "g", name: "fécule de maïs", step: 5 },
         { qty: 200, unit: "g", name: "crème fraîche épaisse", note: "entière", step: 10 },
         { qty: 1, name: "citron non traité", plural: "citrons non traités", note: "le zeste finement râpé", step: 1 },
@@ -104,11 +110,11 @@ export default defineRecipe({
       steps: [
         {
           title: "Mélanger l’appareil",
-          text: "Séparez les blancs des jaunes. Au fouet, mélangez le fromage blanc égoutté avec les jaunes, 100 g de sucre, la fécule, la crème et le zeste de citron, juste jusqu’à ce que ce soit lisse, sans grumeau de fécule. Inutile d’insister : on ne cherche pas à y faire entrer de l’air.",
+          text: "Séparez les blancs des jaunes. Au fouet, mélangez le fromage blanc égoutté avec les jaunes, {100 g} de sucre, la fécule, la crème et le zeste de citron, juste jusqu’à ce que ce soit lisse, sans grumeau de fécule. Inutile d’insister : on ne cherche pas à y faire entrer de l’air.",
         },
         {
           title: "Monter les blancs",
-          text: "Fouettez les blancs avec le sel jusqu’à ce qu’ils soient mousseux, ajoutez les 50 g de sucre restants en deux fois et continuez jusqu’à des blancs brillants qui forment un bec souple au bout du fouet.",
+          text: "Fouettez les blancs avec le sel jusqu’à ce qu’ils soient mousseux, ajoutez les {50 g} de sucre restants en deux fois et continuez jusqu’à des blancs brillants qui forment un bec souple au bout du fouet.",
         },
         {
           title: "Incorporer les blancs",
@@ -185,7 +191,7 @@ export default defineRecipe({
       {
         title: "Le fond",
         items: [
-          { qty: 1, unit: "rouleau", name: "pâte sucrée pur beurre", note: "environ 230 g", fixed: true },
+          { qty: 1, unit: "rouleau", name: "pâte sucrée pur beurre", note: "environ {=230 g}", fixed: true },
           { qty: 10, unit: "g", name: "beurre doux", note: "mou, pour le moule", fixed: true },
         ],
       },
@@ -198,7 +204,7 @@ export default defineRecipe({
             qty: 120,
             unit: "g",
             name: "sucre en poudre",
-            note: "80 g pour les jaunes, 40 g pour les blancs",
+            note: "{80 g} pour les jaunes, {40 g} pour les blancs",
             step: 10,
           },
           { qty: 40, unit: "g", name: "fécule de maïs", step: 5 },
@@ -224,7 +230,7 @@ export default defineRecipe({
           },
           {
             title: "Préparer l’appareil",
-            text: "Mélangez le fromage blanc égoutté, les jaunes, 80 g de sucre, la fécule, la crème et le zeste. Montez les blancs avec le sel et le reste du sucre jusqu’au bec souple, incorporez-les en deux fois à la maryse et versez dans le fond.",
+            text: "Mélangez le fromage blanc égoutté, les jaunes, {80 g} de sucre, la fécule, la crème et le zeste. Montez les blancs avec le sel et le reste du sucre jusqu’au bec souple, incorporez-les en deux fois à la maryse et versez dans le fond.",
           },
           {
             title: "Cuire doucement",

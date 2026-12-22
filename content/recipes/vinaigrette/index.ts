@@ -31,7 +31,7 @@ export default defineRecipe({
     "rattraper une vinaigrette",
     "vinaigrette qui se sépare",
   ],
-  diet: ["vegetarian", "vegan"],
+  diet: ["vegetarian", "vegan", "glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 5, cook: 0 },

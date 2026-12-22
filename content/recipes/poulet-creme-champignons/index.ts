@@ -28,6 +28,7 @@ export default defineRecipe({
     "poulet champignons crème fraîche",
     "poulet à la crème à la poêle",
   ],
+  diet: ["glutenFree"],
   servings: 4,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 15, cook: 40 },
@@ -55,7 +56,7 @@ export default defineRecipe({
     {
       title: "Le poulet et la sauce",
       items: [
-        { qty: 4, name: "filet de poulet", plural: "filets de poulet", note: "environ 150 g chacun", step: 1 },
+        { qty: 4, name: "filet de poulet", plural: "filets de poulet", note: "environ {=150 g} chacun", step: 1 },
         { qty: 1, unit: "cas", name: "huile neutre", note: "tournesol ou colza", step: 1 },
         { qty: 15, unit: "g", name: "beurre", step: 5 },
         { qty: 2, name: "échalote", plural: "échalotes", step: 1 },
@@ -83,7 +84,7 @@ export default defineRecipe({
         },
         {
           title: "Dorer les champignons",
-          text: "Faites chauffer 15 g de beurre dans une grande poêle à feu vif. Étalez les champignons en une seule couche et salez-les légèrement. Ils rendent vite leur eau : ne couvrez pas, remuez de temps en temps et laissez-la s’évaporer complètement, 8 à 10 min. C’est prêt quand le fond de la poêle est sec, que le clapotis laisse place à un grésillement et que les champignons sont dorés. Réservez-les dans un bol.",
+          text: "Faites chauffer {15 g} de beurre dans une grande poêle à feu vif. Étalez les champignons en une seule couche et salez-les légèrement. Ils rendent vite leur eau : ne couvrez pas, remuez de temps en temps et laissez-la s’évaporer complètement, 8 à 10 min. C’est prêt quand le fond de la poêle est sec, que le clapotis laisse place à un grésillement et que les champignons sont dorés. Réservez-les dans un bol.",
           timer: { minutes: 10, label: "Champignons à dorer" },
           tip: "Si la poêle est trop petite, faites deux fournées. Entassés, les champignons cuisent dans leur eau et restent gris et mous.",
         },
@@ -94,7 +95,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Saisir le poulet",
-          text: "Séchez les filets au papier absorbant et salez-les sur les deux faces. Dans la même poêle, sans la laver, chauffez l’huile et 15 g de beurre à feu moyen-vif. Quand le beurre mousse, posez les filets côté bombé en dessous et n’y touchez plus pendant 5 min : ils se décollent seuls quand la croûte est prise. Retournez-les pour 3 min, puis réservez-les sur une assiette. Ils ne sont pas cuits à cœur, c’est normal.",
+          text: "Séchez les filets au papier absorbant et salez-les sur les deux faces. Dans la même poêle, sans la laver, chauffez l’huile et {15 g} de beurre à feu moyen-vif. Quand le beurre mousse, posez les filets côté bombé en dessous et n’y touchez plus pendant 5 min : ils se décollent seuls quand la croûte est prise. Retournez-les pour 3 min, puis réservez-les sur une assiette. Ils ne sont pas cuits à cœur, c’est normal.",
           timer: { minutes: 8, label: "Saisie du poulet" },
           tip: "Un filet qui dépasse 3 cm à l’endroit le plus épais cuit mal. Glissez-le entre deux feuilles de papier cuisson et tapotez la partie épaisse avec le fond d’une casserole pour égaliser.",
         },

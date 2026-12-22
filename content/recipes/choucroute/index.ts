@@ -66,7 +66,7 @@ export default defineRecipe({
           qty: 6,
           unit: "tranche",
           name: "échine de porc fraîche",
-          note: "de 2 cm d’épaisseur, environ 600 g",
+          note: "de 2 cm d’épaisseur, environ {600 g}",
           step: 1,
         },
         { qty: 2, name: "saucisse de Montbéliard", plural: "saucisses de Montbéliard", step: 1 },
@@ -103,7 +103,7 @@ export default defineRecipe({
         },
         {
           title: "Ajouter l’échine",
-          text: "Glissez les tranches d’échine fraîche dans le chou, sans les laisser en surface. Vérifiez qu’il reste 2 cm de liquide au fond, sinon ajoutez 100 ml de bouillon. Couvrez et poursuivez 30 minutes à frémissement.",
+          text: "Glissez les tranches d’échine fraîche dans le chou, sans les laisser en surface. Vérifiez qu’il reste 2 cm de liquide au fond, sinon ajoutez {=100 ml} de bouillon. Couvrez et poursuivez 30 minutes à frémissement.",
           timer: { minutes: 30, label: "Échine dans le chou" },
         },
         {

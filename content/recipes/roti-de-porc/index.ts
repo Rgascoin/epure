@@ -28,6 +28,7 @@ export default defineRecipe({
     "rôti de porc filet",
     "température à cœur rôti de porc",
   ],
+  diet: ["glutenFree"],
   servings: 6,
   servingsLabel: { one: "personne", other: "personnes" },
   times: { prep: 20, cook: 65, rest: 15 },
@@ -65,7 +66,7 @@ export default defineRecipe({
     {
       title: "Les légumes autour (facultatif)",
       items: [
-        { qty: 4, name: "carotte", plural: "carottes", note: "environ 400 g", step: 1 },
+        { qty: 4, name: "carotte", plural: "carottes", note: "environ {400 g}", step: 1 },
         {
           qty: 600,
           unit: "g",
@@ -93,19 +94,19 @@ export default defineRecipe({
         },
         {
           title: "Préparer les légumes",
-          text: "Épluchez les carottes et coupez-les en tronçons de 4 cm. Coupez les pommes de terre en deux, ou en quatre si elles sont grosses, et les oignons en quartiers. Mélangez le tout avec 1 cas d’huile et une demi-cuillère à café de sel.",
+          text: "Épluchez les carottes et coupez-les en tronçons de 4 cm. Coupez les pommes de terre en deux, ou en quatre si elles sont grosses, et les oignons en quartiers. Mélangez le tout avec {1 cas} d’huile et une demi-cuillère à café de sel.",
         },
         {
           title: "Dorer le rôti",
-          text: "Dans le plat posé sur feu moyen-vif, chauffez 2 cas d’huile et le beurre jusqu’à ce que le beurre mousse. Faites dorer le rôti sur toutes ses faces, 8 à 10 minutes en tout, en le tournant avec deux cuillères. Il est prêt quand la surface est brun doré et que ça sent la viande grillée.",
+          text: "Dans le plat posé sur feu moyen-vif, chauffez {2 cas} d’huile et le beurre jusqu’à ce que le beurre mousse. Faites dorer le rôti sur toutes ses faces, 8 à 10 minutes en tout, en le tournant avec deux cuillères. Il est prêt quand la surface est brun doré et que ça sent la viande grillée.",
           timer: { minutes: 10, label: "Coloration du rôti" },
           tip: "Ne le piquez jamais avec une fourchette pour le retourner : chaque trou laisse filer du jus.",
         },
         {
           title: "Enfourner avec les légumes",
-          text: "Disposez les légumes autour du rôti avec l’ail, le thym et le laurier, puis poivrez. Plantez la sonde au centre de la partie la plus épaisse. Enfournez à 180 °C en comptant 45 minutes par kilo, soit environ 55 minutes pour 1,2 kg. Arrosez le rôti de son jus et retournez les légumes à mi-cuisson.",
+          text: "Disposez les légumes autour du rôti avec l’ail, le thym et le laurier, puis poivrez. Plantez la sonde au centre de la partie la plus épaisse. Enfournez à 180 °C en comptant 45 minutes par kilo, soit environ 55 minutes pour {1,2 kg}. Arrosez le rôti de son jus et retournez les légumes à mi-cuisson.",
           timer: { minutes: 55, label: "Rôti au four" },
-          tip: "Si le fond du plat brunit trop, versez-y 5 cl d’eau : ce sont les sucs du futur jus.",
+          tip: "Si le fond du plat brunit trop, versez-y {=5 cl} d’eau : ce sont les sucs du futur jus.",
         },
         {
           title: "Vérifier à cœur",
@@ -119,7 +120,7 @@ export default defineRecipe({
         },
         {
           title: "Déglacer le jus",
-          text: "Pendant le repos, retirez l’excès de gras du plat à la cuillère en gardant 1 cas. Posez le plat sur feu moyen-vif, versez 20 cl d’eau et grattez les sucs avec une cuillère en bois. Écrasez les gousses d’ail pour en extraire la pulpe. Laissez bouillonner 3 à 4 minutes, jusqu’à ce que le jus ait réduit d’un tiers et ait pris une couleur ambrée.",
+          text: "Pendant le repos, retirez l’excès de gras du plat à la cuillère en gardant {1 cas}. Posez le plat sur feu moyen-vif, versez {20 cl} d’eau et grattez les sucs avec une cuillère en bois. Écrasez les gousses d’ail pour en extraire la pulpe. Laissez bouillonner 3 à 4 minutes, jusqu’à ce que le jus ait réduit d’un tiers et ait pris une couleur ambrée.",
           timer: { minutes: 4, label: "Jus qui réduit" },
         },
         {

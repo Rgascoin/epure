@@ -45,11 +45,11 @@ export default defineRecipe({
   ingredients: [
     {
       items: [
-        { qty: 8, name: "endive", plural: "endives", note: "environ 1 kg, de taille égale", step: 1 },
+        { qty: 8, name: "endive", plural: "endives", note: "environ {1 kg}, de taille égale", step: 1 },
         { qty: 40, unit: "g", name: "beurre", note: "doux", step: 5 },
         { qty: 1, unit: "cac", name: "sucre en poudre", step: 0.5 },
         { qty: 0.5, unit: "cac", name: "sel fin", step: 0.25 },
-        { qty: 0.5, name: "citron", plural: "citrons", note: "le jus, environ 2 cas", step: 0.5 },
+        { qty: 0.5, name: "citron", plural: "citrons", note: "le jus, environ {2 cas}", step: 0.5 },
         { qty: 10, unit: "cl", name: "eau", step: 1 },
         { name: "poivre noir", note: "du moulin" },
       ],
@@ -71,7 +71,7 @@ export default defineRecipe({
         },
         {
           title: "Assaisonner et mouiller",
-          text: "Saupoudrez le sucre et le sel, arrosez avec le jus de citron, puis versez les 10 cl d’eau. Le liquide doit couvrir à peine le fond de la sauteuse.",
+          text: "Saupoudrez le sucre et le sel, arrosez avec le jus de citron, puis versez les {10 cl} d’eau. Le liquide doit couvrir à peine le fond de la sauteuse.",
         },
         {
           title: "Braiser à couvert",
@@ -82,7 +82,7 @@ export default defineRecipe({
           title: "Caraméliser",
           text: "Retirez le papier et le couvercle, passez à feu moyen et laissez le jus s’évaporer. Retournez les endives toutes les 3 ou 4 minutes pendant 10 à 15 minutes, jusqu’à ce qu’elles soient dorées de tous les côtés, d’un brun ambré, et que le beurre sente la noisette.",
           timer: { minutes: 15, label: "Caramélisation" },
-          tip: "Si le beurre fonce avant que les endives aient pris couleur, baissez le feu et ajoutez 1 cas d’eau.",
+          tip: "Si le beurre fonce avant que les endives aient pris couleur, baissez le feu et ajoutez {=1 cas} d’eau.",
         },
         {
           title: "Servir",

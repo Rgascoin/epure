@@ -48,7 +48,7 @@ export default defineRecipe({
       title: "La brioche",
       items: [
         { qty: 80, unit: "ml", name: "lait entier", note: "tiède", step: 10 },
-        { qty: 20, unit: "g", name: "levure de boulanger fraîche", note: "ou 7 g de levure sèche", step: 1 },
+        { qty: 20, unit: "g", name: "levure de boulanger fraîche", note: "ou {7 g} de levure sèche", step: 1 },
         { qty: 500, unit: "g", name: "farine de blé", note: "type 45", step: 10 },
         { qty: 70, unit: "g", name: "sucre", step: 5 },
         { qty: 8, unit: "g", name: "sel fin", step: 1 },

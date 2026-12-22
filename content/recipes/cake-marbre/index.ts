@@ -28,6 +28,7 @@ export default defineRecipe({
     "comment marbrer un cake",
     "cake marbré facile",
   ],
+  diet: ["vegetarian"],
   servings: 10,
   servingsLabel: { one: "part", other: "parts" },
   times: { prep: 25, cook: 55, rest: 70 },
@@ -53,7 +54,7 @@ export default defineRecipe({
         { qty: 1, unit: "pincee", name: "sel fin", step: 1, fixed: true },
         { qty: 4, name: "œuf", plural: "œufs", note: "à température ambiante", step: 1 },
         { qty: 250, unit: "g", name: "farine", note: "type 45 ou 55", step: 10 },
-        { qty: 10, unit: "g", name: "levure chimique", note: "environ 1 sachet", step: 1 },
+        { qty: 10, unit: "g", name: "levure chimique", note: "environ {1 sachet}", step: 1 },
         { qty: 6, unit: "cl", name: "lait entier", note: "à température ambiante", step: 1 },
       ],
     },
@@ -90,11 +91,11 @@ export default defineRecipe({
         },
         {
           title: "Incorporer la farine",
-          text: "Tamisez la farine avec la levure. Incorporez-la à la maryse en deux fois, en alternant avec les 6 cl de lait, et arrêtez dès que la pâte est lisse et qu’il ne reste plus de traces de farine.",
+          text: "Tamisez la farine avec la levure. Incorporez-la à la maryse en deux fois, en alternant avec les {6 cl} de lait, et arrêtez dès que la pâte est lisse et qu’il ne reste plus de traces de farine.",
         },
         {
           title: "Partager la pâte",
-          text: "Pesez la pâte et partagez-la en deux parts égales, environ 450 g chacune. Ajoutez la vanille dans la première. Dans la seconde, mélangez le cacao tamisé puis les 3 cl de lait : les deux pâtes doivent tomber de la maryse de la même façon, en ruban épais.",
+          text: "Pesez la pâte et partagez-la en deux parts égales, environ {450 g} chacune. Ajoutez la vanille dans la première. Dans la seconde, mélangez le cacao tamisé puis les {3 cl} de lait : les deux pâtes doivent tomber de la maryse de la même façon, en ruban épais.",
           tip: "Le cacao boit le liquide. Sans le lait en plus, la pâte brune serait plus ferme que l’autre et ne se marbrerait pas.",
         },
         {

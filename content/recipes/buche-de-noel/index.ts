@@ -123,7 +123,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Garnir et rouler",
-          text: "Déroulez doucement le biscuit sur son torchon. Étalez dessus un bon tiers de la ganache, environ 180 g, en couche fine et régulière, en laissant 2 cm libres sur le bord du bout. Roulez de nouveau, sans le torchon, en serrant légèrement, et posez la bûche sur le plat de service, la soudure dessous.",
+          text: "Déroulez doucement le biscuit sur son torchon. Étalez dessus un bon tiers de la ganache, environ {180 g}, en couche fine et régulière, en laissant 2 cm libres sur le bord du bout. Roulez de nouveau, sans le torchon, en serrant légèrement, et posez la bûche sur le plat de service, la soudure dessous.",
         },
         {
           title: "Couvrir et strier",

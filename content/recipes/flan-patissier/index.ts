@@ -94,7 +94,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Chauffer le lait vanillé",
-          text: "Fendez la gousse de vanille en deux et grattez les graines. Mettez-les dans la casserole avec la gousse, le lait, la crème et la moitié du sucre, 90 g. Portez à frémissement à feu moyen, environ 5 minutes, puis retirez la gousse.",
+          text: "Fendez la gousse de vanille en deux et grattez les graines. Mettez-les dans la casserole avec la gousse, le lait, la crème et la moitié du sucre, {90 g}. Portez à frémissement à feu moyen, environ 5 minutes, puis retirez la gousse.",
           timer: { minutes: 5, label: "Lait au frémissement" },
         },
         {
@@ -195,7 +195,7 @@ export default defineRecipe({
       {
         title: "Le fond",
         items: [
-          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "230 g environ", step: 1 },
+          { qty: 1, unit: "rouleau", name: "pâte brisée pur beurre", note: "{=230 g} environ", step: 1 },
           { qty: 10, unit: "g", name: "beurre", note: "mou, pour le moule", step: 5 },
         ],
       },
@@ -222,7 +222,7 @@ export default defineRecipe({
           },
           {
             title: "Cuire la crème",
-            text: "Chauffez le lait, la crème, la vanille et 90 g de sucre. Fouettez les œufs, le reste du sucre et la fécule, versez-y un tiers du lait chaud, puis remettez tout dans la casserole. Fouettez à feu moyen jusqu’à ce que la crème épaississe et bouille 1 minute, soit 3 à 4 minutes.",
+            text: "Chauffez le lait, la crème, la vanille et {90 g} de sucre. Fouettez les œufs, le reste du sucre et la fécule, versez-y un tiers du lait chaud, puis remettez tout dans la casserole. Fouettez à feu moyen jusqu’à ce que la crème épaississe et bouille 1 minute, soit 3 à 4 minutes.",
             timer: { minutes: 4, label: "Crème épaissie" },
           },
           {

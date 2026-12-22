@@ -72,7 +72,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Cuire les œufs",
-          text: "Portez 2 l d’eau à franche ébullition. Sortez les œufs du frigo et déposez-les un par un au fond de la casserole avec une écumoire. Baissez un peu le feu pour garder un bouillon régulier et lancez le minuteur : 10 minutes, pas une de plus.",
+          text: "Portez {=2 l} d’eau à franche ébullition. Sortez les œufs du frigo et déposez-les un par un au fond de la casserole avec une écumoire. Baissez un peu le feu pour garder un bouillon régulier et lancez le minuteur : 10 minutes, pas une de plus.",
           timer: { minutes: 10, label: "Œufs durs" },
           tip: "Un bouillon trop fort fait cogner les œufs entre eux et fend les coquilles : petits bouillons suffisent.",
         },
@@ -89,7 +89,7 @@ export default defineRecipe({
         {
           title: "Monter la mayonnaise",
           text: "Pendant que les œufs refroidissent, fouettez le jaune cru, la moutarde et une pincée de sel dans le petit bol. Versez l’huile goutte à goutte en fouettant sans arrêt, puis en mince filet dès que le mélange épaissit et blanchit. Finissez par le vinaigre et un tour de poivre. Elle est prête quand elle tient sur le fouet, épaisse et brillante.",
-          tip: "Si elle devient liquide et granuleuse, c’est qu’elle a tranché : 1 cuillère à café de moutarde dans un bol propre, puis la mayonnaise ratée versée dessus petit à petit en fouettant.",
+          tip: "Si elle devient liquide et granuleuse, c’est qu’elle a tranché : {=1 cuillère à café} de moutarde dans un bol propre, puis la mayonnaise ratée versée dessus petit à petit en fouettant.",
         },
         {
           title: "Écaler et couper",
@@ -97,7 +97,7 @@ export default defineRecipe({
         },
         {
           title: "Préparer la farce",
-          text: "Sortez les jaunes cuits. Mettez-en 2 de côté pour le mimosa. Écrasez les 4 autres à la fourchette, puis ajoutez 4 cuillères à soupe de mayonnaise, la moitié de la ciboulette, sel et poivre. Mélangez jusqu’à une pâte lisse qui tient en dôme sur la cuillère. Goûtez : elle doit être bien assaisonnée.",
+          text: "Sortez les jaunes cuits. Mettez-en {2} de côté pour le mimosa. Écrasez les {4 autres} à la fourchette, puis ajoutez {4 cuillères à soupe} de mayonnaise, la moitié de la ciboulette, sel et poivre. Mélangez jusqu’à une pâte lisse qui tient en dôme sur la cuillère. Goûtez : elle doit être bien assaisonnée.",
         },
         {
           title: "Garnir les blancs",
@@ -105,7 +105,7 @@ export default defineRecipe({
         },
         {
           title: "Tamiser le mimosa",
-          text: "Juste avant de servir, pressez les 2 jaunes réservés à travers le tamis avec le dos d’une cuillère, au-dessus des œufs. Ils tombent en fines miettes jaunes. Parsemez du reste de ciboulette et servez bien frais, avec le reste de mayonnaise à part.",
+          text: "Juste avant de servir, pressez les {2 jaunes} réservés à travers le tamis avec le dos d’une cuillère, au-dessus des œufs. Ils tombent en fines miettes jaunes. Parsemez du reste de ciboulette et servez bien frais, avec le reste de mayonnaise à part.",
           tip: "Tenez le tamis assez haut, à une vingtaine de centimètres : les miettes se répartissent seules sur tout le plat.",
         },
       ],

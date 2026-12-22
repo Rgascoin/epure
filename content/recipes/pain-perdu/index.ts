@@ -64,7 +64,7 @@ export default defineRecipe({
           note: "baguette ou pain de campagne de 2 ou 3 jours, coupé en tranches de 2 cm",
           step: 1,
         },
-        { qty: 40, unit: "g", name: "beurre doux ou demi-sel", note: "10 g par fournée", step: 5 },
+        { qty: 40, unit: "g", name: "beurre doux ou demi-sel", note: "{=10 g} par fournée", step: 5 },
         { qty: 2, unit: "cas", name: "sucre en poudre", note: "pour caraméliser", step: 0.5 },
         { name: "sucre glace", note: "pour servir", optional: true },
       ],
@@ -80,7 +80,7 @@ export default defineRecipe({
         },
         {
           title: "Couper le pain",
-          text: "Coupez le pain en 8 tranches de 2 cm d’épaisseur, en biais si c’est une baguette, pour qu’elles soient plus larges. Le pain doit être ferme et sec au toucher, mais pas dur comme du bois.",
+          text: "Coupez le pain en {8 tranches} de 2 cm d’épaisseur, en biais si c’est une baguette, pour qu’elles soient plus larges. Le pain doit être ferme et sec au toucher, mais pas dur comme du bois.",
         },
         {
           title: "Tremper les tranches",
@@ -94,7 +94,7 @@ export default defineRecipe({
       steps: [
         {
           title: "Chauffer le beurre",
-          text: "Allumez le four à 90 °C pour garder les tranches au chaud. Faites fondre 10 g de beurre dans la poêle à feu moyen, jusqu’à ce qu’il mousse et que la mousse commence à retomber, sans brunir.",
+          text: "Allumez le four à 90 °C pour garder les tranches au chaud. Faites fondre {=10 g} de beurre dans la poêle à feu moyen, jusqu’à ce qu’il mousse et que la mousse commence à retomber, sans brunir.",
         },
         {
           title: "Dorer la première face",
@@ -109,7 +109,7 @@ export default defineRecipe({
         },
         {
           title: "Enchaîner les fournées",
-          text: "Essuyez la poêle avec du papier absorbant si du sucre y a brûlé, remettez 10 g de beurre et cuisez les tranches suivantes de la même façon, jusqu’à épuisement du beurre et du sucre.",
+          text: "Essuyez la poêle avec du papier absorbant si du sucre y a brûlé, remettez {=10 g} de beurre et cuisez les tranches suivantes de la même façon, jusqu’à épuisement du beurre et du sucre.",
         },
         {
           title: "Servir",
