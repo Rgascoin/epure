@@ -295,7 +295,7 @@ export default async function RecipePage({ params }: PageProps<"/recettes/[slug]
               <h2 id="film-title" className="text-headline">
                 La recette en film
               </h2>
-              <p className="hand text-[1.5rem] text-ink">chaque geste, sans le son : on peut laisser cuire</p>
+              <p className="hand text-[1.5rem] text-ink">chaque geste, sans le son</p>
             </div>
             <FilmSection {...film} film={film.record} title={recipe.title} />
           </section>

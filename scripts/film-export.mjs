@@ -18,7 +18,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { flag, open, option, slug } from "./film-lib.mjs";
@@ -35,7 +35,11 @@ const NIGHT_RATE = 2;
 const SHAPES = { wide: [1600, 900], tall: [864, 1080] };
 
 const source = join("content/recipes", slug, "film.ts");
-const stamp = createHash("sha1").update(readFileSync(source)).digest("hex").slice(0, 8);
+// Frames are kept as long as neither the script nor the engine has changed.
+const hash = createHash("sha1").update(readFileSync(source));
+for (const f of readdirSync("lib/film", { recursive: true }).sort())
+  if (f.endsWith(".ts")) hash.update(readFileSync(join("lib/film", f)));
+const stamp = hash.digest("hex").slice(0, 8);
 const cache = join(".cache/films", `${slug}-${stamp}${flag("fresh") ? `-${Date.now()}` : ""}`);
 const ffmpeg = (...args) => execFileSync("ffmpeg", ["-loglevel", "error", "-y", ...args.flat().map(String)]);
 
@@ -117,7 +121,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) {
   encode(
     s,
     join(out, `${shape}.mp4`),
-    shape === "wide" ? 24 : 23,
+    27,
     s.chapters.map((c) => c.start.toFixed(3)),
   );
 }

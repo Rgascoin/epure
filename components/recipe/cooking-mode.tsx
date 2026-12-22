@@ -244,7 +244,7 @@ export function CookingMode({
                         film={film}
                         step={step.title}
                         auto
-                        className="mb-6 w-[min(70vw,38vh)] ring-0 lg:order-last lg:mb-0 lg:w-full"
+                        className="mb-6 w-[min(62vw,31vh)] ring-0 lg:order-last lg:mb-0 lg:w-full"
                       />
                     )}
                     <div className="min-w-0">

@@ -102,7 +102,7 @@ export function useFilmWords(host: React.RefObject<HTMLElement | null>, chapters
           show(box, on);
           show(path, on);
           if (!spot || !(box instanceof HTMLElement) || !path) continue;
-          const [dx, dy] = (h > w && n.tall) || [n.dx, n.dy];
+          const [dx, dy] = (h >= w && n.tall) || [n.dx, n.dy];
           const [bw, bh] = [box.clientWidth, box.clientHeight];
           const left = clamp(spot.x + dx * m - bw / 2, m * 0.03, w - bw - m * 0.03);
           const top = clamp(spot.y + dy * m - bh / 2, m * 0.03, h - bh - m * 0.03);

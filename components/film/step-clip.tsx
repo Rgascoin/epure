@@ -106,7 +106,8 @@ export function StepClip({
         <span
           className={clsx(
             "absolute bottom-2.5 left-2.5 inline-flex h-9 items-center gap-2 rounded-[10px] bg-charcoal/90 px-3 text-[0.8125rem] font-semibold text-paper transition-opacity duration-300",
-            playing && "opacity-0 group-focus-within/clip:opacity-100 group-hover/clip:opacity-100",
+            playing &&
+              "opacity-0 group-has-focus-visible/clip:opacity-100 [@media(hover:hover)]:group-hover/clip:opacity-100",
           )}
         >
           {playing ? <Pause size={13} /> : <Play size={13} />}
