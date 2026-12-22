@@ -213,7 +213,7 @@ export default defineRecipe({
       detail: { photographer: "Valeria Boltneva", url: "https://www.pexels.com/photo/1277483/" },
     },
   },
-  datePublished: "2026-11-03",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

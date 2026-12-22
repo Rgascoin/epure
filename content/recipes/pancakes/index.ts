@@ -214,7 +214,7 @@ export default defineRecipe({
       detail: { photographer: "Jahra Tasfia Reza", url: "https://www.pexels.com/photo/38929325/" },
     },
   },
-  datePublished: "2026-11-09",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

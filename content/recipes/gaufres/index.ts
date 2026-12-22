@@ -205,7 +205,7 @@ export default defineRecipe({
       detail: { photographer: "thecactusena", url: "https://www.pexels.com/photo/28919124/", source: "Pexels" },
     },
   },
-  datePublished: "2026-11-09",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,

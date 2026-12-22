@@ -218,7 +218,7 @@ export default defineRecipe({
       },
     },
   },
-  datePublished: "2026-11-10",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,
