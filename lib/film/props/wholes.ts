@@ -6,6 +6,7 @@ import { grid, soften } from "../geometry";
 import { type Kit, lathe2 } from "../kit";
 import { TAU, fbm, noise, seeded } from "../math";
 import { BOARD, board, bowl } from "./cookware";
+import { wholeBird } from "./bird";
 import { cheeseHalf, garlicBulb, onion, pastille, potatoGeometry } from "./ingredients";
 import { pieceGeometry, pieceMaterial } from "./pieces";
 import { CHEESE } from "./reblochon";
@@ -267,6 +268,14 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
       string.rotation.y = Math.PI / 2;
       string.position.set(-0.58, 0.1, 0);
       return { object: g, w: 1.7, tip: [0.15, 0.25, 0.1] };
+    }
+    case "volaille": {
+      put(board(kit, 1.6, 1.05), 0, 0, 0);
+      const bird = new Group();
+      wholeBird(kit, bird);
+      bird.scale.setScalar(2.9 * size);
+      put(bird, 0, BOARD, 0);
+      return { object: g, w: 3.2, tip: [0, 1.15, 0.2] };
     }
     case "filet": {
       put(board(kit, 1.65, 0.72), 0, 0, 0);

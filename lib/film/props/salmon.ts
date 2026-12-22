@@ -231,6 +231,8 @@ export function wrap(kit: Kit, parent: Object3D, hw: number, hd: number, h: numb
   }));
   const mesh = kit.mesh(sheet, film, parent, false);
   mesh.renderOrder = 5;
+  // As thin as air: it does not shade what it wraps.
+  mesh.userData.overlay = true;
   return (k: number) => sheet.reshape(at(k));
 }
 

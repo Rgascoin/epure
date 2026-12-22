@@ -3,6 +3,7 @@ import {
   BoxGeometry,
   Color,
   DirectionalLight,
+  DoubleSide,
   Fog,
   HalfFloatType,
   HemisphereLight,
@@ -135,6 +136,8 @@ export class FilmStage {
       this.ao.blendIntensity = 0.7;
       this.ao.updateGtaoMaterial({ radius: 0.32, distanceExponent: 1.4, thickness: 1, scale: 1.15, samples: 12 });
       this.ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+      // A sheet has two faces: seen from behind, it must hide what is on its other side here too.
+      this.ao.normalMaterial.side = DoubleSide;
       this.hideOverlays(this.ao);
       this.composer.addPass(this.ao);
     }

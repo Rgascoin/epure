@@ -1,3 +1,4 @@
+import { bird } from "./sets/bird";
 import { blinis } from "./sets/blinis";
 import { board } from "./sets/board";
 import { fillTin } from "./sets/cake";
@@ -29,6 +30,8 @@ function builder(s: SceneScript): SceneBuilder {
       return tray(s);
     case "frigo":
       return fridge(s);
+    case "volaille":
+      return bird(s);
     case "saumon":
       return salmon(s);
     case "blinis":
