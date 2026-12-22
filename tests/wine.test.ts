@@ -50,6 +50,11 @@ describe("la retenue sur l’alcool", () => {
       expect(namesAlcohol(x.zero.name), x.zero.name).toBe(false);
     }
   });
+  it("aucun goûter n’est relié à un vin", () => {
+    const snacks = new Set(recipes.filter((r) => r.category === "Goûter").map((r) => r.slug));
+    expect(snacks.size).toBeGreaterThan(20);
+    for (const m of [...mentions(), ...wineDishes]) expect(snacks.has(m.slug), m.slug).toBe(false);
+  });
   it("reconnaît une boisson alcoolisée dans le conseil d’une recette", () => {
     expect(namesAlcohol("Un cidre brut ou un café.")).toBe(true);
     expect(namesAlcohol("une bière blonde")).toBe(true);

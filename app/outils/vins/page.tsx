@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   title: metaTitle(wineTool.seoTitle),
   description: wineTool.description,
   alternates: { canonical: wineTool.path },
+  openGraph: { title: wineTool.seoTitle, description: wineTool.description, url: wineTool.path },
+  twitter: { card: "summary_large_image", title: wineTool.seoTitle, description: wineTool.description },
 };
 
 const crumbs = [
