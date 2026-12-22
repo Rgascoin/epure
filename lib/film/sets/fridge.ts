@@ -5,11 +5,15 @@ import { BOARD, DISH, board, bowl, dish, tin } from "../props/cookware";
 import { FRIDGE, fridge as cabinet } from "../props/fridge";
 import { BLOCK, HALVES, crust, salmonPiece, sandwich, wrap } from "../props/salmon";
 import { jar, paperSheet, rose, roseMaterial, rows, tray, truffle, truffleMaterial } from "../props/tray";
+import { batch } from "../props/batch";
+import { tart, tartTin } from "../props/tart";
+import { loafTin, risingLoaf } from "../props/loaf";
+import { meltingCheese } from "../props/melt";
 import type { Kit } from "../kit";
 import type { FridgeScene } from "../script";
 import type { SceneBuilder } from "../types";
 import { mixMood } from "../stage";
-import { ROOM, follow, room } from "./common";
+import { ROOM, filling, follow, room } from "./common";
 import { dill } from "./salmon";
 
 /** What waits on the shelf, and its height. */
@@ -17,6 +21,28 @@ function kept(kit: Kit, script: FridgeScene): { object: Group; height: number; w
   const g = new Group();
   const colour = script.colour ?? "#fdf4e0";
   switch (script.holds) {
+    case "contenu": {
+      const c = script.what!;
+      if (c.tart) {
+        if ((c.tart.kind ?? "moule") === "moule" || c.tart.tin) g.add(tartTin(kit, c.tart));
+        tart(kit, g, c.tart).draw({ bake: c.before ?? 0, set: c.before ?? 0 });
+        return { object: g, height: 0.5, width: 3.1 };
+      }
+      if (c.batch) {
+        batch(kit, g, c.batch).draw({ bake: c.before ?? 0 });
+        g.scale.setScalar(0.94);
+        return { object: g, height: 0.5, width: 4 };
+      }
+      if (c.cover === "cake") {
+        g.add(loafTin(kit));
+        risingLoaf(kit, g, c.colour ?? colour, c)(1, c.before ?? 0, c.before ?? 0);
+        return { object: g, height: 0.7, width: 3 };
+      }
+      g.add(dish(kit));
+      filling(kit, g, c)(9);
+      if (c.cover !== "nu") meltingCheese(kit, g, c)(0, 0);
+      return { object: g, height: 0.6, width: 3.6 };
+    }
     case "bocal":
       g.add(jar(kit, colour));
       g.scale.setScalar(1.25);

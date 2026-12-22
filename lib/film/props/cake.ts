@@ -47,6 +47,10 @@ const SUGAR = new Color("#fffdf8");
 export interface CakeLook {
   crust?: string;
   height?: number;
+  /** Colour of a second batter, in ribbons. */
+  marbled?: string;
+  /** A terrine: packed, it does not rise, and has no paper round it. */
+  flat?: true;
 }
 const tones = ({ crust }: CakeLook) =>
   crust ? { gold: new Color(crust), deep: new Color(crust).multiplyScalar(0.6) } : { gold: GOLD, deep: DEEP };

@@ -47,6 +47,8 @@ export interface Beat {
   swirl?: true;
   /** What is poured makes the pot rise and spit (cream on caramel). */
   foam?: true;
+  /** What lies in the pan is tossed and lands on its other side. */
+  flip?: true;
   /** The point of a knife checks a piece. */
   poke?: true;
   /** Length, in seconds. Each verb has a good default. */
@@ -77,6 +79,10 @@ export interface VesselScene {
   colour?: string;
   /** A stew: its pieces come out of the sauce instead of lying under it. */
   chunky?: true;
+  /** Everything is piled up in the middle, in its order: a burger, pancakes. */
+  stack?: true;
+  /** Frying: the pieces float in the oil, and grow. */
+  fry?: true;
   /** A cold soup: no steam over the plate. */
   cold?: true;
   /** Size of the pieces, when there is very little in the bowl (one yolk). */
@@ -124,7 +130,16 @@ export interface Contents {
   /** Pieces, from the bottom up. */
   under?: readonly Pieces[];
   /** What covers them, and melts, sets or rises in the oven. */
-  cover: "reblochon" | "gratin" | "gateau" | "cake" | "nu"; // nu: nothing, the pieces roast
+  cover: "reblochon" | "gratin" | "gateau" | "cake" | "nu" | "tarte" | "fournée"; // nu: nothing, the pieces roast
+  /** For « tarte » and « fournée »: what goes in the oven, on the shelf or to the table. */
+  tart?: TartLook;
+  batch?: BatchLook;
+  /** How baked it already is when it goes in. */
+  before?: number;
+  /** Baked under paper and beans. */
+  weights?: true;
+  /** Served cold, under what is sieved on it: its colour. */
+  powder?: string;
   /** A gratin has grated cheese on it, unless this is false. */
   cheese?: false;
   /** Colour of a cake or of a sauce. */
@@ -137,6 +152,10 @@ export interface Contents {
   dusted?: true;
   /** The cover is a mash: spread with a spatula, then furrowed with a fork. */
   mash?: true;
+  /** A terrine: packed by hand, it does not rise. Its `under` falls in, instead of a batter. */
+  flat?: true;
+  /** Two batters in a loaf: the colour of the second. */
+  marbled?: string;
   /** Icing poured on a loaf, before the first slice: its colour. */
   iced?: string;
   /** How much higher the sauce of a gratin comes, in units of 10 cm. */
@@ -180,11 +199,125 @@ export interface TrayScene {
   chapters: Array<Chapter & { act: "papier" | "poser" | "rouler" | "enrober" | "servir" }>;
 }
 
+/** Anything round with a crust. What it says is what it looks like when the scene ends. */
+export interface TartLook {
+  /** A tart in its tin, unless it says otherwise. « galette »: covered with dough. */
+  kind?: "moule" | "pizza" | "galette";
+  /** A galette that is in a tin. */
+  tin?: true;
+  height?: number;
+  /** Colour of the dough, then once baked. */
+  dough?: string;
+  crust?: string;
+  /** What fills it: raw, baked, how high (0 to 1), how much it swells, how much it browns in patches, how much it shines. */
+  fill?: string;
+  baked?: string;
+  level?: number;
+  swell?: number;
+  spots?: number;
+  shine?: number;
+  /** What a cut shows, when it is not the colour of the top. */
+  heart?: string;
+  /** Sown on the crust, under the filling. */
+  under?: Pieces;
+  /** Set out on top; rosace: overlapping rings; couronnes: rings, `gap` apart; éventails: a star. */
+  pieces?: Pieces;
+  /** Strewn over everything, last: basil on a pizza. */
+  herbs?: Pieces;
+  pattern?: "rosace" | "couronnes" | "éventails" | "vrac";
+  gap?: number;
+  /** Arcs drawn with a knife on a galette. */
+  lines?: true;
+}
+export type TartAct =
+  | "foncer"
+  | "lester"
+  | "verser"
+  | "tartiner"
+  | "semer"
+  | "ranger"
+  | "napper"
+  | "meringuer"
+  | "souder"
+  | "rayer"
+  | "patienter";
+export interface TartScene {
+  set: "tarte";
+  room?: Room;
+  tart: TartLook;
+  /** How baked the crust is, then what is in it (the same, unless it says so). */
+  baked?: number;
+  cooked?: number;
+  /** Out of its tin. */
+  bare?: true;
+  /** What has no act of its own is there from the start. */
+  chapters: Array<Chapter & { act: TartAct }>;
+}
+
+/** Many of the same, in rows. */
+export interface BatchLook {
+  what?: Pieces;
+  /** With moulds: how many, what is poured in them, its colour once baked, how full, how much it rises. */
+  in?: "ramequin" | "caissette" | "cannelé" | "lingot" | "coquille" | "cercle";
+  n?: number;
+  fill?: string;
+  baked?: string;
+  full?: number;
+  rise?: number;
+  /** Hot water round the moulds. */
+  bath?: true;
+  cols: number;
+  on?: "plaque" | "grille" | "planche";
+  /** All turned the same way. */
+  turn?: number;
+  /** Spread by hand rather than in rows. */
+  loose?: true;
+  /** Tall things: the camera looks a little higher. */
+  high?: true;
+  /** How done they are at least. */
+  done?: number;
+  /** Strewn on each: so many of it, how far from its middle, how high. */
+  top?: Pieces;
+  topReach?: number;
+  topLong?: number;
+  /** Nothing nearer the middle than this share of `topReach`: a ring. */
+  topRing?: number;
+  crest?: number;
+  /** Colour of what is sieved on them. */
+  dust?: string;
+}
+export type BatchAct =
+  "pocher" | "deposer" | "remplir" | "lustrer" | "parsemer" | "saupoudrer" | "bruler" | "patienter";
+export interface BatchScene {
+  set: "fournée";
+  room?: Room;
+  batch: BatchLook;
+  baked?: number;
+  dusted?: true;
+  cold?: true;
+  chapters: Array<Chapter & { act: BatchAct }>;
+}
+
+/** A dough on its board. « plier » and « roulade » start from a sheet. */
+export type DoughAct = "petrir" | "gonfler" | "abaisser" | "plier" | "roulade";
+export interface DoughScene {
+  set: "pâte";
+  room?: Room;
+  colour?: string;
+  /** Spread on the sheet. */
+  fill?: string;
+  shape?: "rond" | "rectangle";
+  wide?: number;
+  chapters: Array<Chapter & { act: DoughAct }>;
+}
+
 /** A rest in the cold, with the clock. */
 export interface FridgeScene {
   set: "frigo";
   room?: Room;
-  holds: "saladier" | "truffes" | "roses" | "bocal" | "saumon" | "saumon pressé";
+  /** « contenu »: the tart, the tray or the dish of `what`. */
+  what?: Contents;
+  holds: "contenu" | "saladier" | "truffes" | "roses" | "bocal" | "saumon" | "saumon pressé";
   /** Colour of what is in the bowl or in the jar. */
   colour?: string;
   /** The freezer: frost, and a colder light. */
@@ -250,7 +383,17 @@ export interface JarScene {
 }
 
 /** The sets whose chapters each play one act. */
-export type StagedScene = TrayScene | FridgeScene | BliniScene | BirdScene | FishScene | CroqueScene | JarScene;
+export type StagedScene =
+  | TartScene
+  | BatchScene
+  | DoughScene
+  | TrayScene
+  | FridgeScene
+  | BliniScene
+  | BirdScene
+  | FishScene
+  | CroqueScene
+  | JarScene;
 
 export type SceneScript = VesselScene | TableScene | BoardScene | DishScene | OvenScene | ServeScene | StagedScene;
 
@@ -375,6 +518,7 @@ function lengthOf(b: Beat): number {
     b.rise ? 3.4 : 0,
     b.off ? 0.8 : 0,
     b.poke ? 2.4 : 0,
+    b.flip ? 1.5 : 0,
   );
 }
 
@@ -432,8 +576,42 @@ const ACTS: Record<string, { seconds: number; clock?: [number, number] }> = {
   griller: { seconds: 13, clock: [4.2, 11.8] },
   couper: { seconds: 8 },
   empoter: { seconds: 9, clock: [0.7, 2.6] },
+  foncer: { seconds: 5.6 },
+  lester: { seconds: 5.4 },
+  verser: { seconds: 5.8 },
+  tartiner: { seconds: 5.6 },
+  semer: { seconds: 5 },
+  ranger: { seconds: 7.4 },
+  napper: { seconds: 5.6 },
+  meringuer: { seconds: 9.6, clock: [5.6, 8.6] },
+  souder: { seconds: 5 },
+  rayer: { seconds: 6 },
+  patienter: { seconds: 5, clock: [0.8, 4.2] },
+  pocher: { seconds: 7 },
+  deposer: { seconds: 5.6 },
+  remplir: { seconds: 6.8 },
+  lustrer: { seconds: 5.6 },
+  parsemer: { seconds: 5.2 },
+  saupoudrer: { seconds: 5 },
+  bruler: { seconds: 7 },
+  petrir: { seconds: 7, clock: [0.8, 6] },
+  gonfler: { seconds: 5.4, clock: [0.7, 4.6] },
+  abaisser: { seconds: 6.4 },
+  plier: { seconds: 6.2 },
+  roulade: { seconds: 6.4 },
 };
-const STAGED: readonly string[] = ["plaque", "frigo", "blinis", "volaille", "saumon", "croque", "bocal"];
+const STAGED: readonly string[] = [
+  "tarte",
+  "fournée",
+  "pâte",
+  "plaque",
+  "frigo",
+  "blinis",
+  "volaille",
+  "saumon",
+  "croque",
+  "bocal",
+];
 export const isStaged = (s: SceneScript): s is StagedScene => STAGED.includes(s.set);
 export const actOf = (c: Chapter): string => ("act" in c ? String(c.act) : "frigo");
 

@@ -35,7 +35,67 @@ export type PieceShape =
   | "fuseau" // chicory, tenderloin: long, thinner at its ends
   | "demi" // half a sprout, on its flat side
   | "oeuf plat" // egg broken in a sauce
-  | "flan"; // turned out of its mould
+  | "flan" // turned out of its mould
+  | ModelledShape;
+
+/** Baked, roasted, turned out: lib/film/props/shapes.ts draws them. */
+export type ModelledShape =
+  | "crepe"
+  | "pliee"
+  | "pancake"
+  | "gaufre"
+  | "steak"
+  | "bun bas"
+  | "bun"
+  | "carre"
+  | "cookie"
+  | "sable"
+  | "etoile"
+  | "mendiant"
+  | "timbale"
+  | "galet"
+  | "tranche fine"
+  | "tranche ronde"
+  | "tranche carrée"
+  | "tartine"
+  | "financier"
+  | "madeleine"
+  | "escargot"
+  | "bugne"
+  | "manala"
+  | "demi avocat"
+  | "demi poire"
+  | "demi pomme"
+  | "croissant"
+  | "œuf farci"
+  | "feuille d’endive"
+  | "pave"
+  | "omelette"
+  | "magret"
+  | "cote"
+  | "dome"
+  | "boule"
+  | "chou"
+  | "pavlova"
+  | "eclair"
+  | "éclair glacé"
+  | "churro"
+  | "torsade"
+  | "biscuit"
+  | "gnocchi"
+  | "frite"
+  | "saucisse entière"
+  | "poireau entier"
+  | "roti"
+  | "buche"
+  | "brochette"
+  | "fraise"
+  | "cannele"
+  | "couronne"
+  | "muffin"
+  | "rosette"
+  | "mont-blanc"
+  | "poire";
 
 /** What stands on the table before the recipe starts. */
 export type WholeShape =
@@ -69,6 +129,8 @@ export interface Food {
   /** A cube keeps its skin on one side, of the second colour (aubergine, courgette). A mussel is open. */
   skin?: true;
   size?: number;
+  /** Grows by this share in the oven or in the oil. */
+  puff?: number;
   whole?: WholeShape;
   /** Shrinks by this share while it cooks. */
   shrink?: number;
@@ -582,6 +644,461 @@ export const FOODS = {
   "vin blanc": { raw: "#f7e29a", whole: "bouteille", liquid: { colour: "#f7e29a", opacity: 0.6, from: "bouteille" } },
   "vin rouge": { raw: "#6d1a28", whole: "bouteille", liquid: { colour: "#6d1a28", opacity: 0.85, from: "bouteille" } },
   huile: { raw: "#efc94c", whole: "bouteille", liquid: { colour: "#f0cd58", opacity: 0.5, from: "bouteille" } },
+
+  /* baked, roasted, turned out: the films of the last eighty-seven recipes */
+  tome: { piece: "tranche", raw: "#fbf3d8", inner: "#f0e2b4", size: 1.2, whole: "bloc" },
+  aligot: { raw: "#f8e6b0", liquid: { colour: "#f8e6b0", opacity: 1, from: "bol" } },
+  "sauce cocktail": { raw: "#f0a27c", liquid: { colour: "#f0a27c", opacity: 1, from: "bol" } },
+  avocat: { piece: "demi avocat", raw: "#b9c860", inner: "#3d5228", size: 0.95, whole: "bol" },
+  "crevettes roses": { piece: "crevette", raw: "#f29a78", inner: "#fbc4a8", whole: "bol" },
+  brochettes: { piece: "brochette", raw: "#f0c09c", cooked: "#c67f42", brown: "#8f4e24", whole: "bol" },
+  "filet de bœuf": { piece: "roti", raw: "#b5443e", inner: "#d98a7c", cooked: "#7a4028", size: 0.75, whole: "bol" },
+  carpaccio: { piece: "tranche fine", raw: "#b8323a", inner: "#e6a49c", whole: "bol" },
+  roquette: { piece: "feuille", raw: "#5f9440", inner: "#a3c67a", size: 0.55, whole: "bol" },
+  câpres: { piece: "bille", raw: "#76843e", inner: "#5a6630", size: 0.4, whole: "bol" },
+  "copeaux de parmesan": { piece: "petale", raw: "#f7e7b8", inner: "#ecd08e", size: 0.85, whole: "bloc" },
+  choucroute: { piece: "copeau", raw: "#f6efce", inner: "#e8dca4", cooked: "#ead59a", size: 1.25, whole: "bol" },
+  "palette fumée": { piece: "tranche ronde", raw: "#e8a48e", inner: "#b5623e", size: 1.05, whole: "bol" },
+  "saucisses de Strasbourg": {
+    piece: "saucisse entière",
+    raw: "#dd8a5c",
+    inner: "#c4693c",
+    cooked: "#cf7444",
+    size: 0.85,
+    whole: "bol",
+  },
+  "saucisses de Montbéliard": {
+    piece: "saucisse entière",
+    raw: "#b5633e",
+    inner: "#944a2c",
+    cooked: "#a5532f",
+    size: 1,
+    whole: "bol",
+  },
+  "pommes de terre vapeur": { piece: "patate", raw: "#f6df9a", inner: "#eccb74", size: 0.42, whole: "patate" },
+  "côte de bœuf": {
+    piece: "cote",
+    raw: "#b5403c",
+    inner: "#f3dfc8",
+    cooked: "#8f2b25",
+    brown: "#681d18",
+    whole: "bol",
+  },
+  "côte de bœuf saisie": {
+    piece: "cote",
+    raw: "#8a4a34",
+    inner: "#e2b27c",
+    cooked: "#6c3724",
+    brown: "#52281a",
+    whole: "bol",
+  },
+  "tranches de bœuf": { piece: "aiguillette", raw: "#c9574c", inner: "#6a3a22", size: 1.15, whole: "bol" },
+  crêpe: { piece: "crepe", raw: "#f9ebc4", inner: "#f3dca0", cooked: "#efca82", brown: "#cf9148", whole: "bol" },
+  "crêpe pliée": { piece: "pliee", raw: "#eec47a", inner: "#c98a42", whole: "bol" },
+  "pâte à crêpes": { raw: "#f8e9c0", liquid: { colour: "#f8e9c0", opacity: 1, from: "pichet" } },
+  "beurre noisette": { raw: "#c98a3a", liquid: { colour: "#c98a3a", opacity: 0.85, from: "pichet" } },
+  "crème vanille": { raw: "#fbe9b4", liquid: { colour: "#fbe9b4", opacity: 1, from: "pichet" } },
+  "crème caramel": { piece: "flan", raw: "#f8dc98", inner: "#a24e16", skin: true, size: 1.35, whole: "pot" },
+  crumble: {
+    piece: "noix",
+    raw: "#efd8a8",
+    inner: "#dcb878",
+    cooked: "#d9a35a",
+    brown: "#b87432",
+    size: 0.8,
+    whole: "bol",
+  },
+  "dés de pomme": {
+    piece: "de",
+    raw: "#f8eabc",
+    inner: "#eed898",
+    cooked: "#e8bc6c",
+    brown: "#c98436",
+    size: 1.1,
+    whole: "boule",
+  },
+  "endives au jambon": { piece: "fuseau", raw: "#f0aca0", inner: "#f8d6cb", size: 0.95, whole: "bol" },
+  chapelure: { raw: "#e8c88e", whole: "poudre" },
+  "escalopes de veau": { piece: "escalope", raw: "#f0b5a5", inner: "#f9d6ca", size: 1.1, whole: "bol" },
+  "escalopes panées": {
+    piece: "escalope",
+    raw: "#f3dca8",
+    inner: "#e6c07c",
+    cooked: "#d99a44",
+    brown: "#b06a26",
+    size: 1.3,
+    whole: "bol",
+  },
+  "foie gras": { piece: "escalope", raw: "#efcba0", inner: "#e2ae7c", size: 1.6, whole: "bol" },
+  "morceaux de foie gras": { piece: "noix", raw: "#efcba0", inner: "#e2ae7c", size: 1.8, whole: "bol" },
+  "tranches de foie gras": { piece: "tranche ronde", raw: "#efcaa2", inner: "#f3dc8a", size: 1, whole: "bol" },
+  "pain de campagne": { piece: "de", raw: "#f3e2c0", inner: "#a5683a", skin: true, size: 1.35, whole: "bol" },
+  fondue: { raw: "#f6d884", liquid: { colour: "#f6d884", opacity: 1, from: "bol" } },
+  frites: {
+    piece: "frite",
+    raw: "#fbeab8",
+    inner: "#f8dfa0",
+    cooked: "#efc25e",
+    brown: "#d19232",
+    size: 1,
+    whole: "bol",
+  },
+  gnocchis: {
+    piece: "gnocchi",
+    raw: "#f9ebc2",
+    inner: "#f0d89c",
+    cooked: "#f1cd80",
+    brown: "#d0933e",
+    size: 1.15,
+    whole: "bol",
+  },
+  sauge: { piece: "feuille", raw: "#8fa27c", inner: "#b8c6a4", size: 0.5, whole: "bol" },
+  "pulpe de pomme de terre": { piece: "noix", raw: "#f8e6b0", inner: "#f0d890", size: 1.3, whole: "patate" },
+  granola: {
+    piece: "noix",
+    raw: "#efd9a8",
+    inner: "#c9965a",
+    cooked: "#d09a52",
+    brown: "#a5682c",
+    size: 0.8,
+    whole: "bol",
+  },
+  amandes: { piece: "noix", raw: "#b87642", inner: "#8f5a30", size: 0.5, whole: "bol" },
+  "fruits secs": { piece: "noix", raw: "#7a2434", inner: "#d98a34", size: 0.55, whole: "bol" },
+  îles: { piece: "dome", raw: "#fffdf7", inner: "#f9f3e4", size: 0.9, whole: "bol" },
+  "crème anglaise": { raw: "#fae3a0", liquid: { colour: "#fae3a0", opacity: 1, from: "pichet" } },
+  "feuilles de lasagne": { piece: "carre", raw: "#f3d68c", inner: "#e8c470", size: 1.05, whole: "bol" },
+  magret: { piece: "magret", raw: "#f5e0c4", inner: "#b0635a", cooked: "#c78f55", brown: "#9c6632", whole: "bol" },
+  "tranches de magret": { piece: "aiguillette", raw: "#cf6a5e", inner: "#8a4a20", size: 1.05, whole: "bol" },
+  mouillettes: { piece: "frite", raw: "#eccb8c", inner: "#cf9548", size: 1.3, whole: "bol" },
+  "œufs mimosa": { piece: "œuf farci", raw: "#fffaf0", inner: "#f3c04a", whole: "oeuf" },
+  "œuf râpé": { piece: "noix", raw: "#f8cf54", inner: "#fffaf0", size: 0.42, whole: "bol" },
+  "omelette roulée": { piece: "omelette", raw: "#f6cf5a", inner: "#dfa53a", whole: "oeuf" },
+  "œufs battus": { raw: "#f3c14a", liquid: { colour: "#f3c14a", opacity: 1, from: "bol" } },
+  "nouilles de riz": { piece: "spaghetti", raw: "#f6eed8", inner: "#eadfbe", whole: "bol" },
+  "nouilles sautées": { piece: "spaghetti", raw: "#dba663", inner: "#c48a44", whole: "bol" },
+  tofu: {
+    piece: "de",
+    raw: "#fbf3dc",
+    inner: "#f3e4bc",
+    cooked: "#dfae60",
+    brown: "#b87a34",
+    size: 1.05,
+    whole: "bol",
+  },
+  "pousses de soja": { piece: "copeau", raw: "#f9f5e4", inner: "#ecdf9c", size: 1.3, whole: "bol" },
+  cacahuètes: { piece: "noix", raw: "#dcb072", inner: "#b8803e", size: 0.4, whole: "bol" },
+  tamarin: { raw: "#6a3a1c", whole: "pot", liquid: { colour: "#6a3a1c", opacity: 0.95, from: "bol" } },
+  gambas: {
+    piece: "crevette",
+    raw: "#b5aba6",
+    inner: "#8f8480",
+    cooked: "#ea6a3e",
+    brown: "#c84a26",
+    size: 1.6,
+    whole: "bol",
+  },
+  encornets: { piece: "rondelle", raw: "#f8efe6", inner: "#e2c4bc", cooked: "#f3dcc0", size: 0.6, whole: "bol" },
+  "fumet safrané": { raw: "#e9a53a", whole: "pot", liquid: { colour: "#e6a236", opacity: 0.75, from: "pichet" } },
+  "riz safrané": { piece: "grain", raw: "#f3cb62", inner: "#e2ac38", whole: "bol" },
+  "tranches de pain": {
+    piece: "tartine",
+    raw: "#f6e8c8",
+    inner: "#b4763c",
+    cooked: "#dba354",
+    brown: "#b06c2c",
+    whole: "bol",
+  },
+  pancakes: {
+    piece: "pancake",
+    raw: "#f8e6b4",
+    inner: "#ecd090",
+    cooked: "#dba24e",
+    brown: "#b87430",
+    puff: 0.08,
+    whole: "bol",
+  },
+  "sirop d’érable": {
+    raw: "#8a4a1a",
+    whole: "bouteille",
+    liquid: { colour: "#8a4a1a", opacity: 0.85, from: "pichet" },
+  },
+  myrtilles: { piece: "bille", raw: "#46517f", inner: "#2c3358", size: 0.65, whole: "bol" },
+  "poireaux entiers": { piece: "poireau entier", raw: "#f3f3da", inner: "#9cc46c", cooked: "#dfe0a4", whole: "racine" },
+  "demi-pommes de terre": {
+    piece: "demi pomme",
+    raw: "#f9e6ae",
+    inner: "#e8c47c",
+    cooked: "#dfb064",
+    brown: "#b98040",
+    size: 0.85,
+    whole: "patate",
+  },
+  "saint-jacques": {
+    piece: "galet",
+    raw: "#fbf0e2",
+    inner: "#f6e4d0",
+    cooked: "#f0cf9c",
+    brown: "#c98a42",
+    size: 1.05,
+    whole: "bol",
+  },
+  "gousses d’ail": { piece: "noix", raw: "#f6ead6", inner: "#e2c8b0", cooked: "#e3b878", size: 0.6, whole: "ail" },
+  "lamelles de pomme": {
+    piece: "croissant",
+    raw: "#f9edc0",
+    inner: "#f0d99a",
+    cooked: "#ecc26a",
+    brown: "#b8742c",
+    size: 0.9,
+    whole: "boule",
+  },
+  "demi-pommes caramélisées": { piece: "demi pomme", raw: "#dd9440", inner: "#a85a1e", size: 1.05, whole: "boule" },
+  "demi-poires": {
+    piece: "demi poire",
+    raw: "#f8ecc4",
+    inner: "#ecd79c",
+    cooked: "#eecb86",
+    brown: "#c08238",
+    size: 0.95,
+    whole: "boule",
+  },
+  poires: { piece: "poire", raw: "#f5e8b8", inner: "#e6d08c", whole: "bol" },
+  fraises: { piece: "fraise", raw: "#d3202c", inner: "#f3d67a", whole: "bol" },
+  meringue: {
+    piece: "rosette",
+    raw: "#fffdf6",
+    inner: "#fff6e2",
+    cooked: "#f3dcb0",
+    brown: "#b5702e",
+    size: 0.95,
+    whole: "bol",
+  },
+  mozzarella: {
+    piece: "galet",
+    raw: "#fff6e0",
+    inner: "#fbecc8",
+    cooked: "#fff0c6",
+    brown: "#dfa85c",
+    size: 0.72,
+    whole: "bol",
+  },
+  "pâte à choux": {
+    piece: "chou",
+    raw: "#f6e3a8",
+    inner: "#eed592",
+    cooked: "#d29446",
+    brown: "#a9652a",
+    puff: 0.4,
+    size: 0.72,
+    whole: "bol",
+  },
+  "choux dorés": { piece: "chou", raw: "#d99e52", inner: "#b8742f", size: 0.95, whole: "bol" },
+  gougères: {
+    piece: "chou",
+    raw: "#f3da90",
+    inner: "#e8bc5c",
+    cooked: "#d08c36",
+    brown: "#a5602a",
+    puff: 0.4,
+    size: 0.72,
+    whole: "bol",
+  },
+  "sucre perlé": { piece: "bille", raw: "#ffffff", inner: "#f3f0ea", size: 0.24, whole: "bol" },
+  éclairs: {
+    piece: "eclair",
+    raw: "#f6e3a8",
+    inner: "#eed592",
+    cooked: "#d29446",
+    brown: "#a9652a",
+    puff: 0.3,
+    size: 0.8,
+    whole: "bol",
+  },
+  "éclairs glacés": { piece: "éclair glacé", raw: "#d79f56", inner: "#3a1d10", whole: "bol" },
+  "boules de glace": { piece: "boule", raw: "#fdf4da", inner: "#f3e2b4", size: 0.85, whole: "bol" },
+  madeleines: { piece: "madeleine", raw: "#e6b25c", inner: "#c08034", whole: "bol" },
+  financiers: { piece: "financier", raw: "#e0ab5e", inner: "#a5662c", whole: "bol" },
+  cannelés: { piece: "cannele", raw: "#6a381c", inner: "#3f1e0e", whole: "bol" },
+  muffins: { piece: "muffin", raw: "#e0ad60", inner: "#4a4a86", whole: "bol" },
+  cookies: {
+    piece: "cookie",
+    raw: "#f1d29c",
+    inner: "#4a2616",
+    cooked: "#d9a25a",
+    puff: 0.15,
+    size: 1.1,
+    whole: "bol",
+  },
+  "sablés bretons": { piece: "sable", raw: "#f5dc98", inner: "#d9a04a", cooked: "#e2ae58", whole: "bol" },
+  sablés: { piece: "etoile", raw: "#f8e6bc", inner: "#f3dca4", cooked: "#e8c284", size: 0.95, whole: "bol" },
+  "sablés glacés": { piece: "etoile", raw: "#e8c284", inner: "#fffcf4", size: 0.95, whole: "bol" },
+  manalas: {
+    piece: "manala",
+    raw: "#f8e4b0",
+    inner: "#3a2214",
+    cooked: "#d69a4e",
+    brown: "#ae6a2c",
+    puff: 0.12,
+    size: 0.9,
+    whole: "bol",
+  },
+  mendiants: { piece: "mendiant", raw: "#3f2013", inner: "#d9a866", size: 1.05, whole: "bol" },
+  "rosettes de purée": {
+    piece: "rosette",
+    raw: "#f9e6a8",
+    inner: "#f3d684",
+    cooked: "#dfa650",
+    brown: "#b06c28",
+    whole: "bol",
+  },
+  "escargots feuilletés": {
+    piece: "escargot",
+    raw: "#f8eac8",
+    inner: "#c98068",
+    cooked: "#dfa650",
+    brown: "#b8742e",
+    puff: 0.14,
+    whole: "bol",
+  },
+  "roulés à la saucisse": {
+    piece: "biscuit",
+    raw: "#f6e6c0",
+    inner: "#e2b08c",
+    cooked: "#dba04a",
+    brown: "#b06c28",
+    puff: 0.15,
+    size: 0.62,
+    whole: "bol",
+  },
+  torsades: {
+    piece: "torsade",
+    raw: "#f8eac8",
+    inner: "#f0cc6a",
+    cooked: "#dba04a",
+    brown: "#b8742e",
+    puff: 0.12,
+    size: 0.85,
+    whole: "bol",
+  },
+  churros: { piece: "churro", raw: "#f3dba4", inner: "#e6c07c", cooked: "#d3923e", brown: "#a5642a", whole: "bol" },
+  bugnes: {
+    piece: "bugne",
+    raw: "#f8e8be",
+    inner: "#eed59a",
+    cooked: "#e0a650",
+    brown: "#b8742e",
+    puff: 0.18,
+    size: 0.85,
+    whole: "bol",
+  },
+  beignets: {
+    piece: "boule",
+    raw: "#f8e8be",
+    inner: "#f0d9a0",
+    cooked: "#cf8e40",
+    brown: "#a5642a",
+    puff: 0.25,
+    size: 0.75,
+    whole: "bol",
+  },
+  gaufres: { piece: "gaufre", raw: "#e8b460", inner: "#c07c30", whole: "bol" },
+  bûche: { piece: "buche", raw: "#4a2616", inner: "#f6dfa8", whole: "bol" },
+  "biscuits à la cuillère": { piece: "biscuit", raw: "#f3dcaa", inner: "#e2bd80", whole: "bol" },
+  "biscuits imbibés": { piece: "biscuit", raw: "#a5744a", inner: "#7a4c2a", whole: "bol" },
+  "disques de meringue": { piece: "pavlova", raw: "#fffaf0", inner: "#f6ecd4", cooked: "#fdf4e0", whole: "bol" },
+  "mont-blanc": { piece: "mont-blanc", raw: "#b98a5c", inner: "#fffdf8", whole: "bol" },
+  "pain à burger": { piece: "bun", raw: "#db9843", inner: "#f6e2ba", whole: "bol" },
+  "pains à cuire": { piece: "bun", raw: "#f0d8a8", inner: "#fffdf4", cooked: "#dfa050", whole: "bol" },
+  "pain du dessous": { piece: "bun bas", raw: "#d39a50", inner: "#f8eacb", whole: "bol" },
+  "steaks hachés": {
+    piece: "steak",
+    raw: "#b5443e",
+    inner: "#e09a8c",
+    cooked: "#7d3028",
+    brown: "#521f1a",
+    whole: "bol",
+  },
+  cheddar: { piece: "carre", raw: "#f3a832", inner: "#e8982a", whole: "bloc" },
+  "rondelles de tomate": { piece: "rondelle", raw: "#e65a3e", inner: "#c8301e", size: 1.15, whole: "boule" },
+  cornichons: { piece: "rondelle", raw: "#b3c050", inner: "#6c8a34", size: 0.5, whole: "bol" },
+  pâtons: {
+    piece: "boule",
+    raw: "#f8e8c4",
+    inner: "#fdf4de",
+    cooked: "#d8994c",
+    brown: "#b06a2c",
+    puff: 0.3,
+    size: 0.85,
+    whole: "bol",
+  },
+  "rôti de porc": {
+    piece: "roti",
+    raw: "#e8aa9a",
+    inner: "#f8e0d0",
+    cooked: "#c07a50",
+    brown: "#945636",
+    whole: "bol",
+  },
+  "tranches de rôti": { piece: "tranche ronde", raw: "#f3d8c2", inner: "#a5683a", size: 1.1, whole: "bol" },
+  gigot: {
+    piece: "cuisse",
+    raw: "#cd7262",
+    inner: "#f3e0cc",
+    cooked: "#a8583a",
+    brown: "#7c4024",
+    size: 2.5,
+    whole: "bol",
+  },
+  "tranches de gigot": { piece: "tranche ronde", raw: "#d88e7e", inner: "#7a4426", size: 1.1, whole: "bol" },
+  "pavés de saumon": {
+    piece: "pave",
+    raw: "#f08a5c",
+    inner: "#f8c0a0",
+    cooked: "#f5b08a",
+    brown: "#d99a50",
+    whole: "filet",
+  },
+  "rondelles d’aubergine": {
+    piece: "rondelle",
+    raw: "#f3ebce",
+    inner: "#4a2a4e",
+    cooked: "#d9b47a",
+    brown: "#a5743e",
+    size: 0.95,
+    whole: "racine",
+  },
+  "fromage à raclette": { piece: "carre", raw: "#f8e09a", inner: "#e8b45c", size: 0.75, whole: "bloc" },
+  "fromage fondu": { raw: "#f9dd8c", liquid: { colour: "#f9dd8c", opacity: 1, from: "bol" } },
+  charcuterie: { piece: "tranche fine", raw: "#cf6a5e", inner: "#f6d2c4", whole: "bol" },
+  "tartare de saumon": { piece: "timbale", raw: "#ef7f54", inner: "#f9b89a", whole: "bol" },
+  "dés de saumon": { piece: "de", raw: "#ef7f54", inner: "#f9b89a", size: 0.75, whole: "filet" },
+  chèvre: { piece: "galet", raw: "#fffaf0", inner: "#efe6d0", cooked: "#fae8b8", brown: "#cf9040", whole: "bol" },
+  "couronne briochée": {
+    piece: "couronne",
+    raw: "#f6e3b4",
+    inner: "#efd49a",
+    cooked: "#d09a50",
+    brown: "#a5682e",
+    puff: 0.18,
+    whole: "bol",
+  },
+  fondants: { piece: "flan", raw: "#5a3020", inner: "#4a2616", size: 1.25, whole: "bol" },
+  "boules de cookie": { piece: "noix", raw: "#d9ab70", inner: "#4a2818", size: 1.7, whole: "bol" },
+  "tranches de terrine": { piece: "tranche carrée", raw: "#cf9a80", inner: "#94604a", whole: "bol" },
+  "feuilles d’endive": { piece: "feuille d’endive", raw: "#fcf8e4", inner: "#e2dc84", whole: "bol" },
+  roquefort: { piece: "de", raw: "#f8f2e0", inner: "#7f93a0", size: 0.55, whole: "bloc" },
+  "lamelles de poire": { piece: "croissant", raw: "#f9f0cc", inner: "#b8bf5a", size: 0.85, whole: "boule" },
+  "saumon émietté": { piece: "noix", raw: "#f5b096", inner: "#ee9474", size: 0.9, whole: "bol" },
+  pruneaux: { piece: "noix", raw: "#46232c", inner: "#2a1218", size: 0.85, whole: "bol" },
+  mascarpone: { raw: "#fdf4dc", whole: "pot", liquid: { colour: "#fdf4dc", opacity: 1, from: "bol" } },
+  café: { raw: "#3a1d10", whole: "pot", liquid: { colour: "#3a1d10", opacity: 0.95, from: "pichet" } },
+  "crème d’amandes": { raw: "#f3dca0", liquid: { colour: "#f3dca0", opacity: 1, from: "bol" } },
+  "confiture d’abricot": { raw: "#e79a3c", whole: "pot", liquid: { colour: "#e79a3c", opacity: 0.85, from: "bol" } },
+  "poudre d’amandes": { raw: "#f3e2bc", whole: "poudre" },
+  "biscuits digestive": { piece: "cookie", raw: "#d9a868", inner: "#b8803e", whole: "bol" },
+  "fromage blanc": { raw: "#fffaf2", whole: "pot", liquid: { colour: "#fffaf2", opacity: 1, from: "bol" } },
+  "crème de marrons": { raw: "#a87850", whole: "pot", liquid: { colour: "#a87850", opacity: 1, from: "bol" } },
 } as const satisfies Record<string, Food>;
 
 export type FoodName = keyof typeof FOODS;

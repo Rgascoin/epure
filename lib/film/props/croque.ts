@@ -223,7 +223,8 @@ export function melted(kit: Kit, parent: Object3D, outline: Outline, seed: numbe
     let far = 0.1 * noise(x * 7 + seed, z * 7);
     for (const r of runs) {
       const d = Math.hypot(x - r.x, z - r.z) / r.wide;
-      if (d < 1.6) far = Math.max(far, r.long * (d < 1 ? 0.25 + 0.75 * Math.sqrt(1 - d * d) : 0.25 * smooth((1.6 - d) / 0.6)));
+      if (d < 1.6)
+        far = Math.max(far, r.long * (d < 1 ? 0.25 + 0.75 * Math.sqrt(1 - d * d) : 0.25 * smooth((1.6 - d) / 0.6)));
     }
     return far;
   };

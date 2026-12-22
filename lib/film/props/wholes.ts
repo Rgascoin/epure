@@ -1,3 +1,4 @@
+import { LIES, isModelled } from "./shapes";
 import { Color, CylinderGeometry, Euler, Group, LatheGeometry, type Object3D, TorusGeometry, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { type FoodName, food } from "../foods";
@@ -406,14 +407,20 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
     default: {
       put(bowl(kit, 0.62, 0.42, BLUE), 0, 0, 0);
       // Large cuts: a few of them, and smaller, or they would hide their own bowl.
-      const large = f.piece === "escalope" || f.piece === "cuisse";
-      const bits = Array.from({ length: large ? 5 : 34 }, (_, i) => {
-        const [a, d] = large ? [i * 1.9, i === 4 ? 0 : 0.17] : [rand() * TAU, Math.sqrt(rand()) * (0.3 + 0.008 * i)];
+      const wide = f.piece && isModelled(f.piece) ? LIES[f.piece].margin * size : 0;
+      const large = f.piece === "escalope" || f.piece === "cuisse" || wide > 0.24;
+      const bits = Array.from({ length: wide > 0.8 ? 1 : wide > 0.24 ? 4 : large ? 5 : 34 }, (_, i) => {
+        const [a, d] = large
+          ? [i * 1.9, i === 4 || wide > 0.8 ? 0 : 0.17]
+          : [rand() * TAU, Math.sqrt(rand()) * (0.3 + 0.008 * i)];
         return {
           shape: i % 4,
           at: new Vector3(Math.cos(a) * d, 0.18 + i * (large ? 0.06 : 0.0085), Math.sin(a) * d),
           turn: tilt(rand, 0.5),
-          size: (f.piece === "cuisse" ? 0.64 : large ? 0.5 : 0.8) * Math.min(1.05, size + 0.2),
+          size:
+            wide > 0.24
+              ? (size * (wide > 0.8 ? 0.62 : 0.34)) / wide
+              : (f.piece === "cuisse" ? 0.64 : large ? 0.5 : 0.8) * Math.min(1.05, size + 0.2),
           t0: 0,
           from: 0,
           luck: rand(),

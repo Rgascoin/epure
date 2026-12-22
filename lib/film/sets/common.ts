@@ -1,3 +1,4 @@
+import { LIES, isModelled } from "../props/shapes";
 import { type Object3D, type Quaternion, Vector3 } from "three";
 import { food } from "../foods";
 import { type Bit, Swarm, dropBit, tilt } from "../fx";
@@ -77,6 +78,7 @@ const dishBits = (
       let [best, far]: [[number, number], number] = [[0, 0], -1];
       for (let k = 0; k < 16; k++) {
         const p: [number, number] = [(rand() - 0.5) * 2 * DISH.innerW, (rand() - 0.5) * 2 * DISH.innerD];
+        if (n === 1) p[0] = p[1] = 0;
         if (!inside(p[0], p[1], o.margin)) continue;
         const near = layer.reduce((m, q) => Math.min(m, Math.hypot(p[0] - q[0], p[1] - q[1])), 9);
         if (near > far) [best, far] = [p, near];
@@ -111,12 +113,30 @@ export function filling(kit: Kit, parent: Object3D, contents: Contents, drop: [n
     const { food: name, n } = piecesOf(p);
     const f = food(name);
     const bed = bare || i === 0;
+    // What is modelled says how it lies: a roast, slices, rolls.
+    const own = f.piece && isModelled(f.piece) ? { ...LIES[f.piece], k: f.size ?? 1 } : null;
     const bits = dishBits(n, [5, 8, 9, 10, 11][i % 5], {
-      margin: bare ? 0.24 + 0.2 * Math.max(0, (f.size ?? 1) - 0.9) : bed ? 0.24 : i === 1 ? 0.16 : 0.3,
-      layers: bare ? 1 : bed ? 3 : 2,
-      y0: bed ? 0.15 : 0.32,
-      step: bed ? 0.1 : 0.12,
-      lean: bed ? 0.34 : 0.5,
+      margin: own
+        ? Math.min(0.62, own.margin * own.k * 0.8)
+        : bare
+          ? 0.24 + 0.2 * Math.max(0, (f.size ?? 1) - 0.9)
+          : bed
+            ? 0.24
+            : i === 1
+              ? 0.16
+              : 0.3,
+      layers: own
+        ? Math.max(1, Math.round((n * own.margin * own.k * own.margin * own.k) / 2.2))
+        : bare
+          ? n > 60
+            ? 2
+            : 1
+          : bed
+            ? 3
+            : 2,
+      y0: own ? (i ? 0.2 : DISH.floor) + own.lift * own.k : bed ? (bare && i ? 0.36 : 0.15) : 0.32,
+      step: own ? own.step * own.k : bed ? 0.1 : 0.12,
+      lean: own ? 0.05 : bed ? 0.34 : 0.5,
       shapes: 4,
       pressed,
       drop: bed ? [a, b] : [a + (b - a) * 0.28, b + 0.13],

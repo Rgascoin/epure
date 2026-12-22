@@ -1,3 +1,6 @@
+import { batch } from "../props/batch";
+import { heightOf, tart, tartTin } from "../props/tart";
+import { weights } from "./tart";
 import { Color, Euler, Group, type MeshPhysicalMaterial, Quaternion, Vector3 } from "three";
 import { food } from "../foods";
 import { type Bit, Swarm, bubbles, dropBit, grains, steam, stream, tilt } from "../fx";
@@ -344,17 +347,25 @@ export const bake =
     const { contents } = script;
     const loaf = contents.cover === "cake";
     const cake = loaf || contents.cover === "gateau";
+    const own = contents.tart ?? contents.batch;
     const group = new Group();
     const end = marks[marks.length - 1];
     const four = oven(kit);
     kit.cast(four.group, group, 0.4);
     const plat = new Group();
-    plat.add(loaf ? loafTin(kit) : cake ? tin(kit) : dish(kit));
-    if (loaf) lining(kit, plat)(1);
+    if (contents.tart) {
+      if (contents.tart.kind !== "pizza" && (contents.tart.kind !== "galette" || contents.tart.tin))
+        plat.add(tartTin(kit, contents.tart));
+    } else if (!contents.batch) plat.add(loaf ? loafTin(kit) : cake ? tin(kit) : dish(kit));
+    const pie = contents.tart ? tart(kit, plat, contents.tart) : null;
+    if (contents.weights && contents.tart) weights(kit, plat, heightOf(contents.tart))(1, 1);
+    const lot = contents.batch ? batch(kit, plat, contents.batch) : null;
+    if (lot) plat.scale.setScalar(0.94);
+    if (loaf && !contents.flat) lining(kit, plat)(1);
     kit.cast(plat, group, 0.95);
-    const under = cake ? null : filling(kit, plat, contents);
+    const under = cake || own ? null : filling(kit, plat, contents);
     const bare = contents.cover === "nu";
-    const cheese = cake || bare ? null : meltingCheese(kit, plat, contents);
+    const cheese = cake || bare || own ? null : meltingCheese(kit, plat, contents);
     const snow = contents.cover === "gratin" && contents.cheese !== false ? grated(kit, plat, [-9, -8]) : null;
     const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6", contents) : null;
     const rand = seeded(31);
@@ -390,11 +401,14 @@ export const bake =
         plat.position.set(0, OVEN.rack + 0.24 * (1 - smooth(clamp((k - 0.7) / 0.3))), lerp(4.5, 0.05, k));
         const m = span(t, ...melting);
         const [melted, golden] = [smooth(clamp(m * 1.25)), smooth(clamp((m - 0.42) / 0.58))];
-        under?.(t, smooth(m));
+        under?.(t, lerp(contents.before ?? 0, 1, smooth(m)));
+        const done = lerp(contents.before ?? 0, 1, smooth(clamp((m - 0.05) / 0.9)));
+        pie?.draw({ bake: done, set: smooth(clamp((m - 0.1) / 0.8)) }, t);
+        lot?.draw({ bake: done });
         cheese?.(melted, golden, t);
         snow?.(t, melted);
         sponge?.(1, smooth(clamp((m - 0.08) / 0.62)), smooth(clamp((m - 0.3) / 0.7)), t);
-        simmer(t, cake || bare || isDark(contents) ? 0 : smooth(clamp((m - 0.35) / 0.4)));
+        simmer(t, cake || bare || own || isDark(contents) ? 0 : smooth(clamp((m - 0.35) / 0.4)));
         mist(t, 0.32 * smooth(clamp((m - 0.3) / 0.5)));
       },
       camera: follow([
@@ -406,7 +420,7 @@ export const bake =
             target: [0, 1.22, 0],
             azimuth: -5,
             elevation: loaf ? 26 : 22,
-            width: loaf ? 3.5 : cake ? 3.1 : 3.7,
+            width: loaf || pie ? 3.5 : lot ? 4.2 : cake ? 3.1 : 3.7,
             height: cake ? 1.9 : 2.05,
           },
         ],
@@ -416,7 +430,7 @@ export const bake =
             target: [0.05, 1.24, 0],
             azimuth: 6,
             elevation: loaf ? 27 : 25,
-            width: loaf ? 3.2 : cake ? 2.7 : 3.1,
+            width: loaf || pie ? 3.2 : lot ? 3.6 : cake ? 2.7 : 3.1,
             height: cake ? 1.75 : 1.8,
           },
         ],
@@ -445,11 +459,45 @@ export const bake =
     };
   };
 
+/** Nothing covers it: the dish comes to the table as it left the oven, and we go round it. */
+const restDish =
+  (script: ServeScene): SceneBuilder =>
+  (kit, marks) => {
+    const group = new Group();
+    const end = marks[marks.length - 1];
+    const cloth = linen(kit, 4.9, 3.4);
+    cloth.rotation.y = 0.12;
+    kit.cast(cloth, group, 0);
+    kit.cast(trivet(kit, 1.35), group, 0.05);
+    const plat = new Group();
+    plat.add(dish(kit));
+    plat.position.y = 0.09;
+    kit.cast(plat, group, 0.12);
+    const under = filling(kit, plat, script.contents);
+    const mist = steam(kit, plat, [0, 0.5, 0], 3, 3, 3);
+    return {
+      group,
+      update(t) {
+        under(t, 1);
+        mist(t, lerp(1, 0.45, span(t, 0.5, end)) * smooth(span(t, 0.3, 1)));
+      },
+      camera: follow([
+        [0, { target: [0, 0.5, 0], azimuth: -28, elevation: 28, width: 5, height: 3.3 }],
+        [end * 0.5, { target: [0.05, 0.45, 0], azimuth: -8, elevation: 38, width: 4, height: 2.8 }],
+        [end, { target: [0.1, 0.42, 0.05], azimuth: 14, elevation: 34, width: 3.4, height: 2.3 }],
+      ]),
+      mood: () => room(ROOM[script.room ?? "sage"]),
+      locate: (_id, out) => void out.set(-0.7, 0.6, 0.2),
+    };
+  };
+
 /** Out of the oven: five minutes of patience, then the spoon goes in. Two chapters. */
 export const serve =
   (script: ServeScene): SceneBuilder =>
   (kit, marks) => {
-    if (script.contents.cover === "gateau" || script.contents.cover === "cake") return serveCake(script)(kit, marks);
+    if (script.contents.cover === "tarte" || script.contents.cover === "gateau" || script.contents.cover === "cake")
+      return serveCake(script)(kit, marks);
+    if (script.contents.cover === "nu") return restDish(script)(kit, marks);
     const { contents, beside = [] } = script;
     const group = new Group();
     // Without a rest, the table is laid from the start.
@@ -489,6 +537,16 @@ export const serve =
     /* --------------------------------- portion -------------------------------- */
     const under = filling(kit, plat, contents);
     const cheese = meltingCheese(kit, plat, contents);
+    const { powder } = contents;
+    const sieved = powder
+      ? grains(
+          kit,
+          plat,
+          kit.mat("sieved", () => ({ color: powder, roughness: 1 })),
+          420,
+          { from: new Vector3(0, 1.8, 0), spread: 1.1, floor: 0.42, t0: 0.6, t1: table - 0.9, size: 0.011 },
+        )
+      : null;
     const scoop: Scoop = { x: 0.72, z: 0.3, r: 0.52, open: 0 };
     const lifted = new Vector3();
     const spoon = new Group();
@@ -510,8 +568,8 @@ export const serve =
         {
           wrap: true,
           paint: (u, _v, p) =>
-            new Color("#e9a53f")
-              .lerp(new Color("#a9601f"), smooth(clamp((fbm(p[0] * 5 + 4, p[2] * 5) - 0.45) * 4)) * 0.7)
+            new Color(powder ?? "#e9a53f")
+              .lerp(new Color(powder ?? "#a9601f"), smooth(clamp((fbm(p[0] * 5 + 4, p[2] * 5) - 0.45) * 4)) * 0.7)
               .lerp(new Color("#fbe7a6"), smooth(clamp((u - 0.8) / 0.14))),
         },
       ),
@@ -571,16 +629,17 @@ export const serve =
           q.premultiply(quarter.setFromAxisAngle(moves.set(0, 1, 0), 0));
           return 1;
         });
-        cheese(1, 1, 0, scoop);
+        cheese(powder ? 0 : 1, powder ? smooth(span(t, 0.8, table - 0.7)) : 1, 0, scoop);
+        sieved?.(t);
         threads?.(
           new Vector3(scoop.x, bed(scoop.x, scoop.z) + 0.02, scoop.z),
           new Vector3(cap.position.x, cap.position.y + 0.02, cap.position.z),
           scoop.r,
           Math.hypot(lifted.x, lifted.y),
         );
-        mist(t, lerp(1, 0.42, span(t, 0.5, table)) * smooth(span(t, 0.3, 1)));
-        breath(t, 0.7 * smooth(span(t, down, down + 0.8)));
-        last(t, 1 - smooth(span(t, 0.8, table - 1)));
+        mist(t, powder ? 0 : lerp(1, 0.42, span(t, 0.5, table)) * smooth(span(t, 0.3, 1)));
+        breath(t, powder ? 0 : 0.7 * smooth(span(t, down, down + 0.8)));
+        last(t, powder ? 0 : 1 - smooth(span(t, 0.8, table - 1)));
       },
       camera: follow([
         [0, { target: [0, 0.5, 0], azimuth: -26, elevation: 30, width: 4.8, height: 3.2 }],

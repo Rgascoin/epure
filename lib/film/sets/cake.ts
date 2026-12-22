@@ -1,14 +1,17 @@
 import { Group, Vector3 } from "three";
-import { grains, steam, stream } from "../fx";
+import { food } from "../foods";
+import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
+import { type Bit, Swarm, dropBit, grains, steam, stream, tilt } from "../fx";
 import { grid } from "../geometry";
-import { TAU, clamp, easeIn, easeInOut, easeOut, hold, lerp, phase, smooth, span } from "../math";
+import { TAU, clamp, easeIn, easeInOut, easeOut, hold, lerp, phase, seeded, smooth, span } from "../math";
+import { tart } from "../props/tart";
 import { TIN, rising, tin, wedge } from "../props/cake";
 import { LOAF, icing, lining, loafPiece, loafTin, risingLoaf } from "../props/loaf";
 import { rack } from "../props/cookware";
 import { knife } from "../props/tools";
 import { BOARD, board, bowl, linen } from "../props/cookware";
 import { jug } from "../props/tools";
-import type { DishScene, ServeScene } from "../script";
+import { type DishScene, type ServeScene, piecesOf } from "../script";
 import type { SceneBuilder } from "../types";
 import { ROOM, follow, room } from "./common";
 
@@ -30,7 +33,34 @@ export const fillTin =
     mould.add(loaf ? loafTin(kit) : tin(kit));
     kit.cast(mould, group, 0.12);
     const batter = loaf ? risingLoaf(kit, mould, colour, script.contents) : rising(kit, mould, colour, script.contents);
-    const paper = loaf ? lining(kit, mould) : null;
+    const { flat } = script.contents;
+    const paper = loaf && !flat ? lining(kit, mould) : null;
+    // A terrine: handfuls fall in, and sink in what is there already.
+    const rand = seeded(6);
+    const packed = flat
+      ? (script.contents.under ?? []).map((p, j) => {
+          const { food: name, n } = piecesOf(p);
+          const f = food(name);
+          return {
+            tint: cookTint(f),
+            swarm: new Swarm(
+              kit,
+              mould,
+              [1, 2, 3, 4].map((k) => pieceGeometry(name, k)),
+              pieceMaterial(kit, name),
+              Array.from({ length: n }, (_, i): Bit => ({
+                shape: i % 4,
+                at: new Vector3((rand() - 0.5) * 1.9, 0.13 + (0.3 * i) / n, (rand() - 0.5) * 0.62),
+                turn: tilt(rand, 0.5),
+                size: (f.size ?? 1) * 0.9,
+                t0: 1 + j * 0.4 + ((end - 3) * i) / n,
+                from: 1.8,
+                luck: rand(),
+              })),
+            ),
+          };
+        })
+      : null;
     if (script.empty)
       return {
         group,
@@ -47,7 +77,7 @@ export const fillTin =
       };
     const holder = new Group();
     holder.add(jug(kit, colour));
-    kit.cast(holder, group, 0.75, end - 1.35);
+    if (!packed) kit.cast(holder, group, 0.75, end - 1.35);
     const thread = stream(
       kit,
       group,
@@ -59,7 +89,12 @@ export const fillTin =
       group,
       update(t) {
         const full = smooth(span(t, a + 0.2, b + 0.1));
-        batter(full, 0, 0, t);
+        batter(full, 0, 0, packed ? 0 : t);
+        for (const { tint, swarm } of packed ?? [])
+          swarm.draw((bit, look) => {
+            dropBit(bit, look, t);
+            tint(look.c, 0, bit.luck);
+          });
         paper?.(1);
         const tip = hold(t, a - 0.5, a, b, b + 0.4);
         const around = t * 1.5;
@@ -70,7 +105,14 @@ export const fillTin =
         );
         holder.rotation.z = lerp(0, -1.05, tip);
         mouth.set(holder.position.x + 0.02, holder.position.y - 0.02, holder.position.z);
-        thread(t, mouth, new Vector3(0.3, 0, 0), 0.12 + 0.28 * full, span(t, a - 0.05, a + 0.25), span(t, b, b + 0.22));
+        thread(
+          t,
+          mouth,
+          new Vector3(0.3, 0, 0),
+          0.12 + 0.28 * full,
+          packed ? 0 : span(t, a - 0.05, a + 0.25),
+          packed ? 0 : span(t, b, b + 0.22),
+        );
       },
       camera: follow([
         [0, { target: [0, 0.5, 0], azimuth: -22, elevation: 34, width: 4.2, height: 3 }],
@@ -103,10 +145,21 @@ export const serveCake =
     const [from, wide] = [-0.95, 0.72];
     const cake = new Group();
     cake.position.y = 0.1;
-    const rest = wedge(kit, from + wide, from + TAU, colour, script.contents);
-    const slice = wedge(kit, from, from + wide, colour, script.contents);
+    const pie = script.contents.tart;
+    const part = (a: number, b: number) => {
+      if (!pie) return wedge(kit, a, b, colour, script.contents);
+      const g = new Group();
+      tart(kit, g, pie, [a, b]).draw({
+        bake: script.contents.before ?? 1,
+        set: script.contents.before ?? 1,
+        torch: 0.85,
+      });
+      return { group: g, dust: () => {} };
+    };
+    const rest = part(from + wide, from + TAU);
+    const slice = part(from, from + wide);
     // Whole until the server reaches it: no line where it will be cut.
-    const whole = wedge(kit, 0, TAU, colour, script.contents);
+    const whole = part(0, TAU);
     cake.add(whole.group, rest.group, slice.group);
     const { dusted } = script.contents;
     // Seen through a sieve held above: the sugar snows, and the crust turns white.
