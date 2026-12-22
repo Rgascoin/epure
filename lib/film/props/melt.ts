@@ -28,9 +28,19 @@ export interface Scoop {
   open: number;
 }
 
+/** Is what fills the dish a dark batter? */
+export const isDark = (contents: Contents) => {
+  const c = new Color(contents.colour ?? "#fdf1d8");
+  return c.r + c.g + c.b < 0.5;
+};
+
 export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const halves = contents.cover === "reblochon" ? HALVES : [];
   const sauce = new Color(contents.colour ?? "#fdf1d8");
+  // A chocolate batter does not turn golden: it dries on top into a thin, paler, crackled crust.
+  const dark = isDark(contents);
+  const crust = sauce.clone().lerp(new Color("#a8754e"), 0.42);
+  const crack = sauce.clone().multiplyScalar(0.55);
   const material = kit.food("melted paste", { painted: true, rough: 0.26, wet: 0.85, relief: 0.35, cells: 10 });
   const rindMaterial = kit.food("melted rind", { painted: true, rough: 0.55, wet: 0.35, relief: 1.5, cells: 30 });
 
@@ -92,14 +102,26 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
     });
     return best;
   };
+  /** The furrows of the fork on a mash. */
+  const furrow = (x: number, z: number) => Math.sin(x * 15 + 0.9 * Math.sin(z * 2.4) + 0.6 * noise(x * 2, z * 2));
   const field =
     (m: number, t: number, scoop?: Scoop, full = 1) =>
     (s: number, v: number): P3 => {
       const [x, z] = inDish(Math.pow(s, 0.85), v, 0.075);
+      // A mash is pushed from one side to the other; anything else rises everywhere at once.
+      const laid = contents.mash ? smooth(clamp(full * 2.1 - (x / 1.5 + 1) * 0.5 - 0.1)) : full;
       const f = flow(x, z, m);
       const boil = 0.02 * m * (noise(x * 7, z * 7, t * 1.8) - 0.5);
-      const calm = halves.length ? bed(x, z) + 0.035 : 0.34 + 0.1 * m * (bed(x, z) - 0.33) * 5;
-      const y = lerp(halves.length ? bed(x, z) - 0.2 : 0.02, calm + 0.05 * m, f * full) + boil * f;
+      const calm = halves.length
+        ? bed(x, z) + 0.035
+        : 0.34 + (contents.brimming ?? 0) + 0.1 * m * (bed(x, z) - 0.33) * 5;
+      const y =
+        lerp(halves.length ? bed(x, z) - 0.2 : 0.02, calm + 0.05 * m, f * laid) +
+        boil * f +
+        (contents.mash
+          ? smooth(clamp((full - 0.75) * 4)) * 0.024 * furrow(x, z) * smooth(clamp((1 - s) / 0.08)) +
+            0.05 * laid * (fbm(x * 3 + 4, z * 3) - 0.5)
+          : 0);
       // The wall of the dish leans outwards: lower down, there is less room.
       const room = 1 - 0.13 * clamp((0.44 - y) / 0.32);
       return [x * room, y - hole(x, z, scoop) * 0.75, z * room];
@@ -107,13 +129,28 @@ export function meltingCheese(kit: Kit, parent: Group, contents: Contents) {
   const fieldPaint =
     (m: number, brown: number) =>
     (_s: number, _v: number, p: P3): Color => {
+      if (dark) {
+        const dry = brown * (0.75 + 0.25 * fbm(p[0] * 4 + 3, p[2] * 4));
+        const line = Math.abs(fbm(p[0] * 2.6 + 21, p[2] * 2.6 + 5) - 0.5);
+        const edge = Math.abs(fbm(p[0] * 3.7 + 2, p[2] * 3.7 + 31) - 0.52);
+        const split = smooth(clamp(1 - Math.min(line, edge) / 0.016));
+        return c2
+          .copy(sauce)
+          .lerp(crust, dry)
+          .lerp(crack, split * smooth(clamp((brown - 0.4) / 0.5)) * 0.85);
+      }
       const blister = smooth(
         clamp((fbm(p[0] * 5.2 + 11, p[2] * 5.2) - (halves.length ? 0.62 : 0.5) + 0.2 * brown) * 5),
       );
       return c2
         .copy(halves.length ? PASTE : sauce)
         .lerp(CREAM, m * (halves.length ? 0.85 : 0.7))
-        .lerp(BLISTER, blister * brown * 0.8);
+        .lerp(
+          BLISTER,
+          contents.mash
+            ? brown * clamp(0.75 * blister + 0.4 * smooth(clamp(furrow(p[0], p[2]) * 0.8 + 0.2)))
+            : blister * brown * 0.8,
+        );
     };
   const pasteGeometry = grid(44, 130, field(0, 0), { wrap: true, flat: true, paint: fieldPaint(0, 0) });
   kit.mesh(pasteGeometry, material, parent);

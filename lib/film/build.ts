@@ -1,9 +1,16 @@
+import { bird } from "./sets/bird";
+import { blinis } from "./sets/blinis";
 import { board } from "./sets/board";
 import { fillTin } from "./sets/cake";
 import { assemble, bake, serve } from "./sets/dish";
+import { croque } from "./sets/croque";
+import { fridge } from "./sets/fridge";
+import { filledJar } from "./sets/jar";
+import { salmon } from "./sets/salmon";
 import { table } from "./sets/table";
+import { tray } from "./sets/tray";
 import { vessel } from "./sets/vessel";
-import { type FilmScript, type SceneScript, chaptersOf } from "./script";
+import { type FilmScript, type SceneScript, type VesselScene, chaptersOf } from "./script";
 import type { Film, SceneBuilder } from "./types";
 
 /** The set that plays each kind of scene. */
@@ -21,8 +28,22 @@ function builder(s: SceneScript): SceneBuilder {
       return bake(s);
     case "service":
       return serve(s);
+    case "plaque":
+      return tray(s);
+    case "frigo":
+      return fridge(s);
+    case "volaille":
+      return bird(s);
+    case "saumon":
+      return salmon(s);
+    case "blinis":
+      return blinis(s);
+    case "croque":
+      return croque(s);
+    case "bocal":
+      return filledJar(s);
     default:
-      return vessel(s);
+      return vessel(s as VesselScene);
   }
 }
 

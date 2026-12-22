@@ -1,14 +1,17 @@
-import { Color, CylinderGeometry, Group, LatheGeometry, type Object3D, Vector3 } from "three";
+import { Color, CylinderGeometry, Euler, Group, LatheGeometry, type Object3D, TorusGeometry, Vector3 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { type FoodName, food } from "../foods";
 import { Swarm, tilt } from "../fx";
 import { grid, soften } from "../geometry";
 import { type Kit, lathe2 } from "../kit";
-import { TAU, fbm, noise, seeded } from "../math";
+import { clamp, smooth, TAU, fbm, noise, seeded } from "../math";
 import { BOARD, board, bowl } from "./cookware";
+import { wholeBird } from "./bird";
 import { cheeseHalf, garlicBulb, onion, pastille, potatoGeometry } from "./ingredients";
 import { pieceGeometry, pieceMaterial } from "./pieces";
 import { CHEESE } from "./reblochon";
+import { WHOLE, slice } from "./croque";
+import { salmonPiece } from "./salmon";
 import { bottle } from "./tools";
 
 /** Milk, oil: a plain glass bottle, corked unless it is being poured. */
@@ -131,6 +134,32 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
       return { object: g, w: 2, tip: [0.3, 0.4, 0.15] };
     }
     case "boule":
+      if (name === "citron" || name === "citron vert")
+        return several((i) => {
+          // Longer than wide, with a tip at each end, lying on its side.
+          const lemon = kit.mesh(
+            grid(
+              44,
+              40,
+              (u, v) => {
+                const a = u * Math.PI;
+                const tip = Math.exp(-Math.pow(u / 0.1, 2)) + 0.7 * Math.exp(-Math.pow((1 - u) / 0.1, 2));
+                const r = 0.33 * size * Math.pow(Math.sin(a), 0.85);
+                return [
+                  -Math.cos(a) * 0.42 * size - Math.sign(Math.cos(a)) * tip * 0.09 * size,
+                  0.32 * size + Math.cos(v * TAU) * r,
+                  Math.sin(v * TAU) * r,
+                ];
+              },
+              { wrap: true, paint: (u) => new Color(f.raw).lerp(new Color("#b9b04a"), u < 0.06 ? 0.5 : 0) },
+            ),
+            kit.food("lemon", { painted: true, rough: 0.42, wet: 0.4, relief: 0.7, cells: 26 }),
+          );
+          const turned = new Group();
+          lemon.rotation.y = 0.5 - i * 0.9;
+          turned.add(lemon);
+          return turned;
+        }, 0.86 * size);
       return several(
         () =>
           kit.mesh(
@@ -151,7 +180,7 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
                 wrap: true,
                 paint: (u, v) =>
                   new Color(name === "pomme" ? (f.inner ?? f.raw) : f.raw).lerp(
-                    new Color(name === "tomate" || name === "poivron" ? "#5f8a3a" : "#e9c95a"),
+                    new Color(name === "tomate" || name.startsWith("poivron") ? "#5f8a3a" : "#e9c95a"),
                     u < 0.07 ? 0.75 : name === "pomme" ? 0.45 * noise(v * 14, u * 3) : 0,
                   ),
               },
@@ -220,11 +249,121 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
     }
     case "bouteille": {
       if (name === "vin blanc" || name === "vin rouge") {
-        put(bottle(kit), 0, 2.95, 0, 0.12);
+        put(bottle(kit, name === "vin rouge"), 0, 2.95, 0, 0.12);
         return { object: g, w: 0.8, tall: true, tip: [0.15, 1.6, 0.2] };
       }
       g.add(flask(kit, name));
       return { object: g, w: 0.85, tall: true, tip: [0.15, 0.9, 0.2] };
+    }
+    case "bouquet": {
+      // Lying down, fanned out from the string that ties it.
+      const sprigs = Array.from({ length: 24 }, () => {
+        const lean = (rand() - 0.5) * 1.05;
+        const reach = 0.5 + rand() * 0.42;
+        return {
+          shape: Math.floor(rand() * 4),
+          at: new Vector3(-0.62 + Math.cos(lean) * reach, 0.09 + rand() * 0.17, -Math.sin(lean) * reach),
+          turn: new Group().quaternion
+            .setFromEuler(new Euler((rand() - 0.5) * 2, lean, (rand() - 0.4) * 0.3, "YXZ"))
+            .clone(),
+          size: 1.5 + rand() * 0.4,
+          t0: 0,
+          from: 0,
+          luck: rand(),
+        };
+      });
+      const leaves = new Swarm(
+        kit,
+        g,
+        [1, 2, 3, 4].map((k) => pieceGeometry(name, k)),
+        pieceMaterial(kit, name),
+        sprigs,
+      );
+      leaves.draw((bit, look) => void look.c.setScalar(0.85 + 0.3 * bit.luck));
+      const stems = kit.food(`stems ${name}`, { color: new Color(f.raw).lerp(new Color("#c9d79a"), 0.5).getStyle() });
+      for (let i = 0; i < 12; i++) {
+        const stem = kit.mesh(new CylinderGeometry(0.014, 0.018, 0.85, 6), stems, g);
+        const lean = (rand() - 0.5) * 0.4;
+        stem.rotation.set(0, lean, Math.PI / 2, "YXZ");
+        stem.position.set(-0.55, 0.05 + rand() * 0.1, (rand() - 0.5) * 0.12);
+      }
+      const string = kit.mesh(
+        new TorusGeometry(0.085, 0.022, 8, 24),
+        kit.mat("string", () => ({ color: "#d9c39a" })),
+        g,
+      );
+      string.rotation.y = Math.PI / 2;
+      string.position.set(-0.58, 0.1, 0);
+      return { object: g, w: 1.7, tip: [0.15, 0.25, 0.1] };
+    }
+    case "gousse": {
+      [0, 1].forEach((i) => {
+        const pod = kit.mesh(pieceGeometry(name, i + 1), pieceMaterial(kit, name), g);
+        pod.scale.setScalar(1.25);
+        pod.position.set(i * 0.12 - 0.06, 0.09 + i * 0.03, i * 0.2 - 0.1);
+        pod.rotation.y = 0.35 - i * 0.3;
+        pod.castShadow = true;
+      });
+      return { object: g, w: 1.5, tip: [0.25, 0.12, 0.05] };
+    }
+    case "banane": {
+      for (let i = 0; i < Math.max(2, n); i++) {
+        const fruit = kit.mesh(
+          grid(
+            44,
+            20,
+            (u, v) => {
+              const a = (u - 0.5) * 1.75;
+              const b = v * TAU;
+              const end = Math.pow(Math.sin(Math.PI * clamp(0.03 + u * 0.94)), 0.42);
+              // The stalk is long and thin.
+              const r = 0.165 * end * (1 - 0.55 * smooth(clamp((u - 0.86) / 0.08))) * (1 + 0.03 * Math.cos(b * 5));
+              const d = 0.78 + Math.cos(b) * r;
+              return [Math.sin(a) * d, 0.17 + Math.sin(b) * r, 0.62 - Math.cos(a) * d];
+            },
+            {
+              wrap: true,
+              paint: (u, _v, p) =>
+                new Color("#f0c63a")
+                  .lerp(
+                    new Color("#6b4a24"),
+                    smooth(clamp((fbm(p[0] * 11 + i * 7, p[1] * 11, p[2] * 11) - 0.6) * 9)) * 0.75,
+                  )
+                  .lerp(new Color("#5a4326"), smooth(clamp((Math.abs(u - 0.5) - 0.455) / 0.03))),
+            },
+          ),
+          kit.food("banana", { painted: true, rough: 0.5, wet: 0.25, relief: 0.3, cells: 14 }),
+        );
+        put(fruit, (i - (n - 1) / 2) * 0.07, i === 2 ? 0.17 : 0, (i % 3) * 0.3 - 0.3, i * 0.14 - 0.12);
+      }
+      return { object: g, w: 1.6, tip: [0.2, 0.32, 0.3] };
+    }
+    case "volaille": {
+      put(board(kit, 1.6, 1.05), 0, 0, 0);
+      const bird = new Group();
+      wholeBird(kit, bird);
+      bird.scale.setScalar(2.9 * size);
+      put(bird, 0, BOARD, 0);
+      return { object: g, w: 3.2, tip: [0, 1.15, 0.2] };
+    }
+    case "tranches": {
+      // Eight slices: a leaning row on a small board.
+      put(board(kit, 0.95, 0.72), 0, 0, 0);
+      for (let i = 0; i < 8; i++) {
+        const s = new Group();
+        slice(kit, s, WHOLE, i + 1);
+        s.scale.setScalar(0.92);
+        s.rotation.z = Math.PI / 2 - 0.14;
+        put(s, -0.4 + i * 0.145, BOARD + 0.47, 0);
+      }
+      return { object: g, w: 1.9, tip: [0.2, 1.1, 0.2] };
+    }
+    case "filet": {
+      put(board(kit, 1.65, 0.72), 0, 0, 0);
+      const fillet = new Group();
+      salmonPiece(kit, fillet, { from: () => 0.2, to: () => 0.93, scale: 3.9 });
+      put(fillet, -0.05, BOARD, 0);
+      return { object: g, w: 3.3, tip: [0.35, 0.45, 0.1] };
     }
     case "pot": {
       put(bowl(kit, 0.42 * size, 0.5, "#efe3cd", "#f7f0e2"), 0, 0, 0);
@@ -266,13 +405,15 @@ export function whole(kit: Kit, name: FoodName, n = 1, seed = 1): Whole {
     }
     default: {
       put(bowl(kit, 0.62, 0.42, BLUE), 0, 0, 0);
-      const bits = Array.from({ length: 34 }, (_, i) => {
-        const [a, d] = [rand() * TAU, Math.sqrt(rand()) * (0.3 + 0.008 * i)];
+      // Large cuts: a few of them, and smaller, or they would hide their own bowl.
+      const large = f.piece === "escalope" || f.piece === "cuisse";
+      const bits = Array.from({ length: large ? 5 : 34 }, (_, i) => {
+        const [a, d] = large ? [i * 1.9, i === 4 ? 0 : 0.17] : [rand() * TAU, Math.sqrt(rand()) * (0.3 + 0.008 * i)];
         return {
           shape: i % 4,
-          at: new Vector3(Math.cos(a) * d, 0.18 + i * 0.0085, Math.sin(a) * d),
+          at: new Vector3(Math.cos(a) * d, 0.18 + i * (large ? 0.06 : 0.0085), Math.sin(a) * d),
           turn: tilt(rand, 0.5),
-          size: 0.8 * Math.min(1.05, size + 0.2),
+          size: (f.piece === "cuisse" ? 0.64 : large ? 0.5 : 0.8) * Math.min(1.05, size + 0.2),
           t0: 0,
           from: 0,
           luck: rand(),

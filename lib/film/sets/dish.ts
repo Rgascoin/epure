@@ -21,11 +21,12 @@ import {
 import { BOARD, DISH, board, bowl, dish, inDish, linen, trivet } from "../props/cookware";
 import { CRUST, butter, cheeseHalf, garlicHalf, leafGeometry, leafMaterial, pastille } from "../props/ingredients";
 import { CHEESE, HALVES, REST } from "../props/reblochon";
-import { type Scoop, meltingCheese, strands } from "../props/melt";
+import { type Scoop, isDark, meltingCheese, strands } from "../props/melt";
 import { OVEN, oven } from "../props/oven";
 import { cookTint, pieceGeometry, pieceMaterial } from "../props/pieces";
 import { rising, tin } from "../props/cake";
-import { bottle, jug, knife, ladle, wineGlass } from "../props/tools";
+import { lining, loafTin, risingLoaf } from "../props/loaf";
+import { bottle, jug, knife, ladle, spatula, wineGlass } from "../props/tools";
 import type { Kit } from "../kit";
 import type { Contents, DishScene, OvenScene, ServeScene } from "../script";
 import type { SceneBuilder, Shot } from "../types";
@@ -136,7 +137,11 @@ function splitCheese(kit: Kit, group: Group, cheese: number): Finish {
 /** A gratin: the cream finds its way between the pieces, then the grated cheese snows down. */
 function creamAndCheese(kit: Kit, plat: Group, contents: Contents, from: number): Finish {
   const cream = meltingCheese(kit, plat, contents);
-  const snow = contents.cheese === false ? null : grated(kit, plat, [from + 2, from + 3.2]);
+  const snow =
+    contents.cheese === false
+      ? null
+      : grated(kit, plat, contents.mash ? [from + 2.9, from + 3.9] : [from + 2, from + 3.2]);
+  if (contents.mash) return mashAndCheese(kit, plat, cream, snow, from);
   const holder = new Group();
   holder.add(jug(kit, contents.colour ?? "#fdf1d8"));
   kit.cast(holder, plat, from - 0.1, from + 2.3);
@@ -167,6 +172,34 @@ function creamAndCheese(kit: Kit, plat: Group, contents: Contents, from: number)
     shots: [
       [from + 0.4, { target: [-0.1, 0.8, 0], azimuth: 6, elevation: 36, width: 4.9, height: 3.4 }],
       [from + 1.9, { target: [0, 0.75, 0], azimuth: 0, elevation: 40, width: 4.6, height: 3.2 }],
+    ],
+  };
+}
+
+/** A mash: the spatula pushes it from one side to the other, the fork draws its furrows, the cheese snows down. */
+function mashAndCheese(
+  kit: Kit,
+  plat: Group,
+  mash: ReturnType<typeof meltingCheese>,
+  snow: ReturnType<typeof grated> | null,
+  from: number,
+): Finish {
+  const hand = new Group();
+  const tool = spatula(kit);
+  tool.quaternion.setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(0.75, 1.5, 0.5).normalize());
+  hand.add(tool);
+  kit.cast(hand, plat, from - 0.1, from + 2.9);
+  return {
+    update(t) {
+      const k = span(t, from + 0.3, from + 2.5);
+      mash(0, 0, t, undefined, k);
+      snow?.(t, 0);
+      const on = hold(t, from, from + 0.3, from + 2.4, from + 2.8);
+      hand.position.set(lerp(-1.15, 1.1, smooth(k)), 0.5 + 0.9 * (1 - on), 0.42 * Math.sin(k * 15));
+    },
+    shots: [
+      [from + 0.4, { target: [-0.1, 0.6, 0], azimuth: 6, elevation: 40, width: 4.6, height: 3.2 }],
+      [from + 2.6, { target: [0, 0.6, 0], azimuth: 0, elevation: 44, width: 4.3, height: 3 }],
     ],
   };
 }
@@ -265,7 +298,12 @@ export const assemble =
     const drop = filling(kit, plat, contents, [fill, fill + 1.15]);
     const mist = steam(kit, plat, [0, 0.4, 0], 2.8, 2, 2);
 
-    const finish = halves ? splitCheese(kit, group, cheese) : creamAndCheese(kit, plat, contents, cheese - 0.3);
+    const finish: Finish =
+      contents.cover === "nu"
+        ? { update() {}, shots: [] }
+        : halves
+          ? splitCheese(kit, group, cheese)
+          : creamAndCheese(kit, plat, contents, cheese - 0.3);
 
     return {
       group,
@@ -304,18 +342,21 @@ export const bake =
   (script: OvenScene): SceneBuilder =>
   (kit, marks) => {
     const { contents } = script;
-    const cake = contents.cover === "gateau";
+    const loaf = contents.cover === "cake";
+    const cake = loaf || contents.cover === "gateau";
     const group = new Group();
     const end = marks[marks.length - 1];
     const four = oven(kit);
     kit.cast(four.group, group, 0.4);
     const plat = new Group();
-    plat.add(cake ? tin(kit) : dish(kit));
+    plat.add(loaf ? loafTin(kit) : cake ? tin(kit) : dish(kit));
+    if (loaf) lining(kit, plat)(1);
     kit.cast(plat, group, 0.95);
     const under = cake ? null : filling(kit, plat, contents);
-    const cheese = cake ? null : meltingCheese(kit, plat, contents);
+    const bare = contents.cover === "nu";
+    const cheese = cake || bare ? null : meltingCheese(kit, plat, contents);
     const snow = contents.cover === "gratin" && contents.cheese !== false ? grated(kit, plat, [-9, -8]) : null;
-    const sponge = cake ? rising(kit, plat, contents.colour ?? "#f7e3a6") : null;
+    const sponge = cake ? (loaf ? risingLoaf : rising)(kit, plat, contents.colour ?? "#f7e3a6", contents) : null;
     const rand = seeded(31);
     const spots = Array.from({ length: 46 }, () => {
       const v = rand();
@@ -353,7 +394,7 @@ export const bake =
         cheese?.(melted, golden, t);
         snow?.(t, melted);
         sponge?.(1, smooth(clamp((m - 0.08) / 0.62)), smooth(clamp((m - 0.3) / 0.7)), t);
-        simmer(t, cake ? 0 : smooth(clamp((m - 0.35) / 0.4)));
+        simmer(t, cake || bare || isDark(contents) ? 0 : smooth(clamp((m - 0.35) / 0.4)));
         mist(t, 0.32 * smooth(clamp((m - 0.3) / 0.5)));
       },
       camera: follow([
@@ -361,11 +402,23 @@ export const bake =
         [into, { target: [0, 1.6, 0.4], azimuth: -7, elevation: 14, width: 6.6, height: 4.2 }],
         [
           into + 1.3,
-          { target: [0, 1.22, 0], azimuth: -5, elevation: 22, width: cake ? 3.1 : 3.7, height: cake ? 1.9 : 2.05 },
+          {
+            target: [0, 1.22, 0],
+            azimuth: -5,
+            elevation: loaf ? 26 : 22,
+            width: loaf ? 3.5 : cake ? 3.1 : 3.7,
+            height: cake ? 1.9 : 2.05,
+          },
         ],
         [
           end,
-          { target: [0.05, 1.24, 0], azimuth: 6, elevation: 25, width: cake ? 2.7 : 3.1, height: cake ? 1.75 : 1.8 },
+          {
+            target: [0.05, 1.24, 0],
+            azimuth: 6,
+            elevation: loaf ? 27 : 25,
+            width: loaf ? 3.2 : cake ? 2.7 : 3.1,
+            height: cake ? 1.75 : 1.8,
+          },
         ],
       ]),
       mood: (t) =>
@@ -396,7 +449,7 @@ export const bake =
 export const serve =
   (script: ServeScene): SceneBuilder =>
   (kit, marks) => {
-    if (script.contents.cover === "gateau") return serveCake(script)(kit, marks);
+    if (script.contents.cover === "gateau" || script.contents.cover === "cake") return serveCake(script)(kit, marks);
     const { contents, beside = [] } = script;
     const group = new Group();
     // Without a rest, the table is laid from the start.
@@ -465,7 +518,7 @@ export const serve =
       kit.food("melted rind", { painted: true }),
       plat,
     );
-    const threads = strands(kit, plat, 11);
+    const threads = contents.cheese === false ? null : strands(kit, plat, 11);
     const [dig, up, over, down] = [table + 0.55, table + 1.25, table + 2.85, table + 3.85];
     const plateAt = new Vector3(3.05 - 0.28, 0.05, 0.95 + 0.18);
     const moves = new Vector3();
@@ -519,7 +572,7 @@ export const serve =
           return 1;
         });
         cheese(1, 1, 0, scoop);
-        threads(
+        threads?.(
           new Vector3(scoop.x, bed(scoop.x, scoop.z) + 0.02, scoop.z),
           new Vector3(cap.position.x, cap.position.y + 0.02, cap.position.z),
           scoop.r,

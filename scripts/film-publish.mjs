@@ -11,13 +11,16 @@
  * unless it is committed: that one is for you to remove.
  *
  * The key is never written here. On a Claude machine the network adds it by itself
- * (environment « epure »); elsewhere, put it in CLOUDFLARE_API_TOKEN.
+ * (environment « epure »); elsewhere, put CLOUDFLARE_API_TOKEN in .env.local, which git ignores.
  */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { devNull } from "node:os";
 import { extname, join } from "node:path";
 import { VIDEOS, flag, slug } from "./film-lib.mjs";
+
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 const BUCKET = "epure-films";
 const API = "https://api.cloudflare.com/client/v4";
@@ -81,7 +84,7 @@ const home = readFileSync("lib/film/record.ts", "utf8").match(/FILMS_URL = "([^"
 for (const f of expected) {
   const url = `${home}/${folder}/${f}`;
   // Asked for in two parts, as a player does: the size comes with the first.
-  const head = execFileSync("curl", ["-sS", "--max-time", "60", "-r", "0-0", "-o", "/dev/null", "-D", "-", url], {
+  const head = execFileSync("curl", ["-sS", "--max-time", "60", "-r", "0-0", "-o", devNull, "-D", "-", url], {
     encoding: "utf8",
   });
   const size = Number(head.match(/^content-range: bytes 0-0\/(\d+)/im)?.[1]);

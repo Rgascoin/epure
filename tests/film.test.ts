@@ -5,7 +5,7 @@ import { FOODS, type Food, isFood } from "@/lib/film/foods";
 import { fall, noise, seeded } from "@/lib/film/math";
 import { FILMS_URL, filmFile, trackAt } from "@/lib/film/record";
 import { absoluteUrl } from "@/lib/site";
-import { type Beat, chaptersOf, isVessel, piecesOf, type Pieces } from "@/lib/film/script";
+import { type Beat, chaptersOf, isBowl, isVessel, piecesOf, type Pieces } from "@/lib/film/script";
 import { getRecipe } from "@/lib/recipes";
 
 /**
@@ -75,9 +75,9 @@ describe.each(slugs)("film de %s", (slug) => {
       if (isVessel(s)) {
         const beats: Beat[] = s.chapters.flatMap((c) => c.do);
         for (const b of beats) {
-          for (const p of list(b.add)) check(p, s.set === "saladier");
+          for (const p of list(b.add)) check(p, isBowl(s.set) || s.set === "casserole");
           if (b.pour) expect("liquid" in FOODS[b.pour], `« ${b.pour} » ne se verse pas (liquid)`).toBe(true);
-          if (b.blend) expect(s.set, "blend : seulement dans un saladier").toBe("saladier");
+          if (b.blend) expect(s.set, "blend : seulement dans un saladier ou une casserole").not.toBe("sauteuse");
         }
       } else if ("contents" in s) for (const p of list(s.contents.under)) check(p, false);
     }

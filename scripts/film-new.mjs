@@ -187,7 +187,7 @@ export default defineFilm({
 `,
 );
 const { execFileSync } = await import("node:child_process");
-execFileSync("pnpm", ["exec", "prettier", "--write", file], { stdio: "ignore" });
+execFileSync("node", ["node_modules/prettier/bin/prettier.cjs", "--write", file], { stdio: "ignore" });
 execFileSync("node", ["scripts/generate-recipe-index.mjs"], { stdio: "ignore" });
 console.log(`${file} : ${groups.length + 1} scènes.`);
 const todo = (readFileSync(file, "utf8").match(/À REVOIR/g) ?? []).length;

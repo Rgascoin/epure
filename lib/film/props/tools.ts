@@ -1,6 +1,6 @@
 import { CapsuleGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Shape, SphereGeometry } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { grid, soften } from "../geometry";
+import { grid, soften, turned } from "../geometry";
 import { type Kit, lathe2 } from "../kit";
 import { TAU } from "../math";
 
@@ -106,7 +106,8 @@ export function ladle(kit: Kit) {
 }
 
 /** White wine of Savoie. The origin is the mouth of the bottle, its body goes down along −y. */
-export function bottle(kit: Kit) {
+export function bottle(kit: Kit, red = false) {
+  const glass0 = red ? "#3f5a34" : "#8fa05a";
   const g = new Group();
   const outline = soften(
     [
@@ -119,20 +120,26 @@ export function bottle(kit: Kit) {
     0.32,
     10,
   );
-  const glass = kit.mesh(new LatheGeometry(lathe2(outline), 56), kit.glass("#8fa05a", 0.42), g);
+  const glass = kit.mesh(new LatheGeometry(lathe2(outline), 56), kit.glass(glass0, red ? 0.62 : 0.42), g);
   glass.renderOrder = 4;
   const wine = kit.mesh(
     new LatheGeometry(
       lathe2(outline.filter(([, y]) => y < -0.8).map(([r, y]) => [Math.max(0, r - 0.035), y + 0.03])),
       40,
     ),
-    kit.mat("wine in glass", () => ({ color: "#d9c265", roughness: 0.2, transparent: true, opacity: 0.75, side: 2 })),
+    kit.mat(red ? "red wine in glass" : "wine in glass", () => ({
+      color: red ? "#4a1220" : "#d9c265",
+      roughness: 0.2,
+      transparent: true,
+      opacity: red ? 0.92 : 0.75,
+      side: 2,
+    })),
     g,
   );
   wine.renderOrder = 3;
   const label = kit.mesh(
     new CylinderGeometry(0.378, 0.378, 0.86, 48, 1, true, -1.25, 2.5),
-    kit.mat("wine label", () => ({
+    kit.mat(red ? "red wine label" : "wine label", () => ({
       roughness: 0.85,
       map: kit.painted(720, 512, (c, w, h) => {
         c.fillStyle = "#f6efdf";
@@ -156,16 +163,16 @@ export function bottle(kit: Kit) {
         c.fillStyle = "#1b1712";
         c.textAlign = "center";
         c.font = "italic 78px Georgia, serif";
-        c.fillText("vin de Savoie", w / 2, 392);
+        c.fillText(red ? "Bourgogne" : "vin de Savoie", w / 2, 392);
         c.font = "30px Georgia, serif";
-        c.fillText("BLANC SEC", w / 2, 446);
+        c.fillText(red ? "PINOT NOIR" : "BLANC SEC", w / 2, 446);
       }),
     })),
     g,
   );
   label.position.y = -2.05;
   label.renderOrder = 5;
-  const collar = kit.mesh(new CylinderGeometry(0.135, 0.135, 0.1, 32, 1, true), kit.glass("#8fa05a", 0.6), g);
+  const collar = kit.mesh(new CylinderGeometry(0.135, 0.135, 0.1, 32, 1, true), kit.glass(glass0, red ? 0.75 : 0.6), g);
   collar.position.y = -0.1;
   return g;
 }
@@ -258,6 +265,33 @@ export function whisk(kit: Kit) {
   collar.position.y = 1.3;
   const grip = kit.mesh(new CapsuleGeometry(0.085, 1.05, 8, 20), kit.wood("beech"), g);
   grip.position.y = 1.95;
+  return g;
+}
+
+/** A hand blender, standing on its bell: a steel leg, a white handle. */
+export function mixer(kit: Kit) {
+  const g = new Group();
+  const leg = soften(
+    [
+      [0, 0.12],
+      [0.24, 0.12],
+      [0.3, 0],
+      [0.31, 0.02],
+      [0.27, 0.24],
+      [0.1, 0.42],
+      [0.09, 1.45],
+      [0.16, 1.6],
+      [0, 1.6],
+    ],
+    0.08,
+    5,
+  );
+  kit.mesh(turned(leg, 48), kit.steel(), g).castShadow = true;
+  const grip = kit.mesh(new CapsuleGeometry(0.17, 0.95, 10, 28), kit.enamel("#f3ead9"), g);
+  grip.position.y = 2.2;
+  grip.castShadow = true;
+  const button = kit.mesh(new CapsuleGeometry(0.05, 0.12, 6, 16), kit.enamel("#b8402a"), g);
+  button.position.set(0, 2.3, 0.15);
   return g;
 }
 
