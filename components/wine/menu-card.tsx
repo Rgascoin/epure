@@ -50,7 +50,7 @@ function Line({
 
 /**
  * The answer as a restaurant menu: what the recipe says, what else goes, what
- * to leave in the cellar, and what to pour without alcohol. No price column.
+ * to avoid, and what to pour without alcohol. No price column.
  */
 export function MenuCard({ data, title, links = true }: { data: CardData; title?: string; links?: boolean }) {
   const pick = family(data.pick);
@@ -67,7 +67,7 @@ export function MenuCard({ data, title, links = true }: { data: CardData; title?
           <span aria-hidden className="mx-auto mt-6 block h-px w-16 bg-[#1b1712]" />
 
           <div className="mt-7">
-            <p className={heading}>{data.fromRecipe ? "Ce que dit la recette" : "Si l’on tient au vin"}</p>
+            <p className={heading}>{data.fromRecipe ? "Ce que dit la recette" : "Côté vin"}</p>
             <p className="mt-4">
               <Line
                 name={pick.name}
@@ -101,7 +101,7 @@ export function MenuCard({ data, title, links = true }: { data: CardData; title?
           )}
 
           <div className="mt-8">
-            <p className={heading}>À laisser à la cave</p>
+            <p className={heading}>À éviter</p>
             <p className="mt-3 text-center text-[1rem] leading-relaxed text-[#4f473e]">
               <span className="line-through decoration-[#a63a22] decoration-2">{family(data.avoid.family).name}</span>
               &nbsp;: {fr(data.avoid.why)}.

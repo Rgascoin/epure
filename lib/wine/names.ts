@@ -149,6 +149,12 @@ export function winesIn(text: string): WineName[] {
   return [...new Set(found.sort((a, b) => a.at - b.at).map((f) => f.wine))];
 }
 
+const alcohol =
+  /(?<![a-zà-öø-ÿœ])(?:vins?|bières?|cidres?|pommeau|poiré|kir|rhum|porto|calvados|armagnac|cognac|liqueur|liquoreux|saké|sangria)(?![a-zà-öø-ÿœ])/i;
+
+/** Does a text suggest a drink with alcohol? Then the health notice goes with it. */
+export const namesAlcohol = (text: string) => alcohol.test(text) || familiesIn(text).length > 0;
+
 /** The families a « À boire avec » text points to: by the wines it names, then by its own words. */
 export function familiesIn(text: string): FamilySlug[] {
   const lower = text.toLowerCase();

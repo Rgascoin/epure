@@ -12,7 +12,6 @@ import { dishPathOf } from "@/lib/wine/card";
 import { wineTool } from "@/lib/wine/content";
 import { applyTweaks, match, matches, wineHref } from "@/lib/wine/engine";
 import { family } from "@/lib/wine/families";
-import { previewOnly, wineToolHidden } from "@/lib/wine/gate";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArrowRight } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
@@ -26,12 +25,13 @@ export const generateStaticParams = () => allDishWines().map((d) => ({ plat: d.d
 const titleOf = (phrase: string) => `Quel vin avec ${phrase} ?`;
 /** « 8 à 12 °C » → « entre 8 et 12 °C ». */
 const served = (t: string) => (t.includes(" à ") ? `entre ${t.replace(" à ", " et ")}` : `à ${t}`);
+const zeroFirst = (name: string) => `un ${name.split(",")[0].toLowerCase()}`;
 const list = (names: string[]) =>
   names.length > 1 ? `${names.slice(0, -1).join(", ")} ou ${names[names.length - 1]}` : (names[0] ?? "");
 
 export async function generateMetadata({ params }: PageProps<"/outils/vins/avec/[plat]">): Promise<Metadata> {
   const d = winesFor((await params).plat);
-  if (!d || wineToolHidden) return {};
+  if (!d) return {};
   const c = cardOf(d);
   const f = family(c.pick);
   return {
@@ -42,7 +42,6 @@ export async function generateMetadata({ params }: PageProps<"/outils/vins/avec/
 }
 
 export default async function DishWinePage({ params }: PageProps<"/outils/vins/avec/[plat]">) {
-  previewOnly();
   const d = winesFor((await params).plat);
   if (!d) notFound();
   const c = cardOf(d);
@@ -100,7 +99,9 @@ export default async function DishWinePage({ params }: PageProps<"/outils/vins/a
             <p className="mt-10 text-eyebrow text-ink">Accords mets et vins</p>
             <h1 className="mt-4 text-headline text-balance">{fr(titleOf(c.phrase))}</h1>
             <p id="reponse" className="mt-6 text-lede text-fg-2">
-              {c.fromRecipe ? capitalize(f.phrase) : `Plutôt un thé ou une bière légère. Sinon, ${f.phrase}`}
+              {c.fromRecipe
+                ? capitalize(f.phrase)
+                : `La recette conseille d’abord ${zeroFirst(c.zero.name)}. Côté vin, ${f.phrase}`}
               {c.named.length > 0 && (
                 <>
                   &nbsp;: <span className="font-semibold text-fg">{list(c.named)}</span>
@@ -140,6 +141,7 @@ export default async function DishWinePage({ params }: PageProps<"/outils/vins/a
           </header>
           <div className="lg:col-span-6 lg:pt-6">
             <MenuCard data={c} />
+            <Moderation className="mt-6" />
           </div>
         </div>
 
@@ -153,7 +155,7 @@ export default async function DishWinePage({ params }: PageProps<"/outils/vins/a
               Entre l’assiette et le verre.
             </h2>
             <Link href={wineHref({ dish: c.slug }) as Route} className="link-arrow mt-6">
-              Essayer un autre verre <ArrowRight size={18} />
+              Comparer les familles de vins <ArrowRight size={18} />
             </Link>
           </div>
           <div className="md:col-span-7">

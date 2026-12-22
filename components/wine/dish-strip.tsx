@@ -91,7 +91,7 @@ export function DishStrip({
         })}
         {!shown.length && (
           <p className="py-6 text-[1rem] text-fg-2">
-            Pas dans l’échantillon. La maquette connaît {dishes.length} plats.
+            Ce plat n’y est pas encore. L’accordeur connaît {dishes.length} plats.
           </p>
         )}
       </div>

@@ -1,7 +1,7 @@
 import type { DishProfile, WineDish } from "./types";
 
 /*
- * The sample of the mock-up: twenty recipes, chosen to cover the cases (melted
+ * The first twenty recipes, chosen to cover the cases (melted
  * cheese, braised and roast meat, sea, cream, tomato, spice, sweet and salty,
  * chocolate, lemon). What to drink is never written here: it is read from the
  * recipe (`pairing`), and lib/wine/index.ts puts the two together.
@@ -25,7 +25,7 @@ export const wineDishes: WineDish[] = [
     profile: p({ gras: 4, sel: 3, force: 3, viande: 1 }),
     from: { gras: "reblochon, lardons", sel: "lardons fumés", force: "fromage fondu", viande: "quelques lardons" },
     region: "Savoie",
-    why: "Un reblochon entier, des lardons, du beurre : tout le problème de la tartiflette est là. Il faut un blanc assez vif pour rincer la bouche. Les vins de Savoie le sont, et il en reste dans la bouteille ouverte pour la cuisson.",
+    why: "Un reblochon entier, des lardons, du beurre : tout le problème de la tartiflette est là. Il faut un blanc assez vif pour rincer la bouche. Les vins blancs de Savoie le sont, et la recette en met déjà dans le plat.",
     avoid: {
       family: "rouge-charpente",
       why: "ses tanins ne trouvent presque pas de viande, et le fromage fondu les rend secs",
@@ -48,7 +48,7 @@ export const wineDishes: WineDish[] = [
       viande: "charcuterie",
     },
     region: "Savoie",
-    why: "Le fromage fondu apporte le gras, la charcuterie le sel, et la soirée dure. Un blanc sec et léger garde la bouche fraîche jusqu’à la dernière tranche. Un rouge puissant fatigue avant.",
+    why: "Le fromage fondu apporte le gras, la charcuterie le sel. L’acidité d’un blanc sec répond aux deux. Un rouge puissant, lui, devient dur au contact du fromage.",
     avoid: { family: "rouge-charpente", why: "le fromage fondu ne retient pas ses tanins, ils deviennent secs" },
     zero: {
       name: "Infusion chaude, ou jus de pomme un peu acide",
@@ -121,7 +121,7 @@ export const wineDishes: WineDish[] = [
     phrase: "un gigot d’agneau",
     profile: p({ gras: 2, sel: 1, force: 4, viande: 4 }),
     from: { viande: "agneau rosé", gras: "jus et huile d’olive", force: "ail, romarin, agneau" },
-    why: "L’agneau rosé a du goût et du répondant. Les tanins d’un bordeaux s’y accrochent, et le romarin va bien avec leurs notes de cèdre.",
+    why: "L’agneau rosé a du goût et du répondant. Les tanins d’un bordeaux s’y accrochent, et ses notes de cassis tiennent à côté de l’ail et du romarin.",
     avoid: { family: "blanc-vif", why: "l’agneau et l’ail le couvrent" },
     zero: { name: "Thé noir fumé, infusé puis refroidi", why: "il a des tanins et assez de caractère pour l’ail" },
     tweaks: [
@@ -166,7 +166,7 @@ export const wineDishes: WineDish[] = [
     phrase: "des moules marinières",
     profile: p({ gras: 1, acide: 1, sel: 2, force: 2, iode: 3 }),
     from: { iode: "moules", sel: "eau des moules", force: "jus au vin blanc" },
-    why: "Le jus est fait de vin blanc et d’eau de mer. Un blanc sec, salin, sans tanins, le prolonge : le même dans le faitout et dans le verre.",
+    why: "Le jus est fait de vin blanc et d’eau de mer. Un blanc sec, frais, sans tanins, le prolonge : la recette propose le même que dans le faitout.",
     avoid: { family: "rouge-souple", why: "avec des coquillages, un rouge laisse souvent un goût de métal" },
     zero: { name: "Eau pétillante, citron et thym", why: "le citron sur les coquillages, mais dans le verre" },
     tweaks: [
@@ -274,7 +274,7 @@ export const wineDishes: WineDish[] = [
     phrase: "un curry de légumes",
     profile: p({ gras: 2, acide: 1, sucre: 1, sel: 2, force: 3, piquant: 2 }),
     from: { gras: "lait de coco", piquant: "Cayenne, gingembre", sucre: "patate douce", force: "épices" },
-    why: "Le piment durcit les tanins et fait ressortir l’alcool, ce qui élimine presque tous les rouges. Un blanc d’Alsace parfumé a de quoi répondre aux épices sans mettre le feu.",
+    why: "Le piment durcit les tanins et fait ressortir l’alcool, ce qui élimine presque tous les rouges. Un blanc d’Alsace parfumé a de quoi répondre aux épices sans les durcir.",
     avoid: { family: "rouge-charpente", why: "le piment rend ses tanins amers et son alcool brûlant" },
     zero: { name: "Thé au jasmin, infusé à froid", why: "il parfume sans réveiller le piment" },
     tweaks: [
@@ -294,7 +294,7 @@ export const wineDishes: WineDish[] = [
       force: "caramel, poivre",
       viande: "porc confit",
     },
-    why: "La recette conseille un thé vert ou une bière légère, et c’est bien ce qui va le mieux : le caramel fait paraître maigre un vin sec. Si vous tenez au vin, il lui faut du parfum et un reste de douceur.",
+    why: "La recette conseille un thé vert ou une bière légère, et c’est bien ce qui va le mieux : le caramel fait paraître maigre un vin sec. Un vin, lui, aurait besoin de parfum et d’un reste de douceur.",
     avoid: { family: "rouge-charpente", why: "le caramel le rend acide et amer" },
     zero: {
       name: "Thé vert, chaud ou froid",
@@ -311,7 +311,7 @@ export const wineDishes: WineDish[] = [
     profile: p({ gras: 4, sel: 2, force: 3 }),
     from: { gras: "foie gras", sel: "fleur de sel", force: "texture fondante" },
     region: "Sud-Ouest",
-    why: "Presque uniquement du gras, un peu de sel. Le sucre d’un liquoreux fait contraste, son acidité empêche l’ensemble de coller. C’est riche : un petit verre suffit. Un blanc sec vif marche aussi, en plus léger.",
+    why: "Presque uniquement du gras, un peu de sel. Le sucre d’un liquoreux fait contraste, son acidité empêche l’ensemble de coller. Un blanc sec et vif marche aussi, sans ce contraste.",
     avoid: { family: "rouge-charpente", why: "le foie n’a pas la mâche d’une viande, les tanins restent seuls" },
     zero: {
       name: "Jus de raisin blanc et un trait de citron",
@@ -327,8 +327,8 @@ export const wineDishes: WineDish[] = [
     phrase: "une mousse au chocolat",
     profile: p({ gras: 3, sucre: 4, force: 4 }),
     from: { sucre: "sucre", force: "chocolat noir 70 %", gras: "beurre de cacao, jaunes" },
-    why: "Le chocolat noir est puissant, amer et sucré à la fois, et peu de vins survivent. Il en faut un aussi sucré et aussi fort que lui. Banyuls et maury le sont, avec leurs propres notes de cacao.",
-    avoid: { family: "bulles", why: "le champagne brut paraît aigre à côté du sucre, même un soir de fête" },
+    why: "Le chocolat noir est puissant, amer et sucré à la fois, et il couvre la plupart des vins. Il en faut un aussi sucré que lui. Banyuls et maury le sont, avec leurs propres notes de cacao.",
+    avoid: { family: "bulles", why: "un vin brut paraît aigre à côté du sucre" },
     zero: { name: "Café serré", why: "l’amertume du café et celle du cacao s’entendent depuis longtemps" },
     tweaks: [
       { id: "framboises", label: "avec des framboises", set: { acide: 2 } },

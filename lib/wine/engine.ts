@@ -61,7 +61,7 @@ const rules: Rule[] = [
           "sucre",
           "tient",
           -3,
-          "Plus sucré que le plat : sur du salé, un fond de verre suffit.",
+          "Plus sucré que le plat : sur du salé, il prend vite le dessus.",
         );
       if (gap <= 0)
         return thread(
@@ -122,7 +122,7 @@ const rules: Rule[] = [
         d.sucre >= 2 ? 1 : (d.gras >= 3 ? 3 : 1) + (fresh > d.gras ? 1 : 0),
         w.bubbles
           ? "Le gras tapisse la bouche. L’acidité et les bulles la nettoient entre deux bouchées."
-          : "Le gras tapisse la bouche, l’acidité la rince : on a envie de la bouchée suivante.",
+          : "Le gras tapisse la bouche, l’acidité la rince, et le plat paraît moins lourd.",
       );
     if (fresh >= d.gras - 1)
       return thread("gras", "gras", "acidite", "tient", 1, "L’acidité suffit à alléger le gras, sans plus.");
@@ -198,14 +198,7 @@ const rules: Rule[] = [
   // Salt rounds off a very sharp wine.
   (d, w) => {
     if (d.sel < 3 || w.acidite < 4) return undefined;
-    return thread(
-      "sel",
-      "sel",
-      "acidite",
-      "porte",
-      1,
-      "Le sel adoucit l’acidité du vin, qui paraît plus rond qu’au premier verre.",
-    );
+    return thread("sel", "sel", "acidite", "porte", 1, "Le sel adoucit l’acidité du vin, qui paraît plus rond.");
   },
   // Sour dishes flatten a soft wine, and harden a tannic one.
   (d, w) => {
@@ -253,14 +246,7 @@ const rules: Rule[] = [
       );
     if (w.sucre >= 1)
       return thread("piquant", "piquant", "sucre", "porte", 2, "Un reste de douceur dans le vin calme le piment.");
-    return thread(
-      "piquant",
-      "piquant",
-      "sucre",
-      "tient",
-      -1,
-      "Un vin très sec n’aide pas contre le piment. Servez-le bien frais.",
-    );
+    return thread("piquant", "piquant", "sucre", "tient", -1, "Un vin très sec n’apaise pas le piment.");
   },
   // Weight with weight: always worth saying.
   (d, w) => {

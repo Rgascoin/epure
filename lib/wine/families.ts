@@ -1,22 +1,22 @@
 import type { FamilySlug, Source, WineFamily } from "./types";
 
 /*
- * Aromas, grapes and temperatures come from the INAO product sheets and the
- * appellation sheets of the Guide Hachette (addresses below). The levels of
+ * Aromas, grapes and temperatures come from the appellation sheets of the
+ * Guide Hachette (addresses below), each one opened and compared on
+ * 22 December 2026. Words follow the loi Évin rules of docs/accordeur-de-vins.md. The levels of
  * `profile` are ours: they place the families relative to one another.
  */
 const hachette = (id: string): Source => ({
   label: "Guide Hachette des vins",
   url: `https://www.hachette-vins.com/tout-sur-le-vin/appellations-vins/${id}`,
 });
-const inao = (path: string): Source => ({ label: "INAO", url: `https://www.inao.gouv.fr/${path}` });
 
 export const families: WineFamily[] = [
   {
     slug: "blanc-vif",
     name: "Blanc vif",
     phrase: "un blanc vif",
-    hook: "Sec, tendu, il fait saliver.",
+    hook: "Sec, avec une acidité marquée.",
     text: "C’est l’acidité qui mène. Elle joue le rôle du citron dans l’assiette : elle rince le gras et réveille ce qui vient de la mer. Peu de matière en bouche, donc à éloigner des plats très puissants.",
     profile: { acidite: 4, tanin: 0, sucre: 0, corps: 2 },
     colour: "#e6dfa0",
@@ -45,14 +45,14 @@ export const families: WineFamily[] = [
         name: "Muscadet-sèvre-et-maine",
         region: "Loire",
         aromas: ["notes fruitées", "notes florales"],
-        note: "Souvent élevé sur lie. La fraîcheur domine, avec une touche saline.",
+        note: "Souvent élevé sur lie. De la rondeur, et une fraîcheur minérale.",
         serve: "8 à 11 °C",
         source: hachette("462/muscadet-sevre-et-maine"),
       },
       {
         name: "Alsace riesling",
         region: "Alsace",
-        aromas: ["agrumes", "fleur de pêcher", "tilleul"],
+        aromas: ["fleur de pêcher", "tilleul", "notes minérales"],
         note: "Acidité droite. Le plus souvent sec, mais pas toujours : lisez l’étiquette.",
         serve: "8 à 10 °C",
         source: hachette("93/alsace-riesling"),
@@ -60,7 +60,7 @@ export const families: WineFamily[] = [
       {
         name: "Savoie Apremont",
         region: "Savoie",
-        aromas: ["fleurs blanches", "agrumes", "pierre à fusil"],
+        aromas: ["fleurs blanches", "fruits exotiques", "mirabelle"],
         note: "Jacquère, un cépage léger et frais.",
         serve: "10 à 12 °C",
         source: hachette("261/savoie-vin-de"),
@@ -91,7 +91,8 @@ export const families: WineFamily[] = [
         name: "Mâcon-villages",
         region: "Bourgogne",
         aromas: ["acacia", "chèvrefeuille", "verveine", "agrumes"],
-        note: "Chardonnay, sur les fleurs plutôt que sur le bois.",
+        note: "Chardonnay, frais et sec, avec de la rondeur.",
+        serve: "11 à 13 °C",
         source: hachette("245/macon-et-macon-villages"),
       },
       {
@@ -105,14 +106,15 @@ export const families: WineFamily[] = [
       {
         name: "Roussette de Savoie",
         region: "Savoie",
-        aromas: ["miel", "fruits blancs", "noisette", "amande douce"],
-        note: "Altesse seule, un cépage souple et tendre.",
-        source: inao("node/6145/printable/pdf"),
+        aromas: ["noisette", "noix", "fruits secs"],
+        note: "Altesse seule. L’attaque est vive, la bouche assez longue.",
+        serve: "10 à 12 °C",
+        source: hachette("262/roussette-de-savoie"),
       },
       {
         name: "Côtes-du-jura blanc",
         region: "Jura",
-        aromas: ["noix", "pomme verte"],
+        aromas: ["noix", "miel", "amande grillée"],
         note: "Chardonnay, savagnin, ou les deux. La noix vient surtout du savagnin.",
         source: hachette("258/cotes-du-jura"),
       },
@@ -149,8 +151,8 @@ export const families: WineFamily[] = [
       {
         name: "Alsace pinot gris",
         region: "Alsace",
-        aromas: [],
-        note: "Moins parfumé, ample et riche, tenu par une pointe d’acidité.",
+        aromas: ["notes fumées", "sous-bois", "miel"],
+        note: "Ample et puissant : l’acidité s’efface derrière l’alcool et le sucre. Ces arômes viennent avec l’âge.",
         serve: "10 à 14 °C",
         source: hachette("96/alsace-pinot-gris"),
       },
@@ -173,14 +175,14 @@ export const families: WineFamily[] = [
     colour: "#efb09b",
     onColour: "#3a1710",
     glass: "tulipe",
-    serve: "10 à 12 °C",
-    aromas: ["pêche", "agrumes", "fruits rouges", "abricot", "fenouil"],
+    serve: "8 à 12 °C",
+    aromas: ["pêche", "abricot", "fruits rouges", "fenouil", "tilleul"],
     examples: [
       {
         name: "Côtes-de-provence rosé",
         region: "Provence",
-        aromas: ["pêche", "agrumes", "fleurs"],
-        note: "Grenache, cinsault, syrah, mourvèdre, tibouren.",
+        aromas: ["fruits rouges", "fenouil", "tilleul"],
+        note: "Grenache, cinsault et mourvèdre, entre autres. Sec et frais.",
         serve: "10 à 12 °C",
         source: hachette("281/cotes-de-provence"),
       },
@@ -188,8 +190,9 @@ export const families: WineFamily[] = [
         name: "Bandol rosé",
         region: "Provence",
         aromas: ["fruits rouges", "pêche", "abricot", "fenouil"],
-        note: "Le mourvèdre lui donne plus de structure, il se garde un à trois ans.",
-        source: inao("produit/bandol-rose-21946"),
+        note: "Le mourvèdre lui donne plus de structure.",
+        serve: "8 à 10 °C",
+        source: hachette("284/bandol"),
       },
     ],
     zero: {
@@ -198,7 +201,7 @@ export const families: WineFamily[] = [
     },
     seoTitle: "Vin rosé sec : arômes, exemples et accords",
     description:
-      "Côtes-de-provence, bandol : ce qu’est un rosé sec, ses arômes de pêche et d’agrumes, sa température de service, et les plats du Sud avec lesquels le servir.",
+      "Côtes-de-provence, bandol : ce qu’est un rosé sec, ses arômes de pêche et de fruits rouges, sa température de service, et les plats du Sud avec lesquels le servir.",
   },
   {
     slug: "rouge-leger",
@@ -211,23 +214,23 @@ export const families: WineFamily[] = [
     onColour: "#ffffff",
     glass: "ballon",
     serve: "13 à 15 °C",
-    aromas: ["cerise", "cassis", "kirsch", "prune", "pêche"],
+    aromas: ["cassis", "framboise", "fraise des bois", "kirsch", "violette"],
     examples: [
       {
         name: "Beaujolais-villages",
         region: "Beaujolais",
-        aromas: ["cassis", "fruits noirs"],
-        note: "Gamay, à boire jeune, dans les deux à quatre ans.",
+        aromas: ["cassis", "framboise", "fraise des bois", "violette"],
+        note: "Gamay, souple et peu tannique.",
         serve: "13 °C",
         source: hachette("101/beaujolais-villages"),
       },
       {
         name: "Morgon",
         region: "Beaujolais",
-        aromas: ["cerise", "kirsch", "pêche", "prune"],
-        note: "Gamay encore, plus charnu et de meilleure garde.",
+        aromas: ["kirsch", "fruits à noyau"],
+        note: "Gamay encore, plus corsé, et qui se garde plus longtemps.",
         serve: "13 à 15 °C",
-        source: inao("produit/morgon-ou-morgon-cru-du-beaujolais-18178"),
+        source: hachette("108/morgon"),
       },
     ],
     zero: {
@@ -236,20 +239,20 @@ export const families: WineFamily[] = [
     },
     seoTitle: "Vin rouge léger : arômes, exemples et accords",
     description:
-      "Beaujolais, morgon, gamay : les rouges légers à servir un peu frais, leurs arômes de cerise et de cassis, et les plats qu’ils accompagnent sans les couvrir.",
+      "Beaujolais, morgon, gamay : les rouges légers à servir un peu frais, leurs arômes de cassis et de framboise, et les plats qu’ils accompagnent sans les couvrir.",
   },
   {
     slug: "rouge-souple",
     name: "Rouge souple",
     phrase: "un rouge souple",
     hook: "Des tanins fins, du fruit mûr.",
-    text: "Le milieu de la gamme. Assez de tanins pour un plat mijoté, assez de souplesse pour ne pas dominer. Quand on ne sait pas ce que les invités préfèrent en rouge, c’est ici qu’on cherche.",
+    text: "Le milieu de la gamme. Assez de tanins pour un plat mijoté, assez de souplesse pour ne pas dominer.",
     profile: { acidite: 2, tanin: 2, sucre: 0, corps: 3 },
     colour: "#8c1f38",
     onColour: "#ffffff",
     glass: "ballon",
     serve: "12 à 16 °C",
-    aromas: ["framboise", "mûre", "violette", "poivre", "cassis"],
+    aromas: ["framboise", "mûre", "violette", "épices", "cassis"],
     examples: [
       {
         name: "Chinon",
@@ -262,23 +265,23 @@ export const families: WineFamily[] = [
       {
         name: "Saumur-champigny",
         region: "Loire",
-        aromas: ["framboise", "mûre", "cassis", "violette"],
-        note: "Cabernet franc, tanins soyeux.",
+        aromas: ["framboise", "mûre", "cassis", "groseille"],
+        note: "Cabernet franc, tanins souples.",
         serve: "12 à 14 °C",
         source: hachette("483/saumur-champigny"),
       },
       {
         name: "Givry rouge",
         region: "Bourgogne",
-        aromas: ["fruits rouges mûrs", "noyau de cerise", "poivre noir"],
-        note: "Pinot noir. Jeune, il est encore assez tannique.",
+        aromas: ["violette", "fraise", "mûre", "réglisse"],
+        note: "Pinot noir. Assez tannique jeune, il s’assouplit avec l’âge.",
         serve: "14 à 15 °C",
         source: hachette("242/givry"),
       },
       {
         name: "Côtes-du-rhône rouge",
         region: "Rhône",
-        aromas: ["fruits rouges", "garrigue", "poivre", "réglisse"],
+        aromas: ["petits fruits rouges", "fruits mûrs", "épices"],
         note: "Grenache en tête, avec syrah ou mourvèdre.",
         serve: "14 à 16 °C",
         source: hachette("323/cotes-du-rhone"),
@@ -303,37 +306,39 @@ export const families: WineFamily[] = [
     onColour: "#ffffff",
     glass: "ballon",
     serve: "16 à 18 °C",
-    aromas: ["mûre", "cassis", "cèdre", "poivre", "cacao"],
+    aromas: ["mûre", "cassis", "poivre", "réglisse", "cacao"],
     examples: [
       {
         name: "Madiran",
         region: "Sud-Ouest",
-        aromas: ["fruits noirs", "épices"],
-        note: "Tannat, aux tanins fermes qui demandent du temps.",
+        aromas: ["framboise", "fruits noirs", "épices"],
+        note: "Tannat en majorité, aux tanins fermes.",
         serve: "16 à 17 °C",
         source: hachette("307/madiran"),
       },
       {
         name: "Cahors",
         region: "Sud-Ouest",
-        aromas: ["prune", "mûre", "cassis", "cannelle", "poivre", "cacao"],
-        note: "Malbec, solide, quelques années de cave lui font du bien.",
+        aromas: ["pruneau", "mûre", "cassis", "cannelle", "poivre", "cacao"],
+        note: "Malbec, puissant et tannique.",
+        serve: "17 à 18 °C",
         source: hachette("291/cahors"),
       },
       {
         name: "Pauillac",
         region: "Bordeaux",
-        aromas: ["cassis", "cèdre", "tabac", "réglisse"],
-        note: "Cabernet-sauvignon en majorité, fait pour vieillir.",
+        aromas: ["cassis", "griotte", "réglisse", "vanille"],
+        note: "Cabernet-sauvignon en majorité. Ferme quand il est jeune.",
         serve: "17 à 18 °C",
         source: hachette("12/pauillac"),
       },
       {
         name: "Cornas",
         region: "Rhône",
-        aromas: [],
-        note: "Syrah seule, puissante et structurée.",
-        source: inao("produit/cornas-20167"),
+        aromas: ["mûre", "cerise", "épices", "poivre"],
+        note: "Syrah seule, puissante et tannique.",
+        serve: "16 à 18 °C",
+        source: hachette("331/cornas"),
       },
     ],
     zero: {
@@ -348,13 +353,13 @@ export const families: WineFamily[] = [
     slug: "bulles",
     name: "Bulles",
     phrase: "des bulles brutes",
-    hook: "L’acidité, plus un coup de brosse.",
-    text: "Les bulles ajoutent leur picotement à une acidité déjà haute. Le gras et le sel de l’apéritif n’y résistent pas. On parle ici des bruts : une clairette de Die ou un moscato, sucrés, sont à ranger avec les moelleux.",
+    hook: "De l’acidité et du gaz.",
+    text: "Les bulles ajoutent leur picotement à une acidité déjà haute. Les deux ensemble allègent un plat gras ou salé. On parle ici des bruts : une clairette de Die ou un moscato, sucrés, sont à ranger avec les moelleux.",
     profile: { acidite: 4, tanin: 0, sucre: 0, corps: 2, bubbles: true },
     colour: "#ecd992",
     onColour: "#2b230c",
     glass: "flute",
-    serve: "8 °C",
+    serve: "6 à 8 °C",
     aromas: ["brioche", "pain grillé", "agrumes", "fleurs blanches"],
     examples: [
       {
@@ -370,19 +375,21 @@ export const families: WineFamily[] = [
         region: "Loire",
         aromas: ["fleurs blanches", "fruits blancs", "brioche"],
         note: "Une seconde fermentation en bouteille, comme en Champagne.",
+        serve: "6 à 8 °C",
         source: hachette("460/cremant-de-loire"),
       },
       {
         name: "Crémant d’Alsace",
         region: "Alsace",
-        aromas: ["beurre", "pain grillé"],
-        note: "Les notes de pain viennent du temps passé sur lies.",
-        source: inao("produit/cremant-dalsace-blanc-19996"),
+        aromas: ["agrumes", "fleurs blanches", "brioche"],
+        note: "Pinot blanc, riesling et d’autres cépages d’Alsace.",
+        serve: "6 à 8 °C",
+        source: hachette("457/cremant-d-alsace"),
       },
     ],
     zero: {
-      name: "Kéfir de fruits ou eau pétillante au verjus",
-      why: "des bulles et de l’acidité. Un kéfir maison garde des traces d’alcool, l’eau au verjus aucune",
+      name: "Eau pétillante au verjus",
+      why: "elle a les bulles, et le jus de raisin vert apporte l’acidité",
     },
     seoTitle: "Champagne et crémant : arômes et accords à table",
     description:
@@ -413,15 +420,15 @@ export const families: WineFamily[] = [
         name: "Jurançon",
         region: "Sud-Ouest",
         aromas: ["miel", "fruits confits", "épices"],
-        note: "Une acidité citronnée. Il existe aussi en sec, sous le nom de jurançon sec.",
+        note: "Douceur et vivacité s’équilibrent. Il existe aussi en sec, sous le nom de jurançon sec.",
         serve: "10 à 12 °C",
         source: hachette("304/jurancon"),
       },
       {
         name: "Coteaux-du-layon",
         region: "Loire",
-        aromas: ["miel", "abricot", "coing", "fruits confits"],
-        note: "Fraîcheur et douceur à parts égales.",
+        aromas: ["fleurs blanches", "poire", "pêche", "abricot"],
+        note: "Un équilibre entre l’acidité et le moelleux.",
         serve: "8 à 10 °C",
         source: hachette("477/coteaux-du-layon"),
       },
@@ -435,8 +442,8 @@ export const families: WineFamily[] = [
     slug: "doux-naturel",
     name: "Vin doux naturel",
     phrase: "un vin doux naturel",
-    hook: "Le vin du chocolat.",
-    text: "On ajoute de l’alcool pendant la fermentation, ce qui l’arrête et garde une partie du sucre du raisin. Le résultat est doux et puissant. Banyuls et maury ont des notes de cacao et de fruits secs ; les muscats, plus clairs, restent sur le raisin frais.",
+    hook: "Doux, et plus fort en alcool.",
+    text: "On ajoute de l’alcool pendant la fermentation, ce qui l’arrête et garde une partie du sucre du raisin. Le résultat est doux, avec plus d’alcool qu’un vin ordinaire. Banyuls et maury ont des notes de cacao et de fruits secs ; les muscats, plus clairs, restent sur les fruits frais.",
     profile: { acidite: 1, tanin: 1, sucre: 4, corps: 4 },
     colour: "#7b2f1d",
     onColour: "#ffffff",
@@ -463,8 +470,8 @@ export const families: WineFamily[] = [
       {
         name: "Muscat-de-rivesaltes",
         region: "Roussillon",
-        aromas: ["raisin frais", "agrumes", "fleur d’amandier"],
-        note: "Blanc, à boire jeune, avec les fruits plutôt qu’avec le chocolat.",
+        aromas: ["litchi", "agrumes", "pêche blanche", "fleur d’oranger"],
+        note: "Blanc, à servir avec les fruits plutôt qu’avec le chocolat.",
         serve: "8 à 10 °C",
         source: hachette("349/muscat-de-rivesaltes"),
       },
@@ -472,7 +479,7 @@ export const families: WineFamily[] = [
     zero: { name: "Café serré, ou thé noir et pruneau", why: "leur amertume répond à celle du cacao" },
     seoTitle: "Vin doux naturel : banyuls, maury, muscat",
     description:
-      "Banyuls, maury, muscat-de-rivesaltes : ce qu’est un vin doux naturel, ses arômes de cacao et de fruits secs, et pourquoi il tient tête au chocolat.",
+      "Banyuls, maury, muscat-de-rivesaltes : ce qu’est un vin doux naturel, ses arômes de cacao et de fruits secs, et pourquoi on le sert avec le chocolat.",
   },
 ];
 

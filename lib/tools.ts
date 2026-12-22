@@ -15,10 +15,11 @@ export const CUT_PATH = "/outils/decoupe";
 export const FISH_PATH = "/outils/decoupe/poisson";
 export const POULTRY_PATH = "/outils/decoupe/volaille";
 export const SAUCE_LAB_PATH = "/outils/sauces";
+export const WINE_PATH = "/outils/vins";
 
 export interface Tool {
-  slug: "minuteur" | "decoupe" | "sauces";
-  path: typeof TIMER_PATH | typeof CUT_PATH | typeof SAUCE_LAB_PATH;
+  slug: "minuteur" | "decoupe" | "sauces" | "vins";
+  path: typeof TIMER_PATH | typeof CUT_PATH | typeof SAUCE_LAB_PATH | typeof WINE_PATH;
   /** Short name, for menus and cards. */
   name: string;
   /** One line under the name: what you get, said plainly. */
@@ -41,7 +42,7 @@ export const hub = {
   name: "Outils",
   seoTitle: "Outils de cuisine en ligne : minuteur, découpe, sauces",
   description:
-    "Minuteur de cuisine, découpe du poisson en 3D et labo des sauces : les outils d’Épure, gratuits, sans publicité et sans compte, à côté des recettes.",
+    "Minuteur, découpe en 3D, labo des sauces, accords mets et vins : les outils d’Épure, gratuits, sans publicité et sans compte, à côté des recettes.",
   keywords: [
     "outils de cuisine en ligne",
     "minuteur de cuisine",
@@ -117,6 +118,26 @@ export const tools: Tool[] = [
     cta: "Ouvrir le labo",
     datePublished: "2026-12-09",
     dateModified: "2026-12-09",
+  },
+  {
+    slug: "vins",
+    path: WINE_PATH,
+    name: "Accordeur de vins",
+    hook: "Pourquoi un plat et un vin s’accordent.",
+    pitch:
+      "Choisissez un plat du carnet : l’accordeur dit quelle famille de vins lui convient, laquelle le gêne, et pourquoi. Chaque plat a aussi sa boisson sans alcool.",
+    seoTitle: "Accords mets et vins : l’outil, plat par plat",
+    description:
+      "Choisissez un plat ou un vin : l’accordeur dit quelle famille convient, pourquoi, et quoi servir sans alcool. Gratuit, sans marque, sans vente et sans publicité.",
+    keywords: [
+      "accords mets et vins",
+      "quel vin avec quel plat",
+      "familles de vins",
+      "boisson sans alcool avec un plat",
+    ],
+    cta: "Voir les accords",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
   },
 ];
 

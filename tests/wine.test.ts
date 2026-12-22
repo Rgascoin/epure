@@ -1,20 +1,60 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import { GET as llms } from "@/app/llms.txt/route";
 import { recipes } from "@/lib/recipes";
-import { shownTitle } from "@/lib/site";
+import { absoluteUrl, shownTitle } from "@/lib/site";
 import { tools } from "@/lib/tools";
 import { allDishWines, mentions } from "@/lib/wine";
+import { dishPathOf, familyPathOf, HEALTH_NOTICE } from "@/lib/wine/card";
 import { wineDishes } from "@/lib/wine/dishes";
 import { applyTweaks, match, matches, readWineParams, wineHref } from "@/lib/wine/engine";
 import { families } from "@/lib/wine/families";
-import { familiesIn, winesIn, wineNames } from "@/lib/wine/names";
+import { familiesIn, namesAlcohol, winesIn, wineNames } from "@/lib/wine/names";
 
-describe("la maquette de l’accordeur de vins", () => {
-  it("n’est annoncée nulle part", async () => {
-    expect(sitemap().some((e) => e.url.includes("/outils/vins"))).toBe(false);
-    expect(await llms().text()).not.toContain("/outils/vins");
-    expect(tools.some((t) => t.path.includes("vins"))).toBe(false);
+describe("l’accordeur de vins", () => {
+  it("est déclaré, et toutes ses pages sont dans le plan du site", async () => {
+    const urls = new Set(sitemap().map((e) => e.url));
+    expect(tools.some((t) => t.slug === "vins")).toBe(true);
+    for (const d of wineDishes) expect(urls.has(absoluteUrl(dishPathOf(d.slug))), d.slug).toBe(true);
+    for (const f of families) expect(urls.has(absoluteUrl(familyPathOf(f.slug))), f.slug).toBe(true);
+    expect(await llms().text()).toContain("/outils/vins");
+  });
+});
+
+/*
+ * Loi Évin (docs/accordeur-de-vins.md, section 4): these texts inform about
+ * taste. They never invite to drink, praise, celebrate, or sell.
+ */
+describe("la retenue sur l’alcool", () => {
+  const banned =
+    /(?<![a-zà-öø-ÿœ])(?:f[êe]te|festi|convivi|trinqu|santé !|ivre|soirée|apéro|apéritif|entre amis|séduc|plaisir|savour|dégust|déguste|irrésist|sublime|exception|meilleur|incontourn|à boire|verre suffit|petit verre|buvez|profitez|offr(?:ez|ir)|achet|acheter|prix|promo|euros?|domaine|château|bienfait|digest|détend|réchauff|euphor)|€/i;
+  const texts: Array<[string, string]> = [
+    ...["dishes", "families", "engine", "content"].map(
+      (f) => [f, readFileSync(join(process.cwd(), `lib/wine/${f}.ts`), "utf8")] as [string, string],
+    ),
+    ["outil", JSON.stringify(tools.find((t) => t.slug === "vins"))],
+  ];
+  it.each(texts)("%s : aucun mot qui invite, vante ou vend", (_, text) => {
+    // Comments quote the recipes' « À boire avec »; readers never see them.
+    const shown = text.replace(/\/\*[\s\S]*?\*\/|(?<!:)\/\/.*/g, "");
+    expect(shown.match(banned)?.[0]).toBeUndefined();
+  });
+  it("chaque page porte le message sanitaire et une boisson sans alcool", () => {
+    expect(HEALTH_NOTICE).toBe("L’abus d’alcool est dangereux pour la santé, à consommer avec modération.");
+    for (const page of ["page.tsx", "avec/[plat]/page.tsx", "familles/[famille]/page.tsx"])
+      expect(readFileSync(join(process.cwd(), "app/outils/vins", page), "utf8"), page).toContain("<Moderation");
+    for (const x of [...wineDishes, ...families]) {
+      expect(x.zero.name.length).toBeGreaterThan(5);
+      expect(namesAlcohol(x.zero.name), x.zero.name).toBe(false);
+    }
+  });
+  it("reconnaît une boisson alcoolisée dans le conseil d’une recette", () => {
+    expect(namesAlcohol("Un cidre brut ou un café.")).toBe(true);
+    expect(namesAlcohol("une bière blonde")).toBe(true);
+    expect(namesAlcohol("Un beaujolais")).toBe(true);
+    expect(namesAlcohol("Un thé noir, ou un verre de lait froid.")).toBe(false);
   });
 });
 
@@ -71,7 +111,7 @@ describe("les familles", () => {
     expect(shownTitle(f.seoTitle).length).toBeLessThanOrEqual(60);
     expect(f.description.length).toBeGreaterThanOrEqual(120);
     expect(f.description.length).toBeLessThanOrEqual(165);
-    for (const e of f.examples) expect(e.source.url).toMatch(/^https:\/\/www\.(hachette-vins\.com|inao\.gouv\.fr)\//);
+    for (const e of f.examples) expect(e.source.url).toMatch(/^https:\/\/www\.hachette-vins\.com\//);
     const known = f.examples.flatMap((e) => e.aromas).join(" ");
     for (const a of f.aromas) expect(known, a).toContain(a);
   });
@@ -87,7 +127,7 @@ it("l’adresse garde le choix", () => {
   });
 });
 
-it("chaque plat de l’échantillon est une recette", () => {
+it("chaque plat est une recette", () => {
   for (const d of wineDishes)
     expect(
       recipes.some((r) => r.slug === d.slug),

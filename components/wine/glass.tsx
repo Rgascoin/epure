@@ -62,28 +62,6 @@ export function WineGlass({
   );
 }
 
-/** A cup, for the dishes whose recipe suggests tea rather than wine. */
-export function TeaCup({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 200 200"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M78 56q-9-12 0-24t0-20M104 56q-9-12 0-24t0-20" strokeWidth="2.5" />
-      <path d="M36 82 C38 132 54 160 92 160 C130 160 146 132 148 82" />
-      <ellipse cx="92" cy="82" rx="56" ry="11" fill="#b9ad5c" />
-      <path d="M147 94 C182 84 186 132 138 134" />
-      <path d="M30 172 C60 184 124 184 154 172" />
-    </svg>
-  );
-}
-
 /** The glass and its aromas, written by hand around it. */
 export function AromaGlass({ family, className }: { family: WineFamily; className?: string }) {
   const spots = [

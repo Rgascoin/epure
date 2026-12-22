@@ -42,7 +42,7 @@ const plain = (s: string) =>
     .replace(/[-’']/g, " ");
 
 /**
- * « L’accordeur de vins »: from a dish to a glass, or from a bottle to a dish.
+ * « L’accordeur de vins »: from a dish to a glass, or from a wine to a dish.
  * What the recipe says comes first; lib/wine/engine.ts explains it and answers
  * the « et si ». The choice lives in the address, so it can be shared.
  */
@@ -119,7 +119,7 @@ export function PairingTool({ dishes, mentions }: { dishes: CardData[]; mentions
         {(
           [
             ["plat", "J’ai un plat"],
-            ["bouteille", "J’ai une bouteille"],
+            ["bouteille", "J’ai un vin"],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -379,7 +379,7 @@ function Bottle({
         </fieldset>
       </div>
 
-      <section aria-label="La bouteille" className="lg:col-span-7">
+      <section aria-label="Le vin" className="lg:col-span-7">
         <div className="rounded-[calc(var(--radius-card)*1.2)] bg-elevated p-5 shadow-[var(--shadow-card)] ring-1 ring-line sm:p-8">
           <AromaGlass family={f} />
           <p className="mt-6 text-eyebrow text-ink">{wine ? `${f.name} · ${wine.region}` : "Famille"}</p>

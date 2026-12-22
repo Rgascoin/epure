@@ -9,7 +9,6 @@ import { allDishWines, cardOf, mentions } from "@/lib/wine";
 import { dishPathOf } from "@/lib/wine/card";
 import { rules, wineFaq, wineSources, wineTool } from "@/lib/wine/content";
 import { families, family } from "@/lib/wine/families";
-import { previewOnly } from "@/lib/wine/gate";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { FaqSection } from "@/components/faq";
 import { ArrowRight } from "@/components/icons";
@@ -32,7 +31,6 @@ const crumbs = [
 ];
 
 export default function WinePage() {
-  previewOnly();
   const dishes = allDishWines().map(cardOf);
   const data = graph(
     website(),
@@ -49,8 +47,8 @@ export default function WinePage() {
       name: "Accordeur de vins Épure",
       description: wineTool.description,
       features: rules.map((r) => `${r.title} : ${r.text}`),
-      datePublished: "2026-12-22",
-      dateModified: "2026-12-22",
+      datePublished: wineTool.datePublished,
+      dateModified: wineTool.dateModified,
     }),
     pageList(
       wineTool.path,
@@ -87,7 +85,7 @@ export default function WinePage() {
           </h1>
           <p className="intro-fade mt-6 max-w-2xl text-lede text-fg-2" style={{ "--d": "380ms" } as CSSProperties}>
             {fr(
-              "Partez d’un plat du carnet ou d’une bouteille. L’accordeur montre ce qui se passe entre l’assiette et le verre, fil par fil, et quoi servir à ceux qui ne boivent pas.",
+              "Partez d’un plat du carnet ou d’un vin. L’accordeur explique pourquoi les goûts s’accordent ou se gênent, et donne pour chaque plat une boisson sans alcool.",
             )}
           </p>
         </header>
@@ -170,7 +168,7 @@ export default function WinePage() {
         </section>
 
         <div className="mt-[clamp(4rem,12vh,8rem)]">
-          <FaqSection faq={wineFaq} heading="Avant de déboucher." />
+          <FaqSection faq={wineFaq} heading="Ce qu’on se demande." />
         </div>
 
         <section aria-labelledby="sources" className="container-page mt-[clamp(3rem,8vh,5rem)]">

@@ -1,4 +1,5 @@
 import { fr } from "@/lib/format";
+import { HEALTH_NOTICE } from "@/lib/wine/card";
 
 /** The drink without alcohol. On every surface where a wine is named. */
 export function ZeroProof({ name, why, className = "" }: { name: string; why: string; className?: string }) {
@@ -12,18 +13,25 @@ export function ZeroProof({ name, why, className = "" }: { name: string; why: st
   );
 }
 
-/** The health notice. Its wording is the one of the public health code; keep it on every page about wine. */
+/** The health notice. Keep it, word for word, on every page and block that names a wine. */
 export function Moderation({ long = false, className = "" }: { long?: boolean; className?: string }) {
   return (
     <p className={`text-[0.9375rem] leading-relaxed text-fg-2 ${className}`}>
-      <strong className="font-semibold text-fg">
-        L’abus d’alcool est dangereux pour la santé, à consommer avec modération.
-      </strong>
+      <strong className="font-semibold text-fg">{HEALTH_NOTICE}</strong>
       {long && (
         <>
           {" "}
-          Santé publique France donne un repère&nbsp;: au plus deux verres par jour, et pas tous les jours. Ce guide
-          parle de goût, il n’invite pas à boire, et chaque plat a une proposition sans alcool.
+          Repères de{" "}
+          <a
+            href="https://www.santepubliquefrance.fr/alcool/comment-reduire-les-risques-de-la-consommation-dalcool"
+            rel="noopener"
+            className="underline decoration-line-strong underline-offset-4 hover:decoration-accent"
+          >
+            Santé publique France
+          </a>
+          &nbsp;: pas plus de 10 verres standards par semaine, pas plus de 2 par jour, des jours sans alcool, et aucun
+          alcool pendant la grossesse. Ce guide s’adresse aux adultes. Il parle de goût, il n’invite pas à boire, et il
+          n’est lié à aucune marque ni à aucun vendeur.
         </>
       )}
     </p>

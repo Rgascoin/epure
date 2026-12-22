@@ -41,7 +41,7 @@ export function PlateAndGlass({
       ? "Le premier choix de la recette"
       : "La recette en parle aussi"
     : own
-      ? "Si l’on tient au vin"
+      ? "Côté vin"
       : "D’après le calcul";
   // On the dish as written, the better glass is the one of the recipe; the calculation only takes over once the dish has changed.
   const goal = tweaks.length ? best : match(profile, dish.pick);

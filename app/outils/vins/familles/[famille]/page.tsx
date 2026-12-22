@@ -10,7 +10,6 @@ import { dishPathOf, familyPathOf } from "@/lib/wine/card";
 import { wineTool } from "@/lib/wine/content";
 import { wineTraits } from "@/lib/wine/engine";
 import { families, familyBySlug } from "@/lib/wine/families";
-import { previewOnly, wineToolHidden } from "@/lib/wine/gate";
 import type { WineTrait } from "@/lib/wine/types";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ArrowRight } from "@/components/icons";
@@ -24,12 +23,11 @@ export const generateStaticParams = () => families.map((f) => ({ famille: f.slug
 
 export async function generateMetadata({ params }: PageProps<"/outils/vins/familles/[famille]">): Promise<Metadata> {
   const f = familyBySlug((await params).famille);
-  if (!f || wineToolHidden) return {};
+  if (!f) return {};
   return { title: metaTitle(f.seoTitle), description: f.description, alternates: { canonical: familyPathOf(f.slug) } };
 }
 
 export default async function FamilyPage({ params }: PageProps<"/outils/vins/familles/[famille]">) {
-  previewOnly();
   const f = familyBySlug((await params).famille);
   if (!f) notFound();
   const path = familyPathOf(f.slug);
@@ -97,7 +95,7 @@ export default async function FamilyPage({ params }: PageProps<"/outils/vins/fam
           <div className="md:col-span-4">
             <p className="text-eyebrow text-fg-3">Sur l’étiquette</p>
             <h2 id="noms" className="mt-3 text-headline">
-              Les noms à connaître.
+              Quelques appellations.
             </h2>
           </div>
           <ul className="border-t-2 border-fg md:col-span-8">

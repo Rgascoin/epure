@@ -5,7 +5,10 @@ import { filmRecords } from "@/content/recipes/films";
 import { cutSections } from "@/lib/cuts";
 import { filmFile, videoFile } from "@/lib/film/record";
 import { absoluteUrl } from "@/lib/site";
-import { hub, tools } from "@/lib/tools";
+import { hub, tools, getTool } from "@/lib/tools";
+import { dishPathOf, familyPathOf } from "@/lib/wine/card";
+import { wineDishes } from "@/lib/wine/dishes";
+import { families } from "@/lib/wine/families";
 
 /** XML sitemap with image extensions (Google Images is a major entry point for recipes). */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -95,6 +98,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       })),
     ]),
+    ...[...wineDishes.map((d) => dishPathOf(d.slug)), ...families.map((f) => familyPathOf(f.slug))].map((path) => ({
+      url: absoluteUrl(path),
+      lastModified: getTool("vins").dateModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     {
       url: absoluteUrl("/a-propos"),
       lastModified: latest,

@@ -173,7 +173,7 @@ export default defineRecipe({
   storage:
     "2 à 3 jours au réfrigérateur, dans une boîte fermée, après l’avoir mis au frais dans les 2 heures qui suivent la cuisson. Réchauffez à feu doux, à couvert, avec deux cuillerées d’eau, jusqu’à ce que ce soit bien chaud au cœur des filets. Au congélateur, 2 mois si le poulet n’avait pas été congelé cru ; décongelez au réfrigérateur et ne recongelez jamais. Le riz cuit qui l’accompagne va au frais dans les 2 heures et se garde 24 heures au plus.",
   pairing:
-    "Un vin blanc sec et rond, comme un mâcon ou un autre chardonnay, ou simplement le reste de la bouteille ouverte pour la sauce. À côté : riz blanc, tagliatelles fraîches ou purée de pommes de terre, pour ne pas laisser de sauce dans l’assiette.",
+    "Un vin blanc sec et rond, comme un mâcon ou un autre chardonnay, ou le même que dans la sauce. À côté : riz blanc, tagliatelles fraîches ou purée de pommes de terre, pour ne pas laisser de sauce dans l’assiette.",
   faq: [
     {
       q: "Peut-on faire le poulet à la crème avec des cuisses ?",

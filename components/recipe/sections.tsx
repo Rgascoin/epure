@@ -9,6 +9,9 @@ import { FaqSection } from "../faq";
 import { RecipeCard } from "../recipe-card";
 import { LicenceName } from "../licence-name";
 import type { CategoryInfo } from "@/lib/recipes";
+import { dishPathOf, HEALTH_NOTICE } from "@/lib/wine/card";
+import { wineDishes } from "@/lib/wine/dishes";
+import { namesAlcohol } from "@/lib/wine/names";
 
 /* -------------------------------------------------------------------------- */
 /*  Key facts — an editorial table                                             */
@@ -220,9 +223,10 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
     { label: "Protéines", value: `${n.protein} g`, pct: n.protein / RI.protein },
     { label: "Sel", value: `${salt.toLocaleString("fr-FR")} g`, pct: salt / RI.salt },
   ];
-  const info = [
+  const wine = wineDishes.find((d) => d.slug === recipe.slug);
+  const info: Array<{ title: string; text: string; drink?: boolean }> = [
     { title: "Conservation", text: recipe.storage },
-    ...(recipe.pairing ? [{ title: "À boire avec", text: recipe.pairing }] : []),
+    ...(recipe.pairing ? [{ title: "À boire avec", text: recipe.pairing, drink: true }] : []),
     { title: "Saison", text: recipe.season.join(", ") },
   ];
 
@@ -233,6 +237,12 @@ export function Pantry({ recipe }: { recipe: Recipe }) {
           <div key={it.title} className="rounded-[14px] border-[1.5px] border-dashed border-line-strong p-6">
             <h2 className="text-eyebrow text-ink">{it.title}</h2>
             <p className="mt-2 text-[1.0625rem] leading-relaxed text-fg-2">{fr(it.text)}</p>
+            {it.drink && wine && (
+              <Link href={dishPathOf(wine.slug)} className="link-arrow mt-3" data-print="hide">
+                Comprendre cet accord, et que servir sans alcool <ArrowRight size={18} />
+              </Link>
+            )}
+            {it.drink && namesAlcohol(it.text) && <p className="mt-3 text-[0.875rem] text-fg-2">{HEALTH_NOTICE}</p>}
           </div>
         ))}
       </div>

@@ -22,5 +22,8 @@ export interface CardData extends Pick<
   others: Array<{ family: FamilySlug; text: string }>;
 }
 
+/** The notice of the public health code. One wording for the whole site. */
+export const HEALTH_NOTICE = "L’abus d’alcool est dangereux pour la santé, à consommer avec modération.";
+
 export const familyPathOf = (slug: FamilySlug) => `/outils/vins/familles/${slug}` as const;
 export const dishPathOf = (slug: string) => `/outils/vins/avec/${slug}` as const;
