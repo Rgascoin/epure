@@ -151,7 +151,7 @@ export default defineRecipe({
   storage:
     "Jusqu’à 2 jours au réfrigérateur dans le plat couvert, rangé dans les 2 heures après la cuisson. Réchauffez 15 à 20 minutes au four à 180 °C avec un trait de lait, jusqu’à ce que le centre soit brûlant. Il se congèle cuit, en portions, 2 mois ; décongelez au réfrigérateur et ne recongelez pas.",
   pairing:
-    "Une salade verte ou une salade d’endives bien relevée de moutarde, pour couper le côté riche. Un verre de blanc du Jura ou de Savoie si l’envie vous prend.",
+    "Une salade verte ou une salade d’endives bien relevée de moutarde, pour couper le côté riche. Côté vin, un blanc du Jura ou de Savoie.",
   easy: {
     shortcut: "crème fraîche épaisse et fromage râpé",
     note: "On saute la béchamel : de la crème fraîche détendue d’un peu de lait nappe les pâtes et gratine aussi bien. Le plat est plus riche et moins moelleux, sans le goût de noisette du roux. Prenez une crème entière épaisse à 30 % de matières grasses : la crème allégée a tendance à trancher au four.",

@@ -179,7 +179,7 @@ export default defineRecipe({
   storage:
     "Les choux vides se gardent 2 jours dans une boîte en métal fermée, à température ambiante, ou 1 mois au congélateur dans un sac fermé. Repassez-les 5 minutes au four à 160 °C, 8 à 10 minutes s’ils sortent du congélateur, et laissez-les refroidir avant de les garnir. La sauce se garde 3 jours au réfrigérateur et se réchauffe au bain-marie. Une fois garnies, les profiteroles se mangent tout de suite.",
   pairing:
-    "Un café serré à côté. Pour un repas de fête, un vin doux naturel comme un maury ou un banyuls tient tête au chocolat.",
+    "Un café serré à côté. Ou un vin doux naturel, comme un maury ou un banyuls, dont le sucre répond au chocolat.",
   easy: {
     shortcut: "choux nature prêts à garnir",
     note: "On en trouve en sachet au rayon pâtisserie, et parfois chez le boulanger. On perd le goût de beurre et le croustillant d’un chou du jour, on gagne plus d’une heure. Prenez-les nature, sans sucre ni garniture, et repassez-les au four pour les raffermir.",

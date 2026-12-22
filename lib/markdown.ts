@@ -1,3 +1,5 @@
+import { HEALTH_NOTICE } from "./wine/card";
+import { namesAlcohol } from "./wine/names";
 import type { Recipe } from "./types";
 import { absoluteUrl, site } from "./site";
 import { formatDuration, ingredientPhrase, plural } from "./format";
@@ -162,7 +164,7 @@ export function recipeToMarkdown(r: Recipe): string {
   push("## Ce qui fait rater", "", ...r.mistakes.map((t) => `- ${t}`), "");
   push("## Variantes", "", ...r.variations.flatMap((v) => [`### ${v.title}`, "", v.text, ""]));
   push("## Conservation", "", r.storage, "");
-  if (r.pairing) push("## À boire avec", "", r.pairing, "");
+  if (r.pairing) push("## À boire avec", "", r.pairing, "", ...(namesAlcohol(r.pairing) ? [HEALTH_NOTICE, ""] : []));
   push(
     `## Valeurs nutritionnelles (par ${r.servingsLabel.one}, estimations)`,
     "",

@@ -216,8 +216,48 @@ export function SauceArt({
   );
 }
 
+/** A plate and a glass, side by side: what the pairing tool compares. */
+export function WineArt({
+  className,
+  ink = "currentColor",
+  accent = "var(--accent)",
+  paper = "none",
+  width,
+  height,
+}: ArtProps) {
+  return (
+    <svg
+      viewBox="0 0 270 210"
+      className={className}
+      width={width}
+      height={height}
+      fill="none"
+      stroke={ink}
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      {/* plate */}
+      <circle cx="86" cy="118" r="66" fill={paper} />
+      <circle cx="86" cy="118" r="45" strokeWidth="2.5" />
+      <path d="M62 126c4-22 42-28 50-6 4 14-46 24-50 6z" />
+      <path d="M74 112q12-8 24-4" strokeWidth="2.5" />
+      {/* the thread between them */}
+      <path d="M154 104q12-14 22 0t22-2" stroke={accent} strokeWidth="6" />
+      {/* glass */}
+      <path d="M200 40c-9 34-8 70 24 76 32-6 33-42 24-76" fill={paper} />
+      <path d="M200 40h48" />
+      <path d="M197 76c4 24 12 32 27 36 15-4 23-12 27-36z" fill={accent} stroke="none" />
+      <path d="M200 40c-9 34-8 70 24 76 32-6 33-42 24-76" />
+      <path d="M224 116v60M202 180q22-8 44 0" />
+    </svg>
+  );
+}
+
 export function ToolArt({ tool, ...props }: ArtProps & { tool: Tool["slug"] }) {
   if (tool === "minuteur") return <TimerArt {...props} />;
   if (tool === "sauces") return <SauceArt {...props} />;
+  if (tool === "vins") return <WineArt {...props} />;
   return <FishArt {...props} />;
 }

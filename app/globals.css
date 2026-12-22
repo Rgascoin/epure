@@ -631,7 +631,18 @@ details.faq summary {
   }
 }
 
+/* The wine rising in the glass when the family changes (components/wine/glass.tsx) */
+.wine-pour {
+  animation: wine-pour 0.9s var(--ease-out) both;
+}
+@keyframes wine-pour {
+  from {
+    transform: translateY(70px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .wine-pour,
   .intro-word,
   .intro-fade,
   .pill-open,
