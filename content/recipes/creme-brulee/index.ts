@@ -210,7 +210,7 @@ export default defineRecipe({
       detail: { photographer: "Mohamed Olwy", url: "https://www.pexels.com/photo/36295521/", source: "Pexels" },
     },
   },
-  datePublished: "2026-11-06",
+  datePublished: "2026-11-11",
   dateModified: "2026-11-11",
   hero,
   detail,
