@@ -40,7 +40,16 @@ const UP = new Vector3(0, 1, 0);
 const centre = (from: number, to: number) => side().x((from + to) / 2) * SIDE;
 
 /** Chopped dill, lying on the flesh between two cuts. */
-function dill(kit: Kit, parent: Group, from: number, to: number, n: number, t0: number, t1: number, size = 0.42) {
+export function dill(
+  kit: Kit,
+  parent: Group,
+  from: number,
+  to: number,
+  n: number,
+  t0: number,
+  t1: number,
+  size = 0.42,
+) {
   const rand = seeded(n);
   const bits = Array.from({ length: n }, (_, i): Bit => {
     const b = 0.1 + 0.82 * rand();
@@ -356,7 +365,7 @@ const slice: Act = (kit, group, a, b, leave, shots) => {
       const go = easeInOut(span(own, 0.6, 1.25));
       const fan = k - (n - 1) / 2;
       rest.set(
-        -1.55 - holder.position.x + 0.2 * k,
+        -1.5 - holder.position.x + 0.15 * fan,
         0.1 + 0.018 * k - holder.position.y,
         1.2 - holder.position.z + 0.05 * fan,
       );

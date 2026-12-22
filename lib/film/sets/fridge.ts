@@ -3,13 +3,14 @@ import { fbm, lerp, seeded, smooth, span, phase, TAU } from "../math";
 import { grid } from "../geometry";
 import { BOARD, DISH, board, bowl, dish, tin } from "../props/cookware";
 import { FRIDGE, fridge as cabinet } from "../props/fridge";
-import { BLOCK, HALVES, salmonPiece, sandwich, wrap } from "../props/salmon";
+import { BLOCK, HALVES, crust, salmonPiece, sandwich, wrap } from "../props/salmon";
 import { jar, paperSheet, rose, roseMaterial, rows, tray, truffle, truffleMaterial } from "../props/tray";
 import type { Kit } from "../kit";
 import type { FridgeScene } from "../script";
 import type { SceneBuilder } from "../types";
 import { mixMood } from "../stage";
 import { ROOM, follow, room } from "./common";
+import { dill } from "./salmon";
 
 /** What waits on the shelf, and its height. */
 function kept(kit: Kit, script: FridgeScene): { object: Group; height: number; width: number } {
@@ -54,7 +55,12 @@ function kept(kit: Kit, script: FridgeScene): { object: Group; height: number; w
       g.add(dish(kit, "#5f7f86"));
       const pack = new Group();
       pack.position.y = DISH.floor;
-      sandwich(kit, pack).close(1);
+      const pair = sandwich(kit, pack);
+      // Salted and covered with dill, as it was closed.
+      crust(kit, pair.low, HALVES.head, HALVES.cut)(() => 1.05);
+      crust(kit, pair.high, HALVES.cut, HALVES.tail)(() => 0.75);
+      dill(kit, pair.low, HALVES.head, HALVES.cut, 90, -9, -8)(0);
+      pair.close(1);
       wrap(kit, pack, BLOCK.hw, BLOCK.hd, BLOCK.h)(1);
       g.add(pack);
       const plank = board(kit, 1.05, 0.6);

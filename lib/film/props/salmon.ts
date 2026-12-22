@@ -5,6 +5,7 @@ import {
   Color,
   CylinderGeometry,
   Group,
+  Mesh,
   type Object3D,
   TubeGeometry,
   Vector3,
@@ -237,13 +238,33 @@ export function wrap(kit: Kit, parent: Object3D, hw: number, hd: number, h: numb
 }
 
 /** Where the fillet is cut in two, and its two halves. */
-export const HALVES = { head: 0.22, cut: 0.5, tail: 0.85 };
+export const HALVES = { head: 0.22, cut: 0.5, tail: 0.78 };
 /** Height of the block, once closed on itself. */
-export const BLOCK = { hw: 0.9, hd: 0.62, h: 0.8 };
+export const BLOCK = { hw: 0.84, hd: 0.62, h: 0.74 };
 
 const middle = (from: number, to: number) => side().x((from + to) / 2) * SIDE;
 
-/** The first half lies on its skin; the second is turned over it, flesh against flesh. `k`: 0 in the air, 1 closed. */
+/** Thickness of the flesh above the skin, at a point of the fillet seen from above. */
+function thickness(x: number, z: number, from: number, to: number) {
+  const find = (value: (k: number) => number, goal: number, low: number, high: number) => {
+    const up = value(high) > value(low);
+    let [a, b] = [low, high];
+    for (let i = 0; i < 18; i++) {
+      const m = (a + b) / 2;
+      if (value(m) < goal === up) a = m;
+      else b = m;
+    }
+    return (a + b) / 2;
+  };
+  const u = find((k) => onSide(k, 0.5, 0)[0], x, from, to);
+  const b = find((k) => onSide(u, k, 1)[2], z, 0.04, 0.96);
+  return onSide(u, b, 1)[1];
+}
+
+/**
+ * The first half lies on its skin; the second is turned over it, flesh against
+ * flesh, and settles on it: soft, it takes its shape. `k`: 0 in the air, 1 closed.
+ */
 export function sandwich(kit: Kit, parent: Object3D) {
   const { head, cut, tail } = HALVES;
   const low = new Group();
@@ -253,6 +274,38 @@ export function sandwich(kit: Kit, parent: Object3D) {
   const over = salmonPiece(kit, high, { from: () => cut, to: () => tail, skin: true });
   over.position.x = -middle(cut, tail);
   parent.add(low, high);
+
+  // How far each point comes down (towards +y, since it is upside down) to lie on the first half.
+  const [n, hw, hd] = [36, 1, 0.7];
+  const drop = Array.from({ length: (n + 1) * (n + 1) }, (_, i) => {
+    const [x, z] = [((i % (n + 1)) / n - 0.5) * 2 * hw, (Math.floor(i / (n + 1)) / n - 0.5) * 2 * hd];
+    const flesh = thickness(x + middle(cut, tail), z, cut, tail);
+    const bed = thickness(x + middle(head, cut), -z, head, cut);
+    return BLOCK.h - 0.04 - flesh - (bed + 0.045);
+  });
+  const dropAt = (x: number, z: number) => {
+    const [i, j] = [clamp((x / hw + 1) / 2) * n, clamp((z / hd + 1) / 2) * n];
+    const [a, b] = [Math.min(n - 1, Math.floor(i)), Math.min(n - 1, Math.floor(j))];
+    const at = (p: number, q: number) => drop[q * (n + 1) + p];
+    const line = (q: number) => at(a, q) + (at(a + 1, q) - at(a, q)) * (i - a);
+    return line(b) + (line(b + 1) - line(b)) * (j - b);
+  };
+  const rest = new Map<Mesh, Float32Array>();
+  let pressed = 0;
+  const press = (k: number) => {
+    if (k === pressed) return;
+    pressed = k;
+    over.traverse((o) => {
+      if (!(o instanceof Mesh)) return;
+      const position = o.geometry.getAttribute("position") as BufferAttribute;
+      const flat = rest.get(o) ?? Float32Array.from(position.array);
+      rest.set(o, flat);
+      for (let i = 0; i < position.count; i++)
+        position.setY(i, flat[i * 3 + 1] + k * dropAt(flat[i * 3] + over.position.x, flat[i * 3 + 2]));
+      position.needsUpdate = true;
+      o.geometry.computeVertexNormals();
+    });
+  };
   return {
     low: under,
     high: over,
@@ -262,7 +315,8 @@ export function sandwich(kit: Kit, parent: Object3D) {
       const turn = smooth(clamp(k / 0.65));
       const down = smooth(clamp((k - 0.5) / 0.5));
       high.rotation.x = Math.PI * turn;
-      high.position.set(0, BLOCK.h - 0.09 + (1 - down) * 1.15, (1 - down) * -0.35);
+      high.position.set(0, BLOCK.h - 0.04 + (1 - down) * 1.15, (1 - down) * -0.35);
+      press(smooth(clamp((k - 0.75) / 0.25)));
     },
   };
 }
