@@ -41,6 +41,8 @@ export interface Beat {
   rise?: true;
   /** Off the heat: the flame goes out, until the next `cook`. */
   off?: true;
+  /** What is poured draws a spiral on what is there, and stays on top (cream on a soup). */
+  swirl?: true;
   /** What is poured makes the pot rise and spit (cream on caramel). */
   foam?: true;
   /** The point of a knife checks a piece. */
@@ -64,10 +66,13 @@ export interface Chapter {
 }
 
 export interface VesselScene {
-  set: "sauteuse" | "casserole" | "saladier" | "bain-marie";
+  /** « assiette » and « tasse » are what it is served in: no fire, no batter, and what is added lies on top. */
+  set: "sauteuse" | "casserole" | "saladier" | "bain-marie" | "assiette" | "tasse";
   room?: Room;
-  /** What stirs: in a bowl a whisk, in a pan or a pot a spatula, unless it says otherwise. */
-  tool?: "fouet" | "spatule";
+  /** What stirs: in a bowl a whisk, in a pan or a pot a spatula, unless it says otherwise. The mixer makes everything smooth. */
+  tool?: "fouet" | "spatule" | "mixeur";
+  /** Colour of its first liquid from the start, when it is no longer that of the food: a soup, a sauce. */
+  colour?: string;
   /** Size of the pieces, when there is very little in the bowl (one yolk). */
   scale?: number;
   /** What is in it when the scene starts, with how done it is. */
@@ -277,6 +282,7 @@ const ROOM_FOR: Record<WholeShape, number> = {
   bouquet: 1.6,
   volaille: 2.9,
   filet: 3.1,
+  gousse: 1.5,
 };
 const widthOf = (i: TableItem) => {
   const shape = food(i.food).whole ?? "bol";
@@ -429,7 +435,10 @@ const DEFAULT_SECONDS: Record<Exclude<SceneScript["set"], VesselScene["set"] | S
   service: [4.4, 8],
 };
 
-const isVessel = (s: SceneScript): s is VesselScene => s.set === "sauteuse" || s.set === "casserole" || isBowl(s.set);
+/** What a dish is served in. */
+export const isPlated = (set: string) => set === "assiette" || set === "tasse";
+const isVessel = (s: SceneScript): s is VesselScene =>
+  s.set === "sauteuse" || s.set === "casserole" || isBowl(s.set) || isPlated(s.set);
 export { isVessel };
 
 /** How long the dish takes to be filled depends on what is done to it. */

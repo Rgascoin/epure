@@ -55,6 +55,7 @@ export const MANNERS: Record<PieceShape, Manner> = {
     volume: 0.02,
   },
   de: { rough: 0.45, wet: 0.4, relief: 0.7, cells: 16, lift: 0.09, step: 0.11, lean: 0.5, margin: 0.34, volume: 0.008 },
+  gousse: { rough: 0.5, wet: 0.5, relief: 1, cells: 24, lift: 0.05, step: 0.05, lean: 0.1, margin: 0.6, volume: 0.004 },
   bille: { rough: 0.3, wet: 0.7, relief: 0.2, cells: 8, lift: 0.09, step: 0.1, lean: 0.5, margin: 0.3, volume: 0.008 },
   feuille: {
     rough: 0.45,
@@ -237,6 +238,19 @@ export function pieceGeometry(name: FoodName, seed: number): Grid {
       );
       return chip;
     }
+    case "gousse":
+      // Long, flat, a little bent, hooked at one end.
+      return grid(
+        40,
+        12,
+        (u, v) => {
+          const x = (u - 0.5) * 1.25;
+          const r = 0.034 * Math.pow(Math.sin(Math.PI * clamp(0.04 + u * 0.92)), 0.35);
+          const bend = 0.11 * Math.sin(u * 2.6 + seed) + 0.1 * Math.pow(clamp((u - 0.9) / 0.1), 2);
+          return [x, Math.cos(v * TAU) * r * 0.7, bend + Math.sin(v * TAU) * r];
+        },
+        { wrap: true, paint: (u, v) => mix(raw, inner, 0.6 * noise(u * 40, v * 5)) },
+      );
     case "noix":
       return grid(
         18,

@@ -19,7 +19,8 @@ export type PieceShape =
   | "petale" // corn flake: a thin curled chip
   | "noix" // soft lump: mustard, minced meat, chestnut, beaten egg white
   | "oeuf" // egg in its shell
-  | "brin"; // sprig of dill or thyme
+  | "brin" // sprig of dill or thyme
+  | "gousse"; // vanilla pod
 
 /** What stands on the table before the recipe starts. */
 export type WholeShape =
@@ -38,7 +39,8 @@ export type WholeShape =
   | "poudre" // a heap in a bowl
   | "bouquet" // a bunch of herbs
   | "volaille" // a whole bird, ready to roast
-  | "filet"; // a side of fish
+  | "filet" // a side of fish
+  | "gousse"; // a vanilla pod or two, lying there
 
 export interface Food {
   piece?: PieceShape;
@@ -127,6 +129,34 @@ export const FOODS = {
   orange: { piece: "quartier", raw: "#ef8f2e", inner: "#f9c06a", whole: "boule" },
   marron: { piece: "noix", raw: "#c48a4e", inner: "#8f5a2c", cooked: "#b87a40", size: 0.95, whole: "bol" },
   salade: { piece: "feuille", raw: "#9abf58", inner: "#dfe9a4", whole: "bol" },
+  potiron: {
+    piece: "de",
+    raw: "#ee9530",
+    inner: "#f6b257",
+    cooked: "#e68a24",
+    brown: "#c56f1c",
+    size: 1.3,
+    whole: "bol",
+  },
+  "dés de pomme de terre": {
+    piece: "de",
+    raw: "#fbeab8",
+    cooked: "#f0d48c",
+    brown: "#d79a4e",
+    size: 1.15,
+    whole: "bol",
+  },
+  navet: { piece: "de", raw: "#f7efe2", inner: "#c79ac0", cooked: "#efe2c4", size: 1.1, whole: "bol" },
+  "céleri-rave": { piece: "de", raw: "#f2e8cc", cooked: "#e8d6a4", size: 1.1, whole: "bol" },
+  "champignons émincés": {
+    piece: "tranche",
+    raw: "#f3e6d2",
+    inner: "#b98d66",
+    cooked: "#c08a55",
+    brown: "#7d4e2c",
+    size: 1.15,
+    whole: "bol",
+  },
 
   /* meat, fish */
   lardons: {
@@ -184,6 +214,9 @@ export const FOODS = {
   œuf: { piece: "bille", raw: "#f6a823", cooked: "#f3bf4e", size: 1.5, whole: "oeuf" },
   "œuf entier": { piece: "oeuf", raw: "#e8c19c", inner: "#c98f66", whole: "oeuf" },
   "blancs en neige": { piece: "noix", raw: "#fffdf7", size: 2.3, whole: "bol" },
+  chantilly: { piece: "noix", raw: "#fffaf0", size: 2.1, whole: "bol" },
+  "blanc d’œuf": { raw: "#f5efd2", whole: "bol", liquid: { colour: "#f3ebc4", opacity: 0.94, from: "bol" } },
+  "jaunes d’œufs": { raw: "#f2b32f", whole: "bol", liquid: { colour: "#f2b32f", opacity: 1, from: "bol" } },
   crème: { raw: "#fdf6e6", whole: "pot", liquid: { colour: "#fdf4e0", opacity: 0.97, from: "pichet" } },
   lait: { raw: "#fdfaf2", whole: "bouteille", liquid: { colour: "#fdfaf2", opacity: 0.97, from: "pichet" } },
   yaourt: { raw: "#fdf9f0", whole: "pot", liquid: { colour: "#fdf9f0", opacity: 1, from: "bol" } },
@@ -210,11 +243,18 @@ export const FOODS = {
   "chocolat fondu": { raw: "#4a2616", liquid: { colour: "#4a2616", opacity: 1, from: "pichet" } },
   vinaigre: { raw: "#f1dfae", whole: "bouteille", liquid: { colour: "#f1dfae", opacity: 0.5, from: "bouteille" } },
   cacao: { raw: "#6b3d24", whole: "poudre" },
+  vanille: { piece: "gousse", raw: "#3a241a", inner: "#5a3c2c", whole: "gousse" },
+  "vinaigre de vin": {
+    raw: "#8f4a3c",
+    whole: "bouteille",
+    liquid: { colour: "#8c4238", opacity: 0.6, from: "bouteille" },
+  },
   riz: { piece: "copeau", raw: "#fbf5e4", cooked: "#fdf6e2", size: 0.55, whole: "bol" },
   chocolat: { piece: "de", raw: "#5a301c", cooked: "#4a2616", whole: "bloc" },
   sel: { raw: "#ffffff", whole: "poudre", size: 0.6 },
   poivre: { raw: "#3a2c22", whole: "poudre", size: 0.5 },
   eau: { raw: "#a9cfd0", liquid: { colour: "#a9cfd0", opacity: 0.42, from: "pichet" } },
+  "eau de cuisson": { raw: "#dfe0b4", liquid: { colour: "#d9dcae", opacity: 0.4, from: "pichet" } },
   sirop: { raw: "#f4eedc", liquid: { colour: "#efe6cc", opacity: 0.5, from: "pichet" } },
   bouillon: { raw: "#e0b45c", whole: "pot", liquid: { colour: "#dfae52", opacity: 0.55, from: "pichet" } },
   "vin blanc": { raw: "#f7e29a", whole: "bouteille", liquid: { colour: "#f7e29a", opacity: 0.6, from: "bouteille" } },

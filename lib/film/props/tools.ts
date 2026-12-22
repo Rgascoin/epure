@@ -1,6 +1,6 @@
 import { CapsuleGeometry, CylinderGeometry, ExtrudeGeometry, Group, LatheGeometry, Shape, SphereGeometry } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { grid, soften } from "../geometry";
+import { grid, soften, turned } from "../geometry";
 import { type Kit, lathe2 } from "../kit";
 import { TAU } from "../math";
 
@@ -258,6 +258,33 @@ export function whisk(kit: Kit) {
   collar.position.y = 1.3;
   const grip = kit.mesh(new CapsuleGeometry(0.085, 1.05, 8, 20), kit.wood("beech"), g);
   grip.position.y = 1.95;
+  return g;
+}
+
+/** A hand blender, standing on its bell: a steel leg, a white handle. */
+export function mixer(kit: Kit) {
+  const g = new Group();
+  const leg = soften(
+    [
+      [0, 0.12],
+      [0.24, 0.12],
+      [0.3, 0],
+      [0.31, 0.02],
+      [0.27, 0.24],
+      [0.1, 0.42],
+      [0.09, 1.45],
+      [0.16, 1.6],
+      [0, 1.6],
+    ],
+    0.08,
+    5,
+  );
+  kit.mesh(turned(leg, 48), kit.steel(), g).castShadow = true;
+  const grip = kit.mesh(new CapsuleGeometry(0.17, 0.95, 10, 28), kit.enamel("#f3ead9"), g);
+  grip.position.y = 2.2;
+  grip.castShadow = true;
+  const button = kit.mesh(new CapsuleGeometry(0.05, 0.12, 6, 16), kit.enamel("#b8402a"), g);
+  button.position.set(0, 2.3, 0.15);
   return g;
 }
 
