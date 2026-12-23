@@ -1,0 +1,180 @@
+{
+ "slug": "mousse-au-chocolat",
+ "nom": "Mousse au chocolat",
+ "court": [
+  {
+   "de": 52.5,
+   "a": 54.8,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Ta mousse retombe",
+    "toujours ?"
+   ],
+   "sous": "Tu mélanges trop fort.",
+   "dit": "Ta mousse retombe toujours ? Tu mélanges trop fort."
+  },
+  {
+   "de": 6,
+   "a": 13.4,
+   "s": 4,
+   "titre": [
+    "Le chocolat fond"
+   ],
+   "sous": "Le bol ne touche pas l’eau",
+   "dit": "Le chocolat fond doucement. Le saladier ne touche pas l'eau."
+  },
+  {
+   "de": 14,
+   "a": 22.8,
+   "s": 4,
+   "titre": [
+    "Les jaunes, un par un"
+   ],
+   "sous": "Dans le chocolat tiède",
+   "dit": "Les jaunes un par un, dans un chocolat tiède. Pas brûlant."
+  },
+  {
+   "de": 23.4,
+   "a": 35.3,
+   "s": 4,
+   "titre": [
+    "Les blancs en neige"
+   ],
+   "sous": "Une pincée de sel",
+   "dit": "Les blancs en neige. Et le sucre, en pluie."
+  },
+  {
+   "de": 42,
+   "a": 48.6,
+   "s": 4,
+   "titre": [
+    "Tu soulèves"
+   ],
+   "sous": "Tu ne touilles pas",
+   "dit": "Et là, tu soulèves. Tu ne touilles pas. Tu soulèves."
+  },
+  {
+   "de": 49.2,
+   "a": 52.3,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui n’attendra pas 6 h"
+   ],
+   "dit": "Six heures au frais. Envoie ça à la personne qui n'attendra pas."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 53.6,
+   "accroche": true,
+   "titre": [
+    "La mousse",
+    "qui tient"
+   ],
+   "sous": "Sans crème"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Chocolat noir 70 %",
+     "200 g"
+    ],
+    [
+     "Œufs",
+     "6"
+    ],
+    [
+     "Sucre",
+     "30 g"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ],
+    [
+     "Beurre, si tu veux",
+     "20 g"
+    ]
+   ]
+  },
+  {
+   "t": 12.65,
+   "n": 1,
+   "titre": [
+    "Fondre"
+   ],
+   "pied": "Sur une eau qui frémit à peine. Le saladier ne la touche pas."
+  },
+  {
+   "t": 22,
+   "n": 2,
+   "titre": [
+    "Les jaunes"
+   ],
+   "pied": "Un par un, dans le chocolat juste tiède."
+  },
+  {
+   "t": 34.55,
+   "n": 3,
+   "titre": [
+    "Les blancs"
+   ],
+   "pied": "Vitesse moyenne. Quand ils moussent, le sucre en pluie."
+  },
+  {
+   "t": 39.9,
+   "n": 4,
+   "titre": [
+    "Détendre"
+   ],
+   "pied": "Un quart des blancs, mélangé franchement."
+  },
+  {
+   "t": 47.85,
+   "n": 5,
+   "titre": [
+    "Soulever"
+   ],
+   "pied": "Le reste en deux fois, sans touiller. Puis 6 h au frais."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour ce week-end"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 53.6,
+  "titre": [
+   "Mousse au",
+   "chocolat"
+  ],
+  "sous": "Elle ne retombe pas"
+ },
+ "textes": {
+  "instagram_reel": "Ta mousse retombe toujours ? Tu mélanges trop fort.\n\nLes blancs, on les soulève. On ne les touille pas. Et après, 6 heures au frais.\n\nEnvoie ça à la personne qui n’attendra pas.\n\nLes œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette au gramme près : lien dans la bio.\n\n#mousseauchocolat #chocolat #dessertfacile #dessertmaison",
+  "instagram_carrousel": "Une mousse qui tient, sans crème : ce sont les blancs qui la portent.\n\nEnregistre-la pour ce week-end.\n\nLes œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette complète : lien dans la bio.\n\n#mousseauchocolat #chocolat #dessertfacile #dessertmaison",
+  "pinterest_photo": {
+   "titre": "Mousse au chocolat maison qui ne retombe pas",
+   "texte": "Du chocolat noir, des œufs, un peu de sucre. Les blancs en neige s’incorporent en soulevant la masse. 6 heures au frais. Pour 6 personnes. Les œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.",
+   "lien": "https://www.epure-cuisine.fr/recettes/mousse-au-chocolat"
+  },
+  "pinterest_video": {
+   "titre": "Mousse au chocolat, étape par étape",
+   "texte": "Du chocolat noir, des œufs, un peu de sucre. Les blancs en neige s’incorporent en soulevant la masse. 6 heures au frais. Pour 6 personnes. Les œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/mousse-au-chocolat"
+  },
+  "youtube_short": {
+   "titre": "Ta mousse au chocolat retombe ? Voilà pourquoi",
+   "texte": "Du chocolat noir, des œufs, un peu de sucre. Les blancs en neige s’incorporent en soulevant la masse. 6 heures au frais. Pour 6 personnes.\n\nLes œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette : https://www.epure-cuisine.fr/recettes/mousse-au-chocolat\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Mousse au chocolat : la recette étape par étape",
+   "texte": "Du chocolat noir, des œufs, un peu de sucre. Les blancs en neige s’incorporent en soulevant la masse. 6 heures au frais. Pour 6 personnes.\n\nLes œufs sont crus : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/mousse-au-chocolat\n\n25 minutes de travail, 6 heures au frais.\nAnimation 3D."
+  }
+ }
+}

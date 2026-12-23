@@ -1,0 +1,196 @@
+{
+ "slug": "risotto-aux-champignons",
+ "nom": "Risotto aux champignons",
+ "court": [
+  {
+   "de": 58.5,
+   "a": 61.5,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Ton risotto",
+    "colle ?"
+   ],
+   "sous": "Il est trop cuit.",
+   "dit": "Ton risotto colle ? Il est trop cuit."
+  },
+  {
+   "de": 11.2,
+   "a": 21,
+   "s": 4,
+   "titre": [
+    "3 min sans toucher"
+   ],
+   "sous": "Les champignons dorent",
+   "dit": "Les champignons : trois minutes sans y toucher. Pose cette cuillère."
+  },
+  {
+   "de": 28.5,
+   "a": 33.7,
+   "s": 4,
+   "titre": [
+    "Nacrer le riz"
+   ],
+   "sous": "2 min en remuant",
+   "dit": "Le riz, tu le chauffes à sec deux minutes. Il doit crépiter."
+  },
+  {
+   "de": 39.6,
+   "a": 51,
+   "s": 4,
+   "titre": [
+    "Louche après louche"
+   ],
+   "sous": "16 à 18 min",
+   "dit": "Le bouillon chaud, louche après louche. Seize à dix-huit minutes."
+  },
+  {
+   "de": 51.3,
+   "a": 57.4,
+   "s": 4,
+   "titre": [
+    "Beurre froid, hors du feu"
+   ],
+   "sous": "Et du parmesan",
+   "dit": "Hors du feu : beurre froid, parmesan, et tu bats fort."
+  },
+  {
+   "de": 62.5,
+   "a": 65.4,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui met de la crème"
+   ],
+   "dit": "Envoie ça à la personne qui met de la crème."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 63.4,
+   "accroche": true,
+   "titre": [
+    "Un risotto",
+    "bien crémeux"
+   ],
+   "sous": "Sans crème"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Riz carnaroli",
+     "320 g"
+    ],
+    [
+     "Champignons bruns",
+     "400 g"
+    ],
+    [
+     "Cèpes séchés",
+     "15 g"
+    ],
+    [
+     "Bouillon de volaille",
+     "1,2 l"
+    ],
+    [
+     "Beurre",
+     "75 g"
+    ],
+    [
+     "Parmesan",
+     "70 g"
+    ],
+    [
+     "Échalotes",
+     "2"
+    ],
+    [
+     "Vin blanc sec",
+     "12 cl"
+    ],
+    [
+     "Huile d’olive",
+     "4 c. à soupe"
+    ]
+   ]
+  },
+  {
+   "t": 20.15,
+   "n": 1,
+   "titre": [
+    "Les champignons"
+   ],
+   "pied": "3 min sans y toucher, puis le beurre, l’ail et les cèpes."
+  },
+  {
+   "t": 26.8,
+   "n": 2,
+   "titre": [
+    "Les échalotes"
+   ],
+   "pied": "4 à 5 min à feu doux, sans colorer."
+  },
+  {
+   "t": 32.9,
+   "n": 3,
+   "titre": [
+    "Nacrer"
+   ],
+   "pied": "2 min en remuant : le riz chauffe et crépite."
+  },
+  {
+   "t": 50,
+   "n": 4,
+   "titre": [
+    "Mouiller"
+   ],
+   "pied": "Une louche à la fois, 16 à 18 min."
+  },
+  {
+   "t": 56.6,
+   "n": 5,
+   "titre": [
+    "Lier hors du feu"
+   ],
+   "pied": "Beurre froid et parmesan, battus vivement."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 63.4,
+  "titre": [
+   "Risotto aux",
+   "champignons"
+  ],
+  "sous": "Crémeux, sans crème"
+ },
+ "textes": {
+  "instagram_reel": "Ton risotto colle ? Il est trop cuit.\n\nDu bouillon chaud, louche après louche, 16 à 18 minutes. Puis beurre froid et parmesan, hors du feu.\n\nEnvoie ça à la personne qui met de la crème.\nLa recette au gramme près : lien dans la bio.\n\n#risotto #champignons #recettefacile #cuisinemaison",
+  "instagram_carrousel": "Un risotto crémeux sans crème : tout se joue à la fin, hors du feu.\n\nEnregistre-le pour ce soir.\nLa recette complète : lien dans la bio.\n\n#risotto #champignons #recettefacile #cuisinemaison",
+  "pinterest_photo": {
+   "titre": "Risotto aux champignons crémeux, sans crème",
+   "texte": "Des champignons bien dorés, du riz carnaroli, du bouillon ajouté louche après louche, puis du beurre froid et du parmesan hors du feu. Pour 4 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/risotto-aux-champignons"
+  },
+  "pinterest_video": {
+   "titre": "Risotto aux champignons, étape par étape",
+   "texte": "Des champignons bien dorés, du riz carnaroli, du bouillon ajouté louche après louche, puis du beurre froid et du parmesan hors du feu. Pour 4 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/risotto-aux-champignons"
+  },
+  "youtube_short": {
+   "titre": "Ton risotto colle ? Voilà ce qui ne va pas",
+   "texte": "Des champignons bien dorés, du riz carnaroli, du bouillon ajouté louche après louche, puis du beurre froid et du parmesan hors du feu. Pour 4 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/risotto-aux-champignons\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Risotto aux champignons : la recette étape par étape",
+   "texte": "Des champignons bien dorés, du riz carnaroli, du bouillon ajouté louche après louche, puis du beurre froid et du parmesan hors du feu. Pour 4 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/risotto-aux-champignons\n\n25 minutes de préparation, 35 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

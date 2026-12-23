@@ -1,0 +1,188 @@
+{
+ "slug": "gratin-dauphinois",
+ "nom": "Gratin dauphinois",
+ "court": [
+  {
+   "de": 50.5,
+   "a": 53,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Tu rinces tes",
+    "patates ?"
+   ],
+   "sous": "Mauvaise idée.",
+   "dit": "Tu rinces tes pommes de terre ? Mauvaise idée."
+  },
+  {
+   "de": 6,
+   "a": 12,
+   "s": 4,
+   "titre": [
+    "Surtout pas rincées"
+   ],
+   "sous": "L’amidon épaissit la crème",
+   "dit": "C'est leur amidon qui épaissit la crème. Sans lui, c'est de la soupe."
+  },
+  {
+   "de": 12.6,
+   "a": 24,
+   "s": 4,
+   "titre": [
+    "Dans le lait d’abord"
+   ],
+   "sous": "Lait, crème, ail, muscade",
+   "dit": "Tu les fais frémir dans le lait et la crème, avec l'ail et la muscade."
+  },
+  {
+   "de": 24.6,
+   "a": 33.5,
+   "s": 4,
+   "titre": [
+    "Juste à hauteur"
+   ],
+   "sous": "Plat frotté d’ail et beurré",
+   "dit": "Dans un plat frotté d'ail. Et le fromage ? Il n'y en a pas."
+  },
+  {
+   "de": 34,
+   "a": 45,
+   "s": 4,
+   "titre": [
+    "1 h à 170 °C"
+   ],
+   "sous": "Puis 15 min de repos",
+   "dit": "Une heure à cent soixante-dix, et un quart d'heure de repos. Oui, tu attends."
+  },
+  {
+   "de": 53,
+   "a": 57.5,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui met du fromage"
+   ],
+   "dit": "Envoie ça à la personne qui met du fromage."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 56,
+   "accroche": true,
+   "titre": [
+    "Le gratin qui",
+    "se tient"
+   ],
+   "sous": "Sans fromage"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Pommes de terre",
+     "1,2 kg"
+    ],
+    [
+     "Lait entier",
+     "50 cl"
+    ],
+    [
+     "Crème entière",
+     "30 cl"
+    ],
+    [
+     "Ail",
+     "3 gousses"
+    ],
+    [
+     "Beurre",
+     "15 g"
+    ],
+    [
+     "Sel fin",
+     "2 c. à café"
+    ],
+    [
+     "Muscade",
+     "2 pincées"
+    ]
+   ]
+  },
+  {
+   "t": 10.35,
+   "n": 1,
+   "titre": [
+    "Trancher, sans rincer"
+   ],
+   "pied": "L’amidon des pommes de terre va épaissir la crème."
+  },
+  {
+   "t": 23.15,
+   "n": 2,
+   "titre": [
+    "Frémir dans le lait"
+   ],
+   "pied": "Lait, crème, ail, sel, muscade. On remue doucement."
+  },
+  {
+   "t": 31.1,
+   "n": 3,
+   "titre": [
+    "Remplir le plat"
+   ],
+   "pied": "Frotté d’ail et beurré. La crème arrive juste en haut."
+  },
+  {
+   "t": 43.75,
+   "n": 4,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "1 h à 170 °C, à mi-hauteur."
+  },
+  {
+   "t": 48.7,
+   "n": 5,
+   "titre": [
+    "Laisser reposer"
+   ],
+   "pied": "15 min : la crème finit d’épaissir, les parts se tiennent."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 56,
+  "titre": [
+   "Gratin",
+   "dauphinois"
+  ],
+  "sous": "Sans fromage"
+ },
+ "textes": {
+  "instagram_reel": "Tu rinces tes pommes de terre ? Mauvaise idée.\n\nC’est leur amidon qui épaissit la crème. Et non, il n’y a pas de fromage dedans.\n\nEnvoie ça à la personne qui en met.\nLa recette au gramme près : lien dans la bio.\n\n#gratindauphinois #pommesdeterre #recettefacile #cuisinefrancaise",
+  "instagram_carrousel": "Un gratin qui se tient à la découpe, avec de la crème, de l’ail et zéro fromage.\n\nEnregistre-le pour dimanche.\nLa recette complète : lien dans la bio.\n\n#gratindauphinois #pommesdeterre #recettefacile #cuisinefrancaise",
+  "pinterest_photo": {
+   "titre": "Gratin dauphinois fondant, la recette sans fromage",
+   "texte": "Des pommes de terre non rincées, du lait, de la crème et de l’ail. 1 heure à 170 °C puis 15 minutes de repos, et les parts se tiennent. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gratin-dauphinois"
+  },
+  "pinterest_video": {
+   "titre": "Gratin dauphinois, étape par étape",
+   "texte": "Des pommes de terre non rincées, du lait, de la crème et de l’ail. 1 heure à 170 °C puis 15 minutes de repos, et les parts se tiennent. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gratin-dauphinois"
+  },
+  "youtube_short": {
+   "titre": "Pourquoi il ne faut pas rincer les pommes de terre du gratin",
+   "texte": "Des pommes de terre non rincées, du lait, de la crème et de l’ail. 1 heure à 170 °C puis 15 minutes de repos, et les parts se tiennent. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/gratin-dauphinois\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Gratin dauphinois : la recette étape par étape",
+   "texte": "Des pommes de terre non rincées, du lait, de la crème et de l’ail. 1 heure à 170 °C puis 15 minutes de repos, et les parts se tiennent. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/gratin-dauphinois\n\n25 minutes de travail, 1 h 15 de cuisson, 15 minutes de repos.\nAnimation 3D."
+  }
+ }
+}

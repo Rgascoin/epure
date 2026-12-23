@@ -1,0 +1,196 @@
+{
+ "slug": "hachis-parmentier",
+ "nom": "Hachis parmentier",
+ "court": [
+  {
+   "de": 72.5,
+   "a": 75.5,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Ton hachis nage",
+    "dans l’eau ?"
+   ],
+   "sous": "C’est la viande.",
+   "dit": "Ton hachis nage dans l'eau ? C'est la viande."
+  },
+  {
+   "de": 13.3,
+   "a": 27.8,
+   "s": 4,
+   "titre": [
+    "Feu vif"
+   ],
+   "sous": "Jusqu’à ce qu’elle dore",
+   "dit": "Tu la cuis à feu vif, avec les oignons, jusqu'à ce qu'elle dore vraiment."
+  },
+  {
+   "de": 28.3,
+   "a": 34.7,
+   "s": 4,
+   "titre": [
+    "Plus une goutte de jus"
+   ],
+   "sous": "Tomate, thym, bouillon",
+   "dit": "Tomate, thym, bouillon. Et tu attends qu'il ne reste plus de jus."
+  },
+  {
+   "de": 35.3,
+   "a": 46,
+   "s": 4,
+   "titre": [
+    "Beurre froid, lait chaud"
+   ],
+   "sous": "Au presse-purée",
+   "dit": "La purée : beurre froid, puis lait chaud. Pas de mixeur, pitié."
+  },
+  {
+   "de": 56.2,
+   "a": 67.3,
+   "s": 4,
+   "titre": [
+    "25 min à 200 °C"
+   ],
+   "sous": "Avec du comté",
+   "dit": "Du comté, et vingt-cinq minutes à deux cents."
+  },
+  {
+   "de": 76,
+   "a": 79.7,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui gratte le plat"
+   ],
+   "dit": "Envoie ça à la personne qui gratte le plat."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 77.7,
+   "accroche": true,
+   "titre": [
+    "Le hachis",
+    "qui se tient"
+   ],
+   "sous": "Purée maison"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Pommes de terre",
+     "1,5 kg"
+    ],
+    [
+     "Bœuf haché",
+     "800 g"
+    ],
+    [
+     "Lait entier",
+     "30 cl"
+    ],
+    [
+     "Beurre",
+     "100 g"
+    ],
+    [
+     "Oignons",
+     "2"
+    ],
+    [
+     "Ail",
+     "2 gousses"
+    ],
+    [
+     "Comté râpé",
+     "60 g"
+    ],
+    [
+     "Bouillon de bœuf",
+     "10 cl"
+    ],
+    [
+     "Concentré de tomate",
+     "1 c. à soupe"
+    ]
+   ]
+  },
+  {
+   "t": 19.3,
+   "n": 1,
+   "titre": [
+    "Les oignons"
+   ],
+   "pied": "8 min à feu moyen. L’ail pour la dernière."
+  },
+  {
+   "t": 27,
+   "n": 2,
+   "titre": [
+    "La viande"
+   ],
+   "pied": "À feu vif, émiettée, jusqu’à ce qu’elle dore."
+  },
+  {
+   "t": 33.6,
+   "n": 3,
+   "titre": [
+    "Mijoter"
+   ],
+   "pied": "Tomate, thym, bouillon : 5 min, et plus de jus au fond."
+  },
+  {
+   "t": 45.1,
+   "n": 4,
+   "titre": [
+    "La purée"
+   ],
+   "pied": "Le beurre froid, puis le lait chaud, au presse-purée."
+  },
+  {
+   "t": 65.9,
+   "n": 5,
+   "titre": [
+    "Gratiner"
+   ],
+   "pied": "25 min à 200 °C, puis 5 min de repos."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour cette semaine"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 77.7,
+  "titre": [
+   "Hachis",
+   "parmentier"
+  ],
+  "sous": "Purée maison"
+ },
+ "textes": {
+  "instagram_reel": "Ton hachis nage dans l’eau ? C’est la viande.\n\nFeu vif jusqu’à ce qu’elle dore, puis tu laisses partir tout le jus avant de monter le plat.\n\nEnvoie ça à la personne qui gratte le plat.\nLa recette au gramme près : lien dans la bio.\n\n#hachisparmentier #platfamilial #pureemaison #recettefacile",
+  "instagram_carrousel": "Un hachis parmentier qui se tient, avec une vraie purée.\n\nEnregistre-le pour cette semaine.\nLa recette complète : lien dans la bio.\n\n#hachisparmentier #platfamilial #pureemaison #recettefacile",
+  "pinterest_photo": {
+   "titre": "Hachis parmentier maison, la recette familiale",
+   "texte": "Une viande bien dorée, une purée au beurre et au lait, du comté. 25 minutes à 200 °C. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/hachis-parmentier"
+  },
+  "pinterest_video": {
+   "titre": "Hachis parmentier, étape par étape",
+   "texte": "Une viande bien dorée, une purée au beurre et au lait, du comté. 25 minutes à 200 °C. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/hachis-parmentier"
+  },
+  "youtube_short": {
+   "titre": "Ton hachis parmentier rend de l’eau ? Voilà pourquoi",
+   "texte": "Une viande bien dorée, une purée au beurre et au lait, du comté. 25 minutes à 200 °C. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/hachis-parmentier\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Hachis parmentier : la recette étape par étape",
+   "texte": "Une viande bien dorée, une purée au beurre et au lait, du comté. 25 minutes à 200 °C. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/hachis-parmentier\n\n35 minutes de travail, 50 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

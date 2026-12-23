@@ -1,0 +1,199 @@
+{
+ "slug": "crepes",
+ "nom": "Crêpes",
+ "court": [
+  {
+   "de": 44.2,
+   "a": 46.8,
+   "s": 1.6,
+   "accroche": true,
+   "titre": [
+    "Encore",
+    "des grumeaux ?"
+   ],
+   "sous": "Tu verses le lait trop vite.",
+   "dit": "Encore des grumeaux ?"
+  },
+  {
+   "de": 6,
+   "a": 12.3,
+   "s": 3.3,
+   "titre": [
+    "Le beurre noisette"
+   ],
+   "sous": "Blond doré, et hors du feu",
+   "dit": "D'abord, un beurre noisette. Blond doré, et stop."
+  },
+  {
+   "de": 12.8,
+   "a": 19.4,
+   "s": 3.1,
+   "titre": [
+    "Les œufs au centre"
+   ],
+   "sous": "La farine vient petit à petit",
+   "dit": "Les œufs au centre. La farine arrive petit à petit."
+  },
+  {
+   "de": 19.8,
+   "a": 26.3,
+   "s": 3.8,
+   "titre": [
+    "Le lait en 4 ou 5 fois"
+   ],
+   "sous": "Tu fouettes entre chaque",
+   "dit": "Le lait, en quatre ou cinq fois. Pas tout d'un coup. Je t'ai vu."
+  },
+  {
+   "de": 26.8,
+   "a": 32.5,
+   "s": 2.1,
+   "titre": [
+    "1 heure de repos"
+   ],
+   "sous": "Elles se déchirent moins",
+   "dit": "Une heure de repos. Pour la pâte."
+  },
+  {
+   "de": 33,
+   "a": 42.6,
+   "s": 4.9,
+   "titre": [
+    "1 min, puis 30 s"
+   ],
+   "sous": "Feu moyen-vif",
+   "dit": "Une minute d'un côté, trente secondes de l'autre. Et la première est ratée, c'est normal."
+  },
+  {
+   "de": 47,
+   "a": 49.7,
+   "s": 2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui tient la poêle"
+   ],
+   "dit": "Envoie ça à la personne qui tient la poêle."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 47,
+   "accroche": true,
+   "titre": [
+    "15 crêpes,",
+    "zéro grumeau"
+   ],
+   "sous": "L’ordre fait tout"
+  },
+  {
+   "liste": "Pour 15 crêpes",
+   "lignes": [
+    [
+     "Farine",
+     "250 g"
+    ],
+    [
+     "Œufs",
+     "4"
+    ],
+    [
+     "Lait entier",
+     "55 cl"
+    ],
+    [
+     "Beurre",
+     "50 g"
+    ],
+    [
+     "Sucre",
+     "30 g"
+    ],
+    [
+     "Sel",
+     "1 pincée"
+    ],
+    [
+     "Huile neutre",
+     "1 c. à soupe"
+    ]
+   ],
+   "note": "Fleur d’oranger, si tu aimes : 1 c. à soupe"
+  },
+  {
+   "t": 11.55,
+   "n": 1,
+   "titre": [
+    "Le beurre noisette"
+   ],
+   "pied": "3 à 4 min sur feu moyen, blond doré. Puis dans un bol, aussitôt."
+  },
+  {
+   "t": 18.55,
+   "n": 2,
+   "titre": [
+    "Les œufs au centre"
+   ],
+   "pied": "Un puits, et la farine vient petit à petit. La pâte doit être lisse."
+  },
+  {
+   "t": 25.5,
+   "n": 3,
+   "titre": [
+    "Le lait en 4 ou 5 fois"
+   ],
+   "pied": "On fouette entre chaque ajout, puis on ajoute le beurre tiède."
+  },
+  {
+   "t": 31.2,
+   "n": 4,
+   "titre": [
+    "1 heure de repos"
+   ],
+   "pied": "À couvert. Les crêpes s’étalent mieux et se déchirent moins."
+  },
+  {
+   "t": 37.4,
+   "n": 5,
+   "titre": [
+    "Cuire et retourner"
+   ],
+   "pied": "1 min sur la première face, 30 s sur l’autre."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour la Chandeleur"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 47,
+  "titre": [
+   "Crêpes",
+   "sans grumeaux"
+  ],
+  "sous": "La recette de base"
+ },
+ "textes": {
+  "instagram_reel": "Encore des grumeaux ? Tu verses le lait trop vite.\n\nLes œufs au centre, la farine petit à petit, puis le lait en 4 ou 5 fois. Et 1 heure de repos : les crêpes se déchirent moins.\n\nEnvoie ça à la personne qui tient la poêle.\nLa recette au gramme près : lien dans la bio.\n\n#crepes #pateacrepes #chandeleur #recettefacile",
+  "instagram_carrousel": "15 crêpes, zéro grumeau. L’ordre fait tout.\n\nEnregistre-la pour la Chandeleur, le 2 février.\nLa recette complète : lien dans la bio.\n\n#crepes #crepesmaison #chandeleur #gouter",
+  "pinterest_photo": {
+   "titre": "Pâte à crêpes sans grumeaux, la recette de base",
+   "texte": "Déjà programmée le 6 janvier à 19 h 14.",
+   "lien": "https://www.epure-cuisine.fr/recettes/crepes"
+  },
+  "pinterest_video": {
+   "titre": "Pâte à crêpes sans grumeaux, étape par étape",
+   "texte": "La pâte à crêpes en vidéo : beurre noisette, œufs au centre de la farine, lait versé en quatre ou cinq fois, 1 heure de repos. Puis 1 minute sur la première face et 30 secondes sur l’autre. Pour 15 crêpes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/crepes"
+  },
+  "youtube_short": {
+   "titre": "Des grumeaux dans ta pâte à crêpes ? Voilà pourquoi",
+   "texte": "Le lait se verse en 4 ou 5 fois, en fouettant entre chaque.\n\nLa recette : https://www.epure-cuisine.fr/recettes/crepes\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Pâte à crêpes sans grumeaux : la recette de base",
+   "texte": "La pâte à crêpes classique pour 15 crêpes, avec un beurre noisette.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/crepes\n\n15 minutes de travail, 1 heure de repos, 35 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

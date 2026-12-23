@@ -1,0 +1,192 @@
+{
+ "slug": "bugnes",
+ "nom": "Bugnes lyonnaises",
+ "court": [
+  {
+   "de": 44.5,
+   "a": 48,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Tes bugnes boivent",
+    "l’huile ?"
+   ],
+   "sous": "Elle est trop froide.",
+   "dit": "Tes bugnes boivent l'huile ? Elle est trop froide."
+  },
+  {
+   "de": 6,
+   "a": 12.3,
+   "s": 4,
+   "titre": [
+    "Une pâte au citron"
+   ],
+   "sous": "Et à la fleur d’oranger",
+   "dit": "Une pâte au citron et à la fleur d'oranger. Ça sent déjà bon."
+  },
+  {
+   "de": 13,
+   "a": 25,
+   "s": 4,
+   "titre": [
+    "2 h de repos"
+   ],
+   "sous": "Puis étalée à 2 mm",
+   "dit": "Deux heures de repos, puis tu étales. Fin. Encore. Encore."
+  },
+  {
+   "de": 25.5,
+   "a": 30.5,
+   "s": 4,
+   "titre": [
+    "Fendre, passer, nouer"
+   ],
+   "sous": "Une pointe dans la fente",
+   "dit": "Tu fends, tu passes la pointe dedans, c'est noué."
+  },
+  {
+   "de": 37.6,
+   "a": 43.4,
+   "s": 4,
+   "titre": [
+    "Huile à 170-180 °C"
+   ],
+   "sous": "3 ou 4 à la fois",
+   "dit": "Trois ou quatre à la fois, dans une huile à cent soixante-quinze."
+  },
+  {
+   "de": 46.6,
+   "a": 48.6,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui finit le plat"
+   ],
+   "dit": "Envoie ça à la personne qui finit le plat."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 47.3,
+   "accroche": true,
+   "titre": [
+    "Des bugnes",
+    "bien légères"
+   ],
+   "sous": "Citron et fleur d’oranger"
+  },
+  {
+   "liste": "Pour 8",
+   "lignes": [
+    [
+     "Farine T45",
+     "300 g"
+    ],
+    [
+     "Œufs",
+     "3"
+    ],
+    [
+     "Beurre mou",
+     "60 g"
+    ],
+    [
+     "Sucre",
+     "40 g"
+    ],
+    [
+     "Citron non traité",
+     "1"
+    ],
+    [
+     "Fleur d’oranger",
+     "2 c. à soupe"
+    ],
+    [
+     "Levure chimique",
+     "1 c. à café"
+    ],
+    [
+     "Huile de friture",
+     "1,5 l"
+    ]
+   ]
+  },
+  {
+   "t": 11.55,
+   "n": 1,
+   "titre": [
+    "Pétrir"
+   ],
+   "pied": "Les œufs, la fleur d’oranger, puis le beurre mou."
+  },
+  {
+   "t": 17.3,
+   "n": 2,
+   "titre": [
+    "Laisser reposer"
+   ],
+   "pied": "2 h au moins, en boule et filmée."
+  },
+  {
+   "t": 23.4,
+   "n": 3,
+   "titre": [
+    "Étaler"
+   ],
+   "pied": "À 2 mm. On devine le plan de travail dessous."
+  },
+  {
+   "t": 29.2,
+   "n": 4,
+   "titre": [
+    "Nouer"
+   ],
+   "pied": "Un rectangle fendu, une pointe passée dans la fente."
+  },
+  {
+   "t": 42.65,
+   "n": 5,
+   "titre": [
+    "Frire"
+   ],
+   "pied": "À 170-180 °C, 1 à 2 min en tout. L’huile ne dépasse pas la moitié de la casserole."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour Mardi gras"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 47.3,
+  "titre": [
+   "Bugnes",
+   "lyonnaises"
+  ],
+  "sous": "Pour Mardi gras"
+ },
+ "textes": {
+  "instagram_reel": "Tes bugnes boivent l’huile ? Elle est trop froide.\n\n170 à 180 °C, trois ou quatre à la fois, et jamais plus de la moitié de la casserole.\n\nEnvoie ça à la personne qui finit le plat.\nLa recette au gramme près : lien dans la bio.\n\n#bugnes #mardigras #beignets #gouter",
+  "instagram_carrousel": "Des bugnes légères au citron, à préparer pour Mardi gras, le 9 février.\n\nEnregistre-les maintenant.\nLa recette complète : lien dans la bio.\n\n#bugnes #mardigras #beignets #gouter",
+  "pinterest_photo": {
+   "titre": "Bugnes lyonnaises fines et légères pour Mardi gras",
+   "texte": "Une pâte au citron et à la fleur d’oranger, étalée à 2 mm, nouée et frite 1 à 2 minutes. Pour 8 personnes, avec 2 heures de repos.",
+   "lien": "https://www.epure-cuisine.fr/recettes/bugnes"
+  },
+  "pinterest_video": {
+   "titre": "Bugnes lyonnaises, étape par étape",
+   "texte": "Une pâte au citron et à la fleur d’oranger, étalée à 2 mm, nouée et frite 1 à 2 minutes. Pour 8 personnes, avec 2 heures de repos. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/bugnes"
+  },
+  "youtube_short": {
+   "titre": "Tes bugnes boivent l’huile ? Voilà pourquoi",
+   "texte": "Une pâte au citron et à la fleur d’oranger, étalée à 2 mm, nouée et frite 1 à 2 minutes. Pour 8 personnes, avec 2 heures de repos.\n\nLa recette : https://www.epure-cuisine.fr/recettes/bugnes\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Bugnes lyonnaises : la recette étape par étape",
+   "texte": "Une pâte au citron et à la fleur d’oranger, étalée à 2 mm, nouée et frite 1 à 2 minutes. Pour 8 personnes, avec 2 heures de repos.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/bugnes\n\n45 minutes de travail, 2 heures de repos, 35 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

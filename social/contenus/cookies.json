@@ -1,0 +1,196 @@
+{
+ "slug": "cookies",
+ "nom": "Cookies aux pépites de chocolat",
+ "court": [
+  {
+   "de": 50,
+   "a": 52.5,
+   "s": 4,
+   "accroche": true,
+   "titre": [
+    "Tes cookies",
+    "s’étalent ?"
+   ],
+   "sous": "La pâte est trop chaude.",
+   "dit": "Tes cookies s'étalent ? La pâte est trop chaude."
+  },
+  {
+   "de": 6,
+   "a": 17.8,
+   "s": 4,
+   "titre": [
+    "Beurre fondu, deux sucres"
+   ],
+   "sous": "Puis l’œuf et la vanille",
+   "dit": "Beurre fondu, deux sucres, un œuf, un jaune. Simple."
+  },
+  {
+   "de": 18.4,
+   "a": 25.3,
+   "s": 4,
+   "titre": [
+    "La farine, juste assez"
+   ],
+   "sous": "Puis les pépites",
+   "dit": "La farine, juste assez. Et les pépites, sans compter. Enfin, deux cents grammes."
+  },
+  {
+   "de": 25.8,
+   "a": 37.1,
+   "s": 4,
+   "titre": [
+    "2 h au frais"
+   ],
+   "sous": "Voilà le secret",
+   "dit": "Des boules, et deux heures au frigo. C'est là que tout se joue."
+  },
+  {
+   "de": 37.7,
+   "a": 48.8,
+   "s": 4,
+   "titre": [
+    "10 à 12 min à 180 °C"
+   ],
+   "sous": "Mous au centre, c’est normal",
+   "dit": "Dix à douze minutes. Ils ont l'air pas cuits ? C'est parfait."
+  },
+  {
+   "de": 52.7,
+   "a": 53.9,
+   "s": 4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui mange la pâte crue"
+   ],
+   "dit": "Envoie ça à la personne qui mange la pâte crue."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 52.6,
+   "accroche": true,
+   "titre": [
+    "16 cookies",
+    "moelleux"
+   ],
+   "sous": "Le secret est au frigo"
+  },
+  {
+   "liste": "Pour 16 cookies",
+   "lignes": [
+    [
+     "Farine",
+     "225 g"
+    ],
+    [
+     "Beurre",
+     "170 g"
+    ],
+    [
+     "Vergeoise brune",
+     "150 g"
+    ],
+    [
+     "Sucre",
+     "100 g"
+    ],
+    [
+     "Pépites de chocolat",
+     "200 g"
+    ],
+    [
+     "Œuf + 1 jaune",
+     "1"
+    ],
+    [
+     "Vanille",
+     "1 c. à café"
+    ],
+    [
+     "Bicarbonate",
+     "½ c. à café"
+    ],
+    [
+     "Sel fin",
+     "½ c. à café"
+    ]
+   ]
+  },
+  {
+   "t": 10.2,
+   "n": 1,
+   "titre": [
+    "Le beurre"
+   ],
+   "pied": "2 à 3 min à feu moyen-doux, puis il tiédit."
+  },
+  {
+   "t": 17,
+   "n": 2,
+   "titre": [
+    "Sucres et œufs"
+   ],
+   "pied": "30 secondes au fouet, puis l’œuf, le jaune, la vanille."
+  },
+  {
+   "t": 23.5,
+   "n": 3,
+   "titre": [
+    "La farine"
+   ],
+   "pied": "À la maryse, juste assez, puis les pépites."
+  },
+  {
+   "t": 35.9,
+   "n": 4,
+   "titre": [
+    "Au frais"
+   ],
+   "pied": "Des boules de 55 g, 2 h au moins au réfrigérateur."
+  },
+  {
+   "t": 47.35,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "10 à 12 min à 180 °C, puis 10 min sans y toucher."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour le goûter"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 52.6,
+  "titre": [
+   "Cookies",
+   "moelleux"
+  ],
+  "sous": "Le secret est au frigo"
+ },
+ "textes": {
+  "instagram_reel": "Tes cookies s’étalent ? La pâte est trop chaude.\n\nDeux heures au frais avant le four, puis 10 à 12 minutes à 180 °C. Ils ont l’air pas cuits ? C’est parfait, ils finissent sur la plaque.\n\nEnvoie ça à la personne qui mange la pâte crue (elle ne devrait pas).\nLa recette au gramme près : lien dans la bio.\n\n#cookies #cookiesmaison #gouter #chocolat",
+  "instagram_carrousel": "16 cookies moelleux. Le secret est au frigo.\n\nEnregistre-les pour le goûter.\nLa recette complète : lien dans la bio.\n\n#cookies #cookiesmaison #gouter #chocolat",
+  "pinterest_photo": {
+   "titre": "Cookies moelleux aux pépites de chocolat",
+   "texte": "Du beurre fondu, deux sucres et 2 heures au frais : les cookies gardent leur forme et restent moelleux. 10 à 12 minutes à 180 °C, pour 16 cookies.",
+   "lien": "https://www.epure-cuisine.fr/recettes/cookies"
+  },
+  "pinterest_video": {
+   "titre": "Cookies aux pépites de chocolat, étape par étape",
+   "texte": "Du beurre fondu, deux sucres et 2 heures au frais : les cookies gardent leur forme et restent moelleux. 10 à 12 minutes à 180 °C, pour 16 cookies. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/cookies"
+  },
+  "youtube_short": {
+   "titre": "Tes cookies s’étalent trop ? Le secret est au frigo",
+   "texte": "Du beurre fondu, deux sucres et 2 heures au frais : les cookies gardent leur forme et restent moelleux. 10 à 12 minutes à 180 °C, pour 16 cookies.\n\nLa recette : https://www.epure-cuisine.fr/recettes/cookies\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Cookies aux pépites de chocolat : la recette étape par étape",
+   "texte": "Du beurre fondu, deux sucres et 2 heures au frais : les cookies gardent leur forme et restent moelleux. 10 à 12 minutes à 180 °C, pour 16 cookies.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/cookies\n\n20 minutes de travail, 2 heures au frais, 25 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

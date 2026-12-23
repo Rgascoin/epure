@@ -1,0 +1,193 @@
+{
+ "slug": "croque-monsieur",
+ "nom": "Croque-monsieur",
+ "court": [
+  {
+   "de": 52.4,
+   "a": 55.4,
+   "s": 1.6,
+   "accroche": true,
+   "titre": [
+    "Ton croque est",
+    "tout sec ?"
+   ],
+   "sous": "Il lui manque la béchamel.",
+   "dit": "Ton croque est tout sec ?"
+  },
+  {
+   "de": 6,
+   "a": 20.2,
+   "s": 3.7,
+   "titre": [
+    "Une vraie béchamel"
+   ],
+   "sous": "Elle garde la mie moelleuse",
+   "dit": "Il lui manque une vraie béchamel. C'est elle qui garde la mie moelleuse."
+  },
+  {
+   "de": 20.8,
+   "a": 27.7,
+   "s": 3.4,
+   "titre": [
+    "Le beurre à l’extérieur"
+   ],
+   "sous": "Jusqu’aux bords : c’est lui qui dore",
+   "dit": "Le beurre, à l'extérieur du pain. Oui, à l'extérieur."
+  },
+  {
+   "de": 28.2,
+   "a": 38.7,
+   "s": 5.6,
+   "titre": [
+    "Fromage, jambon,",
+    "fromage"
+   ],
+   "sous": "Comté ou gruyère",
+   "dit": "Dedans : béchamel, fromage, jambon, et encore du fromage. On n'est pas des sauvages."
+  },
+  {
+   "de": 39.3,
+   "a": 51.7,
+   "s": 3.7,
+   "titre": [
+    "8 min à 220 °C"
+   ],
+   "sous": "Tu retournes, puis 4 à 5 min",
+   "dit": "Huit minutes à deux cent vingt. Tu retournes, et encore quatre à cinq."
+  },
+  {
+   "de": 56.6,
+   "a": 59.7,
+   "s": 2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui a déjà faim"
+   ],
+   "dit": "Envoie ça à la personne qui a déjà faim."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 57.7,
+   "accroche": true,
+   "titre": [
+    "Le croque",
+    "bien doré"
+   ],
+   "sous": "35 minutes, vraie béchamel"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Pain de mie",
+     "8 tranches"
+    ],
+    [
+     "Jambon blanc",
+     "4 tranches"
+    ],
+    [
+     "Comté râpé",
+     "120 g"
+    ],
+    [
+     "Beurre",
+     "60 g"
+    ],
+    [
+     "Lait froid",
+     "20 cl"
+    ],
+    [
+     "Farine",
+     "20 g"
+    ],
+    [
+     "Muscade",
+     "1 pincée"
+    ],
+    [
+     "Sel et poivre",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 11.55,
+   "n": 1,
+   "titre": [
+    "Le roux"
+   ],
+   "pied": "20 g de beurre, 20 g de farine, 1 à 2 min. Sans colorer."
+  },
+  {
+   "t": 19.4,
+   "n": 2,
+   "titre": [
+    "La béchamel"
+   ],
+   "pied": "Le lait froid d’un coup, et on fouette 3 à 4 min."
+  },
+  {
+   "t": 25.85,
+   "n": 3,
+   "titre": [
+    "Beurrer le pain"
+   ],
+   "pied": "Une seule face, jusqu’aux bords. Ce sera l’extérieur."
+  },
+  {
+   "t": 35.87,
+   "n": 4,
+   "titre": [
+    "Garnir"
+   ],
+   "pied": "Béchamel, fromage, jambon, fromage. On referme, beurre vers le haut."
+  },
+  {
+   "t": 50.9,
+   "n": 5,
+   "titre": [
+    "Dorer au four"
+   ],
+   "pied": "8 min à 220 °C, on retourne, puis 4 à 5 min de plus."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour dimanche soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 57.7,
+  "titre": [
+   "Le vrai",
+   "croque-monsieur"
+  ],
+  "sous": "À la béchamel"
+ },
+ "textes": {
+  "instagram_reel": "Ton croque est tout sec ? Il lui manque la béchamel.\n\nElle garde la mie moelleuse au four. Et le beurre va à l’extérieur du pain, jusqu’aux bords : c’est lui qui fait dorer.\n\nEnvoie ça à la personne qui a déjà faim.\nLa recette au gramme près : lien dans la bio.\n\n#croquemonsieur #bechamel #repasdusoir #recettefacile",
+  "instagram_carrousel": "Le croque-monsieur bien doré, en 35 minutes, avec une vraie béchamel.\n\nEnregistre-le pour dimanche soir.\nLa recette complète : lien dans la bio.\n\n#croquemonsieur #croquemonsieurmaison #bechamel #cuisinefrancaise",
+  "pinterest_photo": {
+   "titre": "Croque-monsieur à la béchamel, doré au four",
+   "texte": "Une vraie béchamel, du comté, du jambon et un pain beurré à l’extérieur. 8 minutes à 220 °C, on retourne, puis 4 à 5 minutes de plus. Pour 4 personnes, prêt en 35 minutes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/croque-monsieur"
+  },
+  "pinterest_video": {
+   "titre": "Croque-monsieur à la béchamel, étape par étape",
+   "texte": "Le croque-monsieur en vidéo : un roux, une béchamel épaisse, le pain beurré à l’extérieur, fromage, jambon, fromage, et le four à 220 °C. Pour 4 personnes, prêt en 35 minutes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/croque-monsieur"
+  },
+  "youtube_short": {
+   "titre": "Ton croque-monsieur est tout sec ? Il manque la béchamel",
+   "texte": "Elle garde la mie moelleuse au four.\n\nLa recette : https://www.epure-cuisine.fr/recettes/croque-monsieur\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Croque-monsieur à la béchamel : la recette étape par étape",
+   "texte": "Le croque-monsieur au four pour 4, avec une vraie béchamel et du comté.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/croque-monsieur\n\n15 minutes de travail, 20 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}
