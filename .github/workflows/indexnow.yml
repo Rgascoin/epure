@@ -1,4 +1,5 @@
-# When recipes change on main, wait for Vercel to put that commit online,
+# When recipes change on main, wait for Vercel to put that commit online (alone,
+# or inside a later one: Vercel may skip a commit when its daily quota is used up),
 # then tell Bing & co. which pages changed (scripts/indexnow.mjs).
 name: IndexNow
 
@@ -24,11 +25,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Wait for the deployment of this commit
+      - name: Wait for a deployment that contains this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 50); do
             live=$(curl -fsS "$SITE_URL/version.txt" || true)
-            if [ "$live" = "$GITHUB_SHA" ]; then echo "Online: $live"; exit 0; fi
+            # "identical": this commit is online; "ahead": a later one that contains it.
+            status=$(gh api "repos/$GITHUB_REPOSITORY/compare/$GITHUB_SHA...$live" --jq .status || true)
+            case "$status" in identical | ahead) echo "Online: $live ($status)"; exit 0 ;; esac
             echo "Waiting ($live)…"; sleep 30
           done
           echo "The deployment did not show up in time." >&2; exit 1
