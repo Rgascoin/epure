@@ -34,13 +34,15 @@ Seul le propriétaire fait passer de `a-valider` à `pret`. Après son oui : `no
 ## Fabriquer une recette
 
 1. Choisir une recette qui a un film et pas encore de fiche, selon la saison, au moins trois semaines avant sa date.
-2. `node scripts/social/faits.mjs <recette>` : quantités, étapes, minutage du film. **Tout chiffre écrit ou dit vient de là.** Si le film contredit la recette, la recette a raison : publication `bloque`, avec la raison.
+2. `node scripts/social/faits.mjs <recette>` : quantités, étapes, minutage du film. **Tout chiffre écrit ou dit vient de là.** **La recette du site fait foi.** Comparer le film et la recette avant d’écrire la fiche : durées, températures, quantités, frigo ou température ambiante. Au moindre écart, corriger le film d’abord (`docs/films-3d.md`), puis fabriquer. Si la correction n’est pas possible : publication `bloque`, avec la raison.
 3. Écrire `social/contenus/<recette>.json` sur le modèle de `gratin-dauphinois.json`.
 4. Ouvrir l’atelier (`pnpm dev`), puis `bash scripts/social/fabrique.sh <recette>` (ajouter `--gpu` avec une carte Nvidia).
 5. Contrôler (voir plus bas), puis `node scripts/social/stock.mjs ranger <recette>`.
 6. Ajouter les publications au calendrier en `a-valider`, lancer `calendrier.mjs verifier`, ouvrir une PR avec les textes à relire.
 
 Plusieurs agents à la fois : **une recette par agent, une branche par agent**, et la PR n’ajoute que sa fiche et ses lignes du calendrier. En cas de conflit sur le calendrier, reprendre `main` et rajouter ses lignes.
+
+Exceptions acceptées par le propriétaire, à ne pas refaire : les crêpes (repos au réfrigérateur dans le film) et le film long du croque-monsieur (vingt minutes).
 
 ### La fiche
 
