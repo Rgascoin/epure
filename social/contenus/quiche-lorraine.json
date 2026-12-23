@@ -1,0 +1,192 @@
+{
+ "slug": "quiche-lorraine",
+ "nom": "Quiche lorraine",
+ "court": [
+  {
+   "de": 66,
+   "a": 69,
+   "s": 2.6,
+   "accroche": true,
+   "titre": [
+    "Ta quiche a le fond",
+    "tout mou ?"
+   ],
+   "sous": "On règle ça.",
+   "dit": "Ta quiche a le fond tout mou ? On règle ça."
+  },
+  {
+   "de": 6,
+   "a": 24.2,
+   "s": 4,
+   "titre": [
+    "La pâte maison"
+   ],
+   "sous": "30 min au frais",
+   "dit": "La pâte : du beurre froid, du bout des doigts, et trente minutes au frais."
+  },
+  {
+   "de": 25,
+   "a": 29.7,
+   "s": 3.3,
+   "titre": [
+    "Cuire à blanc"
+   ],
+   "sous": "Voilà pourquoi",
+   "dit": "Et là, tu la cuis d'abord toute seule. C'est ça, le secret."
+  },
+  {
+   "de": 30,
+   "a": 42.7,
+   "s": 4.4,
+   "titre": [
+    "Œufs, crème, lardons"
+   ],
+   "sous": "Pas de fromage",
+   "dit": "Lardons dorés, œufs, crème. Du fromage ? Dans la vraie, non."
+  },
+  {
+   "de": 49,
+   "a": 60.2,
+   "s": 3.4,
+   "titre": [
+    "30 à 35 min à 180 °C"
+   ],
+   "sous": "Le centre tremble à peine",
+   "dit": "Trente à trente-cinq minutes. Le centre doit trembler, à peine."
+  },
+  {
+   "de": 69.5,
+   "a": 72.6,
+   "s": 2.1,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui met du gruyère"
+   ],
+   "dit": "Envoie ça à la personne qui met du gruyère."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 70.5,
+   "accroche": true,
+   "titre": [
+    "Une quiche au fond",
+    "croustillant"
+   ],
+   "sous": "Pâte maison, sans fromage"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Farine",
+     "250 g"
+    ],
+    [
+     "Beurre froid",
+     "125 g"
+    ],
+    [
+     "Lardons fumés",
+     "200 g"
+    ],
+    [
+     "Œufs",
+     "4"
+    ],
+    [
+     "Jaune d’œuf",
+     "1"
+    ],
+    [
+     "Crème entière",
+     "40 cl"
+    ],
+    [
+     "Eau glacée",
+     "5 cl"
+    ],
+    [
+     "Muscade",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 11.65,
+   "n": 1,
+   "titre": [
+    "Sabler"
+   ],
+   "pied": "Le beurre froid du bout des doigts. Puis 30 min au frais."
+  },
+  {
+   "t": 28.4,
+   "n": 2,
+   "titre": [
+    "Cuire à blanc"
+   ],
+   "pied": "15 min sous les billes, puis 5 à 8 min à découvert, à 200 °C."
+  },
+  {
+   "t": 35.15,
+   "n": 3,
+   "titre": [
+    "Dorer les lardons"
+   ],
+   "pied": "À sec, 5 à 6 min à feu moyen."
+  },
+  {
+   "t": 41.1,
+   "n": 4,
+   "titre": [
+    "L’appareil"
+   ],
+   "pied": "Œufs, crème, muscade et poivre, juste mélangés."
+  },
+  {
+   "t": 58.75,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "30 à 35 min à 180 °C, puis 10 min de repos."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour ce week-end"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 70.5,
+  "titre": [
+   "La vraie quiche",
+   "lorraine"
+  ],
+  "sous": "Fond croustillant"
+ },
+ "textes": {
+  "instagram_reel": "Ta quiche a le fond tout mou ? On règle ça.\n\nTu cuis la pâte d’abord toute seule, 15 minutes sous des billes, puis 5 à 8 minutes à découvert. Et dans la vraie, il n’y a pas de fromage.\n\nEnvoie ça à la personne qui met du gruyère.\nLa recette au gramme près : lien dans la bio.\n\n#quichelorraine #quiche #recettefacile #cuisinefrancaise",
+  "instagram_carrousel": "Une quiche lorraine au fond croustillant, avec une pâte maison.\n\nEnregistre-la pour ce week-end.\nLa recette complète : lien dans la bio.\n\n#quichelorraine #quiche #recettefacile #cuisinefrancaise",
+  "pinterest_photo": {
+   "titre": "Quiche lorraine maison au fond croustillant",
+   "texte": "Une pâte brisée cuite à blanc, des lardons, des œufs et de la crème. 30 à 35 minutes à 180 °C. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/quiche-lorraine"
+  },
+  "pinterest_video": {
+   "titre": "Quiche lorraine, étape par étape",
+   "texte": "Une pâte brisée cuite à blanc, des lardons, des œufs et de la crème. 30 à 35 minutes à 180 °C. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/quiche-lorraine"
+  },
+  "youtube_short": {
+   "titre": "Ta quiche a le fond mou ? Le geste qui change tout",
+   "texte": "Une pâte brisée cuite à blanc, des lardons, des œufs et de la crème. 30 à 35 minutes à 180 °C. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/quiche-lorraine\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Quiche lorraine : la recette étape par étape",
+   "texte": "Une pâte brisée cuite à blanc, des lardons, des œufs et de la crème. 30 à 35 minutes à 180 °C. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/quiche-lorraine\n\n30 minutes de travail, 55 minutes de cuisson, 55 minutes de repos.\nAnimation 3D."
+  }
+ }
+}

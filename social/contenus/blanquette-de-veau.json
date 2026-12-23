@@ -1,0 +1,196 @@
+{
+ "slug": "blanquette-de-veau",
+ "nom": "Blanquette de veau à l’ancienne",
+ "court": [
+  {
+   "de": 62.5,
+   "a": 65.5,
+   "s": 2.8,
+   "accroche": true,
+   "titre": [
+    "Ta blanquette",
+    "tourne ?"
+   ],
+   "sous": "Le feu est trop fort.",
+   "dit": "Ta sauce de blanquette tourne ? Le feu est trop fort."
+  },
+  {
+   "de": 6,
+   "a": 20.4,
+   "s": 3.6,
+   "titre": [
+    "Départ à l’eau froide"
+   ],
+   "sous": "1 h 30, tout doucement",
+   "dit": "Le veau part à l'eau froide. Puis une heure et demie, tout doucement."
+  },
+  {
+   "de": 21,
+   "a": 30.7,
+   "s": 3.5,
+   "titre": [
+    "Grelots, champignons"
+   ],
+   "sous": "Cuits à part",
+   "dit": "Les petits oignons et les champignons, à part. Ils y tiennent."
+  },
+  {
+   "de": 31.3,
+   "a": 45.7,
+   "s": 3.1,
+   "titre": [
+    "Un roux blanc"
+   ],
+   "sous": "Puis le bouillon",
+   "dit": "Un roux qui reste pâle, et le bouillon, petit à petit."
+  },
+  {
+   "de": 53.8,
+   "a": 61,
+   "s": 5.2,
+   "titre": [
+    "Crème et jaunes"
+   ],
+   "sous": "Hors du feu",
+   "dit": "Crème, jaunes, citron. Hors du feu. Et là, ça ne doit plus jamais bouillir."
+  },
+  {
+   "de": 66,
+   "a": 68.7,
+   "s": 2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui sauce le plat"
+   ],
+   "dit": "Envoie ça à la personne qui sauce le plat."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 66.8,
+   "accroche": true,
+   "titre": [
+    "La blanquette",
+    "toute douce"
+   ],
+   "sous": "Sauce qui ne tourne pas"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Veau (épaule, tendron)",
+     "1,5 kg"
+    ],
+    [
+     "Carottes",
+     "2"
+    ],
+    [
+     "Poireau, céleri, oignon",
+     "1 de chaque"
+    ],
+    [
+     "Oignons grelots",
+     "200 g"
+    ],
+    [
+     "Petits champignons",
+     "250 g"
+    ],
+    [
+     "Beurre",
+     "70 g"
+    ],
+    [
+     "Farine",
+     "50 g"
+    ],
+    [
+     "Crème épaisse",
+     "20 cl"
+    ],
+    [
+     "Jaunes d’œufs",
+     "2"
+    ]
+   ]
+  },
+  {
+   "t": 11,
+   "n": 1,
+   "titre": [
+    "Blanchir"
+   ],
+   "pied": "Départ à l’eau froide, deux bouillons, puis on rince."
+  },
+  {
+   "t": 19.65,
+   "n": 2,
+   "titre": [
+    "Mijoter"
+   ],
+   "pied": "1 h 30 tout doucement, avec les légumes."
+  },
+  {
+   "t": 29.95,
+   "n": 3,
+   "titre": [
+    "La garniture"
+   ],
+   "pied": "Grelots et champignons, avec beurre et bouillon."
+  },
+  {
+   "t": 44.95,
+   "n": 4,
+   "titre": [
+    "La sauce"
+   ],
+   "pied": "Un roux pâle, le bouillon petit à petit, 10 min à frémir."
+  },
+  {
+   "t": 60.3,
+   "n": 5,
+   "titre": [
+    "Lier hors du feu"
+   ],
+   "pied": "Crème, jaunes et citron. La sauce ne doit plus bouillir."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 66.8,
+  "titre": [
+   "Blanquette",
+   "de veau"
+  ],
+  "sous": "La sauce ne tourne pas"
+ },
+ "textes": {
+  "instagram_reel": "Ta sauce de blanquette tourne ? Le feu est trop fort.\n\nLa crème et les jaunes vont hors du feu. Et après, la sauce ne bout plus jamais.\n\nEnvoie ça à la personne qui sauce le plat.\nLa recette au gramme près : lien dans la bio.\n\n#blanquettedeveau #platmijote #cuisinefrancaise #repasdudimanche",
+  "instagram_carrousel": "Une blanquette toute douce, avec une sauce qui ne tourne pas.\n\nEnregistre-la pour dimanche.\nLa recette complète : lien dans la bio.\n\n#blanquettedeveau #platmijote #cuisinefrancaise #repasdudimanche",
+  "pinterest_photo": {
+   "titre": "Blanquette de veau à l’ancienne, sauce crémeuse",
+   "texte": "Un veau mijoté 1 h 30, des petits oignons, des champignons et une sauce liée hors du feu à la crème et au jaune d’œuf. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/blanquette-de-veau"
+  },
+  "pinterest_video": {
+   "titre": "Blanquette de veau à l’ancienne, étape par étape",
+   "texte": "Un veau mijoté 1 h 30, des petits oignons, des champignons et une sauce liée hors du feu à la crème et au jaune d’œuf. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/blanquette-de-veau"
+  },
+  "youtube_short": {
+   "titre": "Ta sauce de blanquette tourne ? Le geste qui la sauve",
+   "texte": "Un veau mijoté 1 h 30, des petits oignons, des champignons et une sauce liée hors du feu à la crème et au jaune d’œuf. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/blanquette-de-veau\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Blanquette de veau à l’ancienne : la recette étape par étape",
+   "texte": "Un veau mijoté 1 h 30, des petits oignons, des champignons et une sauce liée hors du feu à la crème et au jaune d’œuf. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/blanquette-de-veau\n\n30 minutes de travail, 2 heures de cuisson.\nAnimation 3D."
+  }
+ }
+}

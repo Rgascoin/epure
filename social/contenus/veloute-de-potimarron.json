@@ -1,0 +1,188 @@
+{
+ "slug": "veloute-de-potimarron",
+ "nom": "Velouté de potimarron",
+ "court": [
+  {
+   "de": 46,
+   "a": 49,
+   "s": 2.1,
+   "accroche": true,
+   "titre": [
+    "Tu épluches",
+    "le potimarron ?"
+   ],
+   "sous": "Arrête tout.",
+   "dit": "Tu épluches le potimarron ? Arrête tout."
+  },
+  {
+   "de": 14.2,
+   "a": 24,
+   "s": 3.2,
+   "titre": [
+    "On garde la peau"
+   ],
+   "sous": "Elle fond à la cuisson",
+   "dit": "La peau se mange. Elle fond, et c'est elle qui fait la couleur."
+  },
+  {
+   "de": 6,
+   "a": 13.6,
+   "s": 3.5,
+   "titre": [
+    "Oignon et beurre"
+   ],
+   "sous": "5 min à feu doux",
+   "dit": "Un oignon, du beurre, cinq minutes. Ta cuisine sent déjà bon."
+  },
+  {
+   "de": 24.5,
+   "a": 32.7,
+   "s": 2.8,
+   "titre": [
+    "Mixer 2 min"
+   ],
+   "sous": "Avec la crème",
+   "dit": "Et tu mixes. Longtemps. Deux minutes, au moins."
+  },
+  {
+   "de": 38.8,
+   "a": 44.8,
+   "s": 3.4,
+   "titre": [
+    "Des graines grillées"
+   ],
+   "sous": "3 à 4 min à sec",
+   "dit": "Des graines de courge grillées dessus, et là, c'est un restaurant."
+  },
+  {
+   "de": 50,
+   "a": 53.2,
+   "s": 2.3,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui l’épluche encore"
+   ],
+   "dit": "Envoie ça à la personne qui l'épluche encore."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 51,
+   "accroche": true,
+   "titre": [
+    "Le velouté",
+    "sans éplucher"
+   ],
+   "sous": "50 minutes"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Potimarron",
+     "1,2 kg"
+    ],
+    [
+     "Bouillon de légumes",
+     "90 cl"
+    ],
+    [
+     "Oignon",
+     "1"
+    ],
+    [
+     "Beurre",
+     "30 g"
+    ],
+    [
+     "Crème entière",
+     "10 cl"
+    ],
+    [
+     "Muscade",
+     "1 pincée"
+    ],
+    [
+     "Graines de courge",
+     "30 g"
+    ]
+   ]
+  },
+  {
+   "t": 12.85,
+   "n": 1,
+   "titre": [
+    "L’oignon"
+   ],
+   "pied": "5 min dans le beurre, avec une pincée de sel."
+  },
+  {
+   "t": 23.2,
+   "n": 2,
+   "titre": [
+    "Le potimarron"
+   ],
+   "pied": "Avec sa peau, et le bouillon juste à hauteur."
+  },
+  {
+   "t": 31.9,
+   "n": 3,
+   "titre": [
+    "Mixer"
+   ],
+   "pied": "2 min au moins, avec la crème et la muscade."
+  },
+  {
+   "t": 37.45,
+   "n": 4,
+   "titre": [
+    "Ajuster"
+   ],
+   "pied": "Trop épais, un peu d’eau. Trop liquide, il réduit."
+  },
+  {
+   "t": 43.95,
+   "n": 5,
+   "titre": [
+    "Les graines"
+   ],
+   "pied": "À sec, 3 à 4 min, en secouant la poêle."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 51,
+  "titre": [
+   "Velouté de",
+   "potimarron"
+  ],
+  "sous": "Sans éplucher"
+ },
+ "textes": {
+  "instagram_reel": "Tu épluches le potimarron ? Arrête tout.\n\nLa peau fond à la cuisson, et c’est elle qui fait la couleur. Tu mixes 2 minutes au moins, et c’est lisse.\n\nEnvoie ça à la personne qui l’épluche encore.\nLa recette au gramme près : lien dans la bio.\n\n#potimarron #veloute #soupe #recettehiver",
+  "instagram_carrousel": "Un velouté tout lisse, sans éplucher quoi que ce soit.\n\nEnregistre-le pour ce soir.\nLa recette complète : lien dans la bio.\n\n#potimarron #veloute #soupe #recettehiver",
+  "pinterest_photo": {
+   "titre": "Velouté de potimarron facile, sans l’éplucher",
+   "texte": "La peau fond à la cuisson et donne sa couleur au velouté. Oignon, bouillon, un peu de crème, 2 minutes de mixeur. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/veloute-de-potimarron"
+  },
+  "pinterest_video": {
+   "titre": "Velouté de potimarron, étape par étape",
+   "texte": "La peau fond à la cuisson et donne sa couleur au velouté. Oignon, bouillon, un peu de crème, 2 minutes de mixeur. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/veloute-de-potimarron"
+  },
+  "youtube_short": {
+   "titre": "N’épluche plus jamais le potimarron",
+   "texte": "La peau fond à la cuisson et donne sa couleur au velouté. Oignon, bouillon, un peu de crème, 2 minutes de mixeur. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/veloute-de-potimarron\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Velouté de potimarron : la recette étape par étape",
+   "texte": "La peau fond à la cuisson et donne sa couleur au velouté. Oignon, bouillon, un peu de crème, 2 minutes de mixeur. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/veloute-de-potimarron\n\n15 minutes de préparation, 35 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "slug": "galette-des-rois",
+ "nom": "Galette des rois",
+ "court": [
+  {
+   "de": 54.5,
+   "a": 57.2,
+   "s": 2.4,
+   "accroche": true,
+   "titre": [
+    "Ta galette",
+    "fuit au four ?"
+   ],
+   "sous": "Regarde la soudure.",
+   "dit": "Ta galette fuit au four ? Regarde."
+  },
+  {
+   "de": 17.6,
+   "a": 28.8,
+   "s": 5,
+   "titre": [
+    "Une vraie frangipane"
+   ],
+   "sous": "Crème d’amandes + crème pâtissière",
+   "dit": "D'abord, une vraie frangipane : crème d'amandes, et crème pâtissière."
+  },
+  {
+   "de": 29.7,
+   "a": 34.3,
+   "s": 4,
+   "titre": [
+    "Soude bien les bords"
+   ],
+   "sous": "Un peu d’eau, et tu appuies fort",
+   "dit": "Un peu d'eau sur le bord, et tu appuies. Fort. Non, plus fort."
+  },
+  {
+   "de": 34.8,
+   "a": 40.3,
+   "s": 3,
+   "titre": [
+    "Raye sans percer"
+   ],
+   "sous": "Après 30 min au frais",
+   "dit": "Trente minutes au frais, et tu rayes, sans percer."
+  },
+  {
+   "de": 41,
+   "a": 51.8,
+   "s": 4,
+   "titre": [
+    "10 min à 200 °C"
+   ],
+   "sous": "Puis 25 à 30 min à 180 °C",
+   "dit": "Dix minutes à deux cents degrés, puis vingt-cinq à trente, à cent quatre-vingts."
+  },
+  {
+   "de": 61.5,
+   "a": 65.3,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui a toujours la fève"
+   ],
+   "dit": "Envoie ça à la personne qui a toujours la fève."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 56.2,
+   "accroche": true,
+   "titre": [
+    "5 gestes pour une",
+    "galette qui gonfle"
+   ],
+   "sous": "Pâte achetée, frangipane maison"
+  },
+  {
+   "liste": "Pour 8",
+   "lignes": [
+    [
+     "Pâte feuilletée pur beurre",
+     "2 rouleaux"
+    ],
+    [
+     "Beurre mou",
+     "100 g"
+    ],
+    [
+     "Sucre",
+     "125 g"
+    ],
+    [
+     "Poudre d’amandes",
+     "100 g"
+    ],
+    [
+     "Œufs",
+     "2"
+    ],
+    [
+     "Lait",
+     "15 cl"
+    ],
+    [
+     "Fécule de maïs",
+     "12 g"
+    ],
+    [
+     "Jaunes d’œufs",
+     "2"
+    ],
+    [
+     "Fève",
+     "1"
+    ]
+   ],
+   "note": "Plus 1 c. à soupe de lait pour dorer, et 20 g de sucre pour le sirop"
+  },
+  {
+   "t": 28.5,
+   "n": 1,
+   "titre": [
+    "La frangipane"
+   ],
+   "pied": "Crème pâtissière bien froide, mélangée à la crème d’amandes."
+  },
+  {
+   "t": 33.15,
+   "n": 2,
+   "titre": [
+    "Souder les bords"
+   ],
+   "pied": "2 cm libres, un peu d’eau, puis on appuie tout autour."
+  },
+  {
+   "t": 38.87,
+   "n": 3,
+   "titre": [
+    "Au frais, puis rayer"
+   ],
+   "pied": "30 min au réfrigérateur, puis des arcs légers. Sans percer la pâte."
+  },
+  {
+   "t": 50.5,
+   "n": 4,
+   "titre": [
+    "Cuire en deux temps"
+   ],
+   "pied": "10 min à 200 °C, puis 25 à 30 min à 180 °C, sans ouvrir le four."
+  },
+  {
+   "t": 53.6,
+   "n": 5,
+   "titre": [
+    "Faire briller"
+   ],
+   "pied": "Un sirop léger dès la sortie du four, puis 20 min pour tiédir."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour l’Épiphanie"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 56.2,
+  "titre": [
+   "Galette",
+   "des rois"
+  ],
+  "sous": "Frangipane maison"
+ },
+ "textes": {
+  "instagram_reel": "Ta galette fuit au four ? Regarde la soudure.\n\n2 cm libres sur le bord, un peu d’eau, et tu appuies fort tout autour. Puis 30 minutes au frais avant de rayer : la pâte gonfle mieux.\n\nEnvoie ça à la personne qui a toujours la fève.\nLa recette au gramme près : lien dans la bio.\n\n#galettedesrois #frangipane #epiphanie #recettefacile",
+  "instagram_carrousel": "5 gestes pour une galette qui gonfle, avec une pâte achetée et une vraie frangipane.\n\nEnregistre-la maintenant, tu la retrouveras devant le four.\nLa recette complète : lien dans la bio.\n\n#galettedesrois #frangipanemaison #epiphanie #patisseriemaison",
+  "pinterest_photo": {
+   "titre": "Galette des rois à la frangipane, facile à la maison",
+   "texte": "Déjà programmée le 30 décembre à 19 h 14.",
+   "lien": "https://www.epure-cuisine.fr/recettes/galette-des-rois"
+  },
+  "pinterest_video": {
+   "titre": "Galette des rois à la frangipane, étape par étape",
+   "texte": "La galette des rois en vidéo : une vraie frangipane, deux disques de pâte feuilletée du commerce, des bords bien soudés et une cuisson en deux temps, 10 minutes à 200 °C puis 25 à 30 minutes à 180 °C. Pour 8 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/galette-des-rois"
+  },
+  "youtube_short": {
+   "titre": "Ta galette des rois fuit au four ? Regarde la soudure",
+   "texte": "2 cm libres, un peu d’eau, et on appuie tout autour.\n\nLa recette : https://www.epure-cuisine.fr/recettes/galette-des-rois\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Galette des rois à la frangipane : la recette étape par étape",
+   "texte": "La galette des rois pour 8, avec une pâte feuilletée du commerce et une vraie frangipane maison.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/galette-des-rois\n\n40 minutes de travail, 45 minutes de cuisson, 1 h 20 de repos.\nAnimation 3D."
+  }
+ }
+}

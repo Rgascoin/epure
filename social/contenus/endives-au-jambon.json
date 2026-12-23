@@ -1,0 +1,196 @@
+{
+ "slug": "endives-au-jambon",
+ "nom": "Endives au jambon",
+ "court": [
+  {
+   "de": 62.5,
+   "a": 65.5,
+   "s": 2.9,
+   "accroche": true,
+   "titre": [
+    "Tes endives rendent",
+    "toute leur eau ?"
+   ],
+   "sous": "Presse-les.",
+   "dit": "Tes endives rendent toute leur eau ? Presse-les."
+  },
+  {
+   "de": 6,
+   "a": 13.2,
+   "s": 3.5,
+   "titre": [
+    "Braiser à couvert"
+   ],
+   "sous": "25 à 30 min à feu doux",
+   "dit": "Vingt-cinq minutes dans le beurre, à feu doux, avec un peu de citron."
+  },
+  {
+   "de": 13.7,
+   "a": 18.8,
+   "s": 4.2,
+   "titre": [
+    "Presser. Fort."
+   ],
+   "sous": "Après 10 min d’égouttage",
+   "dit": "Et tu les presses une par une, comme une éponge. Encore. Voilà."
+  },
+  {
+   "de": 19.3,
+   "a": 31,
+   "s": 3.1,
+   "titre": [
+    "Une béchamel épaisse"
+   ],
+   "sous": "Lait froid d’un coup",
+   "dit": "Une béchamel bien épaisse, au fouet, sans t'arrêter."
+  },
+  {
+   "de": 31.4,
+   "a": 57,
+   "s": 3.8,
+   "titre": [
+    "Rouler, napper, gratiner"
+   ],
+   "sous": "20 min à 200 °C",
+   "dit": "Du jambon, la sauce, du comté, et vingt minutes à deux cents."
+  },
+  {
+   "de": 66.5,
+   "a": 69.6,
+   "s": 2.5,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui dit ne pas aimer ça"
+   ],
+   "dit": "Envoie ça à la personne qui dit ne pas aimer ça."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 67.6,
+   "accroche": true,
+   "titre": [
+    "Les endives sans",
+    "une goutte d’eau"
+   ],
+   "sous": "Bien gratinées"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Endives",
+     "8"
+    ],
+    [
+     "Jambon blanc",
+     "8 tranches"
+    ],
+    [
+     "Lait entier",
+     "60 cl"
+    ],
+    [
+     "Comté râpé",
+     "120 g"
+    ],
+    [
+     "Beurre",
+     "80 g"
+    ],
+    [
+     "Farine",
+     "50 g"
+    ],
+    [
+     "Jus de citron",
+     "1 c. à soupe"
+    ],
+    [
+     "Sucre",
+     "1 c. à café"
+    ],
+    [
+     "Muscade",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 12.35,
+   "n": 1,
+   "titre": [
+    "Braiser"
+   ],
+   "pied": "25 à 30 min à couvert, avec beurre, sel, sucre et citron."
+  },
+  {
+   "t": 17.95,
+   "n": 2,
+   "titre": [
+    "Presser"
+   ],
+   "pied": "10 min pointe en haut, puis on presse fort, une à une."
+  },
+  {
+   "t": 30.1,
+   "n": 3,
+   "titre": [
+    "La béchamel"
+   ],
+   "pied": "Le lait froid en une fois, au fouet, jusqu’à l’ébullition."
+  },
+  {
+   "t": 37,
+   "n": 4,
+   "titre": [
+    "Rouler"
+   ],
+   "pied": "Dans le jambon, la jointure en dessous."
+  },
+  {
+   "t": 55.8,
+   "n": 5,
+   "titre": [
+    "Gratiner"
+   ],
+   "pied": "Sauce, comté, 20 min à 200 °C."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour cette semaine"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 67.6,
+  "titre": [
+   "Endives au",
+   "jambon"
+  ],
+  "sous": "Sans une goutte d’eau"
+ },
+ "textes": {
+  "instagram_reel": "Tes endives rendent toute leur eau ? Presse-les.\n\nUne fois braisées, tu les égouttes 10 minutes, puis tu les presses fort, une par une. La sauce reste épaisse.\n\nEnvoie ça à la personne qui dit ne pas aimer ça.\nLa recette au gramme près : lien dans la bio.\n\n#endivesaujambon #gratin #platfamilial #recettehiver",
+  "instagram_carrousel": "Des endives au jambon bien gratinées, sans une flaque au fond du plat.\n\nEnregistre-les pour cette semaine.\nLa recette complète : lien dans la bio.\n\n#endivesaujambon #gratin #platfamilial #recettehiver",
+  "pinterest_photo": {
+   "titre": "Endives au jambon gratinées, sans eau dans le plat",
+   "texte": "Des endives braisées, bien pressées, roulées dans le jambon et couvertes d’une béchamel au comté. 20 minutes à 200 °C. Pour 4 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/endives-au-jambon"
+  },
+  "pinterest_video": {
+   "titre": "Endives au jambon, étape par étape",
+   "texte": "Des endives braisées, bien pressées, roulées dans le jambon et couvertes d’une béchamel au comté. 20 minutes à 200 °C. Pour 4 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/endives-au-jambon"
+  },
+  "youtube_short": {
+   "titre": "Tes endives au jambon rendent de l’eau ? Fais ce geste",
+   "texte": "Des endives braisées, bien pressées, roulées dans le jambon et couvertes d’une béchamel au comté. 20 minutes à 200 °C. Pour 4 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/endives-au-jambon\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Endives au jambon : la recette étape par étape",
+   "texte": "Des endives braisées, bien pressées, roulées dans le jambon et couvertes d’une béchamel au comté. 20 minutes à 200 °C. Pour 4 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/endives-au-jambon\n\n20 minutes de travail, 50 minutes de cuisson, 15 minutes de repos.\nAnimation 3D."
+  }
+ }
+}

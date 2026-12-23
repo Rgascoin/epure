@@ -1,0 +1,176 @@
+{
+ "slug": "omelette",
+ "nom": "Omelette baveuse",
+ "court": [
+  {
+   "de": 35.5,
+   "a": 38,
+   "s": 3.2,
+   "accroche": true,
+   "titre": [
+    "Ton omelette est",
+    "toute sèche ?"
+   ],
+   "sous": "Deux minutes, max.",
+   "dit": "Ton omelette est toute sèche ? Deux minutes, maximum."
+  },
+  {
+   "de": 6,
+   "a": 11.7,
+   "s": 4,
+   "titre": [
+    "3 œufs, 30 secondes"
+   ],
+   "sous": "À la fourchette",
+   "dit": "Trois œufs, trente secondes à la fourchette. Ils sont mélangés, stop."
+  },
+  {
+   "de": 12.3,
+   "a": 17.8,
+   "s": 1.7,
+   "titre": [
+    "Le beurre mousse"
+   ],
+   "sous": "Feu moyen",
+   "dit": "Le beurre mousse ? C'est maintenant."
+  },
+  {
+   "de": 18.3,
+   "a": 23.5,
+   "s": 3.2,
+   "titre": [
+    "Remue et secoue"
+   ],
+   "sous": "Les deux mains",
+   "dit": "Tu remues d'une main, tu secoues de l'autre. Oui, en même temps."
+  },
+  {
+   "de": 23.9,
+   "a": 34.8,
+   "s": 2.5,
+   "titre": [
+    "Lisser, puis rouler"
+   ],
+   "sous": "10 à 20 secondes sans toucher",
+   "dit": "Tu lisses, tu comptes jusqu'à quinze, et tu roules."
+  },
+  {
+   "de": 38.3,
+   "a": 40.8,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui la fait trop cuire"
+   ],
+   "dit": "Envoie ça à la personne qui la fait trop cuire."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 39.4,
+   "accroche": true,
+   "titre": [
+    "L’omelette",
+    "baveuse"
+   ],
+   "sous": "5 minutes en tout"
+  },
+  {
+   "liste": "Pour 1",
+   "lignes": [
+    [
+     "Œufs",
+     "3"
+    ],
+    [
+     "Beurre",
+     "15 g"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ],
+    [
+     "Poivre",
+     "1 tour"
+    ]
+   ]
+  },
+  {
+   "t": 10.95,
+   "n": 1,
+   "titre": [
+    "Battre"
+   ],
+   "pied": "30 secondes à la fourchette, sans faire mousser."
+  },
+  {
+   "t": 16.95,
+   "n": 2,
+   "titre": [
+    "Le beurre"
+   ],
+   "pied": "À feu moyen. Il fond, il chante, puis il mousse."
+  },
+  {
+   "t": 22.7,
+   "n": 3,
+   "titre": [
+    "Remuer"
+   ],
+   "pied": "De petits cercles, en secouant la poêle de l’autre main."
+  },
+  {
+   "t": 28.25,
+   "n": 4,
+   "titre": [
+    "Lisser"
+   ],
+   "pied": "On laisse prendre 10 à 20 secondes."
+  },
+  {
+   "t": 33.6,
+   "n": 5,
+   "titre": [
+    "Rouler"
+   ],
+   "pied": "Un tiers vers le centre, puis on roule jusqu’au bord."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 39.4,
+  "titre": [
+   "L’omelette",
+   "baveuse"
+  ],
+  "sous": "En 2 minutes"
+ },
+ "textes": {
+  "instagram_reel": "Ton omelette est toute sèche ? Deux minutes, maximum.\n\nTu remues d’une main, tu secoues de l’autre, et tu la roules quand elle brille encore.\n\nEnvoie ça à la personne qui la fait trop cuire.\n\nBaveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette au gramme près : lien dans la bio.\n\n#omelette #oeufs #recetterapide #astucecuisine",
+  "instagram_carrousel": "3 œufs, 15 g de beurre, 5 minutes. L’omelette baveuse en 5 gestes.\n\nEnregistre-la pour ce soir.\n\nBaveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette complète : lien dans la bio.\n\n#omelette #oeufs #recetterapide #astucecuisine",
+  "pinterest_photo": {
+   "titre": "Omelette baveuse, la technique en 5 gestes",
+   "texte": "Trois œufs, 15 g de beurre et moins de 2 minutes de cuisson. On remue, on lisse, on roule. Pour 1 personne. Baveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.",
+   "lien": "https://www.epure-cuisine.fr/recettes/omelette"
+  },
+  "pinterest_video": {
+   "titre": "Omelette baveuse, étape par étape",
+   "texte": "Trois œufs, 15 g de beurre et moins de 2 minutes de cuisson. On remue, on lisse, on roule. Pour 1 personne. Baveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/omelette"
+  },
+  "youtube_short": {
+   "titre": "Ton omelette est sèche ? La technique en 2 minutes",
+   "texte": "Trois œufs, 15 g de beurre et moins de 2 minutes de cuisson. On remue, on lisse, on roule. Pour 1 personne.\n\nBaveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette : https://www.epure-cuisine.fr/recettes/omelette\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Omelette baveuse : la recette étape par étape",
+   "texte": "Trois œufs, 15 g de beurre et moins de 2 minutes de cuisson. On remue, on lisse, on roule. Pour 1 personne.\n\nBaveuse, l’omelette contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/omelette\n\n3 minutes de préparation, 2 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

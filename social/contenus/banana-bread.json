@@ -1,0 +1,196 @@
+{
+ "slug": "banana-bread",
+ "nom": "Banana bread",
+ "court": [
+  {
+   "de": 58.5,
+   "a": 61,
+   "s": 3.6,
+   "accroche": true,
+   "titre": [
+    "Tes bananes sont",
+    "toutes noires ?"
+   ],
+   "sous": "Parfait.",
+   "dit": "Tes bananes sont toutes noires ? Parfait. Ne les jette surtout pas."
+  },
+  {
+   "de": 10.5,
+   "a": 16.6,
+   "s": 3,
+   "titre": [
+    "Trois bananes écrasées"
+   ],
+   "sous": "À la fourchette",
+   "dit": "Trois bananes, à la fourchette. Tu laisses quelques morceaux."
+  },
+  {
+   "de": 17.2,
+   "a": 25.2,
+   "s": 3.1,
+   "titre": [
+    "Beurre, sucre, œufs"
+   ],
+   "sous": "Et de la vanille",
+   "dit": "Beurre fondu, sucre roux, deux œufs, de la vanille."
+  },
+  {
+   "de": 25.8,
+   "a": 34.9,
+   "s": 4.8,
+   "titre": [
+    "Tu mélanges à peine"
+   ],
+   "sous": "Et tu t’arrêtes",
+   "dit": "La farine : tu mélanges à peine, et tu t'arrêtes. Stop. J'ai dit stop."
+  },
+  {
+   "de": 41.9,
+   "a": 53,
+   "s": 3.3,
+   "titre": [
+    "1 h à 170 °C"
+   ],
+   "sous": "Porte fermée",
+   "dit": "Une heure à cent soixante-dix. Ta cuisine va sentir très bon."
+  },
+  {
+   "de": 62.5,
+   "a": 65.4,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui oublie ses bananes"
+   ],
+   "dit": "Envoie ça à la personne qui oublie ses bananes."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 63.4,
+   "accroche": true,
+   "titre": [
+    "Sauve tes",
+    "bananes noires"
+   ],
+   "sous": "15 minutes de travail"
+  },
+  {
+   "liste": "Pour 10",
+   "lignes": [
+    [
+     "Bananes très mûres",
+     "3"
+    ],
+    [
+     "Farine",
+     "220 g"
+    ],
+    [
+     "Vergeoise blonde",
+     "120 g"
+    ],
+    [
+     "Beurre",
+     "100 g"
+    ],
+    [
+     "Œufs",
+     "2"
+    ],
+    [
+     "Cerneaux de noix",
+     "80 g"
+    ],
+    [
+     "Bicarbonate",
+     "1 c. à café"
+    ],
+    [
+     "Cannelle",
+     "1 c. à café"
+    ],
+    [
+     "Vanille",
+     "1 c. à café"
+    ]
+   ]
+  },
+  {
+   "t": 15,
+   "n": 1,
+   "titre": [
+    "Écraser"
+   ],
+   "pied": "À la fourchette, en laissant quelques morceaux."
+  },
+  {
+   "t": 24.4,
+   "n": 2,
+   "titre": [
+    "Mélanger"
+   ],
+   "pied": "Beurre fondu tiède, vergeoise, œufs, vanille."
+  },
+  {
+   "t": 34.1,
+   "n": 3,
+   "titre": [
+    "La farine"
+   ],
+   "pied": "On s’arrête dès qu’elle a disparu."
+  },
+  {
+   "t": 39.8,
+   "n": 4,
+   "titre": [
+    "Mouler"
+   ],
+   "pied": "La pâte dans le moule, le dessus bien lissé."
+  },
+  {
+   "t": 51.6,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "55 à 65 min à 170 °C, sans ouvrir. Puis 1 h 15 pour refroidir."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "avant d’en jeter une"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 63.4,
+  "titre": [
+   "Banana",
+   "bread"
+  ],
+  "sous": "Sauve tes bananes"
+ },
+ "textes": {
+  "instagram_reel": "Tes bananes sont toutes noires ? Parfait. Ne les jette surtout pas.\n\nTrois bananes, 15 minutes de travail, et tu mélanges à peine. Il est encore meilleur le lendemain.\n\nEnvoie ça à la personne qui oublie ses bananes.\nLa recette au gramme près : lien dans la bio.\n\n#bananabread #antigaspi #gouter #gateaumaison",
+  "instagram_carrousel": "Trois bananes trop mûres, et le goûter est réglé.\n\nEnregistre-le avant d’en jeter une.\nLa recette complète : lien dans la bio.\n\n#bananabread #antigaspi #gouter #gateaumaison",
+  "pinterest_photo": {
+   "titre": "Banana bread moelleux aux bananes très mûres",
+   "texte": "Trois bananes presque noires, du beurre, de la vergeoise et des noix. 1 heure à 170 °C, et il est encore meilleur le lendemain. Pour 10 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/banana-bread"
+  },
+  "pinterest_video": {
+   "titre": "Banana bread, étape par étape",
+   "texte": "Trois bananes presque noires, du beurre, de la vergeoise et des noix. 1 heure à 170 °C, et il est encore meilleur le lendemain. Pour 10 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/banana-bread"
+  },
+  "youtube_short": {
+   "titre": "Bananes trop mûres ? Ne les jette pas, fais ça",
+   "texte": "Trois bananes presque noires, du beurre, de la vergeoise et des noix. 1 heure à 170 °C, et il est encore meilleur le lendemain. Pour 10 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/banana-bread\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Banana bread : la recette étape par étape",
+   "texte": "Trois bananes presque noires, du beurre, de la vergeoise et des noix. 1 heure à 170 °C, et il est encore meilleur le lendemain. Pour 10 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/banana-bread\n\n15 minutes de travail, 1 heure de cuisson, 1 h 15 de repos.\nAnimation 3D."
+  }
+ }
+}

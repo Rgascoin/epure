@@ -1,0 +1,188 @@
+{
+ "slug": "pancakes",
+ "nom": "Pancakes moelleux",
+ "court": [
+  {
+   "de": 41.5,
+   "a": 44,
+   "s": 2.1,
+   "accroche": true,
+   "titre": [
+    "Tes pancakes",
+    "sont plats ?"
+   ],
+   "sous": "Tu mélanges trop.",
+   "dit": "Tes pancakes sont plats ? Tu mélanges trop."
+  },
+  {
+   "de": 6,
+   "a": 17,
+   "s": 4.4,
+   "titre": [
+    "Le sec, puis le liquide"
+   ],
+   "sous": "Deux bols",
+   "dit": "Le sec d'un côté, le liquide de l'autre. Deux bols, promis, ça vaut le coup."
+  },
+  {
+   "de": 17.6,
+   "a": 23,
+   "s": 4.4,
+   "titre": [
+    "Des grumeaux ? Parfait"
+   ],
+   "sous": "On s’arrête là",
+   "dit": "Tu mélanges à peine. Il reste des grumeaux ? Parfait. Pose le fouet."
+  },
+  {
+   "de": 23.5,
+   "a": 29.2,
+   "s": 2.3,
+   "titre": [
+    "15 min de repos"
+   ],
+   "sous": "Les bulles arrivent",
+   "dit": "Quinze minutes de repos. Tu vois les bulles ?"
+  },
+  {
+   "de": 29.7,
+   "a": 40.1,
+   "s": 2.8,
+   "titre": [
+    "2 à 3 min, puis 1 à 2"
+   ],
+   "sous": "On n’écrase pas",
+   "dit": "Deux à trois minutes, tu retournes, et tu n'écrases pas."
+  },
+  {
+   "de": 44.5,
+   "a": 47.7,
+   "s": 1.9,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui dort encore"
+   ],
+   "dit": "Envoie ça à la personne qui dort encore."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 45.8,
+   "accroche": true,
+   "titre": [
+    "12 pancakes",
+    "bien gonflés"
+   ],
+   "sous": "Avec des grumeaux"
+  },
+  {
+   "liste": "Pour 12 pancakes",
+   "lignes": [
+    [
+     "Farine",
+     "250 g"
+    ],
+    [
+     "Lait entier",
+     "30 cl"
+    ],
+    [
+     "Œufs",
+     "2"
+    ],
+    [
+     "Beurre",
+     "50 g"
+    ],
+    [
+     "Sucre",
+     "30 g"
+    ],
+    [
+     "Levure chimique",
+     "11 g"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 9.4,
+   "n": 1,
+   "titre": [
+    "Le sec"
+   ],
+   "pied": "Farine, levure, sucre et sel. Un puits au centre."
+  },
+  {
+   "t": 15.5,
+   "n": 2,
+   "titre": [
+    "Le liquide"
+   ],
+   "pied": "Œufs et lait au fouet, puis le beurre fondu."
+  },
+  {
+   "t": 22.15,
+   "n": 3,
+   "titre": [
+    "Mélanger à peine"
+   ],
+   "pied": "On s’arrête dès que la farine a disparu."
+  },
+  {
+   "t": 27.9,
+   "n": 4,
+   "titre": [
+    "Reposer"
+   ],
+   "pied": "15 min à couvert. On ne remélange pas."
+  },
+  {
+   "t": 34.45,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "2 à 3 min, on retourne, puis 1 à 2 min. Sans écraser."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour dimanche matin"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 45.8,
+  "titre": [
+   "Pancakes",
+   "moelleux"
+  ],
+  "sous": "Bien gonflés"
+ },
+ "textes": {
+  "instagram_reel": "Tes pancakes sont plats ? Tu mélanges trop.\n\nQuelques grumeaux, 15 minutes de repos, et tu ne les écrases pas à la spatule.\n\nEnvoie ça à la personne qui dort encore.\nLa recette au gramme près : lien dans la bio.\n\n#pancakes #brunch #petitdejeuner #recettefacile",
+  "instagram_carrousel": "12 pancakes bien gonflés, et les grumeaux sont autorisés.\n\nEnregistre-les pour dimanche matin.\nLa recette complète : lien dans la bio.\n\n#pancakes #brunch #petitdejeuner #recettefacile",
+  "pinterest_photo": {
+   "titre": "Pancakes moelleux et bien gonflés",
+   "texte": "Une pâte à peine mélangée, 15 minutes de repos et une cuisson douce. 2 à 3 minutes d’un côté, 1 à 2 de l’autre. Pour 12 pancakes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/pancakes"
+  },
+  "pinterest_video": {
+   "titre": "Pancakes moelleux, étape par étape",
+   "texte": "Une pâte à peine mélangée, 15 minutes de repos et une cuisson douce. 2 à 3 minutes d’un côté, 1 à 2 de l’autre. Pour 12 pancakes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/pancakes"
+  },
+  "youtube_short": {
+   "titre": "Tes pancakes sont plats ? Garde les grumeaux",
+   "texte": "Une pâte à peine mélangée, 15 minutes de repos et une cuisson douce. 2 à 3 minutes d’un côté, 1 à 2 de l’autre. Pour 12 pancakes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/pancakes\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Pancakes moelleux : la recette étape par étape",
+   "texte": "Une pâte à peine mélangée, 15 minutes de repos et une cuisson douce. 2 à 3 minutes d’un côté, 1 à 2 de l’autre. Pour 12 pancakes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/pancakes\n\n15 minutes de préparation, 15 minutes de repos, 20 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

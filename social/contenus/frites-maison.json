@@ -1,0 +1,172 @@
+{
+ "slug": "frites-maison",
+ "nom": "Frites maison",
+ "court": [
+  {
+   "de": 53,
+   "a": 55.5,
+   "s": 2.3,
+   "accroche": true,
+   "titre": [
+    "Tes frites",
+    "sont molles ?"
+   ],
+   "sous": "Il manque un bain.",
+   "dit": "Tes frites sont molles ? Il manque un bain."
+  },
+  {
+   "de": 6,
+   "a": 21.8,
+   "s": 3.1,
+   "titre": [
+    "Tailler, tremper"
+   ],
+   "sous": "30 min dans l’eau froide",
+   "dit": "Des bâtonnets d'un centimètre, et trente minutes dans l'eau froide."
+  },
+  {
+   "de": 22.3,
+   "a": 27.5,
+   "s": 3.2,
+   "titre": [
+    "Bien sécher"
+   ],
+   "sous": "Entre deux torchons",
+   "dit": "Tu les sèches. Vraiment. L'eau et l'huile chaude, c'est non."
+  },
+  {
+   "de": 34.3,
+   "a": 40.3,
+   "s": 3.9,
+   "titre": [
+    "1er bain : 150 °C"
+   ],
+   "sous": "6 à 7 min",
+   "dit": "Premier bain, cent cinquante degrés. Elles restent pâles, c'est normal."
+  },
+  {
+   "de": 45.9,
+   "a": 51.7,
+   "s": 4.3,
+   "titre": [
+    "2e bain : 180 °C"
+   ],
+   "sous": "2 à 3 min",
+   "dit": "Deuxième bain, cent quatre-vingts. Et là, elles chantent."
+  },
+  {
+   "de": 55.6,
+   "a": 57.5,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui pique les frites"
+   ],
+   "dit": "Envoie ça à la personne qui pique les frites."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 56,
+   "accroche": true,
+   "titre": [
+    "Des frites qui",
+    "croustillent"
+   ],
+   "sous": "Le secret : deux bains"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Pommes de terre farineuses",
+     "1 kg"
+    ],
+    [
+     "Huile de friture",
+     "2 l"
+    ],
+    [
+     "Sel fin",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 13.1,
+   "n": 1,
+   "titre": [
+    "Tailler"
+   ],
+   "pied": "Des tranches de 1 cm, puis des bâtonnets de 1 cm."
+  },
+  {
+   "t": 21,
+   "n": 2,
+   "titre": [
+    "Tremper"
+   ],
+   "pied": "30 min dans l’eau froide, puis on rince."
+  },
+  {
+   "t": 26.65,
+   "n": 3,
+   "titre": [
+    "Sécher"
+   ],
+   "pied": "Entre deux torchons. La moindre goutte fait crépiter l’huile."
+  },
+  {
+   "t": 39.55,
+   "n": 4,
+   "titre": [
+    "Premier bain"
+   ],
+   "pied": "150 °C, 6 à 7 min, par petites poignées. Puis 15 min de repos."
+  },
+  {
+   "t": 50.85,
+   "n": 5,
+   "titre": [
+    "Second bain"
+   ],
+   "pied": "180 °C, 2 à 3 min. L’huile ne dépasse jamais le tiers de la hauteur."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour ce week-end"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 56,
+  "titre": [
+   "Frites",
+   "maison"
+  ],
+  "sous": "Deux bains, pas un"
+ },
+ "textes": {
+  "instagram_reel": "Tes frites sont molles ? Il manque un bain.\n\n150 °C pour les cuire, 180 °C pour les dorer. Et tu les sèches bien avant, sinon l’huile crépite. On ne quitte jamais la cuisine tant que l’huile est sur le feu.\n\nEnvoie ça à la personne qui pique les frites.\nLa recette au gramme près : lien dans la bio.\n\n#frites #fritesmaison #pommesdeterre #astucecuisine",
+  "instagram_carrousel": "Des frites qui croustillent, avec 2 ingrédients et 2 bains.\n\nEnregistre-les pour ce week-end.\nLa recette complète : lien dans la bio.\n\n#frites #fritesmaison #pommesdeterre #astucecuisine",
+  "pinterest_photo": {
+   "titre": "Frites maison croustillantes en deux bains",
+   "texte": "Des pommes de terre farineuses, trempées, bien séchées, puis cuites à 150 °C et dorées à 180 °C. Pour 4 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/frites-maison"
+  },
+  "pinterest_video": {
+   "titre": "Frites maison, étape par étape",
+   "texte": "Des pommes de terre farineuses, trempées, bien séchées, puis cuites à 150 °C et dorées à 180 °C. Pour 4 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/frites-maison"
+  },
+  "youtube_short": {
+   "titre": "Tes frites sont molles ? Il manque un bain",
+   "texte": "Des pommes de terre farineuses, trempées, bien séchées, puis cuites à 150 °C et dorées à 180 °C. Pour 4 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/frites-maison\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Frites maison : la recette étape par étape",
+   "texte": "Des pommes de terre farineuses, trempées, bien séchées, puis cuites à 150 °C et dorées à 180 °C. Pour 4 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/frites-maison\n\n20 minutes de travail, 45 minutes de repos, 50 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

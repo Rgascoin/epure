@@ -1,0 +1,191 @@
+{
+ "slug": "poulet-roti",
+ "nom": "Poulet rôti au four",
+ "court": [
+  {
+   "de": 56,
+   "a": 60,
+   "s": 3,
+   "accroche": true,
+   "titre": [
+    "Ton poulet a la peau",
+    "toute molle ?"
+   ],
+   "sous": "Il était mouillé.",
+   "dit": "Ton poulet a la peau toute molle ? Il était mouillé."
+  },
+  {
+   "de": 6,
+   "a": 10.3,
+   "s": 2.8,
+   "titre": [
+    "Sécher la peau"
+   ],
+   "sous": "Jamais sous l’eau",
+   "dit": "Tu le sèches partout. Et tu ne le passes jamais sous l'eau."
+  },
+  {
+   "de": 11,
+   "a": 25,
+   "s": 4,
+   "titre": [
+    "Citron, ail, thym"
+   ],
+   "sous": "Et du beurre partout",
+   "dit": "Citron, ail, thym à l'intérieur. Et du beurre partout, partout."
+  },
+  {
+   "de": 31,
+   "a": 38,
+   "s": 4.3,
+   "titre": [
+    "1 h 10 à 210 °C"
+   ],
+   "sous": "Arrosé deux fois",
+   "dit": "Une heure dix à deux cent dix. Tu l'arroses deux fois, et après tu le laisses tranquille."
+  },
+  {
+   "de": 38.5,
+   "a": 49,
+   "s": 3.1,
+   "titre": [
+    "74 °C dans la cuisse"
+   ],
+   "sous": "Puis 15 min de repos",
+   "dit": "Soixante-quatorze degrés dans la cuisse, et quinze minutes de repos."
+  },
+  {
+   "de": 62,
+   "a": 66,
+   "s": 2.1,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui vole la peau"
+   ],
+   "dit": "Envoie ça à la personne qui vole la peau."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 43,
+   "accroche": true,
+   "titre": [
+    "Une peau qui",
+    "croustille"
+   ],
+   "sous": "Le poulet du dimanche"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Poulet fermier",
+     "1,6 à 1,8 kg"
+    ],
+    [
+     "Beurre",
+     "40 g"
+    ],
+    [
+     "Citron",
+     "1"
+    ],
+    [
+     "Ail",
+     "6 gousses"
+    ],
+    [
+     "Oignon",
+     "1"
+    ],
+    [
+     "Thym frais",
+     "4 brins"
+    ],
+    [
+     "Laurier",
+     "1 feuille"
+    ],
+    [
+     "Sel fin",
+     "2 c. à café"
+    ]
+   ]
+  },
+  {
+   "t": 9.3,
+   "n": 1,
+   "titre": [
+    "Sécher"
+   ],
+   "pied": "Partout, au papier absorbant. Jamais sous l’eau."
+  },
+  {
+   "t": 15.6,
+   "n": 2,
+   "titre": [
+    "Garnir"
+   ],
+   "pied": "Sel, citron, ail écrasé, thym et laurier."
+  },
+  {
+   "t": 23,
+   "n": 3,
+   "titre": [
+    "Beurrer"
+   ],
+   "pied": "Toute la peau, les cuisses et le dessous des ailes."
+  },
+  {
+   "t": 37,
+   "n": 4,
+   "titre": [
+    "Rôtir"
+   ],
+   "pied": "Environ 1 h 10 à 210 °C, arrosé deux fois."
+  },
+  {
+   "t": 43,
+   "n": 5,
+   "titre": [
+    "Vérifier"
+   ],
+   "pied": "74 °C au plus épais de la cuisse, puis 15 min de repos."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 63.4,
+  "titre": [
+   "Poulet rôti"
+  ],
+  "sous": "La peau croustille"
+ },
+ "textes": {
+  "instagram_reel": "Ton poulet a la peau toute molle ? Il était mouillé.\n\nTu le sèches au papier absorbant, tu le beurres partout, et tu le laisses tranquille au four. 74 °C dans la cuisse, 15 minutes de repos.\n\nEnvoie ça à la personne qui vole la peau.\nLa recette au gramme près : lien dans la bio.\n\n#pouletroti #repasdudimanche #recettefacile #cuisinefrancaise",
+  "instagram_carrousel": "Le poulet du dimanche, avec une peau qui croustille.\n\nEnregistre-le pour dimanche.\nLa recette complète : lien dans la bio.\n\n#pouletroti #repasdudimanche #recettefacile #cuisinefrancaise",
+  "pinterest_photo": {
+   "titre": "Poulet rôti au four à la peau croustillante",
+   "texte": "Un poulet bien séché, beurré, garni de citron, d’ail et de thym. Environ 1 h 10 à 210 °C, 74 °C à cœur, 15 minutes de repos. Pour 4 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/poulet-roti"
+  },
+  "pinterest_video": {
+   "titre": "Poulet rôti au four, étape par étape",
+   "texte": "Un poulet bien séché, beurré, garni de citron, d’ail et de thym. Environ 1 h 10 à 210 °C, 74 °C à cœur, 15 minutes de repos. Pour 4 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/poulet-roti"
+  },
+  "youtube_short": {
+   "titre": "Ton poulet rôti a la peau molle ? Voilà pourquoi",
+   "texte": "Un poulet bien séché, beurré, garni de citron, d’ail et de thym. Environ 1 h 10 à 210 °C, 74 °C à cœur, 15 minutes de repos. Pour 4 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/poulet-roti\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Poulet rôti au four : la recette étape par étape",
+   "texte": "Un poulet bien séché, beurré, garni de citron, d’ail et de thym. Environ 1 h 10 à 210 °C, 74 °C à cœur, 15 minutes de repos. Pour 4 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/poulet-roti\n\n20 minutes de travail, 1 h 20 de cuisson, 15 minutes de repos.\nAnimation 3D."
+  }
+ }
+}

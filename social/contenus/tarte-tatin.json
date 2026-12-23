@@ -1,0 +1,187 @@
+{
+ "slug": "tarte-tatin",
+ "nom": "Tarte tatin",
+ "court": [
+  {
+   "de": 49.3,
+   "a": 53,
+   "s": 2.9,
+   "accroche": true,
+   "titre": [
+    "Peur de la",
+    "retourner ?"
+   ],
+   "sous": "Attends 10 minutes.",
+   "dit": "Peur de la retourner ? Attends dix minutes, et vas-y."
+  },
+  {
+   "de": 13,
+   "a": 20,
+   "s": 3.4,
+   "titre": [
+    "Le caramel à sec"
+   ],
+   "sous": "Sans remuer",
+   "dit": "Le caramel, à sec. Et tu ne remues pas. J'ai dit non."
+  },
+  {
+   "de": 20.6,
+   "a": 25.2,
+   "s": 2.9,
+   "titre": [
+    "Les pommes serrées"
+   ],
+   "sous": "Vraiment serrées",
+   "dit": "Huit grosses pommes, debout, serrées comme dans le métro."
+  },
+  {
+   "de": 25.6,
+   "a": 30.5,
+   "s": 2.6,
+   "titre": [
+    "20 à 25 min sur le feu"
+   ],
+   "sous": "Elles confisent",
+   "dit": "Elles confisent vingt minutes sur le feu, avant le four."
+  },
+  {
+   "de": 31,
+   "a": 48.5,
+   "s": 3.1,
+   "titre": [
+    "La pâte par-dessus"
+   ],
+   "sous": "25 à 30 min à 200 °C",
+   "dit": "La pâte par-dessus, les bords rentrés, et au four."
+  },
+  {
+   "de": 55,
+   "a": 60.8,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui la retournera"
+   ],
+   "dit": "Envoie ça à la personne qui la retournera."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 58.9,
+   "accroche": true,
+   "titre": [
+    "La tatin",
+    "bien confite"
+   ],
+   "sous": "Le grand retournement"
+  },
+  {
+   "liste": "Pour 8",
+   "lignes": [
+    [
+     "Grosses pommes",
+     "8"
+    ],
+    [
+     "Farine",
+     "200 g"
+    ],
+    [
+     "Beurre doux",
+     "110 g"
+    ],
+    [
+     "Beurre demi-sel",
+     "80 g"
+    ],
+    [
+     "Sucre",
+     "165 g"
+    ],
+    [
+     "Eau glacée",
+     "5 cl"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 19.25,
+   "n": 1,
+   "titre": [
+    "Le caramel"
+   ],
+   "pied": "Le sucre à sec, sans remuer. Puis le beurre, hors du feu."
+  },
+  {
+   "t": 24,
+   "n": 2,
+   "titre": [
+    "Les pommes"
+   ],
+   "pied": "Debout, très serrées. On force un peu."
+  },
+  {
+   "t": 29.7,
+   "n": 3,
+   "titre": [
+    "Confire"
+   ],
+   "pied": "20 à 25 min sur feu moyen."
+  },
+  {
+   "t": 47.1,
+   "n": 4,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "La pâte posée dessus, 25 à 30 min à 200 °C."
+  },
+  {
+   "t": 52,
+   "n": 5,
+   "titre": [
+    "Retourner"
+   ],
+   "pied": "Après 10 min, pas plus. Avec des gants, d’un seul geste."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 58.9,
+  "titre": [
+   "Tarte tatin"
+  ],
+  "sous": "Pommes confites au caramel"
+ },
+ "textes": {
+  "instagram_reel": "Peur de la retourner ? Attends 10 minutes, et vas-y.\n\nPas plus, sinon le caramel colle. Des gants, le plat dessus, et un seul geste.\n\nEnvoie ça à la personne qui la retournera.\nLa recette au gramme près : lien dans la bio.\n\n#tartetatin #pommes #caramel #dessertmaison",
+  "instagram_carrousel": "Une tatin bien confite : les pommes cuisent d’abord dans le caramel, avant le four.\n\nEnregistre-la pour dimanche.\nLa recette complète : lien dans la bio.\n\n#tartetatin #pommes #caramel #dessertmaison",
+  "pinterest_photo": {
+   "titre": "Tarte tatin aux pommes confites au caramel",
+   "texte": "Des pommes très serrées, confites 20 à 25 minutes dans le caramel, puis cuites sous une pâte maison à 200 °C. Pour 8 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/tarte-tatin"
+  },
+  "pinterest_video": {
+   "titre": "Tarte tatin, étape par étape",
+   "texte": "Des pommes très serrées, confites 20 à 25 minutes dans le caramel, puis cuites sous une pâte maison à 200 °C. Pour 8 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/tarte-tatin"
+  },
+  "youtube_short": {
+   "titre": "Comment retourner une tarte tatin sans la rater",
+   "texte": "Des pommes très serrées, confites 20 à 25 minutes dans le caramel, puis cuites sous une pâte maison à 200 °C. Pour 8 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/tarte-tatin\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Tarte tatin : la recette étape par étape",
+   "texte": "Des pommes très serrées, confites 20 à 25 minutes dans le caramel, puis cuites sous une pâte maison à 200 °C. Pour 8 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/tarte-tatin\n\n35 minutes de travail, 1 h 05 de cuisson, 20 minutes de repos.\nAnimation 3D."
+  }
+ }
+}

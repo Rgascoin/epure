@@ -1,0 +1,192 @@
+{
+ "slug": "madeleines",
+ "nom": "Madeleines",
+ "court": [
+  {
+   "de": 49,
+   "a": 51.5,
+   "s": 3,
+   "accroche": true,
+   "titre": [
+    "Pas de bosse sur",
+    "tes madeleines ?"
+   ],
+   "sous": "Il fait trop chaud.",
+   "dit": "Pas de bosse sur tes madeleines ? Ta pâte a eu trop chaud."
+  },
+  {
+   "de": 11.6,
+   "a": 18.2,
+   "s": 2.7,
+   "titre": [
+    "Œufs, sucre, miel"
+   ],
+   "sous": "2 à 3 min au fouet",
+   "dit": "Des œufs, du sucre, un peu de miel, et tu fouettes."
+  },
+  {
+   "de": 18.7,
+   "a": 23.5,
+   "s": 3.6,
+   "titre": [
+    "Farine, puis beurre"
+   ],
+   "sous": "Juste assez",
+   "dit": "La farine, juste assez. Puis le beurre fondu, en filet."
+  },
+  {
+   "de": 24,
+   "a": 29.7,
+   "s": 3.5,
+   "titre": [
+    "3 h au frais"
+   ],
+   "sous": "C’est lui, le secret",
+   "dit": "Trois heures au frigo. Je sais, c'est long. Mais c'est la bosse."
+  },
+  {
+   "de": 37,
+   "a": 48.1,
+   "s": 3.8,
+   "titre": [
+    "220 °C, puis 180 °C"
+   ],
+   "sous": "4 min, puis 6 à 7 min",
+   "dit": "Quatre minutes à deux cent vingt, puis six à cent quatre-vingts. On n'ouvre pas."
+  },
+  {
+   "de": 51.8,
+   "a": 53.8,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui en mange quatre"
+   ],
+   "dit": "Envoie ça à la personne qui en mange quatre."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 52.4,
+   "accroche": true,
+   "titre": [
+    "La bosse,",
+    "à chaque fois"
+   ],
+   "sous": "24 madeleines"
+  },
+  {
+   "liste": "Pour 24 madeleines",
+   "lignes": [
+    [
+     "Farine",
+     "150 g"
+    ],
+    [
+     "Sucre",
+     "130 g"
+    ],
+    [
+     "Beurre",
+     "125 g"
+    ],
+    [
+     "Œufs",
+     "3"
+    ],
+    [
+     "Miel liquide",
+     "20 g"
+    ],
+    [
+     "Levure chimique",
+     "5 g"
+    ],
+    [
+     "Citron non traité",
+     "1"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 17.35,
+   "n": 1,
+   "titre": [
+    "Fouetter"
+   ],
+   "pied": "Œufs, sucre, miel et zeste, 2 à 3 min."
+  },
+  {
+   "t": 22.7,
+   "n": 2,
+   "titre": [
+    "Mélanger"
+   ],
+   "pied": "La farine, juste assez, puis le beurre en filet."
+  },
+  {
+   "t": 28.4,
+   "n": 3,
+   "titre": [
+    "Au froid"
+   ],
+   "pied": "3 h au moins. C’est le froid qui fait la bosse."
+  },
+  {
+   "t": 34.85,
+   "n": 4,
+   "titre": [
+    "Garnir"
+   ],
+   "pied": "Une cuillerée au centre, sans étaler."
+  },
+  {
+   "t": 46.7,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "4 min à 220 °C, puis 6 à 7 min à 180 °C, sans ouvrir."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour le goûter"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 52.4,
+  "titre": [
+   "Madeleines",
+   "avec la bosse"
+  ],
+  "sous": "Le secret est au frais"
+ },
+ "textes": {
+  "instagram_reel": "Pas de bosse sur tes madeleines ? Ta pâte a eu trop chaud.\n\n3 heures au frais, puis un four très chaud : c’est ce choc qui fait la bosse. Et on n’ouvre pas la porte.\n\nEnvoie ça à la personne qui en mange quatre.\nLa recette au gramme près : lien dans la bio.\n\n#madeleines #madeleinesmaison #gouter #patisseriemaison",
+  "instagram_carrousel": "24 madeleines, et la bosse à chaque fois.\n\nEnregistre-les pour le goûter.\nLa recette complète : lien dans la bio.\n\n#madeleines #madeleinesmaison #gouter #patisseriemaison",
+  "pinterest_photo": {
+   "titre": "Madeleines maison avec une belle bosse",
+   "texte": "Une pâte au miel et au citron, 3 heures au frais, puis 4 minutes à 220 °C et 6 à 7 minutes à 180 °C. Pour 24 madeleines.",
+   "lien": "https://www.epure-cuisine.fr/recettes/madeleines"
+  },
+  "pinterest_video": {
+   "titre": "Madeleines, étape par étape",
+   "texte": "Une pâte au miel et au citron, 3 heures au frais, puis 4 minutes à 220 °C et 6 à 7 minutes à 180 °C. Pour 24 madeleines. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/madeleines"
+  },
+  "youtube_short": {
+   "titre": "Pas de bosse sur tes madeleines ? Voilà pourquoi",
+   "texte": "Une pâte au miel et au citron, 3 heures au frais, puis 4 minutes à 220 °C et 6 à 7 minutes à 180 °C. Pour 24 madeleines.\n\nLa recette : https://www.epure-cuisine.fr/recettes/madeleines\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Madeleines : la recette étape par étape",
+   "texte": "Une pâte au miel et au citron, 3 heures au frais, puis 4 minutes à 220 °C et 6 à 7 minutes à 180 °C. Pour 24 madeleines.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/madeleines\n\n20 minutes de travail, 3 heures de repos, 22 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

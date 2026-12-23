@@ -1,0 +1,192 @@
+{
+ "slug": "fondant-au-chocolat",
+ "nom": "Fondant au chocolat, cœur coulant",
+ "court": [
+  {
+   "de": 51.5,
+   "a": 54.8,
+   "s": 2.6,
+   "accroche": true,
+   "titre": [
+    "Ton fondant",
+    "coule pas ?"
+   ],
+   "sous": "Une minute de trop.",
+   "dit": "Ton fondant ne coule pas ? Une minute de trop."
+  },
+  {
+   "de": 6,
+   "a": 10.3,
+   "s": 4.1,
+   "titre": [
+    "Beurre + cacao"
+   ],
+   "sous": "Partout dans le ramequin",
+   "dit": "Du beurre et du cacao partout dans le ramequin. Sinon, il reste dedans."
+  },
+  {
+   "de": 11,
+   "a": 17,
+   "s": 2.6,
+   "titre": [
+    "Chocolat et beurre"
+   ],
+   "sous": "Au bain-marie",
+   "dit": "Chocolat et beurre, au bain-marie. Tranquille."
+  },
+  {
+   "de": 17.7,
+   "a": 29.6,
+   "s": 3.4,
+   "titre": [
+    "Œufs et sucre fouettés"
+   ],
+   "sous": "Puis le chocolat, puis la farine",
+   "dit": "Tu fouettes les œufs et le sucre, puis le chocolat, puis la farine."
+  },
+  {
+   "de": 37,
+   "a": 48,
+   "s": 2.9,
+   "titre": [
+    "10 min à 210 °C"
+   ],
+   "sous": "Pas une de plus",
+   "dit": "Dix minutes à deux cent dix. Pas onze. Dix."
+  },
+  {
+   "de": 48.6,
+   "a": 51.3,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui lèche la cuillère"
+   ],
+   "dit": "Envoie ça à la personne qui lèche la cuillère."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 53.2,
+   "accroche": true,
+   "titre": [
+    "Le cœur coulant,",
+    "à tous les coups"
+   ],
+   "sous": "10 minutes au four"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Chocolat noir",
+     "120 g"
+    ],
+    [
+     "Beurre",
+     "110 g"
+    ],
+    [
+     "Œufs",
+     "2"
+    ],
+    [
+     "Jaunes d’œufs",
+     "2"
+    ],
+    [
+     "Sucre",
+     "50 g"
+    ],
+    [
+     "Farine",
+     "25 g"
+    ],
+    [
+     "Cacao",
+     "1 c. à soupe"
+    ],
+    [
+     "Sel",
+     "1 pincée"
+    ]
+   ]
+  },
+  {
+   "t": 9.2,
+   "n": 1,
+   "titre": [
+    "Chemiser"
+   ],
+   "pied": "Du beurre mou partout, puis le cacao. On tapote l’excédent."
+  },
+  {
+   "t": 16.25,
+   "n": 2,
+   "titre": [
+    "Fondre"
+   ],
+   "pied": "Chocolat et beurre, sur une eau qui frémit à peine."
+  },
+  {
+   "t": 22.65,
+   "n": 3,
+   "titre": [
+    "Fouetter"
+   ],
+   "pied": "Œufs, sucre et sel, 2 à 3 min."
+  },
+  {
+   "t": 28.85,
+   "n": 4,
+   "titre": [
+    "Assembler"
+   ],
+   "pied": "Le chocolat tiède en filet, puis la farine d’un coup."
+  },
+  {
+   "t": 46.65,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "10 min à 210 °C. On attend 1 min, et on démoule."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour samedi soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 53.2,
+  "titre": [
+   "Fondant",
+   "cœur coulant"
+  ],
+  "sous": "10 minutes au four"
+ },
+ "textes": {
+  "instagram_reel": "Ton fondant ne coule pas ? Une minute de trop.\n\n10 minutes à 210 °C. Pas 11. Et tu beurres bien le ramequin, sinon il reste dedans.\n\nEnvoie ça à la personne qui lèche la cuillère.\n\nLe cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette au gramme près : lien dans la bio.\n\n#fondantauchocolat #coeurcoulant #chocolat #dessertfacile",
+  "instagram_carrousel": "Un cœur coulant à tous les coups, avec 10 minutes de four.\n\nEnregistre-le pour samedi soir.\n\nLe cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette complète : lien dans la bio.\n\n#fondantauchocolat #coeurcoulant #chocolat #dessertfacile",
+  "pinterest_photo": {
+   "titre": "Fondant au chocolat cœur coulant, 10 minutes au four",
+   "texte": "Du chocolat noir, du beurre, des œufs et très peu de farine. 10 minutes à 210 °C, 1 minute de repos, et on démoule. Pour 4 personnes. Le cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.",
+   "lien": "https://www.epure-cuisine.fr/recettes/fondant-au-chocolat"
+  },
+  "pinterest_video": {
+   "titre": "Fondant au chocolat, cœur coulant, étape par étape",
+   "texte": "Du chocolat noir, du beurre, des œufs et très peu de farine. 10 minutes à 210 °C, 1 minute de repos, et on démoule. Pour 4 personnes. Le cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/fondant-au-chocolat"
+  },
+  "youtube_short": {
+   "titre": "Ton fondant au chocolat ne coule pas ? Une minute de trop",
+   "texte": "Du chocolat noir, du beurre, des œufs et très peu de farine. 10 minutes à 210 °C, 1 minute de repos, et on démoule. Pour 4 personnes.\n\nLe cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette : https://www.epure-cuisine.fr/recettes/fondant-au-chocolat\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Fondant au chocolat, cœur coulant : la recette étape par étape",
+   "texte": "Du chocolat noir, du beurre, des œufs et très peu de farine. 10 minutes à 210 °C, 1 minute de repos, et on démoule. Pour 4 personnes.\n\nLe cœur coulant contient des œufs peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/fondant-au-chocolat\n\n20 minutes de préparation, 10 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

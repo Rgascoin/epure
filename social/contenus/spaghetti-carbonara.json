@@ -1,0 +1,188 @@
+{
+ "slug": "spaghetti-carbonara",
+ "nom": "Spaghetti alla carbonara",
+ "court": [
+  {
+   "de": 37.5,
+   "a": 40,
+   "s": 2.7,
+   "accroche": true,
+   "titre": [
+    "De la crème dans",
+    "ta carbo ?"
+   ],
+   "sous": "On va arranger ça.",
+   "dit": "De la crème dans ta carbo ? On va arranger ça."
+  },
+  {
+   "de": 6,
+   "a": 12.5,
+   "s": 4.1,
+   "titre": [
+    "Œufs + pecorino"
+   ],
+   "sous": "Et beaucoup de poivre",
+   "dit": "Des œufs, du pecorino, et beaucoup de poivre. C'est ça, la crème."
+  },
+  {
+   "de": 13,
+   "a": 19.2,
+   "s": 3.7,
+   "titre": [
+    "Guanciale, à froid"
+   ],
+   "sous": "8 à 10 min, sans matière grasse",
+   "dit": "Le guanciale démarre dans une poêle froide. Patience, il fond."
+  },
+  {
+   "de": 19.7,
+   "a": 30.6,
+   "s": 3.9,
+   "titre": [
+    "2 min de moins"
+   ],
+   "sous": "Les pâtes finissent à la poêle",
+   "dit": "Les pâtes, deux minutes de moins que le paquet. Elles finissent dans la poêle."
+  },
+  {
+   "de": 31,
+   "a": 36.4,
+   "s": 3.2,
+   "titre": [
+    "Hors du feu !"
+   ],
+   "sous": "Sinon, omelette",
+   "dit": "Les œufs, hors du feu. Sinon tu as fait une omelette."
+  },
+  {
+   "de": 40.5,
+   "a": 43.5,
+   "s": 2.1,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui met de la crème"
+   ],
+   "dit": "Envoie ça à la personne qui met de la crème."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 41.7,
+   "accroche": true,
+   "titre": [
+    "La carbonara",
+    "sans crème"
+   ],
+   "sous": "25 minutes"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Spaghetti",
+     "400 g"
+    ],
+    [
+     "Guanciale",
+     "150 g"
+    ],
+    [
+     "Jaunes d’œufs",
+     "4"
+    ],
+    [
+     "Œuf entier",
+     "1"
+    ],
+    [
+     "Pecorino",
+     "80 g"
+    ],
+    [
+     "Parmesan, si tu aimes",
+     "20 g"
+    ],
+    [
+     "Poivre noir",
+     "2 c. à café"
+    ]
+   ]
+  },
+  {
+   "t": 11.75,
+   "n": 1,
+   "titre": [
+    "La crème d’œufs"
+   ],
+   "pied": "Jaunes, œuf entier, pecorino et beaucoup de poivre."
+  },
+  {
+   "t": 18.45,
+   "n": 2,
+   "titre": [
+    "Le guanciale"
+   ],
+   "pied": "Poêle froide au départ, 8 à 10 min, sans matière grasse."
+  },
+  {
+   "t": 24,
+   "n": 3,
+   "titre": [
+    "Les pâtes"
+   ],
+   "pied": "2 min de moins que le paquet."
+  },
+  {
+   "t": 29.55,
+   "n": 4,
+   "titre": [
+    "Enrober"
+   ],
+   "pied": "1 min à feu moyen, avec un peu d’eau de cuisson."
+  },
+  {
+   "t": 35.6,
+   "n": 5,
+   "titre": [
+    "Hors du feu"
+   ],
+   "pied": "On ajoute les œufs et on remue vivement."
+  },
+  {
+   "fin": [
+    "Enregistre-la",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 41.7,
+  "titre": [
+   "La vraie",
+   "carbonara"
+  ],
+  "sous": "Zéro crème"
+ },
+ "textes": {
+  "instagram_reel": "De la crème dans ta carbo ? On va arranger ça.\n\nDes œufs, du pecorino, du guanciale. Et les œufs vont hors du feu, sinon tu as fait une omelette.\n\nEnvoie ça à la personne qui met de la crème.\n\nLes œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette au gramme près : lien dans la bio.\n\n#carbonara #spaghetti #pates #recetterapide",
+  "instagram_carrousel": "La carbonara en 25 minutes, sans une goutte de crème.\n\nEnregistre-la pour ce soir.\n\nLes œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\nLa recette complète : lien dans la bio.\n\n#carbonara #spaghetti #pates #recetterapide",
+  "pinterest_photo": {
+   "titre": "Spaghetti alla carbonara, la recette sans crème",
+   "texte": "Des œufs, du pecorino, du guanciale et du poivre. Le secret : les œufs s’ajoutent hors du feu. Pour 4 personnes, prêt en 25 minutes. Les œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.",
+   "lien": "https://www.epure-cuisine.fr/recettes/spaghetti-carbonara"
+  },
+  "pinterest_video": {
+   "titre": "Spaghetti alla carbonara, étape par étape",
+   "texte": "Des œufs, du pecorino, du guanciale et du poivre. Le secret : les œufs s’ajoutent hors du feu. Pour 4 personnes, prêt en 25 minutes. Les œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/spaghetti-carbonara"
+  },
+  "youtube_short": {
+   "titre": "De la crème dans la carbonara ? Voilà comment faire sans",
+   "texte": "Des œufs, du pecorino, du guanciale et du poivre. Le secret : les œufs s’ajoutent hors du feu. Pour 4 personnes, prêt en 25 minutes.\n\nLes œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette : https://www.epure-cuisine.fr/recettes/spaghetti-carbonara\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Spaghetti alla carbonara : la recette étape par étape",
+   "texte": "Des œufs, du pecorino, du guanciale et du poivre. Le secret : les œufs s’ajoutent hors du feu. Pour 4 personnes, prêt en 25 minutes.\n\nLes œufs restent peu cuits : à éviter pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/spaghetti-carbonara\n\n10 minutes de préparation, 15 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

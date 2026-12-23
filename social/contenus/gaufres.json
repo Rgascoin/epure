@@ -1,0 +1,192 @@
+{
+ "slug": "gaufres",
+ "nom": "Gaufres",
+ "court": [
+  {
+   "de": 37.3,
+   "a": 39.5,
+   "s": 2.6,
+   "accroche": true,
+   "titre": [
+    "Tes gaufres",
+    "sont molles ?"
+   ],
+   "sous": "Ne les empile pas.",
+   "dit": "Tes gaufres sont molles ? Arrête de les empiler."
+  },
+  {
+   "de": 6,
+   "a": 18.5,
+   "s": 3.9,
+   "titre": [
+    "Jaunes et lait"
+   ],
+   "sous": "La moitié d’abord",
+   "dit": "La farine, les jaunes, et le lait en deux fois. Zéro grumeau."
+  },
+  {
+   "de": 19,
+   "a": 24.6,
+   "s": 3.2,
+   "titre": [
+    "Les blancs en neige"
+   ],
+   "sous": "Voilà le secret",
+   "dit": "Les blancs, montés en neige. C'est eux qui font la légèreté."
+  },
+  {
+   "de": 25.1,
+   "a": 30.4,
+   "s": 2.1,
+   "titre": [
+    "En soulevant"
+   ],
+   "sous": "Sans écraser",
+   "dit": "Tu les ajoutes en soulevant. Doucement."
+  },
+  {
+   "de": 30.9,
+   "a": 36,
+   "s": 2.7,
+   "titre": [
+    "3 à 4 min fermé"
+   ],
+   "sous": "On n’ouvre pas",
+   "dit": "Trois à quatre minutes. Et on n'ouvre pas pour regarder."
+  },
+  {
+   "de": 39.6,
+   "a": 41.1,
+   "s": 2.2,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui ouvre toujours"
+   ],
+   "dit": "Envoie ça à la personne qui ouvre toujours."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 39.85,
+   "accroche": true,
+   "titre": [
+    "12 gaufres",
+    "croustillantes"
+   ],
+   "sous": "Et légères dedans"
+  },
+  {
+   "liste": "Pour 12 gaufres",
+   "lignes": [
+    [
+     "Farine T45",
+     "250 g"
+    ],
+    [
+     "Lait entier",
+     "40 cl"
+    ],
+    [
+     "Œufs",
+     "3"
+    ],
+    [
+     "Beurre",
+     "100 g"
+    ],
+    [
+     "Sucre",
+     "30 g"
+    ],
+    [
+     "Levure chimique",
+     "1 sachet"
+    ],
+    [
+     "Sel fin",
+     "1 pincée"
+    ],
+    [
+     "Sucre glace",
+     "30 g"
+    ]
+   ]
+  },
+  {
+   "t": 8.8,
+   "n": 1,
+   "titre": [
+    "Les poudres"
+   ],
+   "pied": "Farine, levure, sucre et sel, avec un puits au centre."
+  },
+  {
+   "t": 17.7,
+   "n": 2,
+   "titre": [
+    "Jaunes et lait"
+   ],
+   "pied": "La moitié du lait, puis le reste et le beurre fondu."
+  },
+  {
+   "t": 23.8,
+   "n": 3,
+   "titre": [
+    "Les blancs"
+   ],
+   "pied": "Vitesse moyenne, puis rapide."
+  },
+  {
+   "t": 29.6,
+   "n": 4,
+   "titre": [
+    "Incorporer"
+   ],
+   "pied": "Un tiers franchement, le reste en soulevant."
+  },
+  {
+   "t": 35.2,
+   "n": 5,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "3 à 4 min sans ouvrir. Puis en une seule couche, jamais en pile."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 39.85,
+  "titre": [
+   "Gaufres",
+   "maison"
+  ],
+  "sous": "Croustillantes et légères"
+ },
+ "textes": {
+  "instagram_reel": "Tes gaufres sont molles ? Arrête de les empiler.\n\nEn une seule couche sur une grille, elles restent croustillantes. Et les blancs en neige font le reste.\n\nEnvoie ça à la personne qui ouvre toujours le gaufrier.\nLa recette au gramme près : lien dans la bio.\n\n#gaufres #gaufresmaison #gouter #recettefacile",
+  "instagram_carrousel": "12 gaufres croustillantes dehors, légères dedans.\n\nEnregistre-les pour dimanche.\nLa recette complète : lien dans la bio.\n\n#gaufres #gaufresmaison #gouter #recettefacile",
+  "pinterest_photo": {
+   "titre": "Gaufres maison croustillantes et légères",
+   "texte": "Des blancs en neige dans la pâte, 3 à 4 minutes dans un gaufrier bien chaud, et on ne les empile pas. Pour 12 gaufres.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gaufres"
+  },
+  "pinterest_video": {
+   "titre": "Gaufres, étape par étape",
+   "texte": "Des blancs en neige dans la pâte, 3 à 4 minutes dans un gaufrier bien chaud, et on ne les empile pas. Pour 12 gaufres. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gaufres"
+  },
+  "youtube_short": {
+   "titre": "Tes gaufres ramollissent ? L’erreur que tout le monde fait",
+   "texte": "Des blancs en neige dans la pâte, 3 à 4 minutes dans un gaufrier bien chaud, et on ne les empile pas. Pour 12 gaufres.\n\nLa recette : https://www.epure-cuisine.fr/recettes/gaufres\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Gaufres : la recette étape par étape",
+   "texte": "Des blancs en neige dans la pâte, 3 à 4 minutes dans un gaufrier bien chaud, et on ne les empile pas. Pour 12 gaufres.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/gaufres\n\n20 minutes de préparation, 30 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

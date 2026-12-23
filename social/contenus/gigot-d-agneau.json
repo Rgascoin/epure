@@ -1,0 +1,188 @@
+{
+ "slug": "gigot-d-agneau",
+ "nom": "Gigot d’agneau rôti à l’ail",
+ "court": [
+  {
+   "de": 58,
+   "a": 61,
+   "s": 2.5,
+   "accroche": true,
+   "titre": [
+    "Ton gigot est",
+    "tout gris ?"
+   ],
+   "sous": "Il est trop cuit.",
+   "dit": "Ton gigot est tout gris ? Il est trop cuit."
+  },
+  {
+   "de": 11.5,
+   "a": 16.2,
+   "s": 3.4,
+   "titre": [
+    "Piquer d’ail"
+   ],
+   "sous": "Une douzaine d’entailles",
+   "dit": "Douze entailles, et un bout d'ail dans chacune. Oui, douze."
+  },
+  {
+   "de": 16.7,
+   "a": 34.3,
+   "s": 3.3,
+   "titre": [
+    "15 min à 230 °C"
+   ],
+   "sous": "Huile, romarin, thym",
+   "dit": "De l'huile, du romarin, et quinze minutes à deux cent trente."
+  },
+  {
+   "de": 35,
+   "a": 46,
+   "s": 2.7,
+   "titre": [
+    "45 à 50 min à 180 °C"
+   ],
+   "sous": "Pour 2,2 kg",
+   "dit": "Puis cent quatre-vingts, quarante-cinq à cinquante minutes."
+  },
+  {
+   "de": 46.5,
+   "a": 51,
+   "s": 3.7,
+   "titre": [
+    "55 °C à cœur = rosé"
+   ],
+   "sous": "Puis 15 à 20 min de repos",
+   "dit": "Cinquante-cinq degrés à cœur, il est rosé. Et tu le laisses reposer."
+  },
+  {
+   "de": 61.5,
+   "a": 64.2,
+   "s": 2.1,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui tient le couteau"
+   ],
+   "dit": "Envoie ça à la personne qui tient le couteau."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 62.4,
+   "accroche": true,
+   "titre": [
+    "Le gigot rosé,",
+    "sans stress"
+   ],
+   "sous": "Pour 6"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Gigot d’agneau",
+     "2,2 kg"
+    ],
+    [
+     "Ail",
+     "12 gousses"
+    ],
+    [
+     "Huile d’olive",
+     "3 c. à soupe"
+    ],
+    [
+     "Romarin",
+     "3 brins"
+    ],
+    [
+     "Thym",
+     "4 brins"
+    ],
+    [
+     "Eau chaude",
+     "25 cl"
+    ],
+    [
+     "Fleur de sel, poivre",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 14.95,
+   "n": 1,
+   "titre": [
+    "Piquer"
+   ],
+   "pied": "Une douzaine d’entailles, un bâtonnet d’ail dans chacune."
+  },
+  {
+   "t": 32.95,
+   "n": 2,
+   "titre": [
+    "Saisir"
+   ],
+   "pied": "15 min à 230 °C."
+  },
+  {
+   "t": 44.55,
+   "n": 3,
+   "titre": [
+    "Baisser"
+   ],
+   "pied": "45 à 50 min à 180 °C, un fond d’eau, arrosé deux fois."
+  },
+  {
+   "t": 49.8,
+   "n": 4,
+   "titre": [
+    "Reposer"
+   ],
+   "pied": "55 °C à cœur pour rosé. Puis 15 à 20 min sous l’aluminium."
+  },
+  {
+   "t": 56.15,
+   "n": 5,
+   "titre": [
+    "Le jus"
+   ],
+   "pied": "L’ail confit écrasé, de l’eau chaude, et on gratte les sucs."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour Pâques"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 62.4,
+  "titre": [
+   "Gigot",
+   "d’agneau"
+  ],
+  "sous": "Rosé, sans stress"
+ },
+ "textes": {
+  "instagram_reel": "Ton gigot est tout gris ? Il est trop cuit.\n\n15 minutes à 230 °C, puis 45 à 50 minutes à 180 °C pour 2,2 kg. 55 °C à cœur, il est rosé.\n\nEnvoie ça à la personne qui tient le couteau.\nLa recette au gramme près : lien dans la bio.\n\n#gigotdagneau #paques #repasdepaques #cuisinefrancaise",
+  "instagram_carrousel": "Le gigot de Pâques, rosé et sans stress. C’est le 28 mars.\n\nEnregistre-le maintenant.\nLa recette complète : lien dans la bio.\n\n#gigotdagneau #paques #repasdepaques #cuisinefrancaise",
+  "pinterest_photo": {
+   "titre": "Gigot d’agneau rôti à l’ail pour Pâques",
+   "texte": "15 minutes à 230 °C, puis 45 à 50 minutes à 180 °C, et un vrai repos sous l’aluminium. 55 °C à cœur pour un gigot rosé. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gigot-d-agneau"
+  },
+  "pinterest_video": {
+   "titre": "Gigot d’agneau rôti à l’ail, étape par étape",
+   "texte": "15 minutes à 230 °C, puis 45 à 50 minutes à 180 °C, et un vrai repos sous l’aluminium. 55 °C à cœur pour un gigot rosé. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/gigot-d-agneau"
+  },
+  "youtube_short": {
+   "titre": "Gigot d’agneau : la température pour qu’il reste rosé",
+   "texte": "15 minutes à 230 °C, puis 45 à 50 minutes à 180 °C, et un vrai repos sous l’aluminium. 55 °C à cœur pour un gigot rosé. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/gigot-d-agneau\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Gigot d’agneau rôti à l’ail : la recette étape par étape",
+   "texte": "15 minutes à 230 °C, puis 45 à 50 minutes à 180 °C, et un vrai repos sous l’aluminium. 55 °C à cœur pour un gigot rosé. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/gigot-d-agneau\n\n20 minutes de travail, 1 h 10 de cuisson, 20 minutes de repos.\nAnimation 3D."
+  }
+ }
+}
