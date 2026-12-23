@@ -131,6 +131,7 @@ export default defineRecipe({
     { slug: "saint-jacques-poelees", role: "with", why: "une cuillerée tiède à côté des noix, sans les napper" },
     { slug: "poireaux-vinaigrette", role: "with", why: "sur les poireaux tièdes, à la place de la vinaigrette" },
     { slug: "pommes-de-terre-roties", role: "with", why: "tiède, pour y tremper les pommes de terre" },
+    { slug: "saumon-poele", role: "with", why: "en saucière tiède, à côté du pavé" },
   ],
   lab: {
     makes: "environ 25 cl, de quoi napper asperges ou poisson pour 6",

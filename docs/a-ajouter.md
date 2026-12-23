@@ -73,7 +73,26 @@ Pour les fêtes de fin d’année et l’hiver, à publier 4 à 8 semaines avant
 - [x] `chili-sin-carne` · **Chili sin carne** · hiver · végétalien
 - [x] `dal-de-lentilles` · **Dal de lentilles corail** · hiver · végétarien
 - [x] `curry-de-legumes` · **Curry de légumes au lait de coco** · automne · végétalien
-- [ ] `cabillaud-en-papillote` · **Cabillaud en papillote** · printemps, ete
+- [x] `cabillaud-en-papillote` · **Cabillaud en papillote** · printemps, ete
+- [x] `cacio-e-pepe` · **Cacio e pepe** · · pecorino délayé hors du feu
+- [x] `nouilles-sautees-aux-legumes` · **Nouilles sautées aux légumes** · · végétarien, au wok
+- [x] `pois-chiches-epinards-coco` · **Pois chiches aux épinards et au lait de coco** · · végétarien, boîtes du placard
+- [x] `frittata-aux-courgettes` · **Frittata aux courgettes** · ete, pique-nique · végétarien
+- [x] `quesadillas-aux-haricots-rouges` · **Quesadillas aux haricots rouges** · · végétarien
+- [x] `gnocchis-poeles-aux-champignons` · **Gnocchis poêlés aux champignons** · automne · gnocchis du commerce, sans eau
+- [x] `riz-saute-aux-oeufs` · **Riz sauté aux œufs** · · reste de riz, règles du riz cuit
+- [x] `galette-de-sarrasin-oeuf-fromage` · **Galette de sarrasin œuf et fromage** · chandeleur · galettes du commerce
+- [x] `pates-au-saumon` · **Pâtes au saumon fumé** · · saumon posé hors du feu
+- [x] `spaghetti-au-thon` · **Spaghetti au thon et à la tomate** · · placard
+- [x] `saumon-poele` · **Saumon poêlé** · · peau croustillante
+- [x] `wok-de-poulet-aux-legumes` · **Wok de poulet aux légumes** · · 74 °C
+- [x] `boeuf-saute-aux-oignons` · **Bœuf sauté aux oignons** · · coupe contre le grain
+- [x] `fajitas-au-poulet` · **Fajitas au poulet** · · épices maison
+- [x] `escalope-de-dinde-a-la-creme` · **Escalopes de dinde à la crème** · · champignons, moutarde
+- [x] `steak-sauce-echalote` · **Steak sauce à l’échalote** · · bavette
+- [x] `salade-cesar` · **Salade César au poulet** · ete · sauce aux anchois
+- [x] `salade-nicoise` · **Salade niçoise** · ete, pique-nique · légumes crus
+- [x] `salade-de-lentilles-oeuf` · **Salade de lentilles et œuf poché** · hiver · lardons, croûtons
 - [x] `brandade-de-morue` · **Brandade de morue** · hiver · dessalage
 - [x] `crevettes-a-l-ail` · **Crevettes à l’ail et au persil** · ete, apero
 - [ ] `poke-bowl` · **Poke bowl au saumon** · ete · poisson cru : règles

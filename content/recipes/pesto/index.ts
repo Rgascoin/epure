@@ -138,6 +138,7 @@ export default defineRecipe({
     { slug: "minestrone", role: "with", why: "une cuillerée au centre du bol, au moment de servir" },
     { slug: "carpaccio-de-boeuf", role: "with", why: "détendu d’un filet d’huile, à la place du citron" },
     { slug: "saumon-au-four", role: "with", why: "froid, une cuillerée sur le pavé sorti du four" },
+    { slug: "gnocchis-poeles-aux-champignons", role: "with", why: "une cuillerée hors du feu, à la place du citron" },
   ],
   lab: {
     makes: "environ 200 g, de quoi napper 400 g de pâtes",
