@@ -143,4 +143,6 @@ Chaque vidéo existe en deux fichiers : AV1 (`wide.av1.mp4`), environ un tiers p
 
 Un film pèse environ 23 Mo : ses fichiers vont dans Cloudflare R2 (espace `epure-films`), **jamais dans le dépôt**. `film:export` les écrit dans `public/films/<slug>/`, pour les regarder sur sa machine ; `film:publish` les envoie dans `<slug>/<version>/`, relit chacun à l’adresse publique, puis écrit `hosted: true` dans `film.json` et efface la copie locale. Seul `film.json` se committe. Un nouvel export a une nouvelle version, donc un nouveau dossier : le site en ligne garde l’ancien jusqu’à la fusion. L’adresse publique est `FILMS_URL`, dans `lib/film/record.ts`.
 
+Regrouper les films dans une même PR : le plan gratuit de Vercel accepte 100 déploiements par jour, et chaque branche poussée puis chaque fusion en compte un. Au-delà, Vercel répond « Deployment rate limited » et rien ne part en ligne avant que des places se libèrent.
+
 La clé Cloudflare n’est ni dans le dépôt ni dans une variable : l’environnement Claude « epure » l’ajoute aux requêtes. Ailleurs, elle se range dans `.env.local` (voir « Sur un PC Windows »). `--upload-only` envoie les fichiers sans rien changer au site.
