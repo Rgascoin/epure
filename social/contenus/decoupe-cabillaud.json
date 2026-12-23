@@ -1,0 +1,71 @@
+{
+ "slug": "decoupe-cabillaud",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/poisson/preparer-un-filet-de-cabillaud",
+ "carrousel": [
+  {
+   "etape": 5,
+   "accroche": true,
+   "titre": [
+    "Un filet",
+    "de cabillaud"
+   ],
+   "sous": "Et de beaux feuillets"
+  },
+  {
+   "etape": 2,
+   "n": 1,
+   "titre": [
+    "La membrane noire"
+   ],
+   "pied": "Soulève un coin, tire doucement vers la queue."
+  },
+  {
+   "etape": 3,
+   "n": 2,
+   "titre": [
+    "Les arêtes en V"
+   ],
+   "pied": "Une coupe de chaque côté, plutôt que la pince."
+  },
+  {
+   "etape": 4,
+   "n": 3,
+   "titre": [
+    "La peau"
+   ],
+   "pied": "Elle est mince : va doucement."
+  },
+  {
+   "etape": 5,
+   "n": 4,
+   "titre": [
+    "Le dos"
+   ],
+   "pied": "Des morceaux de 7 à 8 cm, tous de la même épaisseur."
+  },
+  {
+   "etape": 6,
+   "n": 5,
+   "titre": [
+    "Effeuiller"
+   ],
+   "pied": "Après cuisson, pousse du pouce : les feuillets glissent."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour vendredi"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Le cabillaud se déchire dès que tu tires une arête ? Pose la pince.\n\nUne coupe de chaque côté de la rangée, en V, et toutes les arêtes partent d’un coup.\n\nEnvoie ça à la personne qui n’achète que du poisson pané.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#cabillaud #poisson #decoupe #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Préparer un filet de cabillaud",
+   "texte": "Retirer la membrane noire, enlever les arêtes en V, lever la peau et tailler le dos en morceaux réguliers. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/poisson/preparer-un-filet-de-cabillaud"
+  }
+ }
+}

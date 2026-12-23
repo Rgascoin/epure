@@ -9,7 +9,8 @@
   },
   "tableauxPinterest": {
    "epingle": "250161022991115192",
-   "epingle-video": "250161022991110249"
+   "epingle-video": "250161022991110249",
+   "epingle-conseil": "250161022991115192"
   }
  },
  "publications": [
@@ -94,6 +95,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-volaille-rotie-conseil",
+   "quand": "2027-01-09T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-volaille-rotie",
+   "statut": "a-valider"
+  },
+  {
    "id": "hachis-parmentier-epingle-video",
    "quand": "2027-01-09T20:30:00+01:00",
    "reseau": "pinterest",
@@ -124,6 +133,14 @@
    "format": "epingle",
    "recette": "poulet-roti",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-volaille-rotie-epingle-conseil",
+   "quand": "2027-01-11T12:15:00+01:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-volaille-rotie",
+   "statut": "a-valider"
   },
   {
    "id": "hachis-parmentier-reel",
@@ -172,6 +189,14 @@
    "format": "video",
    "recette": "hachis-parmentier",
    "statut": "pret"
+  },
+  {
+   "id": "galette-des-rois-film-entier",
+   "quand": "2027-01-16T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "film-entier",
+   "recette": "galette-des-rois",
+   "statut": "a-valider"
   },
   {
    "id": "poulet-roti-reel",
@@ -236,6 +261,14 @@
    "format": "short",
    "recette": "spaghetti-carbonara",
    "statut": "pret"
+  },
+  {
+   "id": "vin-tartiflette-conseil",
+   "quand": "2027-01-23T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "vin-tartiflette",
+   "statut": "a-valider"
   },
   {
    "id": "veloute-de-potimarron-epingle-video",
@@ -310,6 +343,14 @@
    "statut": "pret"
   },
   {
+   "id": "crepes-film-entier",
+   "quand": "2027-01-30T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "film-entier",
+   "recette": "crepes",
+   "statut": "a-valider"
+  },
+  {
    "id": "crepes-reel",
    "quand": "2027-01-31T11:00:00+01:00",
    "reseau": "instagram",
@@ -374,6 +415,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-poulet-cru-conseil",
+   "quand": "2027-02-06T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-poulet-cru",
+   "statut": "a-valider"
+  },
+  {
    "id": "fondant-au-chocolat-epingle-video",
    "quand": "2027-02-06T20:30:00+01:00",
    "reseau": "pinterest",
@@ -404,6 +453,14 @@
    "format": "epingle",
    "recette": "quiche-lorraine",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-poulet-cru-epingle-conseil",
+   "quand": "2027-02-08T12:15:00+01:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-poulet-cru",
+   "statut": "a-valider"
   },
   {
    "id": "fondant-au-chocolat-reel",
@@ -452,6 +509,14 @@
    "format": "video",
    "recette": "fondant-au-chocolat",
    "statut": "pret"
+  },
+  {
+   "id": "vin-raclette-conseil",
+   "quand": "2027-02-13T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "vin-raclette",
+   "statut": "a-valider"
   },
   {
    "id": "quiche-lorraine-reel",
@@ -518,6 +583,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-magret-conseil",
+   "quand": "2027-02-20T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-magret",
+   "statut": "a-valider"
+  },
+  {
    "id": "risotto-aux-champignons-epingle-video",
    "quand": "2027-02-20T20:30:00+01:00",
    "reseau": "pinterest",
@@ -548,6 +621,14 @@
    "format": "epingle",
    "recette": "endives-au-jambon",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-magret-epingle-conseil",
+   "quand": "2027-02-22T12:15:00+01:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-magret",
+   "statut": "a-valider"
   },
   {
    "id": "risotto-aux-champignons-reel",
@@ -596,6 +677,14 @@
    "format": "video",
    "recette": "risotto-aux-champignons",
    "statut": "a-fabriquer"
+  },
+  {
+   "id": "croque-monsieur-film-entier",
+   "quand": "2027-02-27T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "film-entier",
+   "recette": "croque-monsieur",
+   "statut": "a-valider"
   },
   {
    "id": "endives-au-jambon-reel",
@@ -662,6 +751,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-bar-conseil",
+   "quand": "2027-03-06T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-bar",
+   "statut": "a-valider"
+  },
+  {
    "id": "croque-monsieur-epingle-video",
    "quand": "2027-03-06T20:30:00+01:00",
    "reseau": "pinterest",
@@ -692,6 +789,14 @@
    "format": "epingle",
    "recette": "mousse-au-chocolat",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-bar-epingle-conseil",
+   "quand": "2027-03-08T12:15:00+01:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-bar",
+   "statut": "a-valider"
   },
   {
    "id": "croque-monsieur-reel",
@@ -740,6 +845,14 @@
    "format": "video",
    "recette": "croque-monsieur",
    "statut": "pret"
+  },
+  {
+   "id": "vin-blanquette-de-veau-conseil",
+   "quand": "2027-03-13T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "vin-blanquette-de-veau",
+   "statut": "a-valider"
   },
   {
    "id": "mousse-au-chocolat-reel",
@@ -806,6 +919,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-filet-de-saumon-conseil",
+   "quand": "2027-03-20T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-filet-de-saumon",
+   "statut": "a-valider"
+  },
+  {
    "id": "gigot-d-agneau-epingle-video",
    "quand": "2027-03-20T20:30:00+01:00",
    "reseau": "pinterest",
@@ -836,6 +957,14 @@
    "format": "epingle",
    "recette": "blanquette-de-veau",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-filet-de-saumon-epingle-conseil",
+   "quand": "2027-03-22T12:15:00+01:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-filet-de-saumon",
+   "statut": "a-valider"
   },
   {
    "id": "gigot-d-agneau-reel",
@@ -884,6 +1013,14 @@
    "format": "video",
    "recette": "gigot-d-agneau",
    "statut": "a-fabriquer"
+  },
+  {
+   "id": "vin-gigot-d-agneau-conseil",
+   "quand": "2027-03-27T11:00:00+01:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "vin-gigot-d-agneau",
+   "statut": "a-valider"
   },
   {
    "id": "blanquette-de-veau-reel",
@@ -950,6 +1087,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-cabillaud-conseil",
+   "quand": "2027-04-03T11:00:00+02:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-cabillaud",
+   "statut": "a-valider"
+  },
+  {
    "id": "omelette-epingle-video",
    "quand": "2027-04-03T20:30:00+02:00",
    "reseau": "pinterest",
@@ -980,6 +1125,14 @@
    "format": "epingle",
    "recette": "poulet-au-curry",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-cabillaud-epingle-conseil",
+   "quand": "2027-04-05T12:15:00+02:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-cabillaud",
+   "statut": "a-valider"
   },
   {
    "id": "omelette-reel",
@@ -1094,6 +1247,14 @@
    "statut": "pret"
   },
   {
+   "id": "decoupe-gravlax-conseil",
+   "quand": "2027-04-17T11:00:00+02:00",
+   "reseau": "instagram",
+   "format": "conseil",
+   "recette": "decoupe-gravlax",
+   "statut": "a-valider"
+  },
+  {
    "id": "gaufres-epingle-video",
    "quand": "2027-04-17T20:30:00+02:00",
    "reseau": "pinterest",
@@ -1124,6 +1285,14 @@
    "format": "epingle",
    "recette": "banana-bread",
    "statut": "pret"
+  },
+  {
+   "id": "decoupe-gravlax-epingle-conseil",
+   "quand": "2027-04-19T12:15:00+02:00",
+   "reseau": "pinterest",
+   "format": "epingle-conseil",
+   "recette": "decoupe-gravlax",
+   "statut": "a-valider"
   },
   {
    "id": "gaufres-reel",

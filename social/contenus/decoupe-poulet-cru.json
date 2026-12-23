@@ -1,0 +1,79 @@
+{
+ "slug": "decoupe-poulet-cru",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/volaille/decouper-un-poulet-cru",
+ "carrousel": [
+  {
+   "etape": 8,
+   "accroche": true,
+   "titre": [
+    "Un poulet,",
+    "8 morceaux"
+   ],
+   "sous": "15 minutes et un couteau"
+  },
+  {
+   "etape": 2,
+   "n": 1,
+   "titre": [
+    "La peau"
+   ],
+   "pied": "Dans le pli, entre la cuisse et le blanc. La peau seule."
+  },
+  {
+   "etape": 3,
+   "n": 2,
+   "titre": [
+    "La hanche"
+   ],
+   "pied": "Rabats la cuisse vers la planche : elle se déboîte."
+  },
+  {
+   "etape": 4,
+   "n": 3,
+   "titre": [
+    "La cuisse"
+   ],
+   "pied": "Contourne le sot-l’y-laisse : il vient avec."
+  },
+  {
+   "etape": 5,
+   "n": 4,
+   "titre": [
+    "Le pilon"
+   ],
+   "pied": "Suis le filet de graisse blanche, en face du genou."
+  },
+  {
+   "etape": 6,
+   "n": 5,
+   "titre": [
+    "Les ailes"
+   ],
+   "pied": "Cherche le creux qui bouge, coupe dedans."
+  },
+  {
+   "etape": 7,
+   "n": 6,
+   "titre": [
+    "Les blancs"
+   ],
+   "pied": "Le long du bréchet, par petits coups de pointe."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour la prochaine fois"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Un poulet entier, huit morceaux, et une carcasse pour le bouillon.\n\nLe secret : on coupe dans les articulations, jamais dans l’os. Si le couteau bute, décale-le de quelques millimètres. On ne rince pas le poulet, et on lave tout de suite la planche, le couteau et les mains.\n\nEnvoie ça à la personne qui achète toujours des filets.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#decoupe #poulet #antigaspi #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Découper un poulet cru en 8 morceaux",
+   "texte": "Cuisses, pilons, ailes et blancs : où passe le couteau, et où cède l’articulation. Avec la carcasse, on fait un bouillon. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/volaille/decouper-un-poulet-cru"
+  }
+ }
+}

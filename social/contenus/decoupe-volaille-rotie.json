@@ -1,0 +1,79 @@
+{
+ "slug": "decoupe-volaille-rotie",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/volaille/decouper-une-volaille-rotie",
+ "carrousel": [
+  {
+   "etape": 2,
+   "accroche": true,
+   "titre": [
+    "Tu massacres",
+    "le poulet ?"
+   ],
+   "sous": "Il y a un ordre."
+  },
+  {
+   "etape": 1,
+   "n": 1,
+   "titre": [
+    "Il se repose"
+   ],
+   "pied": "15 min sous l’aluminium pour un poulet, 30 pour une dinde."
+  },
+  {
+   "etape": 2,
+   "n": 2,
+   "titre": [
+    "Les cuisses"
+   ],
+   "pied": "Écarte la cuisse : l’articulation cède presque seule."
+  },
+  {
+   "etape": 3,
+   "n": 3,
+   "titre": [
+    "Le pilon"
+   ],
+   "pied": "Coupe au milieu du genou, entre les deux os."
+  },
+  {
+   "etape": 4,
+   "n": 4,
+   "titre": [
+    "Les ailes"
+   ],
+   "pied": "Ouvre l’épaule, passe la lame dans l’articulation."
+  },
+  {
+   "etape": 5,
+   "n": 5,
+   "titre": [
+    "Les blancs"
+   ],
+   "pied": "Le long du bréchet, la lame contre l’os. Lève-les entiers."
+  },
+  {
+   "etape": 6,
+   "n": 6,
+   "titre": [
+    "Trancher"
+   ],
+   "pied": "En travers des fibres, par de longs gestes."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "avant dimanche"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Tu massacres le poulet du dimanche ? C’est pas toi, c’est l’ordre.\n\nLes cuisses d’abord, les ailes, puis les blancs levés entiers. Et avant tout ça, 15 minutes de repos.\n\nEnvoie ça à la personne qui découpe toujours.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#decoupe #pouletroti #astucecuisine #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Comment découper une volaille rôtie",
+   "texte": "Le repos, les cuisses, les ailes, puis les blancs levés entiers et tranchés. L’ordre des gestes pour un poulet, une pintade ou une dinde. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/volaille/decouper-une-volaille-rotie"
+  }
+ }
+}

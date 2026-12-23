@@ -8,12 +8,12 @@
  *   node scripts/social/calendrier.mjs valider <recette> ...         # only once the owner has said yes to these texts
  */
 import { existsSync, readFileSync } from "node:fs";
-import { FORMATS, contenu, ecrire, fiche } from "./commun.mjs";
+import { FORMATS, contenu, ecrire, fiche, fichiersDe } from "./commun.mjs";
 
 const FICHIER = "social/calendrier.json";
 const cal = JSON.parse(readFileSync(FICHIER, "utf8"));
 const STATUTS = ["a-fabriquer", "a-valider", "bloque", "pret", "programme", "publie", "annule"];
-const RESEAUX = { instagram: ["reel", "carrousel"], pinterest: ["epingle", "epingle-video"], youtube: ["short", "video"] };
+const RESEAUX = { instagram: ["reel", "carrousel", "conseil", "film-entier"], pinterest: ["epingle", "epingle-video", "epingle-conseil"], youtube: ["short", "video"] };
 const [action, ...args] = process.argv.slice(2);
 const stop = (m) => {
   console.error(m);
@@ -36,7 +36,17 @@ if (action === "verifier") {
       continue;
     }
     const t = contenu(p.recette).textes[FORMATS[p.format].texte];
-    if (!t) faute("texte absent");
+    if (!t) {
+      faute("texte absent");
+      continue;
+    }
+    const f = contenu(p.recette);
+    if (p.format === "conseil" && (f.carrousel.length < 2 || f.carrousel.length > 10)) faute("un carrousel a de 2 à 10 images");
+    if (f.type === "vin") {
+      if (p.reseau !== "instagram") faute("un accord avec un vin ne sort que sur Instagram");
+      if (!t.includes("L’abus d’alcool est dangereux pour la santé, à consommer avec modération.")) faute("message sanitaire absent");
+      if (!t.includes("Sans alcool")) faute("boisson sans alcool absente");
+    }
     if (p.reseau === "pinterest" && (t.titre.length > 100 || t.texte.length > 500 || !t.lien)) faute("épingle trop longue ou sans lien");
     if (p.reseau === "youtube" && t.titre.length > 100) faute("titre YouTube trop long");
   }
@@ -54,8 +64,8 @@ if (action === "verifier") {
     .sort((a, b) => Date.parse(a.quand) - Date.parse(b.quand))
     .slice(0, Number(combien))
     .map((p) => {
-      const { fichiers, texte } = FORMATS[p.format];
-      return { ...p, texte: contenu(p.recette).textes[texte], cles: fichiers.map((f) => `recettes/${p.recette}/${f}`) };
+      const f = contenu(p.recette);
+      return { ...p, texte: f.textes[FORMATS[p.format].texte], cles: fichiersDe(p.format, f).map((f) => `recettes/${p.recette}/${f}`) };
     });
   console.log(JSON.stringify(liste, null, 1));
 } else if (action === "statut") {

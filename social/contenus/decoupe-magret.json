@@ -1,0 +1,63 @@
+{
+ "slug": "decoupe-magret",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/volaille/quadriller-un-magret-de-canard",
+ "carrousel": [
+  {
+   "etape": 3,
+   "accroche": true,
+   "titre": [
+    "Ton magret",
+    "se rétracte ?"
+   ],
+   "sous": "Quadrille-le."
+  },
+  {
+   "etape": 2,
+   "n": 1,
+   "titre": [
+    "Parer"
+   ],
+   "pied": "Coupe la graisse au ras de la chair, puis retire le nerf."
+  },
+  {
+   "etape": 3,
+   "n": 2,
+   "titre": [
+    "Quadriller"
+   ],
+   "pied": "Un trait tous les centimètres. La lame s’arrête avant la chair."
+  },
+  {
+   "etape": 4,
+   "n": 3,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "Poêle froide, côté peau, 12 min. Puis 3 min côté chair."
+  },
+  {
+   "etape": 5,
+   "n": 4,
+   "titre": [
+    "Trancher"
+   ],
+   "pied": "15 min de repos, puis des tranches de 1 cm, peau dessous."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce week-end"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Ton magret se rétracte dans la poêle ? Quadrille-le.\n\nOn ouvre la graisse, on épargne la chair. Il part dans une poêle froide, côté peau, et il se repose avant d’être tranché.\n\nEnvoie ça à la personne qui le met dans une poêle brûlante.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#magret #canard #astucecuisine #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Comment quadriller un magret de canard",
+   "texte": "Parer les bords, inciser la graisse sans toucher la chair, cuire à partir d’une poêle froide, puis trancher en biais. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/volaille/quadriller-un-magret-de-canard"
+  }
+ }
+}

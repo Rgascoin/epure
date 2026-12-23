@@ -25,6 +25,58 @@ La clé Cloudflare est ajoutée par le réseau dans l’environnement cloud « e
 | `short` | YouTube | `court-lea.mp4` | |
 | `video` | YouTube | `film-16x9.mp4`, `miniature-youtube.jpg` | 1920×1080, muette, 45 à 80 s |
 
+## Varier : la ligne éditoriale
+
+Des Reels de recettes seuls se ressemblent vite. Sur Instagram, la semaine type compte quatre publications :
+
+| Jour | Contenu | À quoi il sert |
+|---|---|---|
+| Dimanche, mardi, jeudi | Reel et carrousel d’une recette, en alternance | se faire découvrir |
+| **Samedi** | **un conseil, ou un film entier** | être utile, donner une raison de revenir sur le site |
+
+Le samedi tourne :
+
+| Famille | `format` | D’où vient le contenu | Rythme |
+|---|---|---|---|
+| **Découpe** : le geste, étape par étape | `conseil` et `epingle-conseil` | les planches 3D de `/outils/decoupe` | deux par mois |
+| **Que boire avec…** | `conseil`, Instagram seulement | les pages `/outils/vins/avec/<plat>` | un par mois au plus |
+| **Film entier** en vertical, toutes les étapes | `film-entier` | `film-export.mjs <recette> --social 9x16` | un par mois |
+| **Film entier** en large | `video` | `--social 16x9` | chaque recette, sur YouTube |
+
+À écrire ensuite, dans cet ordre (idées, rien n’est fabriqué) :
+
+- **Labo des sauces** (`/outils/sauces`) : « Ta mayonnaise devient une sauce tartare », une sauce mère et ses variantes.
+- **Minuteur** (`/outils/minuteur`) : les temps à connaître, cuisson de l’œuf en tête.
+- **Sauver un raté** : béchamel à grumeaux, mayonnaise tournée. La réponse doit être déjà dans une recette du site.
+- **Découpes en vidéo** : la planche 3D filmée, avec la voix de Léa. Il faut d’abord un outil qui enregistre la planche image par image.
+
+Un conseil part toujours d’un outil ou d’une page du site, et y renvoie. Si le site ne donne pas la réponse, on complète le site d’abord.
+
+### Fabriquer un conseil
+
+1. Lire la page du site et sa source (`lib/poultry/guides`, `lib/fish/guides`, `lib/wine/dishes.ts`, et `pairing` dans la recette). Aucun fait ajouté.
+2. Écrire `social/contenus/decoupe-<geste>.json` ou `vin-<plat>.json`, sur le modèle de `decoupe-poulet-cru.json` et `vin-tartiflette.json`. Une découpe : `etape` = le numéro de l’étape sur la page. De 2 à 10 images.
+3. Atelier ouvert : `node scripts/social/conseils.mjs <fiche> --gpu`, regarder chaque image, puis `stock.mjs ranger <fiche>`.
+4. Calendrier : la fiche va dans `recette`, un samedi à 11 h, en `a-valider`.
+
+### Fabriquer un film entier
+
+`node scripts/film-export.mjs <recette> --social 9x16 --gpu`, puis un air de la même durée avec `musique.mjs`, posé sans toucher à l’image :
+
+```bash
+ffmpeg -i film-9x16.mp4 -i musique.wav -filter_complex "[1:a]loudnorm=I=-20:TP=-2,aresample=48000[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -shortest -movflags +faststart film-9x16-musique.mp4
+```
+
+### Le vin : la règle
+
+Celle du site, dans `docs/accordeur-de-vins.md`, partie 4. Pour les réseaux, en plus :
+
+- On répond à « que boire avec ce plat ? ». **La boisson sans alcool passe en premier**, le vin ensuite.
+- On dit l’origine, le goût, et pourquoi ça s’accorde. Jamais « bois », « fais-toi plaisir », la fête, une marque, un domaine, un prix ou un lien marchand.
+- **Le message sanitaire est sur chaque image et dans le texte.** `verifier` refuse une fiche sans lui, ou sans boisson sans alcool.
+- Pas de taquinerie, pas de voix, pas de grand verre à l’image, pas de vidéo. Instagram seulement, un par mois au plus.
+- Un partenariat, un échantillon ou un lien payé change tout : demander un avis juridique avant.
+
 ## Statuts du calendrier
 
 `a-fabriquer` (il manque un fichier) → `a-valider` (tout est rangé, le propriétaire doit dire oui) → `pret` → `programme` (dans Buffer) → `publie`. `bloque` demande une `raison`. `annule` ne sort pas.
@@ -59,7 +111,7 @@ Exceptions acceptées par le propriétaire, à ne pas refaire : les crêpes (rep
 - **Jamais** de blague de couple, de drague, de sous-entendu, ni de moquerie sur la personne.
 - Pinterest et vidéos YouTube : clair, utile, sans provocation.
 - « Animation 3D » dans les textes Pinterest vidéo et YouTube. 4 mots-dièse sur Instagram.
-- Alcool (loi Évin) : on peut le citer comme ingrédient, jamais inviter à boire, vanter ou accorder.
+- Alcool (loi Évin) : on peut le citer comme ingrédient, jamais inviter à boire ni vanter. Les accords ne passent que par le format « Que boire avec… », avec sa règle.
 - Œufs crus ou peu cuits, poisson ou viande crus : la fiche dit qui doit l’éviter, comme la recette. Volaille : 74 °C à cœur, jamais rincée.
 - Photo sous licence CC BY ou BY-SA dans l’épingle : créditer l’auteur dans le texte (`pnpm recipes:licences`).
 
@@ -98,6 +150,7 @@ Outils : les outils MCP de Buffer, pas le site. Organisation, canaux et tableaux
 6. `node scripts/social/stock.mjs prendre <cle> <fichier>`, puis `upload_asset` avec le fichier (envoi direct vers Buffer, 100 Mo au plus). Ne pas rendre l’espace public pour ça.
 7. `create_post` à la date `quand`, avec le texte tel quel :
    - Instagram : la vidéo en Reel ; pour le carrousel, les huit images dans l’ordre, avec un texte alternatif chacune. Contenu marqué comme généré par IA (`isAiGenerated`), comme les Reels déjà en ligne.
+   - Instagram, `conseil` : un carrousel, comme ci-dessus. `film-entier` : un Reel.
    - Pinterest : titre, texte, `lien` de la fiche, et le tableau de `tableauxPinterest` pour ce format.
    - YouTube : `titre` et `texte`. La miniature ne passe pas par Buffer : la signaler au propriétaire, qui l’ajoute dans YouTube.
 8. Relire la publication avec `get_post`, puis `node scripts/social/calendrier.mjs statut <id> programme <idBuffer>`.

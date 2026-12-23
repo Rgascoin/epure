@@ -1,0 +1,53 @@
+{
+ "slug": "vin-blanquette-de-veau",
+ "type": "vin",
+ "film": "blanquette-de-veau",
+ "page": "/outils/vins/avec/blanquette-de-veau",
+ "carrousel": [
+  {
+   "t": 66.8,
+   "accroche": true,
+   "titre": [
+    "Que boire avec",
+    "une blanquette ?"
+   ],
+   "sous": "Avec ou sans alcool"
+  },
+  {
+   "liste": "Sans alcool",
+   "lignes": [
+    [
+     "Jus de pomme fermier, allongé d’eau pétillante",
+     "Rond comme la sauce, avec des bulles pour l’alléger."
+    ]
+   ]
+  },
+  {
+   "liste": "Avec un vin",
+   "lignes": [
+    [
+     "Lequel",
+     "Un blanc sec et rond : un mâcon, un saint-véran ou un chablis."
+    ],
+    [
+     "Pourquoi",
+     "La sauce décide : crème, jaune d’œuf, citron. Un blanc rond a la même texture qu’elle."
+    ],
+    [
+     "Plutôt pas",
+     "Un rouge charpenté : la crème et le veau laissent ses tanins à nu."
+    ]
+   ]
+  },
+  {
+   "fin": [
+    "Un autre plat ?",
+    "L’outil répond"
+   ],
+   "lien": "Accords mets et boissons : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Que boire avec une blanquette ?\n\nSans alcool : jus de pomme fermier, allongé d’eau pétillante, rond comme la sauce, avec des bulles pour l’alléger.\n\nAvec un vin : un blanc sec et rond : un mâcon, un saint-véran ou un chablis. La sauce décide : crème, jaune d’œuf, citron. Un blanc rond a la même texture qu’elle.\n\nTu sers autre chose ? L’outil du site répond plat par plat : lien dans la bio.\n\nL’abus d’alcool est dangereux pour la santé, à consommer avec modération.\n\n#blanquettedeveau #accordsmetsetvins #platmijote #cuisinefrancaise"
+ }
+}
