@@ -127,7 +127,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gratin-dauphinois",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be99e2538debd6c696643"
   },
   {
@@ -160,7 +160,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "hachis-parmentier",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be99f90b4015b4a52261c"
   },
   {
@@ -193,7 +193,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "hachis-parmentier",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be99fcc7c54bb33d092a5"
   },
   {
@@ -218,7 +218,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "poulet-roti",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be9a0cd33c95f5c218120"
   },
   {
@@ -251,7 +251,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "poulet-roti",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be9a00a4269ea2615150c"
   },
   {
@@ -268,7 +268,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "spaghetti-carbonara",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be9a08932fa95e7f5dad4"
   },
   {
@@ -301,7 +301,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "spaghetti-carbonara",
-   "statut": "programme",
+   "statut": "pret",
    "buffer": "6b2be9a1cc7c54bb33d092a8"
   },
   {
