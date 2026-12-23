@@ -115,7 +115,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gratin-dauphinois",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-epingle",
@@ -171,7 +171,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "hachis-parmentier",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-reel",
@@ -219,7 +219,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "poulet-roti",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-reel",
@@ -259,7 +259,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "spaghetti-carbonara",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-reel",
@@ -307,7 +307,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "veloute-de-potimarron",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "crepes-reel",
@@ -395,7 +395,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "bugnes",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-epingle",
@@ -451,7 +451,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "fondant-au-chocolat",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-reel",
@@ -1219,7 +1219,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "banana-bread",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-reel",
@@ -1259,7 +1259,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "frites-maison",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "madeleines-reel",
@@ -1291,7 +1291,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "madeleines",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   }
  ]
 }
