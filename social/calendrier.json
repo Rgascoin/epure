@@ -564,7 +564,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "quiche-lorraine",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-reel",
@@ -612,7 +612,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "tarte-tatin",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-epingle",
@@ -676,7 +676,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "risotto-aux-champignons",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-film-entier",
@@ -780,7 +780,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-epingle",
@@ -900,7 +900,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "mousse-au-chocolat",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "cookies-reel",
@@ -948,7 +948,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "cookies",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-epingle",
@@ -1012,7 +1012,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gigot-d-agneau",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "vin-gigot-d-agneau-conseil",
@@ -1068,7 +1068,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "blanquette-de-veau",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "pancakes-reel",
@@ -1116,7 +1116,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "pancakes",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-epingle",
@@ -1180,7 +1180,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "omelette",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-reel",
@@ -1228,7 +1228,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "poulet-au-curry",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-reel",
@@ -1276,7 +1276,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "saumon-au-four",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-epingle",
@@ -1340,7 +1340,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gaufres",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-reel",
