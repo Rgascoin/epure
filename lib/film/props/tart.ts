@@ -202,11 +202,22 @@ export function tart(kit: Kit, parent: Group, look: TartLook, [a, b]: [number, n
     let y = y0 + (y0 > H * 0.9 ? 0.02 * (noise(Math.cos(w) * 6, Math.sin(w) * 6) - 0.5) : 0);
     if (s.form < 0.999) {
       const reach = i >= 9 ? lerp(R + H, 0, k) : lerp(lengths[i], lengths[i + 1], k);
-      const m = smooth(clamp(s.form * 1.9 - 0.9 * (reach / (R + H))));
-      const hang = H + 0.14 + 0.85 * (1 - smooth(clamp(s.form * 2.4)));
-      const sag = -0.3 * Math.pow(reach / R, 2) * smooth(clamp(s.form * 2)) * 0.2;
-      d = lerp(reach, d, m);
-      y = lerp(hang + sag + (i >= 7 ? -0.03 : 0.02) + 0.03 * Math.sin(w * 5) * (reach / R), y, m);
+      // It comes down flat, lies on the rim, sinks from the middle while its edge slides in, then takes the exact shape.
+      const above = H + 0.06 + 0.93 * (1 - smooth(clamp(s.form * 2.6)));
+      const sunk = smooth(clamp((s.form - 0.36) / 0.5));
+      const m = smooth(clamp((s.form - 0.8) / 0.2));
+      const depth = sunk * (H + 0.04 - floor);
+      const flat = lerp(R * 0.45, R - 0.12, sunk);
+      const slope = Math.hypot(R - 0.045 - flat, depth);
+      const over = (R + H - flat - slope) * (1 - sunk);
+      const along = (reach / (R + H)) * (flat + slope + over);
+      const up = clamp((along - flat) / slope);
+      const beyond = Math.max(0, along - flat - slope);
+      const x = along < flat ? along : lerp(flat, R - 0.045, up) + beyond;
+      const thick = i >= 7 ? -0.03 : 0.02;
+      const free = above - depth * (1 - up) + thick + 0.02 * (1 + Math.sin(w * 5)) * (reach / R) * (1 - sunk);
+      d = lerp(x, d, m);
+      y = lerp(free, y, m);
     }
     return [Math.cos(w) * d, y, -Math.sin(w) * d];
   };
