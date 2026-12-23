@@ -1,0 +1,53 @@
+{
+ "slug": "vin-raclette",
+ "type": "vin",
+ "film": "raclette",
+ "page": "/outils/vins/avec/raclette",
+ "carrousel": [
+  {
+   "t": 40.8,
+   "accroche": true,
+   "titre": [
+    "Que boire avec",
+    "une raclette ?"
+   ],
+   "sous": "Avec ou sans alcool"
+  },
+  {
+   "liste": "Sans alcool",
+   "lignes": [
+    [
+     "Infusion chaude, ou jus de pomme un peu acide",
+     "La chaleur ou l’acidité : les deux passent bien avec le fromage."
+    ]
+   ]
+  },
+  {
+   "liste": "Avec un vin",
+   "lignes": [
+    [
+     "Lequel",
+     "Un blanc sec de Savoie, une jacquère d’Apremont ou de Chignin, ou un fendant du Valais."
+    ],
+    [
+     "Pourquoi",
+     "Le fromage apporte le gras, la charcuterie le sel. L’acidité d’un blanc sec répond aux deux."
+    ],
+    [
+     "Plutôt pas",
+     "Un rouge charpenté : le fromage fondu ne retient pas ses tanins."
+    ]
+   ]
+  },
+  {
+   "fin": [
+    "Un autre plat ?",
+    "L’outil répond"
+   ],
+   "lien": "Accords mets et boissons : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Que boire avec une raclette ?\n\nSans alcool : infusion chaude, ou jus de pomme un peu acide, la chaleur ou l’acidité : les deux passent bien avec le fromage.\n\nAvec un vin : un blanc sec de Savoie, une jacquère d’Apremont ou de Chignin, ou un fendant du Valais. Le fromage apporte le gras, la charcuterie le sel. L’acidité d’un blanc sec répond aux deux.\n\nTu sers autre chose ? L’outil du site répond plat par plat : lien dans la bio.\n\nL’abus d’alcool est dangereux pour la santé, à consommer avec modération.\n\n#raclette #accordsmetsetvins #fromage #cuisinefrancaise"
+ }
+}

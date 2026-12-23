@@ -1,0 +1,53 @@
+{
+ "slug": "vin-tartiflette",
+ "type": "vin",
+ "film": "tartiflette",
+ "page": "/outils/vins/avec/tartiflette",
+ "carrousel": [
+  {
+   "t": 74.7,
+   "accroche": true,
+   "titre": [
+    "Que boire avec",
+    "une tartiflette ?"
+   ],
+   "sous": "Avec ou sans alcool"
+  },
+  {
+   "liste": "Sans alcool",
+   "lignes": [
+    [
+     "Jus de pomme un peu acide, bien froid",
+     "Son acidité fait le même travail que celle du vin blanc."
+    ]
+   ]
+  },
+  {
+   "liste": "Avec un vin",
+   "lignes": [
+    [
+     "Lequel",
+     "Un blanc sec de Savoie : apremont, chignin ou roussette."
+    ],
+    [
+     "Pourquoi",
+     "Le reblochon, les lardons et le beurre sont gras : l’acidité leur répond."
+    ],
+    [
+     "Plutôt pas",
+     "Un rouge charpenté : le fromage fondu rend ses tanins secs."
+    ]
+   ]
+  },
+  {
+   "fin": [
+    "Un autre plat ?",
+    "L’outil répond"
+   ],
+   "lien": "Accords mets et boissons : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Que boire avec une tartiflette ?\n\nSans alcool : jus de pomme un peu acide, bien froid, son acidité fait le même travail que celle du vin blanc.\n\nAvec un vin : un blanc sec de Savoie : apremont, chignin ou roussette. Le reblochon, les lardons et le beurre sont gras : l’acidité leur répond.\n\nTu sers autre chose ? L’outil du site répond plat par plat : lien dans la bio.\n\nL’abus d’alcool est dangereux pour la santé, à consommer avec modération.\n\n#tartiflette #accordsmetsetvins #savoie #cuisinefrancaise"
+ }
+}

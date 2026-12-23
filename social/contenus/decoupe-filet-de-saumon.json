@@ -1,0 +1,71 @@
+{
+ "slug": "decoupe-filet-de-saumon",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/poisson/preparer-un-filet-de-saumon",
+ "carrousel": [
+  {
+   "etape": 4,
+   "accroche": true,
+   "titre": [
+    "Un filet entier,",
+    "des pavés parfaits"
+   ],
+   "sous": "Saumon"
+  },
+  {
+   "etape": 2,
+   "n": 1,
+   "titre": [
+    "Parer"
+   ],
+   "pied": "Retire 2 à 3 cm de chair mince, au bord du ventre."
+  },
+  {
+   "etape": 3,
+   "n": 2,
+   "titre": [
+    "Désarêter"
+   ],
+   "pied": "Du bout des doigts, puis à la pince, dans l’axe."
+  },
+  {
+   "etape": 4,
+   "n": 3,
+   "titre": [
+    "Les pavés"
+   ],
+   "pied": "5 à 6 cm de large, soit environ 150 g."
+  },
+  {
+   "etape": 5,
+   "n": 4,
+   "titre": [
+    "La peau"
+   ],
+   "pied": "Lame presque à plat. Tire sur la peau, pas sur le couteau."
+  },
+  {
+   "etape": 6,
+   "n": 5,
+   "titre": [
+    "La chair brune"
+   ],
+   "pied": "Elle a un goût plus fort. À retirer si tu préfères."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce week-end"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Un filet de saumon entier, et des pavés qui cuisent tous en même temps.\n\nOn les taille au milieu du filet : ils ont la même épaisseur. La queue, plus fine, part en rillettes.\n\nEnvoie ça à la personne qui retrouve toujours une arête.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#saumon #poisson #decoupe #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Préparer un filet de saumon entier",
+   "texte": "Parer, désarêter, tailler des pavés réguliers d’environ 150 g et lever la peau. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/poisson/preparer-un-filet-de-saumon"
+  }
+ }
+}

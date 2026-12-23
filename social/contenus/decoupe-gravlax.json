@@ -1,0 +1,63 @@
+{
+ "slug": "decoupe-gravlax",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/poisson/trancher-un-saumon-gravlax",
+ "carrousel": [
+  {
+   "etape": 3,
+   "accroche": true,
+   "titre": [
+    "Des tranches",
+    "toutes fines"
+   ],
+   "sous": "Le gravlax"
+  },
+  {
+   "etape": 1,
+   "n": 1,
+   "titre": [
+    "Bien froid"
+   ],
+   "pied": "30 min au congélateur : raffermi, il se tranche plus fin."
+  },
+  {
+   "etape": 2,
+   "n": 2,
+   "titre": [
+    "L’entame"
+   ],
+   "pied": "À 10 cm du bout, la lame presque couchée."
+  },
+  {
+   "etape": 3,
+   "n": 3,
+   "titre": [
+    "Trancher"
+   ],
+   "pied": "2 à 3 mm, d’un seul long geste. Sans scier."
+  },
+  {
+   "etape": 4,
+   "n": 4,
+   "titre": [
+    "Le reste"
+   ],
+   "pied": "Rabats la peau, filme serré. Il se garde 4 à 5 jours."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ta prochaine table"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Ton gravlax part en miettes ? Refroidis-le.\n\n30 minutes au congélateur, la lame presque couchée, un seul long geste. On doit deviner le couteau à travers la tranche.\n\nLe gravlax est du poisson cru : on l’évite pour les femmes enceintes, les jeunes enfants et les personnes fragiles.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#gravlax #saumon #decoupe #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Trancher un saumon gravlax très fin",
+   "texte": "Un poisson bien froid, une lame presque couchée et un seul long geste. Poisson cru : déconseillé aux femmes enceintes, aux jeunes enfants et aux personnes fragiles. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/poisson/trancher-un-saumon-gravlax"
+  }
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "slug": "decoupe-bar",
+ "type": "decoupe",
+ "guide": "/outils/decoupe/poisson/lever-les-filets-de-bar",
+ "carrousel": [
+  {
+   "etape": 4,
+   "accroche": true,
+   "titre": [
+    "Lever les filets",
+    "d’un bar"
+   ],
+   "sous": "Deux incisions, et c’est parti"
+  },
+  {
+   "etape": 2,
+   "n": 1,
+   "titre": [
+    "Derrière la tête"
+   ],
+   "pied": "En biais, jusqu’à l’arête centrale, sans la trancher."
+  },
+  {
+   "etape": 3,
+   "n": 2,
+   "titre": [
+    "Le long du dos"
+   ],
+   "pied": "La lame à plat. Elle doit frotter sur les arêtes."
+  },
+  {
+   "etape": 4,
+   "n": 3,
+   "titre": [
+    "Dégager"
+   ],
+   "pied": "Passe par-dessus les côtes, jusqu’au ventre."
+  },
+  {
+   "etape": 6,
+   "n": 4,
+   "titre": [
+    "Parer"
+   ],
+   "pied": "Retire la bordure ventrale, d’un seul trait."
+  },
+  {
+   "etape": 7,
+   "n": 5,
+   "titre": [
+    "Désarêter"
+   ],
+   "pied": "À la pince, dans l’axe de l’arête."
+  },
+  {
+   "etape": 8,
+   "n": 6,
+   "titre": [
+    "La peau"
+   ],
+   "pied": "C’est la peau qui bouge, pas le couteau."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "avant le marché"
+   ],
+   "lien": "Le geste en 3D, à faire tourner : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Le poisson entier te fait peur ? Deux incisions, la lame à plat, puis la pince.\n\nLe bon signe : la lame frotte sur les arêtes. Ce petit bruit sec, c’est qu’il ne reste pas de chair dessus.\n\nEnvoie ça à la personne qui demande toujours au poissonnier.\n\nLe geste en 3D, à faire tourner sous tous les angles, est gratuit sur le site : lien dans la bio.\n\n#poisson #bar #decoupe #gestedecuisine",
+  "pinterest_photo": {
+   "titre": "Lever les filets d’un bar, étape par étape",
+   "texte": "Inciser derrière la tête, longer le dos lame à plat, dégager le filet, désarêter et lever la peau. Le geste en 3D, étape par étape.",
+   "lien": "https://www.epure-cuisine.fr/outils/decoupe/poisson/lever-les-filets-de-bar"
+  }
+ }
+}

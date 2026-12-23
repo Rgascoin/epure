@@ -13,5 +13,16 @@ export const FORMATS = {
   epingle: { fichiers: ["epingle.png"], texte: "pinterest_photo" },
   "epingle-video": { fichiers: ["court-lea.mp4"], texte: "pinterest_video" },
   short: { fichiers: ["court-lea.mp4"], texte: "youtube_short" },
+  // Les conseils (découpe, accord) : autant d'images que la fiche en décrit.
+  conseil: { fichiers: (f) => f.carrousel.map((_, i) => `carrousel-${i + 1}.jpg`), texte: "instagram_carrousel" },
+  "epingle-conseil": { fichiers: ["epingle.jpg"], texte: "pinterest_photo" },
+  // Le film entier de la recette, en vertical.
+  "film-entier": { fichiers: ["film-9x16-musique.mp4"], texte: "instagram_film" },
   video: { fichiers: ["film-16x9.mp4", "miniature-youtube.jpg"], texte: "youtube_video" },
+};
+
+/** The files of a format, for one sheet. */
+export const fichiersDe = (format, f) => {
+  const { fichiers } = FORMATS[format];
+  return typeof fichiers === "function" ? fichiers(f) : fichiers;
 };

@@ -1,0 +1,53 @@
+{
+ "slug": "vin-gigot-d-agneau",
+ "type": "vin",
+ "film": "gigot-d-agneau",
+ "page": "/outils/vins/avec/gigot-d-agneau",
+ "carrousel": [
+  {
+   "t": 62.4,
+   "accroche": true,
+   "titre": [
+    "Que boire avec",
+    "un gigot ?"
+   ],
+   "sous": "Avec ou sans alcool"
+  },
+  {
+   "liste": "Sans alcool",
+   "lignes": [
+    [
+     "Thé noir fumé, infusé puis refroidi",
+     "Il a des tanins, et assez de caractère pour l’ail."
+    ]
+   ]
+  },
+  {
+   "liste": "Avec un vin",
+   "lignes": [
+    [
+     "Lequel",
+     "Un rouge de Bordeaux, comme un pauillac ou un saint-julien."
+    ],
+    [
+     "Pourquoi",
+     "Ses tanins s’accrochent à l’agneau rosé, ses notes de cassis tiennent à côté de l’ail et du romarin."
+    ],
+    [
+     "Plutôt pas",
+     "Un blanc vif : l’agneau et l’ail le couvrent."
+    ]
+   ]
+  },
+  {
+   "fin": [
+    "Un autre plat ?",
+    "L’outil répond"
+   ],
+   "lien": "Accords mets et boissons : lien dans la bio"
+  }
+ ],
+ "textes": {
+  "instagram_carrousel": "Que boire avec un gigot ?\n\nSans alcool : thé noir fumé, infusé puis refroidi, il a des tanins, et assez de caractère pour l’ail.\n\nAvec un vin : un rouge de Bordeaux, comme un pauillac ou un saint-julien. Ses tanins s’accrochent à l’agneau rosé, ses notes de cassis tiennent à côté de l’ail et du romarin.\n\nTu sers autre chose ? L’outil du site répond plat par plat : lien dans la bio.\n\nL’abus d’alcool est dangereux pour la santé, à consommer avec modération.\n\n#gigotdagneau #accordsmetsetvins #paques #cuisinefrancaise"
+ }
+}
