@@ -71,6 +71,10 @@ Plusieurs agents à la fois : **une recette par agent, une branche par agent**, 
 
 Tout est prévu pour tourner sur le processeur, mais la chaîne n’a tourné que sur le PC Windows, avec une RTX 3070. Dans le cloud : compter nettement plus long, essayer d’abord **une** recette, et noter ici les temps réels. Si la voix est trop lente ou manque de mémoire, l’agent peut quand même écrire les fiches et fabriquer carrousel et miniature (`visuels.mjs <recette> images`), et laisser les autres formats en `a-fabriquer`.
 
+### Sur le PC
+
+Mesuré avec une RTX 3070 : 10 s de voix par recette, 45 s par Reel. **Jamais voix et vidéos en même temps** (la carte manque de mémoire), trois Reels à la fois au plus, un seul film long à la fois. Après un arrêt forcé, fermer les `chrome-headless-shell` restés ouverts : ils bloquent tout le PC.
+
 ### Contrôler avant de ranger
 
 - Chaque vidéo se décode sans erreur : `ffmpeg -v error -i <fichier> -f null -`.
