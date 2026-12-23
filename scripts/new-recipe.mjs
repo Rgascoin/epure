@@ -80,7 +80,7 @@ export default defineRecipe({
   description: "${TODO}", // 120–160 car., répond tout de suite (quantités, temps)
   summary: "${TODO}", // 150–480 car., « Pour N … » + chiffres clés + temps total
   intro: ["${TODO}", "${TODO}"], // 2–3 paragraphes ≤ 90 mots : le plat, le point qui fait rater, le conseil
-  category: "${category}", // Entrée | Plat | Accompagnement | Dessert | Goûter | Sauce
+  category: "${category}", // Entrée | Plat | Accompagnement | Dessert | Goûter | Sauce | Base
   cuisine: "Française",
   keywords: ["${TODO}"], // 5–12, minuscules, requêtes réelles
   // diet: ["vegetarian"],

@@ -66,6 +66,14 @@ export const categories: CategoryInfo[] = [
     description:
       "Les sauces de base, froides et chaudes, salées et sucrées : les proportions, le geste qui les fait tenir, et les plats du carnet avec lesquels les servir.",
   },
+  {
+    name: "Base",
+    slug: "bases",
+    label: "Bases & pains",
+    seoTitle: "Pâtes à tarte, crèmes et pains maison",
+    description:
+      "Les pâtes, les crèmes et les pains sur lesquels repose le reste du carnet : les proportions, le geste qui compte, et comment les rattraper.",
+  },
 ];
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);

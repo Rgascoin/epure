@@ -108,7 +108,7 @@ export interface RecipeTheme {
 }
 
 /** Editorial categories. Each one has its own page: /categories/<slug>. */
-export type Category = "Entrée" | "Plat" | "Accompagnement" | "Dessert" | "Goûter" | "Sauce";
+export type Category = "Entrée" | "Plat" | "Accompagnement" | "Dessert" | "Goûter" | "Sauce" | "Base";
 
 export interface RecipeContent {
   slug: string;
