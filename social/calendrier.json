@@ -19,7 +19,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "gratin-dauphinois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "galette-des-rois-epingle-video",
@@ -27,7 +27,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "galette-des-rois-reel",
@@ -35,7 +35,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "galette-des-rois-short",
@@ -43,7 +43,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gratin-dauphinois-epingle-video",
@@ -51,7 +51,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "gratin-dauphinois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "galette-des-rois-carrousel",
@@ -59,7 +59,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-epingle",
@@ -67,7 +67,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "hachis-parmentier",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "galette-des-rois-video",
@@ -75,7 +75,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gratin-dauphinois-reel",
@@ -83,7 +83,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "gratin-dauphinois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gratin-dauphinois-short",
@@ -91,7 +91,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "gratin-dauphinois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-epingle-video",
@@ -99,7 +99,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "hachis-parmentier",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gratin-dauphinois-carrousel",
@@ -107,7 +107,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "gratin-dauphinois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gratin-dauphinois-video",
@@ -123,7 +123,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "poulet-roti",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-reel",
@@ -131,7 +131,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "hachis-parmentier",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-short",
@@ -139,7 +139,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "hachis-parmentier",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-carrousel",
@@ -147,7 +147,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "hachis-parmentier",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-epingle-video",
@@ -155,7 +155,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "poulet-roti",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-epingle",
@@ -163,7 +163,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "spaghetti-carbonara",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-video",
@@ -179,7 +179,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "poulet-roti",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-short",
@@ -187,7 +187,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "poulet-roti",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-epingle-video",
@@ -195,7 +195,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "spaghetti-carbonara",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-carrousel",
@@ -203,7 +203,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "poulet-roti",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-epingle",
@@ -211,7 +211,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "veloute-de-potimarron",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-video",
@@ -227,7 +227,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "spaghetti-carbonara",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-short",
@@ -235,7 +235,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "spaghetti-carbonara",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-epingle-video",
@@ -243,7 +243,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "veloute-de-potimarron",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-carrousel",
@@ -251,7 +251,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "spaghetti-carbonara",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "spaghetti-carbonara-video",
@@ -267,7 +267,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "veloute-de-potimarron",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-short",
@@ -275,7 +275,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "veloute-de-potimarron",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-carrousel",
@@ -283,7 +283,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "veloute-de-potimarron",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "crepes-epingle-video",
@@ -291,8 +291,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "crepes",
-   "statut": "bloque",
-   "raison": "Le film montre la pâte au réfrigérateur ; la recette dit une heure à température ambiante. À trancher, puis refaire le Reel et l’image 6."
+   "statut": "pret"
   },
   {
    "id": "bugnes-epingle",
@@ -300,7 +299,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "bugnes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-video",
@@ -316,8 +315,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "crepes",
-   "statut": "bloque",
-   "raison": "Le film montre la pâte au réfrigérateur ; la recette dit une heure à température ambiante. À trancher, puis refaire le Reel et l’image 6."
+   "statut": "pret"
   },
   {
    "id": "crepes-short",
@@ -325,8 +323,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "crepes",
-   "statut": "bloque",
-   "raison": "Le film montre la pâte au réfrigérateur ; la recette dit une heure à température ambiante. À trancher, puis refaire le Reel et l’image 6."
+   "statut": "pret"
   },
   {
    "id": "bugnes-epingle-video",
@@ -334,7 +331,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "bugnes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "crepes-carrousel",
@@ -342,8 +339,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "crepes",
-   "statut": "bloque",
-   "raison": "Le film montre la pâte au réfrigérateur ; la recette dit une heure à température ambiante. À trancher, puis refaire le Reel et l’image 6."
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-epingle",
@@ -351,7 +347,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "fondant-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "crepes-video",
@@ -359,8 +355,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "crepes",
-   "statut": "bloque",
-   "raison": "Le film montre la pâte au réfrigérateur ; la recette dit une heure à température ambiante. À trancher, puis refaire le Reel et l’image 6."
+   "statut": "pret"
   },
   {
    "id": "bugnes-reel",
@@ -368,7 +363,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "bugnes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "bugnes-short",
@@ -376,7 +371,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "bugnes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-epingle-video",
@@ -384,7 +379,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "fondant-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "bugnes-carrousel",
@@ -392,7 +387,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "bugnes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "bugnes-video",
@@ -408,7 +403,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "quiche-lorraine",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-reel",
@@ -416,7 +411,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "fondant-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-short",
@@ -424,7 +419,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "fondant-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-carrousel",
@@ -432,7 +427,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "fondant-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-epingle-video",
@@ -440,7 +435,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "quiche-lorraine",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-epingle",
@@ -448,7 +443,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "tarte-tatin",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-video",
@@ -464,7 +459,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "quiche-lorraine",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-short",
@@ -472,7 +467,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "quiche-lorraine",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-epingle-video",
@@ -480,7 +475,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "tarte-tatin",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-carrousel",
@@ -488,7 +483,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "quiche-lorraine",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-epingle",
@@ -496,7 +491,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "risotto-aux-champignons",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-video",
@@ -512,7 +507,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "tarte-tatin",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-short",
@@ -520,7 +515,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "tarte-tatin",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-epingle-video",
@@ -528,7 +523,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "risotto-aux-champignons",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-carrousel",
@@ -536,7 +531,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "tarte-tatin",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-video",
@@ -552,7 +547,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "endives-au-jambon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-reel",
@@ -560,7 +555,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "risotto-aux-champignons",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-short",
@@ -568,7 +563,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "risotto-aux-champignons",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-carrousel",
@@ -576,7 +571,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "risotto-aux-champignons",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-epingle-video",
@@ -584,7 +579,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "endives-au-jambon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-epingle",
@@ -592,7 +587,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-video",
@@ -608,7 +603,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "endives-au-jambon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-short",
@@ -616,7 +611,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "endives-au-jambon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-epingle-video",
@@ -624,7 +619,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-carrousel",
@@ -632,7 +627,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "endives-au-jambon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-epingle",
@@ -640,7 +635,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-video",
@@ -656,7 +651,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-short",
@@ -664,7 +659,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-epingle-video",
@@ -672,7 +667,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-carrousel",
@@ -680,7 +675,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-video",
@@ -696,7 +691,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "mousse-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-reel",
@@ -704,7 +699,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-short",
@@ -712,7 +707,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-carrousel",
@@ -720,7 +715,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-epingle-video",
@@ -728,7 +723,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "mousse-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "cookies-epingle",
@@ -736,7 +731,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "cookies",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-video",
@@ -744,8 +739,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "croque-monsieur",
-   "statut": "bloque",
-   "raison": "Seulement le film long : il annonce vingt minutes, la recette en demande 35."
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-reel",
@@ -753,7 +747,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "mousse-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-short",
@@ -761,7 +755,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "mousse-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "cookies-epingle-video",
@@ -769,7 +763,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "cookies",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-carrousel",
@@ -777,7 +771,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "mousse-au-chocolat",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-epingle",
@@ -785,7 +779,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-video",
@@ -801,7 +795,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "cookies",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "cookies-short",
@@ -809,7 +803,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "cookies",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-epingle-video",
@@ -817,7 +811,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "cookies-carrousel",
@@ -825,7 +819,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "cookies",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "cookies-video",
@@ -841,7 +835,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-reel",
@@ -849,7 +843,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-short",
@@ -857,7 +851,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-carrousel",
@@ -865,7 +859,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-epingle-video",
@@ -873,7 +867,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pancakes-epingle",
@@ -881,7 +875,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "pancakes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-video",
@@ -897,7 +891,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-short",
@@ -905,7 +899,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pancakes-epingle-video",
@@ -913,7 +907,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "pancakes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-carrousel",
@@ -921,7 +915,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-epingle",
@@ -929,7 +923,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "omelette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-video",
@@ -945,7 +939,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "pancakes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pancakes-short",
@@ -953,7 +947,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "pancakes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-epingle-video",
@@ -961,7 +955,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "omelette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pancakes-carrousel",
@@ -969,7 +963,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "pancakes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "pancakes-video",
@@ -985,7 +979,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "poulet-au-curry",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-reel",
@@ -993,7 +987,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "omelette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-short",
@@ -1001,7 +995,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "omelette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-carrousel",
@@ -1009,7 +1003,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "omelette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-epingle-video",
@@ -1017,7 +1011,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "poulet-au-curry",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-epingle",
@@ -1025,7 +1019,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "saumon-au-four",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-video",
@@ -1041,7 +1035,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "poulet-au-curry",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-short",
@@ -1049,7 +1043,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "poulet-au-curry",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-epingle-video",
@@ -1057,7 +1051,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "saumon-au-four",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-carrousel",
@@ -1065,7 +1059,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "poulet-au-curry",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-epingle",
@@ -1073,7 +1067,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "gaufres",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-video",
@@ -1089,7 +1083,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "saumon-au-four",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-short",
@@ -1097,7 +1091,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "saumon-au-four",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-epingle-video",
@@ -1105,7 +1099,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "gaufres",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-carrousel",
@@ -1113,7 +1107,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "saumon-au-four",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-video",
@@ -1129,7 +1123,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "banana-bread",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-reel",
@@ -1137,7 +1131,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "gaufres",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-short",
@@ -1145,7 +1139,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "gaufres",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-carrousel",
@@ -1153,7 +1147,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "gaufres",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-epingle-video",
@@ -1161,7 +1155,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "banana-bread",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-epingle",
@@ -1169,7 +1163,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "frites-maison",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-video",
@@ -1185,7 +1179,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "banana-bread",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-short",
@@ -1193,7 +1187,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "banana-bread",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-epingle-video",
@@ -1201,7 +1195,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "frites-maison",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-carrousel",
@@ -1209,7 +1203,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "banana-bread",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "madeleines-epingle",
@@ -1217,7 +1211,7 @@
    "reseau": "pinterest",
    "format": "epingle",
    "recette": "madeleines",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-video",
@@ -1233,7 +1227,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "frites-maison",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-short",
@@ -1241,7 +1235,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "frites-maison",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "madeleines-epingle-video",
@@ -1249,7 +1243,7 @@
    "reseau": "pinterest",
    "format": "epingle-video",
    "recette": "madeleines",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-carrousel",
@@ -1257,7 +1251,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "frites-maison",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "frites-maison-video",
@@ -1273,7 +1267,7 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "madeleines",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "madeleines-short",
@@ -1281,7 +1275,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "madeleines",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "madeleines-carrousel",
@@ -1289,7 +1283,7 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "madeleines",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "madeleines-video",
