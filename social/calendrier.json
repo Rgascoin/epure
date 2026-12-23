@@ -732,7 +732,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "endives-au-jambon",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "pommes-de-terre-roties-reel",
@@ -900,7 +900,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "mousse-au-chocolat",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "cookies-reel",
@@ -948,7 +948,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "cookies",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-epingle",
@@ -1012,7 +1012,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gigot-d-agneau",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "vin-gigot-d-agneau-conseil",
@@ -1116,7 +1116,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "pancakes",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-epingle",
