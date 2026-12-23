@@ -1,0 +1,184 @@
+{
+ "slug": "pommes-de-terre-roties",
+ "nom": "Pommes de terre rôties au four",
+ "court": [
+  {
+   "de": 54,
+   "a": 57,
+   "s": 2.6,
+   "accroche": true,
+   "titre": [
+    "Tes patates rôties",
+    "sont molles ?"
+   ],
+   "sous": "Secoue-les.",
+   "dit": "Tes pommes de terre rôties sont molles ? Il faut les secouer."
+  },
+  {
+   "de": 11.4,
+   "a": 17,
+   "s": 3.2,
+   "titre": [
+    "8 min dans l’eau"
+   ],
+   "sous": "Départ à l’eau froide",
+   "dit": "D'abord huit minutes dans l'eau. Juste de quoi attendrir les bords."
+  },
+  {
+   "de": 17.4,
+   "a": 23,
+   "s": 3.5,
+   "titre": [
+    "On secoue fort"
+   ],
+   "sous": "Couvercle tenu",
+   "dit": "Et là, tu secoues la casserole. Fort. Défoule-toi."
+  },
+  {
+   "de": 23.5,
+   "a": 29.7,
+   "s": 3.5,
+   "titre": [
+    "Graisse brûlante"
+   ],
+   "sous": "Elles doivent grésiller",
+   "dit": "Dans la graisse brûlante. Si ça ne chante pas, c'est pas assez chaud."
+  },
+  {
+   "de": 30.2,
+   "a": 52.8,
+   "s": 3.3,
+   "titre": [
+    "25 min, puis 20 min"
+   ],
+   "sous": "À 220 °C",
+   "dit": "Vingt-cinq minutes sans y toucher, tu retournes, et vingt de plus."
+  },
+  {
+   "de": 57.5,
+   "a": 60.8,
+   "s": 2.6,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui prend le croustillant"
+   ],
+   "dit": "Envoie ça à la personne qui prend toujours le croustillant."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 58.9,
+   "accroche": true,
+   "titre": [
+    "Des patates qui",
+    "craquent"
+   ],
+   "sous": "Pour 6"
+  },
+  {
+   "liste": "Pour 6",
+   "lignes": [
+    [
+     "Pommes de terre",
+     "1,5 kg"
+    ],
+    [
+     "Graisse de canard",
+     "80 g"
+    ],
+    [
+     "Ail",
+     "8 gousses"
+    ],
+    [
+     "Thym",
+     "6 brins"
+    ],
+    [
+     "Gros sel",
+     "1 c. à soupe"
+    ],
+    [
+     "Fleur de sel, poivre",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 16.15,
+   "n": 1,
+   "titre": [
+    "Précuire"
+   ],
+   "pied": "Départ à l’eau froide, 8 min de frémissement."
+  },
+  {
+   "t": 22.25,
+   "n": 2,
+   "titre": [
+    "Secouer"
+   ],
+   "pied": "3 min à fumer, puis on secoue fort."
+  },
+  {
+   "t": 28.05,
+   "n": 3,
+   "titre": [
+    "Enrober"
+   ],
+   "pied": "Dans la graisse brûlante, sortie du four."
+  },
+  {
+   "t": 39.85,
+   "n": 4,
+   "titre": [
+    "Rôtir"
+   ],
+   "pied": "25 min à 220 °C, sans ouvrir le four."
+  },
+  {
+   "t": 51.45,
+   "n": 5,
+   "titre": [
+    "Retourner"
+   ],
+   "pied": "Avec l’ail et le thym, puis 20 min encore."
+  },
+  {
+   "fin": [
+    "Enregistre-les",
+    "pour dimanche"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 58.9,
+  "titre": [
+   "Pommes de terre",
+   "rôties"
+  ],
+  "sous": "Elles craquent"
+ },
+ "textes": {
+  "instagram_reel": "Tes pommes de terre rôties sont molles ? Il faut les secouer.\n\n8 minutes dans l’eau, un bon coup de casserole pour abîmer les bords, puis la graisse brûlante. C’est ça qui craque.\n\nEnvoie ça à la personne qui prend toujours le croustillant.\nLa recette au gramme près : lien dans la bio.\n\n#pommesdeterre #pommesdeterreroties #accompagnement #recettefacile",
+  "instagram_carrousel": "Des pommes de terre qui craquent dehors et fondent dedans.\n\nEnregistre-les pour dimanche.\nLa recette complète : lien dans la bio.\n\n#pommesdeterre #pommesdeterreroties #accompagnement #recettefacile",
+  "pinterest_photo": {
+   "titre": "Pommes de terre rôties au four très croustillantes",
+   "texte": "Précuites 8 minutes, secouées, puis rôties dans la graisse de canard brûlante à 220 °C, avec de l’ail et du thym. Pour 6 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/pommes-de-terre-roties"
+  },
+  "pinterest_video": {
+   "titre": "Pommes de terre rôties au four, étape par étape",
+   "texte": "Précuites 8 minutes, secouées, puis rôties dans la graisse de canard brûlante à 220 °C, avec de l’ail et du thym. Pour 6 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/pommes-de-terre-roties"
+  },
+  "youtube_short": {
+   "titre": "Pommes de terre rôties : secoue-les, ça change tout",
+   "texte": "Précuites 8 minutes, secouées, puis rôties dans la graisse de canard brûlante à 220 °C, avec de l’ail et du thym. Pour 6 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/pommes-de-terre-roties\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Pommes de terre rôties au four : la recette étape par étape",
+   "texte": "Précuites 8 minutes, secouées, puis rôties dans la graisse de canard brûlante à 220 °C, avec de l’ail et du thym. Pour 6 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/pommes-de-terre-roties\n\n20 minutes de travail, 1 heure de cuisson.\nAnimation 3D."
+  }
+ }
+}

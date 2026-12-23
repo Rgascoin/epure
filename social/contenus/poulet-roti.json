@@ -5,7 +5,7 @@
   {
    "de": 56,
    "a": 60,
-   "s": 4,
+   "s": 3,
    "accroche": true,
    "titre": [
     "Ton poulet a la peau",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 10.3,
-   "s": 4,
+   "s": 2.8,
    "titre": [
     "Sécher la peau"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 31,
    "a": 38,
-   "s": 4,
+   "s": 4.3,
    "titre": [
     "1 h 10 à 210 °C"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 38.5,
    "a": 49,
-   "s": 4,
+   "s": 3.1,
    "titre": [
     "74 °C dans la cuisse"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 62,
    "a": 66,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "Envoie ça à la personne",
     "qui vole la peau"
@@ -67,7 +67,7 @@
  ],
  "carrousel": [
   {
-   "t": 54.4,
+   "t": 43,
    "accroche": true,
    "titre": [
     "Une peau qui",

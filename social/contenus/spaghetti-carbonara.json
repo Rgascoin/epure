@@ -5,7 +5,7 @@
   {
    "de": 37.5,
    "a": 40,
-   "s": 4,
+   "s": 2.7,
    "accroche": true,
    "titre": [
     "De la crème dans",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 12.5,
-   "s": 4,
+   "s": 4.1,
    "titre": [
     "Œufs + pecorino"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 13,
    "a": 19.2,
-   "s": 4,
+   "s": 3.7,
    "titre": [
     "Guanciale, à froid"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 19.7,
    "a": 30.6,
-   "s": 4,
+   "s": 3.9,
    "titre": [
     "2 min de moins"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 31,
    "a": 36.4,
-   "s": 4,
+   "s": 3.2,
    "titre": [
     "Hors du feu !"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 40.5,
    "a": 43.5,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "Envoie ça à la personne",
     "qui met de la crème"

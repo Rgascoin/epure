@@ -5,7 +5,7 @@
   {
    "de": 41.5,
    "a": 44,
-   "s": 4,
+   "s": 2.1,
    "accroche": true,
    "titre": [
     "Tes pancakes",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 17,
-   "s": 4,
+   "s": 4.4,
    "titre": [
     "Le sec, puis le liquide"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 17.6,
    "a": 23,
-   "s": 4,
+   "s": 4.4,
    "titre": [
     "Des grumeaux ? Parfait"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 23.5,
    "a": 29.2,
-   "s": 4,
+   "s": 2.3,
    "titre": [
     "15 min de repos"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 29.7,
    "a": 40.1,
-   "s": 4,
+   "s": 2.8,
    "titre": [
     "2 à 3 min, puis 1 à 2"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 44.5,
    "a": 47.7,
-   "s": 4,
+   "s": 1.9,
    "titre": [
     "Envoie ça à la personne",
     "qui dort encore"

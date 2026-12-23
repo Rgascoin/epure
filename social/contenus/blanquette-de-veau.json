@@ -5,7 +5,7 @@
   {
    "de": 62.5,
    "a": 65.5,
-   "s": 4,
+   "s": 2.8,
    "accroche": true,
    "titre": [
     "Ta blanquette",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 20.4,
-   "s": 4,
+   "s": 3.6,
    "titre": [
     "Départ à l’eau froide"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 21,
    "a": 30.7,
-   "s": 4,
+   "s": 3.5,
    "titre": [
     "Grelots, champignons"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 31.3,
    "a": 45.7,
-   "s": 4,
+   "s": 3.1,
    "titre": [
     "Un roux blanc"
    ],
@@ -47,17 +47,17 @@
   {
    "de": 53.8,
    "a": 61,
-   "s": 4,
+   "s": 4.5,
    "titre": [
     "Crème et jaunes"
    ],
    "sous": "Hors du feu",
-   "dit": "Crème, jaunes, citron. Hors du feu, et plus jamais de bouillon."
+   "dit": "Crème, jaunes, citron. Hors du feu. Et là, ça ne doit plus jamais bouillir."
   },
   {
    "de": 66,
    "a": 68.7,
-   "s": 4,
+   "s": 2,
    "titre": [
     "Envoie ça à la personne",
     "qui sauce le plat"

@@ -5,7 +5,7 @@
   {
    "de": 44.5,
    "a": 48,
-   "s": 4,
+   "s": 2.7,
    "accroche": true,
    "titre": [
     "Tes bugnes boivent",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 12.3,
-   "s": 4,
+   "s": 3.3,
    "titre": [
     "Une pâte au citron"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 13,
    "a": 25,
-   "s": 4,
+   "s": 4.7,
    "titre": [
     "2 h de repos"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 25.5,
    "a": 30.5,
-   "s": 4,
+   "s": 2.6,
    "titre": [
     "Fendre, passer, nouer"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 37.6,
    "a": 43.4,
-   "s": 4,
+   "s": 2.9,
    "titre": [
     "Huile à 170-180 °C"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 46.6,
    "a": 48.6,
-   "s": 4,
+   "s": 2,
    "titre": [
     "Envoie ça à la personne",
     "qui finit le plat"

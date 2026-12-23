@@ -1,0 +1,196 @@
+{
+ "slug": "poulet-au-curry",
+ "nom": "Poulet au curry",
+ "court": [
+  {
+   "de": 56,
+   "a": 58.5,
+   "s": 3,
+   "accroche": true,
+   "titre": [
+    "Ton curry n’a",
+    "aucun goût ?"
+   ],
+   "sous": "Tes oignons sont pâles.",
+   "dit": "Ton curry n'a aucun goût ? Tes oignons sont trop pâles."
+  },
+  {
+   "de": 6,
+   "a": 13.7,
+   "s": 3.7,
+   "titre": [
+    "Yaourt et curcuma"
+   ],
+   "sous": "30 min au frais",
+   "dit": "Le poulet, dans du yaourt et du curcuma. Trente minutes au frais."
+  },
+  {
+   "de": 14.3,
+   "a": 20.8,
+   "s": 3.6,
+   "titre": [
+    "Les épices grésillent"
+   ],
+   "sous": "30 secondes",
+   "dit": "Les épices entières, trente secondes dans l'huile. Sens-moi ça."
+  },
+  {
+   "de": 21.3,
+   "a": 27.5,
+   "s": 4.5,
+   "titre": [
+    "Oignons bien bruns"
+   ],
+   "sous": "15 à 20 min",
+   "dit": "Et les oignons, un bon quart d'heure. Bruns. Pas blonds. Bruns."
+  },
+  {
+   "de": 33.2,
+   "a": 53.5,
+   "s": 2.6,
+   "titre": [
+    "Tomates, puis poulet"
+   ],
+   "sous": "20 min à couvert",
+   "dit": "Les tomates, le poulet, et vingt minutes sous le couvercle."
+  },
+  {
+   "de": 59,
+   "a": 61.2,
+   "s": 2.1,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui commande toujours"
+   ],
+   "dit": "Envoie ça à la personne qui commande toujours."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 59.3,
+   "accroche": true,
+   "titre": [
+    "Un curry qui",
+    "a du goût"
+   ],
+   "sous": "Tout part des oignons"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Hauts de cuisse de poulet",
+     "800 g"
+    ],
+    [
+     "Tomates concassées",
+     "400 g"
+    ],
+    [
+     "Yaourt entier",
+     "200 g"
+    ],
+    [
+     "Oignons",
+     "2"
+    ],
+    [
+     "Ail",
+     "4 gousses"
+    ],
+    [
+     "Gingembre frais",
+     "20 g"
+    ],
+    [
+     "Curcuma",
+     "½ c. à café"
+    ],
+    [
+     "Garam masala",
+     "1 c. à café"
+    ],
+    [
+     "Autres épices",
+     "dans la recette"
+    ]
+   ]
+  },
+  {
+   "t": 11.65,
+   "n": 1,
+   "titre": [
+    "Mariner"
+   ],
+   "pied": "Yaourt, sel, curcuma, piment. 30 min au frais."
+  },
+  {
+   "t": 19.95,
+   "n": 2,
+   "titre": [
+    "Les épices"
+   ],
+   "pied": "Entières, 30 secondes dans l’huile chaude."
+  },
+  {
+   "t": 26.7,
+   "n": 3,
+   "titre": [
+    "Les oignons"
+   ],
+   "pied": "15 à 20 min, jusqu’à un brun doré uniforme."
+  },
+  {
+   "t": 39.45,
+   "n": 4,
+   "titre": [
+    "Les tomates"
+   ],
+   "pied": "8 à 10 min à découvert, en remuant."
+  },
+  {
+   "t": 52.8,
+   "n": 5,
+   "titre": [
+    "Mijoter"
+   ],
+   "pied": "20 min à couvert. 74 °C au cœur du poulet."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 59.3,
+  "titre": [
+   "Poulet",
+   "au curry"
+  ],
+  "sous": "Tout part des oignons"
+ },
+ "textes": {
+  "instagram_reel": "Ton curry n’a aucun goût ? Tes oignons sont trop pâles.\n\n15 à 20 minutes, jusqu’à ce qu’ils soient vraiment bruns. Toute la sauce part de là.\n\nEnvoie ça à la personne qui commande toujours.\nLa recette au gramme près : lien dans la bio.\n\n#pouletaucurry #curry #epices #repasdusoir",
+  "instagram_carrousel": "Un poulet au curry qui a du goût : tout part des oignons.\n\nEnregistre-le pour ce soir.\nLa recette complète : lien dans la bio.\n\n#pouletaucurry #curry #epices #repasdusoir",
+  "pinterest_photo": {
+   "titre": "Poulet au curry maison, sauce bien parfumée",
+   "texte": "Un poulet mariné au yaourt, des épices grésillées, des oignons bien bruns et des tomates. 20 minutes à couvert. Pour 4 personnes.",
+   "lien": "https://www.epure-cuisine.fr/recettes/poulet-au-curry"
+  },
+  "pinterest_video": {
+   "titre": "Poulet au curry, étape par étape",
+   "texte": "Un poulet mariné au yaourt, des épices grésillées, des oignons bien bruns et des tomates. 20 minutes à couvert. Pour 4 personnes. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/poulet-au-curry"
+  },
+  "youtube_short": {
+   "titre": "Ton curry n’a pas de goût ? Regarde tes oignons",
+   "texte": "Un poulet mariné au yaourt, des épices grésillées, des oignons bien bruns et des tomates. 20 minutes à couvert. Pour 4 personnes.\n\nLa recette : https://www.epure-cuisine.fr/recettes/poulet-au-curry\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Poulet au curry : la recette étape par étape",
+   "texte": "Un poulet mariné au yaourt, des épices grésillées, des oignons bien bruns et des tomates. 20 minutes à couvert. Pour 4 personnes.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/poulet-au-curry\n\n20 minutes de travail, 30 minutes de marinade, 55 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

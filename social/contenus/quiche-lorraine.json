@@ -5,7 +5,7 @@
   {
    "de": 66,
    "a": 69,
-   "s": 4,
+   "s": 2.6,
    "accroche": true,
    "titre": [
     "Ta quiche a le fond",
@@ -27,7 +27,7 @@
   {
    "de": 25,
    "a": 29.7,
-   "s": 4,
+   "s": 3.3,
    "titre": [
     "Cuire à blanc"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 30,
    "a": 42.7,
-   "s": 4,
+   "s": 4.4,
    "titre": [
     "Œufs, crème, lardons"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 49,
    "a": 60.2,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "30 à 35 min à 180 °C"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 69.5,
    "a": 72.6,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "Envoie ça à la personne",
     "qui met du gruyère"

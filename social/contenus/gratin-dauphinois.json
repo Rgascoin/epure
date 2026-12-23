@@ -5,7 +5,7 @@
   {
    "de": 50.5,
    "a": 53,
-   "s": 4,
+   "s": 2.4,
    "accroche": true,
    "titre": [
     "Tu rinces tes",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 12,
-   "s": 4,
+   "s": 3.7,
    "titre": [
     "Surtout pas rincées"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 12.6,
    "a": 24,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "Dans le lait d’abord"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 24.6,
    "a": 33.5,
-   "s": 4,
+   "s": 3.3,
    "titre": [
     "Juste à hauteur"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 34,
    "a": 45,
-   "s": 4,
+   "s": 3.8,
    "titre": [
     "1 h à 170 °C"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 53,
    "a": 57.5,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "Envoie ça à la personne",
     "qui met du fromage"

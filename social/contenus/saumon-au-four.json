@@ -1,0 +1,188 @@
+{
+ "slug": "saumon-au-four",
+ "nom": "Pavé de saumon au four",
+ "court": [
+  {
+   "de": 36.5,
+   "a": 39,
+   "s": 2.3,
+   "accroche": true,
+   "titre": [
+    "Ton saumon est",
+    "tout sec ?"
+   ],
+   "sous": "Sors-le plus tôt.",
+   "dit": "Ton saumon est tout sec ? Sors-le plus tôt."
+  },
+  {
+   "de": 6,
+   "a": 11,
+   "s": 4.1,
+   "titre": [
+    "Sel, 15 min avant"
+   ],
+   "sous": "Bien épongé",
+   "dit": "Tu l'éponges, tu le sales, et tu attends quinze minutes. Oui, avant."
+  },
+  {
+   "de": 11.5,
+   "a": 18.2,
+   "s": 4.7,
+   "titre": [
+    "Moutarde et miel"
+   ],
+   "sous": "Huile, zeste, poivre",
+   "dit": "Moutarde à l'ancienne, miel, huile, zeste de citron. Goûte. Voilà."
+  },
+  {
+   "de": 18.6,
+   "a": 23.8,
+   "s": 2.5,
+   "titre": [
+    "Une couche épaisse"
+   ],
+   "sous": "La peau dessous",
+   "dit": "Une bonne couche sur le dessus, la peau en dessous."
+  },
+  {
+   "de": 24.2,
+   "a": 35.4,
+   "s": 3.3,
+   "titre": [
+    "10 à 14 min à 200 °C"
+   ],
+   "sous": "Selon l’épaisseur",
+   "dit": "Dix à quatorze minutes, selon l'épaisseur. Pas une demi-heure."
+  },
+  {
+   "de": 39.5,
+   "a": 42,
+   "s": 2.4,
+   "titre": [
+    "Envoie ça à la personne",
+    "qui l’oublie au four"
+   ],
+   "dit": "Envoie ça à la personne qui l'oublie au four."
+  }
+ ],
+ "carrousel": [
+  {
+   "t": 40.4,
+   "accroche": true,
+   "titre": [
+    "Le saumon",
+    "bien fondant"
+   ],
+   "sous": "12 minutes au four"
+  },
+  {
+   "liste": "Pour 4",
+   "lignes": [
+    [
+     "Pavés de saumon",
+     "4"
+    ],
+    [
+     "Moutarde à l’ancienne",
+     "2 c. à soupe"
+    ],
+    [
+     "Miel liquide",
+     "1 c. à café"
+    ],
+    [
+     "Huile d’olive",
+     "2 c. à soupe"
+    ],
+    [
+     "Citron non traité",
+     "1"
+    ],
+    [
+     "Aneth",
+     "4 brins"
+    ],
+    [
+     "Sel fin, poivre",
+     ""
+    ]
+   ]
+  },
+  {
+   "t": 9.6,
+   "n": 1,
+   "titre": [
+    "Saler"
+   ],
+   "pied": "Épongés, salés partout, puis 15 min d’attente."
+  },
+  {
+   "t": 17.35,
+   "n": 2,
+   "titre": [
+    "La sauce"
+   ],
+   "pied": "Moutarde, miel, huile, zeste et poivre."
+  },
+  {
+   "t": 22.4,
+   "n": 3,
+   "titre": [
+    "Badigeonner"
+   ],
+   "pied": "La peau dessous, une couche épaisse dessus."
+  },
+  {
+   "t": 33.95,
+   "n": 4,
+   "titre": [
+    "Cuire"
+   ],
+   "pied": "10 à 14 min à 200 °C, à mi-hauteur."
+  },
+  {
+   "t": 40.4,
+   "n": 5,
+   "titre": [
+    "Servir"
+   ],
+   "pied": "2 min de repos, de l’aneth et un quartier de citron."
+  },
+  {
+   "fin": [
+    "Enregistre-le",
+    "pour ce soir"
+   ]
+  }
+ ],
+ "miniature": {
+  "t": 40.4,
+  "titre": [
+   "Saumon",
+   "au four"
+  ],
+  "sous": "Fondant, en 12 minutes"
+ },
+ "textes": {
+  "instagram_reel": "Ton saumon est tout sec ? Sors-le plus tôt.\n\n10 à 14 minutes à 200 °C, selon l’épaisseur. Une couche de moutarde et de miel, et c’est réglé.\n\nEnvoie ça à la personne qui l’oublie au four.\n\nNacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur.\nLa recette au gramme près : lien dans la bio.\n\n#saumon #saumonaufour #recetterapide #repasdusoir",
+  "instagram_carrousel": "Un saumon fondant, avec 10 minutes de travail et 12 minutes de four.\n\nEnregistre-le pour ce soir.\n\nNacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur.\nLa recette complète : lien dans la bio.\n\n#saumon #saumonaufour #recetterapide #repasdusoir",
+  "pinterest_photo": {
+   "titre": "Pavé de saumon au four, moutarde et miel",
+   "texte": "Un saumon salé 15 minutes avant, couvert de moutarde à l’ancienne et de miel. 10 à 14 minutes à 200 °C. Pour 4 personnes. Nacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur.",
+   "lien": "https://www.epure-cuisine.fr/recettes/saumon-au-four"
+  },
+  "pinterest_video": {
+   "titre": "Pavé de saumon au four, étape par étape",
+   "texte": "Un saumon salé 15 minutes avant, couvert de moutarde à l’ancienne et de miel. 10 à 14 minutes à 200 °C. Pour 4 personnes. Nacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur. Animation 3D.",
+   "lien": "https://www.epure-cuisine.fr/recettes/saumon-au-four"
+  },
+  "youtube_short": {
+   "titre": "Ton saumon est sec ? Combien de temps le laisser au four",
+   "texte": "Un saumon salé 15 minutes avant, couvert de moutarde à l’ancienne et de miel. 10 à 14 minutes à 200 °C. Pour 4 personnes.\n\nNacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur.\n\nLa recette : https://www.epure-cuisine.fr/recettes/saumon-au-four\nAnimation 3D."
+  },
+  "youtube_video": {
+   "titre": "Pavé de saumon au four : la recette étape par étape",
+   "texte": "Un saumon salé 15 minutes avant, couvert de moutarde à l’ancienne et de miel. 10 à 14 minutes à 200 °C. Pour 4 personnes.\n\nNacré, le saumon reste peu cuit au centre : pour les femmes enceintes, les jeunes enfants et les personnes fragiles, cuisez-le à cœur.\n\nLa recette complète, au gramme près : https://www.epure-cuisine.fr/recettes/saumon-au-four\n\n10 minutes de préparation, 15 minutes de repos, 12 minutes de cuisson.\nAnimation 3D."
+  }
+ }
+}

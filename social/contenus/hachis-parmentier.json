@@ -5,7 +5,7 @@
   {
    "de": 72.5,
    "a": 75.5,
-   "s": 4,
+   "s": 2.3,
    "accroche": true,
    "titre": [
     "Ton hachis nage",
@@ -17,7 +17,7 @@
   {
    "de": 13.3,
    "a": 27.8,
-   "s": 4,
+   "s": 3.5,
    "titre": [
     "Feu vif"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 28.3,
    "a": 34.7,
-   "s": 4,
+   "s": 3.6,
    "titre": [
     "Plus une goutte de jus"
    ],
@@ -37,17 +37,17 @@
   {
    "de": 35.3,
    "a": 46,
-   "s": 4,
+   "s": 4.2,
    "titre": [
     "Beurre froid, lait chaud"
    ],
    "sous": "Au presse-purée",
-   "dit": "La purée : beurre froid, puis lait chaud. Pas de mixeur, pitié."
+   "dit": "La purée, avec du beurre froid. Ensuite, le lait bien chaud. Pas de mixeur, pitié."
   },
   {
    "de": 56.2,
    "a": 67.3,
-   "s": 4,
+   "s": 2.4,
    "titre": [
     "25 min à 200 °C"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 76,
    "a": 79.7,
-   "s": 4,
+   "s": 2,
    "titre": [
     "Envoie ça à la personne",
     "qui gratte le plat"

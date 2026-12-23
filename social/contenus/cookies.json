@@ -5,7 +5,7 @@
   {
    "de": 50,
    "a": 52.5,
-   "s": 4,
+   "s": 2.6,
    "accroche": true,
    "titre": [
     "Tes cookies",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 17.8,
-   "s": 4,
+   "s": 3.7,
    "titre": [
     "Beurre fondu, deux sucres"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 18.4,
    "a": 25.3,
-   "s": 4,
+   "s": 5.1,
    "titre": [
     "La farine, juste assez"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 25.8,
    "a": 37.1,
-   "s": 4,
+   "s": 3.1,
    "titre": [
     "2 h au frais"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 37.7,
    "a": 48.8,
-   "s": 4,
+   "s": 3.7,
    "titre": [
     "10 à 12 min à 180 °C"
    ],
@@ -57,12 +57,12 @@
   {
    "de": 52.7,
    "a": 53.9,
-   "s": 4,
+   "s": 2.4,
    "titre": [
     "Envoie ça à la personne",
-    "qui mange la pâte crue"
+    "qui en mange six"
    ],
-   "dit": "Envoie ça à la personne qui mange la pâte crue."
+   "dit": "Envoie ça à la personne qui en mange six."
   }
  ],
  "carrousel": [
@@ -172,7 +172,7 @@
   "sous": "Le secret est au frigo"
  },
  "textes": {
-  "instagram_reel": "Tes cookies s’étalent ? La pâte est trop chaude.\n\nDeux heures au frais avant le four, puis 10 à 12 minutes à 180 °C. Ils ont l’air pas cuits ? C’est parfait, ils finissent sur la plaque.\n\nEnvoie ça à la personne qui mange la pâte crue (elle ne devrait pas).\nLa recette au gramme près : lien dans la bio.\n\n#cookies #cookiesmaison #gouter #chocolat",
+  "instagram_reel": "Tes cookies s’étalent ? La pâte est trop chaude.\n\nDeux heures au frais avant le four, puis 10 à 12 minutes à 180 °C. Ils ont l’air pas cuits ? C’est parfait, ils finissent sur la plaque.\n\nEnvoie ça à la personne qui en mange six.\nLa recette au gramme près : lien dans la bio.\n\n#cookies #cookiesmaison #gouter #chocolat",
   "instagram_carrousel": "16 cookies moelleux. Le secret est au frigo.\n\nEnregistre-les pour le goûter.\nLa recette complète : lien dans la bio.\n\n#cookies #cookiesmaison #gouter #chocolat",
   "pinterest_photo": {
    "titre": "Cookies moelleux aux pépites de chocolat",

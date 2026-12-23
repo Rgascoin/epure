@@ -5,7 +5,7 @@
   {
    "de": 37.3,
    "a": 39.5,
-   "s": 4,
+   "s": 2.6,
    "accroche": true,
    "titre": [
     "Tes gaufres",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 18.5,
-   "s": 4,
+   "s": 3.9,
    "titre": [
     "Jaunes et lait"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 19,
    "a": 24.6,
-   "s": 4,
+   "s": 3.2,
    "titre": [
     "Les blancs en neige"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 25.1,
    "a": 30.4,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "En soulevant"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 30.9,
    "a": 36,
-   "s": 4,
+   "s": 2.7,
    "titre": [
     "3 à 4 min fermé"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 39.6,
    "a": 41.1,
-   "s": 4,
+   "s": 2.2,
    "titre": [
     "Envoie ça à la personne",
     "qui ouvre toujours"

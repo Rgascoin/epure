@@ -5,7 +5,7 @@
   {
    "de": 58.5,
    "a": 61.5,
-   "s": 4,
+   "s": 2.2,
    "accroche": true,
    "titre": [
     "Ton risotto",
@@ -17,7 +17,7 @@
   {
    "de": 11.2,
    "a": 21,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "3 min sans toucher"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 28.5,
    "a": 33.7,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "Nacrer le riz"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 39.6,
    "a": 51,
-   "s": 4,
+   "s": 4.3,
    "titre": [
     "Louche après louche"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 51.3,
    "a": 57.4,
-   "s": 4,
+   "s": 3.2,
    "titre": [
     "Beurre froid, hors du feu"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 62.5,
    "a": 65.4,
-   "s": 4,
+   "s": 2.1,
    "titre": [
     "Envoie ça à la personne",
     "qui met de la crème"

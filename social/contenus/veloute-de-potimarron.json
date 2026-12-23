@@ -5,7 +5,7 @@
   {
    "de": 46,
    "a": 49,
-   "s": 4,
+   "s": 2.1,
    "accroche": true,
    "titre": [
     "Tu épluches",
@@ -17,7 +17,7 @@
   {
    "de": 14.2,
    "a": 24,
-   "s": 4,
+   "s": 3.2,
    "titre": [
     "On garde la peau"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 6,
    "a": 13.6,
-   "s": 4,
+   "s": 3.5,
    "titre": [
     "Oignon et beurre"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 24.5,
    "a": 32.7,
-   "s": 4,
+   "s": 2.8,
    "titre": [
     "Mixer 2 min"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 38.8,
    "a": 44.8,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "Des graines grillées"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 50,
    "a": 53.2,
-   "s": 4,
+   "s": 2.3,
    "titre": [
     "Envoie ça à la personne",
     "qui l’épluche encore"

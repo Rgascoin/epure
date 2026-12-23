@@ -5,7 +5,7 @@
   {
    "de": 52.5,
    "a": 54.8,
-   "s": 4,
+   "s": 2.8,
    "accroche": true,
    "titre": [
     "Ta mousse retombe",
@@ -17,7 +17,7 @@
   {
    "de": 6,
    "a": 13.4,
-   "s": 4,
+   "s": 3,
    "titre": [
     "Le chocolat fond"
    ],
@@ -27,7 +27,7 @@
   {
    "de": 14,
    "a": 22.8,
-   "s": 4,
+   "s": 3.4,
    "titre": [
     "Les jaunes, un par un"
    ],
@@ -37,7 +37,7 @@
   {
    "de": 23.4,
    "a": 35.3,
-   "s": 4,
+   "s": 2.8,
    "titre": [
     "Les blancs en neige"
    ],
@@ -47,7 +47,7 @@
   {
    "de": 42,
    "a": 48.6,
-   "s": 4,
+   "s": 3,
    "titre": [
     "Tu soulèves"
    ],
@@ -57,7 +57,7 @@
   {
    "de": 49.2,
    "a": 52.3,
-   "s": 4,
+   "s": 3,
    "titre": [
     "Envoie ça à la personne",
     "qui n’attendra pas 6 h"
