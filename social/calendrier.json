@@ -100,7 +100,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-volaille-rotie",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-epingle-video",
@@ -140,7 +140,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-volaille-rotie",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "hachis-parmentier-reel",
@@ -196,7 +196,7 @@
    "reseau": "instagram",
    "format": "film-entier",
    "recette": "galette-des-rois",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "poulet-roti-reel",
@@ -268,7 +268,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "vin-tartiflette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "veloute-de-potimarron-epingle-video",
@@ -348,7 +348,7 @@
    "reseau": "instagram",
    "format": "film-entier",
    "recette": "crepes",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "crepes-reel",
@@ -420,7 +420,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-poulet-cru",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-epingle-video",
@@ -460,7 +460,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-poulet-cru",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "fondant-au-chocolat-reel",
@@ -516,7 +516,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "vin-raclette",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "quiche-lorraine-reel",
@@ -564,7 +564,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "quiche-lorraine",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "tarte-tatin-reel",
@@ -588,7 +588,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-magret",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-epingle-video",
@@ -612,7 +612,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "tarte-tatin",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-epingle",
@@ -628,7 +628,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-magret",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "risotto-aux-champignons-reel",
@@ -676,7 +676,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "risotto-aux-champignons",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-film-entier",
@@ -684,7 +684,7 @@
    "reseau": "instagram",
    "format": "film-entier",
    "recette": "croque-monsieur",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "endives-au-jambon-reel",
@@ -756,7 +756,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-bar",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-epingle-video",
@@ -780,7 +780,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "pommes-de-terre-roties",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-epingle",
@@ -796,7 +796,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-bar",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "croque-monsieur-reel",
@@ -852,7 +852,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "vin-blanquette-de-veau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "mousse-au-chocolat-reel",
@@ -924,7 +924,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-filet-de-saumon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-epingle-video",
@@ -964,7 +964,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-filet-de-saumon",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gigot-d-agneau-reel",
@@ -1020,7 +1020,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "vin-gigot-d-agneau",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "blanquette-de-veau-reel",
@@ -1068,7 +1068,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "blanquette-de-veau",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "pancakes-reel",
@@ -1092,7 +1092,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-cabillaud",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-epingle-video",
@@ -1132,7 +1132,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-cabillaud",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "omelette-reel",
@@ -1180,7 +1180,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "omelette",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "poulet-au-curry-reel",
@@ -1228,7 +1228,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "poulet-au-curry",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "saumon-au-four-reel",
@@ -1252,7 +1252,7 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-gravlax",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-epingle-video",
@@ -1276,7 +1276,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "saumon-au-four",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-epingle",
@@ -1292,7 +1292,7 @@
    "reseau": "pinterest",
    "format": "epingle-conseil",
    "recette": "decoupe-gravlax",
-   "statut": "a-valider"
+   "statut": "pret"
   },
   {
    "id": "gaufres-reel",
@@ -1340,7 +1340,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gaufres",
-   "statut": "a-fabriquer"
+   "statut": "pret"
   },
   {
    "id": "banana-bread-reel",
