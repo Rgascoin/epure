@@ -9,8 +9,8 @@ export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const deg = (d: number) => (d * Math.PI) / 180;
 
-/** Where `t` stands between `a` and `b`, from 0 to 1, without easing. */
-export const span = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+/** Where `t` stands between `a` and `b`, from 0 to 1, without easing. What lasts no time is a step. */
+export const span = (t: number, a: number, b: number) => (a === b ? (t < a ? 0 : 1) : clamp((t - a) / (b - a)));
 export const smooth = (t: number) => t * t * (3 - 2 * t);
 export const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);

@@ -678,7 +678,7 @@ export const LIES: Record<ModelledShape, { lift: number; step: number; margin: n
     financier: { lift: 0.07, step: 0.13, margin: 0.55, wet: 0.2 },
     madeleine: { lift: 0.06, step: 0.12, margin: 0.5, wet: 0.2 },
     escargot: { lift: 0.07, step: 0.12, margin: 0.42, wet: 0.35 },
-    bugne: { lift: 0.09, step: 0.12, margin: 0.55, wet: 0.1 },
+    bugne: { lift: 0.09, step: 0.12, margin: 0.8, wet: 0.1 },
     manala: { lift: 0.08, step: 0.12, margin: 0.55, wet: 0.45 },
     "demi avocat": { lift: 0.28, step: 0.2, margin: 0.65 },
     "demi poire": { lift: 0.04, step: 0.2, margin: 0.6, wet: 0.6, rough: 0.3 },
