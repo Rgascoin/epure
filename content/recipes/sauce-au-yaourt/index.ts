@@ -131,6 +131,7 @@ export default defineRecipe({
     { slug: "curry-de-legumes", role: "with", why: "une cuillerée dans l’assiette, pour adoucir les épices" },
     { slug: "gigot-d-agneau", role: "with", why: "froide et riche en menthe, avec les tranches" },
     { slug: "shakshuka", role: "with", why: "une cuillerée au bord de la poêle, hors du feu" },
+    { slug: "pois-chiches-epinards-coco", role: "with", why: "une cuillerée froide, pour adoucir les épices" },
   ],
   lab: {
     makes: "environ 30 cl, de quoi accompagner 6 personnes",

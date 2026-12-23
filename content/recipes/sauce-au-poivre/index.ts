@@ -160,6 +160,7 @@ export default defineRecipe({
     { slug: "roti-de-porc", role: "with", why: "en saucière, pour les tranches servies chaudes" },
     { slug: "gratin-dauphinois", role: "with", why: "quand il accompagne un filet ou une entrecôte poêlés" },
     { slug: "puree-de-pommes-de-terre", role: "with", why: "quand elle accompagne une pièce de bœuf poêlée" },
+    { slug: "steak-sauce-echalote", role: "with", why: "à la place des échalotes, sur la viande reposée" },
   ],
   lab: {
     makes: "environ 25 cl, de quoi napper 4 steaks",

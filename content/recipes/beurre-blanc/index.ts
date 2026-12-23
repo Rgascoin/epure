@@ -135,6 +135,8 @@ export default defineRecipe({
     { slug: "saint-jacques-poelees", role: "with", why: "à la place de la fondue de poireaux, ou à côté" },
     { slug: "saumon-au-four", role: "with", why: "une cuillerée sur le pavé, à la sortie du four" },
     { slug: "riz-pilaf", role: "with", why: "quand il accompagne un poisson poché ou grillé" },
+    { slug: "saumon-poele", role: "with", why: "autour du pavé, sans mouiller la peau" },
+    { slug: "cabillaud-en-papillote", role: "with", why: "une cuillerée à l’ouverture de la papillote" },
   ],
   lab: {
     makes: "environ 25 cl, de quoi napper 4 portions de poisson",
