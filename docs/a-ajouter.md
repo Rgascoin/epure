@@ -193,11 +193,24 @@ Une sauce cite ses plats (`pairings`) et déclare ce que le labo sait en faire (
 
 Une catégorie s’ouvre quand au moins 4 recettes sont prêtes (ajout dans `lib/types.ts` `Category` et `lib/recipes.ts` `categories`).
 
-- [ ] **Apéritifs** · gougères (à déplacer), blinis, feuilletés, rillettes de saumon, houmous, tapenade, guacamole, cake salé, caviar d’aubergine, tzatziki
+- [ ] **Apéritifs** · gougères (à déplacer), blinis, feuilletés, rillettes de saumon, houmous (écrit, en entrée), tapenade, guacamole, cake salé, caviar d’aubergine, tzatziki
 - [ ] **Salades** · niçoise, César, lentilles, piémontaise, grecque, salade de pâtes, carottes râpées, quinoa (taboulé et salade de pommes de terre à rattacher)
-- [ ] **Bases de pâtisserie et de cuisine** · pâte brisée, pâte sablée, pâte à choux, crème pâtissière, crème chantilly, bouillon (les recettes y renverront)
-- [ ] **Pains & viennoiseries** · pain maison sans pétrissage, pain de mie, brioche, focaccia, pains au lait, naans, pita, croissants (exigeant)
+- [x] **Bases & pains** (`Base`, page `/categories/bases`) · pâtes brisée, sablée, à choux et à pizza, crème pâtissière, chantilly, pain sans pétrissage, focaccia, brioche
 - [ ] **Boissons** · chocolat chaud, vin chaud (alcool : le dire), citronnade, thé glacé, smoothie, lait d’or
+
+### Bases & pains
+
+- [x] `pate-brisee` · **Pâte brisée** · · avec la cuisson à blanc
+- [x] `pate-sablee` · **Pâte sablée** · · tartes sucrées
+- [x] `pate-a-choux` · **Pâte à choux** · · choux, éclairs, gougères
+- [x] `creme-patissiere` · **Crème pâtissière** · · diplomate et mousseline en variantes
+- [x] `creme-chantilly` · **Crème chantilly** · · sans siphon
+- [x] `pate-a-pizza` · **Pâte à pizza** · · la version du jour même
+- [x] `pain-sans-petrissage` · **Pain sans pétrissage** · · en cocotte
+- [x] `focaccia` · **Focaccia** · apero, pique-nique · romarin et oignon rouge
+- [x] `brioche` · **Brioche maison** · · en trois boules
+- [ ] À écrire : bouillon de légumes, pain de mie, pains au lait, naans, pita, croissants (exigeant)
+- [x] `houmous` · **Houmous** (entrée) · apero, pique-nique · très lisse, version conserve
 
 ## Calendrier : événements à nourrir ou à créer
 
@@ -208,7 +221,7 @@ Une collection a sa page dès 3 recettes ; en dessous, la mise en avant renvoie 
 - [ ] **Apéro des fêtes** (1 recette) · blinis, feuilletés, rillettes de saumon
 - [ ] **À créer : Saint-Nicolas** (6 décembre, Est et Nord) · manalas, pain d’épices, bredele
 - [ ] **À créer : Barbecue** (mi-mai à fin août, en plus du 14 Juillet) · côte de bœuf, burger, coleslaw, brochettes
-- [ ] **À créer : Apéro d’été** (juin à août) · crevettes à l’ail, tapenade, houmous, gaspacho en verrine
+- [ ] **À créer : Apéro d’été** (juin à août) · crevettes à l’ail, tapenade, houmous (écrit), gaspacho en verrine
 - [ ] **À créer : Noël végétarien** · règle « noel » et végétarien ; il faut d’abord des plats de fête sans viande
 - [ ] **À étudier : Ramadan** · date lunaire à calculer chaque année (table officielle) ; chorba, msemen, harira
 

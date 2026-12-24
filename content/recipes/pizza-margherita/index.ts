@@ -258,7 +258,7 @@ export default defineRecipe({
     },
     {
       q: "Combien de temps laisser reposer une pâte à pizza ?",
-      a: "Pour cette recette, 2 heures de pointage, puis 24 à 48 heures au frigo, et 2 à 3 heures à température ambiante avant de cuire. Une pâte du jour même marche, mais elle a moins de goût et se rétracte davantage.",
+      a: "Pour cette recette, 2 heures de pointage, puis 24 à 48 heures au frigo, et 2 à 3 heures à température ambiante avant de cuire. Pour dîner le soir même, suivez plutôt notre pâte à pizza rapide : elle a moins de goût, mais elle lève en 1 h 30.",
     },
     {
       q: "À quelle température cuire une pizza au four ?",

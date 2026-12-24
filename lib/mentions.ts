@@ -55,6 +55,8 @@ const ALIASES: Record<string, string[]> = {
   granola: ["granola"],
   "pain-d-epices": ["pain d’épices"],
   pancakes: ["pancakes"],
+  brioche: ["tranches de brioche"],
+  "creme-chantilly": ["chantilly"],
   mayonnaise: ["mayonnaise"],
   pesto: ["pesto"],
   "sauce-au-yaourt": ["sauce au yaourt"],
