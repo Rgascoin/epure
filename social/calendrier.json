@@ -36,7 +36,8 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "galette-des-rois",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b32212a292e10551fc63fc2"
   },
   {
    "id": "galette-des-rois-short",
@@ -61,7 +62,8 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "galette-des-rois",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b3221b21ba997d516367dd7"
   },
   {
    "id": "hachis-parmentier-epingle",
@@ -86,7 +88,8 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "gratin-dauphinois",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b32212af9cc51f51ec3e6e8"
   },
   {
    "id": "gratin-dauphinois-short",
@@ -103,7 +106,8 @@
    "reseau": "instagram",
    "format": "conseil",
    "recette": "decoupe-volaille-rotie",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b3221ba566862e1b5b74dc6"
   },
   {
    "id": "hachis-parmentier-epingle-video",
@@ -119,7 +123,8 @@
    "reseau": "instagram",
    "format": "carrousel",
    "recette": "gratin-dauphinois",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b3221b271989f398808c3f7"
   },
   {
    "id": "gratin-dauphinois-video",
@@ -127,7 +132,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "gratin-dauphinois",
-   "statut": "pret",
+   "statut": "programme",
    "buffer": "6b2be99e2538debd6c696643"
   },
   {
@@ -152,7 +157,8 @@
    "reseau": "instagram",
    "format": "reel",
    "recette": "hachis-parmentier",
-   "statut": "pret"
+   "statut": "programme",
+   "buffer": "6b32212bf9cc51f51ec3e6ea"
   },
   {
    "id": "hachis-parmentier-short",
@@ -160,7 +166,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "hachis-parmentier",
-   "statut": "pret",
+   "statut": "programme",
    "buffer": "6b2be99f90b4015b4a52261c"
   },
   {
@@ -193,7 +199,7 @@
    "reseau": "youtube",
    "format": "video",
    "recette": "hachis-parmentier",
-   "statut": "pret",
+   "statut": "programme",
    "buffer": "6b2be99fcc7c54bb33d092a5"
   },
   {
@@ -218,7 +224,7 @@
    "reseau": "youtube",
    "format": "short",
    "recette": "poulet-roti",
-   "statut": "pret",
+   "statut": "programme",
    "buffer": "6b2be9a0cd33c95f5c218120"
   },
   {
